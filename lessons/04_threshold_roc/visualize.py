@@ -14,7 +14,7 @@ L = Lesson(__file__)
 rng = np.random.default_rng(0)
 
 # ---- real probabilities: a char-n-gram model on the PhishGuard URLs ------------------
-with open(data("25_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
+with open(data("12_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 urls = [r["URL"] for r in rows]
 y = np.array([r["Label"] == "bad" for r in rows], dtype=int)

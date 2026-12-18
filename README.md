@@ -26,7 +26,7 @@ repo is where you **learn** what goes into it.
 |---|---|---|---|
 | 06 | [HotelCancel](06_HotelCancel/START_HERE.md) | Eran Nijm | leak check, split by time, logistic regression and a small network from scratch, threshold by cost |
 | 10 | [SpamClassifier](10_SpamClassifier/START_HERE.md) | Laith Halabi | TF-IDF with word pairs, Naive Bayes and logistic regression from scratch, precision-floor threshold, 5-fold CV |
-| 25 | [PhishGuard](25_PhishGuard/START_HERE.md) | Liraz Dakseh | URL parser (RFC 3986), 18 features, logistic regression from scratch, random forest to compare, split by domain, precision-policy threshold |
+| 12 | [PhishGuard](12_PhishGuard/START_HERE.md) | Liraz Dakseh | URL parser (RFC 3986), 18 features, logistic regression from scratch, random forest to compare, split by domain, precision-policy threshold |
 
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your
 folder's `START_HERE.md`.

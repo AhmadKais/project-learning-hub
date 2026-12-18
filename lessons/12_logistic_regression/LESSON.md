@@ -300,7 +300,7 @@ big value contributed a lot, so it changes more. That is exactly what the slope 
 
 | Project | Where |
 |---|---|
-| PhishGuard | exercises `ex05_sigmoid`, `ex06_log_loss`, `ex07_gradient`, `ex08_fit_logistic` · `phishguard/ml/trainer.py` → `ModelTrainer.build_logistic` · `ml/explainer.py` → `Explainer.contributions`, `explain` · theory `25_PhishGuard/01_theory/04_logistic.md` · notebook `03_logistic_from_scratch.ipynb` |
+| PhishGuard | exercises `ex05_sigmoid`, `ex06_log_loss`, `ex07_gradient`, `ex08_fit_logistic` · `phishguard/ml/trainer.py` → `ModelTrainer.build_logistic` · `ml/explainer.py` → `Explainer.contributions`, `explain` · theory `12_PhishGuard/01_theory/04_logistic.md` · notebook `03_logistic_from_scratch.ipynb` |
 
 ## 🎬 Watch & explore
 

@@ -154,7 +154,7 @@ def phish_features():
     if cache.exists():
         z = np.load(cache)
         return z["X"], z["y"], list(uf.FEATURE_NAMES)
-    with open(data("25_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
+    with open(data("12_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     X = np.array([uf.extract(r["URL"]) for r in rows], float)
     y = np.array([r["Label"] == "bad" for r in rows], int)

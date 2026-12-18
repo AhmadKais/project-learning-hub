@@ -83,7 +83,7 @@ if L.wanted("distributions"):
 # ---------------------------------------------------------------- 4. train / serve skew
 if L.wanted("skew"):
     import csv
-    with open(data("25_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
+    with open(data("12_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
         urls = [r["URL"] for r in csv.DictReader(f)][:4000]
 
     def host(u):
@@ -116,7 +116,7 @@ for s in strings:
     print(f"  H({s!r}) = {entropy(s):.3f}")
 
 # ================================================================ expanded lesson: more pictures
-sys.path.insert(0, str(HUB / "25_PhishGuard" / "02_examples"))
+sys.path.insert(0, str(HUB / "12_PhishGuard" / "02_examples"))
 import url_features as uf  # noqa: E402
 
 # ---------------------------------------------------------------- 5. read the host from the RIGHT (animated)
