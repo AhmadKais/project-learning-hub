@@ -277,7 +277,7 @@ are. A tree asks about digits first and then asks about hyphens **only in one br
 
 | Project | Where |
 |---|---|
-| PhishGuard | exercise `ex09_gini_gain` · `phishguard/ml/trainer.py` → `ModelTrainer.build_forest`, `fit_with_search` · `ml/evaluator.py` → `importances`, `compare` · theory `25_PhishGuard/01_theory/04_models.md` §4.5–4.7 · notebook `02_models.ipynb` |
+| PhishGuard | exercise `ex09_gini_gain` · `phishguard/ml/trainer.py` → `ModelTrainer.build_forest`, `fit_with_search` · `ml/evaluator.py` → `importances`, `compare` · theory `25_PhishGuard/01_theory/05_callbacks_tuning_forest.md` · notebook `04_forest_and_threshold.ipynb` |
 
 ## 🎬 Watch & explore
 

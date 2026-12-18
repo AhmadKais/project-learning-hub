@@ -1,122 +1,85 @@
-"""PhishGuard - solutions to exercises.py.
-
-Try first. Then compare: there is more than one correct way to write each one.
-To run the tests against these solutions:  EXERCISES=solutions pytest test_exercises.py
-"""
+"""Solutions. Look here only after you tried and ran the tests."""
 import math
-import re
 from collections import Counter
-from urllib.parse import urlparse
-
-import numpy as np
-
-COMMON_TLDS = ("com", "org", "net", "edu", "gov", "il", "co.il", "ac.il", "uk", "de")
-BRAND_WORDS = ("paypal", "apple", "microsoft", "amazon", "google", "facebook", "netflix", "bank")
-IP_PATTERN = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
 
 
-def ex01_split_host(host):
-    labels = [l for l in host.lower().split(".") if l]
-    n_tld = 2 if len(labels) >= 3 and ".".join(labels[-2:]) in COMMON_TLDS else 1
-    if len(labels) <= n_tld:
-        return [], host, ""
-    return labels[:-n_tld - 1], labels[-n_tld - 1], ".".join(labels[-n_tld:])
+def ex01_real_host(url):
+    rest = url.split("://", 1)[-1]
+    authority = rest.split("/", 1)[0]
+    return authority.rsplit("@", 1)[-1].split(":", 1)[0].lower()
 
 
-def _host(url):
-    url = url.strip()
-    try:
-        return (urlparse(url if "://" in url else "http://" + url).hostname or "").lower()
-    except ValueError:
-        return ""
+def ex02_registrable(host):
+    labels = host.split(".")
+    if ".".join(labels[-2:]) in ("co.uk", "ac.il", "com.au"):
+        return ".".join(labels[-3:])
+    return ".".join(labels[-2:])
 
 
-def ex02_has_ip_host(url):
-    return bool(IP_PATTERN.match(_host(url)))
+def ex03_is_ip(host):
+    parts = host.split(".")
+    return len(parts) == 4 and all(p.isdigit() and int(p) <= 255 for p in parts)
 
 
-def ex03_entropy(text):
-    if not text:
-        return 0.0
-    n = len(text)
-    return sum(c / n * math.log2(n / c) for c in Counter(text).values())
+def ex04_count_lure_words(url, words):
+    low = url.lower()
+    return sum(w in low for w in words)
 
 
-def ex04_brand_in_subdomain(url):
-    host = _host(url)
-    if IP_PATTERN.match(host):
-        return 0.0
-    subs, domain, _ = ex01_split_host(host)
-    sub = ".".join(subs)
-    return float(any(b in sub for b in BRAND_WORDS) and not any(b in domain for b in BRAND_WORDS))
+def ex05_entropy(s):
+    counts = Counter(s)
+    return round(sum(-c / len(s) * math.log2(c / len(s)) for c in counts.values()), 3)
 
 
-def ex05_sigmoid(z):
-    return 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500)))
+def ex06_split_by_domain(domains, test_share):
+    names = sorted(set(domains))
+    test_names = set(names[:int(len(names) * test_share)])
+    train = [i for i, d in enumerate(domains) if d not in test_names]
+    test = [i for i, d in enumerate(domains) if d in test_names]
+    return train, test
 
 
-def ex06_log_loss(y, p):
-    p = np.clip(np.asarray(p, dtype=float), 1e-12, 1 - 1e-12)
-    y = np.asarray(y, dtype=float)
-    return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+def ex07_scale(column, mean, std):
+    if std == 0:
+        std = 1
+    return [round((x - mean) / std, 3) for x in column]
 
 
-def ex07_gradient(X, y, w, b):
-    p = ex05_sigmoid(X @ w + b)
-    error = p - y
-    return X.T @ error / len(y), float(error.mean())
+def ex08_sigmoid(z):
+    return round(1 / (1 + math.exp(-z)), 4)
 
 
-def ex08_fit_logistic(X, y, lr=0.5, epochs=2000):
-    w, b = np.zeros(X.shape[1]), 0.0
-    for _ in range(epochs):
-        gw, gb = ex07_gradient(X, y, w, b)
-        w -= lr * gw
-        b -= lr * gb
-    return w, b
+def ex09_log_loss(y, p):
+    return round(-(y * math.log(p) + (1 - y) * math.log(1 - p)), 4)
 
 
-def _gini(counts):
-    total = sum(counts)
-    return 1 - sum((c / total) ** 2 for c in counts) if total else 0.0
+def ex10_one_step(x, y, w, b, lr):
+    p = 1 / (1 + math.exp(-(sum(wi * xi for wi, xi in zip(w, x)) + b)))
+    err = p - y
+    return [round(wi - lr * err * xi, 4) for wi, xi in zip(w, x)], round(b - lr * err, 4)
 
 
-def ex09_gini_gain(parent, left, right):
-    n = sum(parent)
-    return _gini(parent) - (sum(left) / n * _gini(left) + sum(right) / n * _gini(right))
+def ex11_gini(counts):
+    n = sum(counts)
+    return round(1 - sum((c / n) ** 2 for c in counts), 3)
 
 
-def ex10_recall_precision(p, y, threshold):
-    p, y = np.asarray(p), np.asarray(y)
-    pred = p >= threshold
-    tp = np.sum(pred & (y == 1))
-    fn = np.sum(~pred & (y == 1))
-    fp = np.sum(pred & (y == 0))
-    recall = tp / (tp + fn) if tp + fn else 0.0
-    precision = tp / (tp + fp) if tp + fp else 1.0
-    return float(recall), float(precision)
+def ex12_precision_recall(y, pred):
+    tp = sum(a == 1 and b == 1 for a, b in zip(y, pred))
+    fp = sum(a == 0 and b == 1 for a, b in zip(y, pred))
+    fn = sum(a == 1 and b == 0 for a, b in zip(y, pred))
+    return round(tp / (tp + fp) if tp + fp else 1.0, 3), round(tp / (tp + fn) if tp + fn else 0.0, 3)
 
 
-def ex11_choose_threshold(p, y, target_recall=0.95):
-    for i in range(99, 0, -1):
-        t = round(i / 100, 2)
-        if ex10_recall_precision(p, y, t)[0] >= target_recall:
+def ex13_lowest_threshold(y, p, floor):
+    for k in range(0, 101):
+        t = k / 100
+        if ex12_precision_recall(y, [1 if q >= t else 0 for q in p])[0] >= floor:
             return t
-    return 0.0
+    return 1.0
 
 
-def ex12_auc(p, y):
-    p, y = np.asarray(p, dtype=float), np.asarray(y)
-    order = np.argsort(-p, kind="stable")
-    p, y = p[order], y[order]
-    n_pos, n_neg = np.sum(y == 1), np.sum(y == 0)
-    area, tpr, fpr, i = 0.0, 0.0, 0.0, 0
-    while i < len(p):
-        j = i
-        while j < len(p) and p[j] == p[i]:            # one step per distinct score
-            j += 1
-        new_tpr = tpr + np.sum(y[i:j] == 1) / n_pos
-        new_fpr = fpr + np.sum(y[i:j] == 0) / n_neg
-        area += (new_fpr - fpr) * (new_tpr + tpr) / 2
-        tpr, fpr, i = new_tpr, new_fpr, j
-    return float(area)
+def ex14_top_reasons(names, weights, values, k):
+    contrib = [(w * v, n) for n, w, v in zip(names, weights, values)]
+    contrib.sort(key=lambda c: -abs(c[0]))
+    return [(n, round(c, 2)) for c, n in contrib[:k]]

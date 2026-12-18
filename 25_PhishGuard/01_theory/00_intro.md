@@ -1,71 +1,61 @@
-# How to use this guide
+# 00 · What PhishGuard does
 
-This guide was written for you, Dani, with one assumption: **you have no background in machine
-learning.** Every idea is explained from zero, in simple words, with a small number example you
-can check by hand.
+## Words you need
 
-The guide has three parts:
+| Word | Meaning |
+|---|---|
+| phishing | a fake site that looks like a bank, shop or mail service and steals passwords |
+| URL | the address of a page: `https://www.example.com/path?query` |
+| feature | one number computed from the URL (its length, "has @", ...) |
+| verdict | the answer: **safe** or **suspicious** |
+| false alarm (FP) | a real site marked suspicious - users stop trusting the system |
+| miss (FN) | a phishing site marked safe - can cost a bank account |
+| blacklist | a list of known bad sites - it only knows a site after someone reported it |
 
-- **Part A — Understand the problem.** What phishing is, what "learning" means for a computer, how a
-  URL becomes numbers, how the two models work, how we measure them honestly, and how the code is
-  organized. Read this part **before** you write a single line of code. One or two evenings.
-- **Part B — Build the code.** Step by step, file by file, together with `TASKS.md` in the code folder.
-- **Part C — Pass the exam.** Questions your supervisor or examiner may ask, with answers.
+## The problem
 
-Two rules for the whole way:
+About a million new phishing sites appear every quarter (APWG), and most live less than 24
+hours. A blacklist learns about a site only after it is reported - exactly when it is no longer
+dangerous. PhishGuard looks only at **the address itself** and decides from its shape, so it
+works on a URL nobody has seen before. It **never visits the URL**: no HTTP, no DNS.
 
-1. **Never copy code you do not understand.** In the defense you will be asked to explain every line.
-2. **Every number in the project book comes from a run on your own computer.** Accuracy, recall,
-   training time — all from `reports/` on your machine.
+## The whole system on one page
 
-Symbols: ❓ possible supervisor question · 💡 tip · 📄 code / example · ✅ check yourself (answers in the appendix).
+```
+ machine A (training)                machine B (scan server)             the user (Tkinter)
+ --------------------                -----------------------             ------------------
+ data/phishing_urls.csv              run_server.py                       run_app.py
+   -> parse, 18 features              TLS socket, thread/client           Scan | History | Statistics
+   -> split by domain                 bundle in memory       <-- JSON --  ScanClient
+   -> logistic regression             SQLite: scans,
+      (+ random forest to compare)            features_log
+   -> threshold, bundle/  --deploy-->
+```
 
----
+## The pipeline for one URL
 
-# Part A — Understand the problem
+`http://www.paypal.com@192.168.4.7/verify-account/login.php`
 
-# Chapter 1 — What does the system do?
+1. **Parse** (RFC 3986): the real host is `192.168.4.7` - everything before `@` is ignored by
+   the browser.
+2. **18 features**: has_at_sign = 1, has_ip_host = 1, has_suspicious_word = 3, uses_https = 0 ...
+3. **Scale** with the train mean and std, then **logistic regression**: p = 1.00.
+4. **Threshold** 0.67: suspicious.
+5. **Explain**: the 3 biggest weight × value: lure words +4.97, "@" +3.19, IP +2.38.
 
-## 1.1 In one sentence
+## Two models
 
-PhishGuard looks at a web address (URL), and — without visiting it — says whether it is a real site
-or a fake one built to steal passwords, with a risk percentage and the reasons.
+| | Logistic regression (main) | Random forest (comparison) |
+|---|---|---|
+| written by | you, from scratch | scikit-learn |
+| explains one URL | yes: weight × value | no (only global importance) |
+| test AUC (5 splits) | 0.849 ± 0.026 | 0.926 ± 0.014 |
 
-## 1.2 What phishing is
+The forest is better - and that is the research question of the project: what does a
+non-linear model see that a straight line cannot?
 
-You get a message: "Your PayPal account is suspended — click here to verify." The link looks like
-PayPal. It is not. It goes to `http://paypal.com.secure-login.xyz/verify` — a site owned by the attacker,
-that shows a copy of the PayPal login page and records what you type. That is **phishing**: a fake
-address pretending to be a trusted one. Millions of such links appear every month, and most of them
-live only a day — so lists of "known bad sites" are always behind.
+## Common mistakes
 
-## 1.3 The journey of one URL
-
-1. **The user** pastes a URL into the app.
-2. **The parser** splits it into pieces: scheme (`http`), host (`paypal.com.secure-login.xyz`),
-   subdomains (`paypal`, `com`), real domain (`secure-login`), ending (`xyz`), path (`/verify`).
-3. **The feature extractor** turns the URL into 20 numbers: its length, how many dots, is the host an IP
-   address, is there an `@`, does it use HTTPS, how many "suspicious words" (login, verify, secure…),
-   is a brand name hiding in the subdomain, and so on.
-4. **The model** takes the 20 numbers and returns one number: the probability that this is phishing,
-   for example 0.91.
-5. **The threshold** turns the probability into a verdict: 0.91 ≥ 0.40 → **phishing**.
-6. **The explainer** lists the three features that pushed hardest: "brand name in the subdomain",
-   "suspicious ending .xyz", "no HTTPS".
-7. **The database** saves the scan with the time; the screen shows the verdict, a red risk meter, and the reasons.
-
-## 1.4 Two programs
-
-- `train.py` — **teaches** the model. Reads ~20,000 labelled URLs, computes their features, fits two
-  models, measures them, and saves the better one to `models/phishguard_best.joblib`. Runs in under a minute.
-- `run.py` — **uses** the model. Loads the saved file and scans whatever the user pastes.
-
-The app never learns. It only uses what `train.py` learned. Keep this separation in your head — it
-is chapter 6 of your book.
-
-## 1.5 Why this is a real problem, not a lookup
-
-A blacklist answers "have we seen this exact URL before?". PhishGuard answers "does this URL *look*
-like the fake ones?" — so it works on a link that was created five minutes ago. The whole skill of
-the project is deciding what "looks like" means in numbers. That is called **feature engineering**,
-and it is chapter 3.
+- Reading the URL from left to right like a human: `paypal.com@evil.ru` goes to evil.ru.
+- Splitting by URL instead of by domain - the test then contains sites the model already saw.
+- Reporting accuracy: with 50% phishing it hides which mistake the model makes.

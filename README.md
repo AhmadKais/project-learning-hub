@@ -17,7 +17,6 @@ repo is where you **learn** what goes into it.
 | 08 | [SpamClassifier](08_SpamClassifier/START_HERE.md) | Laith Halabi | machine learning | TF-IDF, **Multinomial Naive Bayes from scratch**, calibrated SVM, precision-floor threshold |
 | 13 | [FaceEmotion](13_FaceEmotion/START_HERE.md) | Ryan Raed | deep learning & vision | CNN / ResNet (EmotionNet), training loop, Haar cascade, temporal smoothing |
 | 18 | [HotelManager](18_HotelManager/START_HERE.md) | Eran Nijm | algorithmic business logic | interval overlap, Best-Fit allocation, rule-chain pricing, booking state machine |
-| 25 | [PhishGuard](25_PhishGuard/START_HERE.md) | Dani Faris | machine learning | URL feature engineering, **logistic regression from scratch**, random forest, ROC / threshold |
 | 31 | [ResumeMatch](31_ResumeMatch/START_HERE.md) | Kosai Badreih | information retrieval | **TF-IDF + cosine and BM25 from scratch**, inverted index, P@k / MRR |
 | 32 | [WineGrader](32_WineGrader/START_HERE.md) | Seif Ferro | machine learning | **k-NN from scratch**, k-d tree, feature-weight learning, nested cross-validation |
 
@@ -27,6 +26,7 @@ repo is where you **learn** what goes into it.
 |---|---|---|---|
 | 06 | [HotelCancel](06_HotelCancel/START_HERE.md) | Eran Nijm | leak check, split by time, logistic regression and a small network from scratch, threshold by cost |
 | 10 | [SpamClassifier](10_SpamClassifier/START_HERE.md) | Laith Halabi | TF-IDF with word pairs, Naive Bayes and logistic regression from scratch, precision-floor threshold, 5-fold CV |
+| 25 | [PhishGuard](25_PhishGuard/START_HERE.md) | Liraz Dakseh | URL parser (RFC 3986), 18 features, logistic regression from scratch, random forest to compare, split by domain, precision-policy threshold |
 
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your
 folder's `START_HERE.md`.

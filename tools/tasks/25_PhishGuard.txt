@@ -1,0 +1,71 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | The URL parser (RFC 3986) | tests/test_parser.py
+phishguard/ml/parser.py::split_once | Split text at the first (or, with from_right, the last) sep. No sep -> ("", text).
+phishguard/ml/parser.py::is_ip | True when the host is four numbers 0..255 with dots between them.
+phishguard/ml/parser.py::UrlParser.parse | Refuse an empty or too long address (PhishGuardError). Split: scheme before "://", fragment after "#", query after "?", path after the first "/". Decode %xx in the authority, then the host is AFTER THE LAST "@" (before it is userinfo). A ":" in the host separates the port. Lowercase the host; no host -> PhishGuardError.
+phishguard/ml/parser.py::registrable_domain | The name someone bought: the last two labels (evil.ru), or the last three when the last two are in TWO_PART (bbc.co.uk). An IP stays as it is.
+
+## 2 | The URLs and a split by domain | tests/test_dataset.py
+phishguard/ml/dataset.py::load_urls | Read the CSV with pandas. url = the URL column without spaces at the ends, label = 1 when Label is "bad". Find the registrable domain of every URL (a URL the parser refuses gets None and the row is dropped). Remove duplicate URLs. Return a table with url, label, domain.
+phishguard/ml/dataset.py::domain_split | Shuffle the DOMAINS (sorted first, then np.random.default_rng(seed).permutation), not the rows. The first 70% of the domains go to train, the next 15% to validation, the rest to test - each domain with ALL its URLs. Return three arrays of row numbers.
+phishguard/ml/dataset.py::shared_domains | The set of domains that appear in part a and in part b. Must be empty.
+
+## 3 | The 18 features and the scaler | tests/test_features.py
+phishguard/ml/features.py::entropy | -sum of p * log2(p) over the different characters, p = count / length. Empty text -> 0.
+phishguard/ml/features.py::NumSubdomains.compute | How many labels the host has BEFORE the registrable domain (0 for an IP).
+phishguard/ml/features.py::HasAtSign.compute | True when there is a userinfo part or an "@" anywhere in the URL.
+phishguard/ml/features_text.py::HasSuspiciousWord.compute | How many of the LURE_WORDS appear in the lowercase URL.
+phishguard/ml/features_text.py::BrandInPathNotHost.compute | True when a BRANDS name appears in the subdomains, path or query, but not in the registrable domain itself (paypal in evil.ru/paypal/).
+phishguard/ml/features_text.py::TldIsRare.compute | True when the last label of the host is not in COMMON_TLDS (and is not a number of an IP).
+phishguard/ml/features_text.py::CharEntropy.compute | The entropy of the host.
+phishguard/ml/features_text.py::LongestToken.compute | The length of the longest run of letters and digits (use the TOKEN regex) in the lowercase URL.
+phishguard/ml/extractor.py::FeatureExtractor.extract | Parse the URL and run the 18 features in the FEATURES order. Return (parts, list of 18 floats).
+phishguard/ml/scaler.py::Scaler.fit | The mean and the std of every column of the TRAIN matrix. A std of 0 becomes 1.
+phishguard/ml/scaler.py::Scaler.transform | (X - mean) / std.
+
+## 4 | Logistic regression from scratch | tests/test_logistic.py
+phishguard/ml/logistic.py::sigmoid | 1 / (1 + e^-z). Clip z to [-30, 30] first so exp never overflows.
+phishguard/ml/logistic.py::LogisticRegression.predict_proba | Forward: sigmoid(X @ w + b).
+phishguard/ml/logistic.py::LogisticRegression.loss | Mean log-loss (clip p to [1e-12, 1 - 1e-12]) plus reg / 2 * sum(w^2).
+phishguard/ml/logistic.py::LogisticRegression.gradients | err = p - y.  dw = X.T @ err / n + reg * w,  db = mean(err). Return (dw, db).
+phishguard/ml/logistic.py::LogisticRegression.update | w = w - lr * dw,  b = b - lr * db.
+phishguard/ml/logistic.py::LogisticRegression.train_epoch | Shuffle the row numbers with self.rng; for every batch of `batch` rows compute the gradients and update.
+
+## 5 | Callbacks, monitoring and tuning | tests/test_callbacks.py tests/test_evaluator.py tests/test_tuning.py
+phishguard/ml/evaluator.py::confusion | Count tp, fp, fn, tn when p >= t means "phishing".
+phishguard/ml/evaluator.py::metrics | precision (1.0 when nothing is flagged), recall, f1 and accuracy, together with the four counts in one dict.
+phishguard/ml/evaluator.py::auc | The chance that a random phishing URL gets a higher p than a random legitimate one: rank all p (pandas rank), then (sum of the phishing ranks - n1(n1+1)/2) / (n1 * n0).
+phishguard/ml/callbacks.py::Checkpoint.on_epoch_end | When val_f1 is the best so far: remember it, the epoch, and a COPY of w and b.
+phishguard/ml/callbacks.py::EarlyStopping.on_epoch_end | A better val_f1 resets the wait; otherwise wait += 1 and after patience epochs set trainer.stop = True.
+phishguard/ml/callbacks.py::ReduceLR.on_epoch_end | A better val_f1 resets the wait; after patience epochs without one, multiply the model's lr by factor and start waiting again.
+phishguard/ml/trainer.py::Trainer.fit | Start the model, then every epoch: train_epoch, the validation metrics at 0.5, a logs dict (epoch, train_loss, val_loss, val_precision, val_recall, val_f1, lr) added to history, every callback's on_epoch_end; stop when self.stop. At the end call on_train_end and save the duration.
+phishguard/ml/tuning.py::domain_folds | Give every DOMAIN a fold number (shuffle the sorted domains, then 0, 1, ... k-1, 0, 1 ...). Return k pairs (train rows, test rows).
+phishguard/ml/tuning.py::cross_validate | Run run_fold on every fold and return the mean and std of precision, recall and f1, and the seconds it took.
+
+## 6 | The threshold, the explanation and the model bundle | tests/test_threshold.py tests/test_bundle.py tests/test_predictor.py
+phishguard/ml/evaluator.py::choose_threshold | The LOWEST t in THRESHOLDS whose precision on validation is at least the floor. None reaches it -> 1.0.
+phishguard/ml/explainer.py::reason_text | The feature's own text when it raises the risk with a high value; otherwise "<name> is higher/lower than usual (raises/lowers the risk)".
+phishguard/ml/explainer.py::Explainer.explain | contribution = w * scaled value. Return the k features with the biggest |contribution| as {"feature", "contribution" (3 digits), "text"}.
+phishguard/ml/bundle.py::digest | One sha256 over model.json, features.json and scaler.json in this order: the name, a 0 byte, the text as utf-8.
+phishguard/ml/bundle.py::Bundle.from_files | Refuse (BundleError) a missing file, another code_version, feature names in another order, or a sha256 that does not match. Then build the model, the scaler and the bundle.
+phishguard/ml/predictor.py::Predictor.scan | extract -> scale -> p -> "suspicious" when p >= threshold -> the 3 reasons -> a ScanResult with the raw values, the contributions and the time in ms.
+
+## 7a | The database | tests/test_repositories.py
+phishguard/data/repositories.py::ScanRepository.add | Insert the scan (? parameters only - the URL is attacker input), then its 18 rows in features_log. Return the scan id.
+phishguard/data/repositories.py::ScanRepository.history | The last scans, newest first, at most limit rows.
+phishguard/data/repositories.py::ScanRepository.set_feedback | Set user_feedback of one scan. Return True when a row was changed.
+phishguard/data/repositories.py::ScanRepository.wrong_features | The proposal's query: for the scans marked "wrong", the 5 features with the biggest average |contribution|.
+phishguard/data/repositories.py::DatasetRepository.leaking_domains | The proposal's sanity query: domains that are in train AND test. Must return no rows.
+
+## 7b | The server, the client and the screens | tests/test_server.py tests/test_controller.py tests/test_security.py
+phishguard/server/commands.py::Commands.check_key | hmac.compare_digest for every key. deploy needs ADMIN_KEY; the other commands a client key or the admin key. Otherwise CommandError("bad_key").
+phishguard/server/commands.py::Commands.handle | A dict with a string cmd that is in self.table (bad_request / unknown_cmd), the key check, then {"status": "ok", ...the answer}.
+phishguard/server/commands.py::Commands.scan | No model -> no_model. A PhishGuardError -> bad_url. Save the scan; reply with the result (without raw_values and contributions), scan_id and the sentence.
+phishguard/server/commands.py::Commands.deploy | Build the bundle from the files; a BundleError -> bad_bundle and the old model stays. A good one is saved and swapped in under the lock.
+phishguard/server/socket_server.py::SocketServer.serve_client | Read one line (at most MAX_REQUEST + 1 bytes). Too long -> too_large, not JSON -> bad_json. Send the answer of handle(); after any error send it and stop.
+phishguard/controllers/scan_client.py::ScanClient.send | Connect once (TLS, the server's certificate is checked), add the key, send one JSON line, read one line. An error reply closes the connection and raises ServerError("code: message").
+phishguard/controllers/app_controller.py::AppController.scan | An empty address -> show_error. Otherwise scan through the client, remember the reply and show it. A ServerError is shown, never raised.
+phishguard/controllers/app_controller.py::AppController.feedback | Send the feedback for the last scan and say thank you in the status bar.

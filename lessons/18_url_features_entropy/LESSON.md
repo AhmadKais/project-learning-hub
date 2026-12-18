@@ -239,7 +239,7 @@ safe (or the reverse) — confidently and silently. That's train/serve skew.
 
 | Project | Where |
 |---|---|
-| PhishGuard | `phishguard/features/url_parser.py` → `URLParser.parse` · `features/extractor.py` → `shannon_entropy`, `URLFeatureExtractor.extract`, `extract_many` · `models/entities.py` → `FeatureVector.as_list` · exercises ex01–ex04 · theory `25_PhishGuard/01_theory/03_features.md` · notebook `01_url_features.ipynb` |
+| PhishGuard | `phishguard/features/url_parser.py` → `URLParser.parse` · `features/extractor.py` → `shannon_entropy`, `URLFeatureExtractor.extract`, `extract_many` · `models/entities.py` → `FeatureVector.as_list` · exercises ex01–ex04 · theory `25_PhishGuard/01_theory/03_features.md` · notebook `01_parse_and_features.ipynb` |
 
 ## 🎬 Watch & explore
 

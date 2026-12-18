@@ -1,0 +1,5 @@
+numpy
+pandas
+scikit-learn    # the random forest (comparison only) and the check of our logistic regression
+matplotlib
+pytest

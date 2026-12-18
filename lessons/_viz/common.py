@@ -135,17 +135,20 @@ def caption(fig, text):
 
 def data(project: str, name: str) -> Path:
     """Path of a data file of a project, e.g. data('32_WineGrader', 'winequality-red.csv')."""
-    return HUB / project / "data" / name
+    path = HUB / project / "data" / name
+    if not path.exists():
+        path = HUB / project / "solution" / "data" / name
+    return path
 
 
 def phish_features():
-    """(X, y, names) for the PhishGuard URLs, with the 20 features of 25_PhishGuard/02_examples/url_features.py.
+    """(X, y, names) for the PhishGuard URLs, with the 20 features of _viz/url_features.py (the first PhishGuard pack).
 
     y = 1 for phishing.  Cached in _viz/_phish_cache.npz (git-ignored) because extraction takes a few seconds.
     """
     import csv
     import numpy as np
-    sys.path.insert(0, str(HUB / "25_PhishGuard" / "02_examples"))
+    sys.path.insert(0, str(Path(__file__).parent))
     import url_features as uf
     cache = Path(__file__).with_name("_phish_cache.npz")
     if cache.exists():
