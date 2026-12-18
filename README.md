@@ -21,6 +21,12 @@ repo is where you **learn** what goes into it.
 | 31 | [ResumeMatch](31_ResumeMatch/START_HERE.md) | Kosai Badreih | information retrieval | **TF-IDF + cosine and BM25 from scratch**, inverted index, P@k / MRR |
 | 32 | [WineGrader](32_WineGrader/START_HERE.md) | Seif Ferro | machine learning | **k-NN from scratch**, k-d tree, feature-weight learning, nested cross-validation |
 
+**New projects for 2026-2027** (from your submitted proposals - they will replace the folders above one by one):
+
+| # | Project | Student | Core algorithms |
+|---|---|---|---|
+| 06 | [HotelCancel](06_HotelCancel/START_HERE.md) | Eran Nijm | leak check, split by time, logistic regression and a small network from scratch, threshold by cost |
+
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your
 folder's `START_HERE.md`.
 

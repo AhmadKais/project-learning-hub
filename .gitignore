@@ -9,3 +9,13 @@ __pycache__/
 
 # files the notebooks write while running
 */data/_*
+
+# HotelCancel: the full data is downloaded, the rest is made when you run the project
+*/solution/data/hotel_bookings.csv
+*/starter/data/hotel_bookings.csv
+*/solution/bundles/
+*/starter/bundles/*
+*.db
+*.db-shm
+*.db-wal
+*.pem

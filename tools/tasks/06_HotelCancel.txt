@@ -1,0 +1,83 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | Load the data and find the leak | tests/test_leak.py
+ml/dataset.py::load_bookings | Read the CSV with pandas. Return two things: the table without the column is_canceled, and is_canceled as a numpy array of ints (0 = kept, 1 = cancelled).
+ml/dataset.py::year_month | Every booking has a year (2016) and a month name ("March"). Turn them into one number, year*100 + month number (201603), so dates can be compared with < and >. Use the MONTHS list.
+ml/leak_check.py::LeakCheck.column_score | How well does ONE column alone guess the answer? For each value of the column find the cancel rate, guess "cancelled" when the rate is 0.5 or more, and return the accuracy of these guesses. Numeric columns with more than 30 different values are first cut into up to 20 groups of equal size (pd.qcut with duplicates="drop").
+ml/leak_check.py::LeakCheck.scores | Run column_score on every column. Return a list of (column, score) pairs, best score first.
+ml/leak_check.py::LeakCheck.scan | Return only the pairs from scores() whose score is above self.limit (0.98). These columns must be checked by hand: are they known when the booking is made?
+ml/leak_check.py::drop_leaks | Remove the AFTER_BOOKING columns (only the ones the table really has). They are written after the booking, so using them is cheating.
+
+## 2 | Features and the split by time | tests/test_time_split.py tests/test_encoder.py
+ml/time_split.py::TimeSplit.indexes | Return three numpy arrays of row numbers: train = arrival before January 2017, validation = January to March 2017, test = April 2017 and later. Use year_month().
+ml/time_split.py::TimeSplit.split | Use indexes() and return [(train_table, train_y), (val_table, val_y), (test_table, test_y)]. Reset the index of every table so it starts at 0.
+ml/time_split.py::random_indexes | Only for the comparison in the book: shuffle 0..n-1 with a fixed seed and cut it 70% / 15% / 15%.
+ml/encoder.py::Encoder.clean | Copy the table. Agent numbers become text ("9", and "0" when empty). Empty categories become "none". For country and agent: if fit() already ran, every value that is not in self.values becomes "other".
+ml/encoder.py::Encoder.fit | Learn everything from the TRAIN table only: for every category the list of its values (country and agent: values with fewer than min_count bookings become "other" first), then the mean and the std of every column of raw_matrix(). A std of 0 becomes 1.
+ml/encoder.py::Encoder.raw_matrix | Build the numbers before scaling: log(1 + x) of the NUMBERS columns (empty = 0, negative = 0), then one 0/1 column for every value of every category (one-hot). Return one numpy matrix.
+ml/encoder.py::Encoder.transform | Accept a table or one booking (a dict). Clean it, build raw_matrix and scale with the TRAIN mean and std: (x - mean) / std.
+ml/encoder.py::Encoder.feature_names | The name of every column of the matrix, in the same order: the NUMBERS names, then "category=value" for every one-hot column.
+ml/encoder.py::Encoder.to_dict | Everything the server needs, as a dict that json can save (numpy arrays become lists).
+ml/encoder.py::Encoder.from_dict | The opposite of to_dict: build an Encoder from the dict.
+
+## 3 | Logistic regression from scratch | tests/test_metrics.py tests/test_logistic.py
+ml/models.py::sigmoid | 1 / (1 + e^-z). Clip z to [-30, 30] first so exp() never overflows.
+ml/models.py::Model.step | Gradient descent: for every name in self.params do  param = param - lr * gradient. The gradients are in self.grads (backward() fills it).
+ml/models.py::Model.loss | Cross-entropy (mean of -[y log p + (1-y) log(1-p)], clip p away from 0 and 1) plus the L2 penalty lam/2 * sum of the squares of the weights in self.weights.
+ml/models.py::Model.get_params | Return a dict {name: numpy array copy} for every name in self.params.
+ml/models.py::Model.set_params | Put the arrays of the dict back into the model.
+ml/models.py::LogisticGD.forward | p = sigmoid(X @ w + b).
+ml/models.py::LogisticGD.backward | e = (p - y) / N. Then the gradient of w is X.T @ e + lam * w and the gradient of b is the sum of e. Save them in self.grads.
+ml/evaluator.py::auc | The chance that a random cancelled booking gets a higher score than a random kept one. Use ranks: give every score its rank (ties get the average rank), then AUC = (sum of the ranks of the positives - n1(n1+1)/2) / (n1 * n0). Return 0.5 if one class is missing.
+ml/evaluator.py::confusion | With threshold t a booking is "will cancel" when p >= t. Count and return (TP, FP, FN, TN).
+ml/evaluator.py::metrics | From the confusion counts: accuracy, precision, recall and F1 (0 when dividing by zero), plus auc. Return a dict.
+ml/trainer.py::Trainer.run_epoch | One pass over the data in a random order, batch by batch: backward() on the batch, then step(lr).
+ml/trainer.py::Trainer.fit | For every epoch: run_epoch, then compute train_loss, val_loss, val_auc and val_f1, and give them to every callback. Stop when a callback sets self.stop. At the end let every callback that has restore() put the best weights back.
+
+## 4 | The neural network and the callbacks | tests/test_mlp.py
+ml/models.py::MLP.forward | Hidden layer h = ReLU(X @ W1 + b1) (keep h in self.h for backward), output p = sigmoid(h @ w2 + b2).
+ml/models.py::MLP.backward | e = (p - y) / N. Output layer: gradient of w2 = h.T @ e (+ lam*w2), of b2 = sum of e. Back into the hidden layer: dh = outer(e, w2) * (h > 0). Then gradient of W1 = X.T @ dh (+ lam*W1), of b1 = sum of dh over the rows.
+ml/models.py::make_model | Return a LogisticGD when kind is "logistic", otherwise an MLP with the given hidden size.
+ml/callbacks.py::EarlyStopping.on_epoch_end | If the monitored number (validation AUC) is the best so far, remember it, the epoch and a copy of the weights. If there was no new best for `patience` epochs, set trainer.stop = True.
+ml/callbacks.py::EarlyStopping.restore | Put the best weights back into the model (if there are any).
+ml/callbacks.py::HistoryLogger.on_epoch_end | Add the numbers of the epoch, with the epoch number, to self.history.
+
+## 5 | Threshold by cost, the reasons and the whole run | tests/test_cost.py tests/test_explainer.py tests/test_pipeline.py
+ml/evaluator.py::cost | Money lost with threshold t: every missed cancellation (FN) is an empty room (room_price), every false alarm (FP) is a guest without a room (compensation).
+ml/evaluator.py::best_threshold | Try t = 0.01, 0.02 ... 0.99. Return the t with the smallest cost and the whole table of (t, cost).
+ml/explainer.py::describe | Turn a feature name into hotel words with NUMBER_WORDS and CATEGORY_WORDS: "lead_time" -> "booked 210 days ahead", a 0 uses the first text ("no special requests"), "deposit_type=Non Refund" -> "deposit: Non Refund", agent "0" -> "no travel agent", country "other" -> "guest from a less common country".
+ml/explainer.py::Explainer.contributions | For every feature that is not 0: set it to 0 (the average booking) and see how much the risk changes. The change is that feature's contribution.
+ml/explainer.py::Explainer.reasons | The k features with the biggest contribution (up or down), written with describe() and a "+ " (raises the risk) or "- " (lowers it) in front. Skip one-hot columns that are 0: "not from Spain" is not a reason.
+ml/pipeline.py::simple_rule | The baseline to beat: 1 when the deposit is "Non Refund" or the booking was made more than 100 days ahead, else 0.
+ml/pipeline.py::prepare | Load the file, drop the leaks, split by time and fit an Encoder on the train part only. Return the encoder and the three (table, y) parts.
+ml/pipeline.py::train_run | The whole run: prepare, transform the three parts, make the model, train it with EarlyStopping and HistoryLogger (plus the callbacks you got), choose the threshold by cost on validation, measure on test. Return a Bundle and a dict of results.
+
+## 6a | The signed bundle, the database and the passwords | tests/test_bundle.py tests/test_repositories.py tests/test_auth.py
+ml/bundle.py::Bundle.sha256 | The SHA-256 of model.npz and encoder.json together (read the bytes of both files in this order).
+ml/bundle.py::Bundle.save | Write model.npz (np.savez of the weights), encoder.json (kind, hidden, threshold, info and the encoder dict) and bundle.sha256. No pickle: it can run code.
+ml/bundle.py::Bundle.load | Read bundle.sha256 and compare it to the real hash. Raise BundleError if a file is missing or the hash is different. Otherwise build the encoder and the model again and return the Bundle.
+data_access/repositories.py::UserRepository.add | INSERT a user with a password hash and a role. Always use ? parameters.
+data_access/repositories.py::UserRepository.get | Return the user row with this name, or None.
+data_access/repositories.py::UserRepository.set_fails | Save the number of wrong tries and the time the account is locked until.
+data_access/repositories.py::BookingRepository.add | Save a scored booking: ref, arrival, lead time, nights (weekend + week), segment, deposit, the risk and who entered it. Return the new id.
+data_access/repositories.py::BookingRepository.by_date | All bookings of one arrival day as dicts, highest risk first.
+data_access/repositories.py::BookingRepository.forecast | Return (number of bookings, sum of their risks) for a day. The sum of the risks is the expected number of cancellations.
+data_access/repositories.py::RunRepository.add | Save a training run and one row for each of its epochs, in one transaction. Return the run id.
+data_access/repositories.py::RunRepository.all | All runs as dicts, newest first.
+server/auth.py::hash_password | bcrypt hash of the password (with a new salt), as text.
+server/auth.py::Auth.login | Return the user row, or None. Unknown user: None (but still spend the time of one bcrypt check). Locked user: None. Right password: reset the wrong tries. Wrong password: count it, and at max_fails lock the account for lock_minutes.
+
+## 6b | The server on machine B and the reception client | tests/test_fields.py tests/test_server.py
+server/fields.py::check_booking | Never trust the network. Refuse (ValueError with the field name) any field that is not allowed - for example reservation_status -, any number outside its range, any text that is empty or longer than 40, a bad date. Return a clean dict with arrival_date_month added.
+server/controller.py::error | The answer for a problem: {"ok": False, "error": code, "message": text}.
+server/controller.py::BookingController.deploy | Load a bundle. If it fails, answer bad_request and KEEP the old bundle. If it works, use it and make a new Explainer.
+server/controller.py::BookingController.handle | Look at cmd: login is open to everyone, all the rest needs a logged-in session, deploy needs the admin role. Unknown cmd -> bad_request.
+server/controller.py::BookingController.login | Check the name and password with Auth. Remember the user in the session.
+server/controller.py::BookingController.booking | no_model if nothing is deployed. Check the fields (invalid_field), transform, predict, save the booking, and answer with the risk, the reasons and the flag (risk >= threshold).
+server/controller.py::BookingController.date | The forecast and the list of bookings for one day.
+server/server.py::BookingServer.read_line | Read one line, but never more than max_line + 1 bytes. If it is longer than max_line answer too_large.
+server/server.py::BookingServer.answer | Parse the JSON line (bad JSON -> bad_request) and give it to the controller.
+server/server.py::BookingServer.client | One client: set the 10 s timeout, then read a line, answer it, again and again, until the client leaves. A too-large line gets an error and the connection is closed.
+controllers/reservations_controller.py::ReservationsController.send | Connect if needed, send the message as one JSON line, read one line back. If the server closed the connection raise ServerError; if the answer is not ok raise ServerError with its error code.
