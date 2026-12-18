@@ -12,5 +12,6 @@ nltk>=3.8
 opencv-python>=4.8,<5        # OpenCV 5 removed the Haar CascadeClassifier that FaceEmotion uses
 pytest>=8.0
 bcrypt>=4.0                  # HotelCancel and the other new projects: passwords
+pyyaml>=6.0                  # SpamClassifier: config.yaml
 jupyter>=1.0
 ipykernel>=6.0

@@ -1,0 +1,34 @@
+# all settings of SpamClassifier - change them here, not in the code
+data:
+  messages: data/SMSSpamCollection
+  stopwords: data/stopwords.txt
+  seed: 42
+features:
+  vocab_size: 2000     # chosen by tune.py
+  ngram: 2
+models:
+  main: naive_bayes
+  alpha: 0.1          # chosen by tune.py (grid search, 5-fold CV)
+  lr: 2.0
+  lam: 0.00001
+  epochs: 150
+  batch: 64
+  patience: 5
+threshold:
+  precision_floor: 0.98
+paths:
+  bundle: bundle
+  db_server: spam_server.db
+  db_training: spam_training.db
+server:
+  host: 127.0.0.1
+  port: 5060
+  cert: server/cert.pem
+  key: server/key.pem
+  max_request: 1000000
+  max_text: 100000
+  max_clients: 20
+  timeout: 30
+  requests_per_minute: 120
+  client_keys: [dana-key-123, laith-key-456]
+  admin_key: admin-key-change-me

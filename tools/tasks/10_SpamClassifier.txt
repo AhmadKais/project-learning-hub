@@ -1,0 +1,66 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | Load the messages and split them fairly | tests/test_data.py
+model/data.py::load_messages | Read the file line by line: "ham<TAB>text" or "spam<TAB>text". Skip a line with a bad label or an empty text, and skip a text you have already seen (an exact duplicate could land in train AND in test). Return the list of texts and a numpy array of labels (1 = spam, 0 = ham).
+model/data.py::stratified_split | Split the row numbers 70% / 15% / 15% so that every part keeps the same share of spam: shuffle the ham rows and the spam rows SEPARATELY with np.random.default_rng(seed), cut each list at 70% and 85%, and join. Return three sorted numpy arrays: train, validation, test.
+model/data.py::overlap | How many texts are in part a AND in part b? (Make a set of the texts of each part.) The answer must always be 0.
+
+## 2 | Clean the message and cut it into words | tests/test_parser.py tests/test_tokenizer.py
+model/email_parser.py::split_headers | An e-mail starts with header lines ("From: ...", "Subject: ...") and a blank line, then the body. If the first line is not a header or there is no blank line it is an SMS: return ("", raw). Otherwise return (the subject, the body after the blank line).
+model/email_parser.py::parse | Build a Message. Measure caps_ratio (capital letters / all letters) BEFORE anything is lowercased. Count the HTML tags and remove them. Count the links and put URLTOKEN in their place; money becomes MONEYTOKEN and long numbers PHONETOKEN. text = subject + body after these changes; raw = the body without the tags.
+model/tokenizer.py::Tokenizer.words | Lowercase, turn 3 or more of the same letter into 2 ("freeeee" -> "free"), take the words with the WORD regex, strip the ' at the ends, and keep only words that are not stopwords and have at least min_len letters.
+model/tokenizer.py::Tokenizer.tokens | The words, and when ngram is 2 also every pair of neighbour words joined with "_" ("click_here"). The single words come first, then the pairs.
+model/hand_features.py::DigitRatio.compute | Digits / all characters of msg.raw (0 when the message is empty).
+model/hand_features.py::TriggerWordCount.compute | How many words of msg.raw (lowercase letters only) are in the LURE set.
+model/hand_features.py::UniqueWordRatio.compute | Different words / all words (0 when there are no words).
+
+## 3 | Words become numbers: TF-IDF and the hand features | tests/test_features.py
+model/features.py::FeatureEngineer.fit | Learn from the TRAIN messages only. df = in how many messages every token appears. Keep the vocab_size tokens with the biggest df (on a tie, abc order) in self.vocab {token: column}. idf = log(N / (1 + df)) + 1. hand_max = the biggest value of every hand feature (0 becomes 1).
+model/features.py::FeatureEngineer.tfidf_row | For one message: tf = count of the token / number of tokens, value = tf * idf, only for tokens in the vocabulary. Divide by the length of the vector (L2) so long and short messages are equal. Return (columns, values).
+model/features.py::FeatureEngineer.transform | Build a scipy sparse matrix (csr) with one row per message: the TF-IDF columns, then the 7 hand features divided by hand_max and clipped to [0, 1].
+model/features.py::FeatureEngineer.from_dict | The opposite of to_dict: build a FeatureEngineer from the saved vocabulary, idf and hand_max.
+
+## 4 | Naive Bayes from scratch | tests/test_naive_bayes.py
+model/naive_bayes.py::NBClassifier.fit | log_prior = log of the share of ham and of spam. For each class sum the feature values of its rows, add alpha to every sum (Laplace, so no word has probability 0), divide by the total of the class and take the log. Keep a 2 x d array in self.log_prob.
+model/naive_bayes.py::NBClassifier.scores | log P(class) + sum of x * log P(word | class), for both classes, for every row: X @ log_prob.T + log_prior. In log space a product of hundreds of tiny numbers does not become 0.0.
+model/naive_bayes.py::NBClassifier.predict_proba | P(spam) = sigmoid(score of spam - score of ham).
+model/naive_bayes.py::NBClassifier.weights | The log-odds of every feature: log P(word | spam) - log P(word | ham). Positive = a spam word.
+
+## 5 | Logistic regression from scratch, callbacks and metrics | tests/test_metrics.py tests/test_logreg.py
+model/metrics.py::confusion | Count tp, fp, fn, tn when every p >= t is called spam.
+model/metrics.py::precision_recall | precision = tp / (tp + fp) (1.0 when nothing is called spam), recall = tp / (tp + fn).
+model/metrics.py::auc | The chance that a random spam gets a higher p than a random ham. Rank all p (pandas rank gives ties the mean rank), then (sum of the spam ranks - n1(n1+1)/2) / (n1 * n0).
+model/logreg.py::LogRegClassifier.forward | p = sigmoid(X @ w + b) for every row.
+model/logreg.py::LogRegClassifier.loss | Mean cross-entropy (clip p to [1e-12, 1 - 1e-12]) plus lam * sum(w^2).
+model/logreg.py::LogRegClassifier.backward | g = (p - y) / n.  dw = X.T @ g + 2 * lam * w,  db = sum of g. Save them in self.dw and self.db.
+model/logreg.py::LogRegClassifier.step | w = w - lr * dw,  b = b - lr * db.
+model/logreg.py::LogRegClassifier.fit | Start from zeros. Every epoch: shuffle the rows, and for every batch of self.batch rows call backward and step. After the epoch build logs (train_loss, and with a validation part val_loss and val_auc), call on_epoch_end of every callback, and stop when self.stop is True. At the end call on_train_end of every callback.
+model/callbacks.py::Checkpoint.on_epoch_end | When val_loss is the best so far, remember it, the epoch, and a COPY of w and b.
+model/callbacks.py::EarlyStopping.on_epoch_end | When val_loss is better than the best, reset the wait; otherwise wait += 1, and after patience bad epochs set model.stop = True.
+
+## 6 | The threshold, the 5-fold comparison and the bundle | tests/test_threshold.py tests/test_comparator.py tests/test_bundle.py
+model/threshold.py::ThresholdSelector.choose | On the VALIDATION part try t = 0.50, 0.51 ... 0.99 and keep the one with the highest recall among those with precision >= floor. If no t reaches the floor, take the t with the highest precision and say so in "rule".
+model/comparator.py::stratified_folds | Give every row a fold number 0..k-1 so that every fold has the same share of spam (shuffle each class, then number them 0,1,2..k-1,0,1..). Return k pairs (train rows, test rows).
+model/comparator.py::ModelComparator.cross_validate | For every fold call run_fold and collect precision, recall, f1 and auc of every model. Return {model: {metric: [mean, std]}}. Call on_fold(k, result) after every fold if it is given.
+model/bundle.py::checksum | One sha256 over all the files in the FILES order: name, a 0 byte, then the text as utf-8.
+model/bundle.py::ModelBundle.from_files | Refuse (BundleError) when a file is missing, when the checksum does not match, when the hand features are not the ones in the code, or when the vector size is wrong. Otherwise build the features, the two models and the bundle.
+model/explainer.py::Explainer.top_reasons | contribution = the feature value * the model weight. Return the k features with the biggest |contribution| (not 0) as {"token", "weight"} with the weight rounded to 2 digits.
+model/spam_filter.py::SpamFilter.check | parse -> features -> P(spam) of the main model -> spam when p >= threshold -> the top 5 reasons. Measure the time in ms and return a Verdict.
+
+## 7a | The database and the app logic | tests/test_repositories.py tests/test_presenter.py
+data_access/scan_repo.py::ScanRepository.add | Insert one scan with ? placeholders (never put text into the SQL string). Keep only the first 500 characters of the message, the reasons as JSON. Return the new id.
+data_access/scan_repo.py::ScanRepository.history | The last scans, newest first, at most limit rows, only spam or only ham when verdict is given.
+data_access/feedback_repo.py::FeedbackRepository.pending | The feedback not used for training yet, joined with its scan: id, text (the excerpt) and label.
+data_access/feedback_repo.py::FeedbackRepository.error_rate_last_week | Feedback rows of the last 7 days / scans of the last 7 days (0 when there were no scans).
+presenter/presenter.py::Presenter.on_check | An empty message is an error. Otherwise classify through the client, remember the reply, show the verdict, show the alert message if reply["alert"], and refresh the history. A ServerError is shown, never raised.
+presenter/presenter.py::Presenter.on_feedback | The user says the last verdict is wrong: send the OTHER label for its scan_id and thank the user.
+
+## 7b | The server on machine B | tests/test_server.py tests/test_layers.py
+server/protocol.py::Commands.check_key | Compare keys with hmac.compare_digest. deploy and feedback_export need the admin key; every other command needs a client key or the admin key. Otherwise ProtocolError("bad_key").
+server/protocol.py::Commands.handle | The message must be a dict with a string cmd that is in self.table (bad_request / unknown_cmd). Check the key, run the command, and return {"status": "ok", ...its answer}.
+server/protocol.py::Commands.classify | Check the text (missing -> bad_request, over max_text -> too_large), check that a bundle is loaded, run the filter, save the scan, and add scan_id and alert (error rate of the last week > 5%).
+server/protocol.py::Commands.deploy | Build the bundle from the files. A bad bundle gives bad_bundle and the old one stays. A good one is saved, swapped in, and the feedback it used is marked as used.
+server/socket_server.py::SocketServer.serve_client | Read one line at a time (at most max_request + 1 bytes). Too long -> too_large, too many requests in a minute -> rate_limit, not JSON -> bad_json. Send the answer of handle(). After any error send it and close.
+presenter/scan_client.py::ScanClient.send | Connect if needed, add the key, send one JSON line, read one line back. When the server closes or answers with an error, close and raise ServerError("code: message").

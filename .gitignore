@@ -19,3 +19,5 @@ __pycache__/
 *.db-shm
 *.db-wal
 *.pem
+*/solution/bundle/
+*/starter/bundle/*

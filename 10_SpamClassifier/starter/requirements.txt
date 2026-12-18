@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+matplotlib
+pyyaml
+pytest
+scikit-learn    # only for the test that checks our Naive Bayes against sklearn

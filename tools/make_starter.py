@@ -9,7 +9,7 @@ from pathlib import Path
 
 from tasklist import ROOT, empty_functions, read_tasks
 
-SKIP = ["__pycache__", ".pytest_cache", "*.db", "*.db-*", "*.pem", "bundles", "hotel_bookings.csv",
+SKIP = ["__pycache__", ".pytest_cache", "*.db", "*.db-*", "*.pem", "bundles", "bundle", "hotel_bookings.csv",
         "*.csv.full"]
 
 
@@ -19,7 +19,9 @@ def make(project, out, upto=0):
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(src, out, ignore=shutil.ignore_patterns(*SKIP))
-    (out / "bundles").mkdir()
+    for name in ("bundles", "bundle"):
+        if (src / name).exists():
+            (out / name).mkdir()
     by_file = {}
     for stage in read_tasks(project):
         if stage["order"] <= upto:
