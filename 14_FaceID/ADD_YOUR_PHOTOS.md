@@ -12,7 +12,7 @@ taken on another day, at least 8 recognised.
 ```bash
 cd 14_FaceID/solution            # or your own copy of the starter, after stage 7
 python download_data.py          # if you did not do it yet
-python add_user.py admin YOUR-PASSWORD admin training
+python add_user.py admin admin training     # asks for the password
 ```
 
 ## 1. Take 10 good photos

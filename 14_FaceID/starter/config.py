@@ -48,3 +48,5 @@ MAX_IMAGE = 2 * 1024 * 1024    # 2 MB JPEG
 MAX_LINE = 3 * 1024 * 1024     # the JPEG in base64 + the JSON around it
 TIMEOUT = 10
 MAX_CLIENTS = 20
+MAX_FAILS = 5                  # wrong passwords in a row ...
+LOCK_MINUTES = 15              # ... lock the name for this long

@@ -101,7 +101,6 @@ def test_6_a_huge_line_is_refused(server):
 
 
 def test_7_a_bundle_without_an_array_is_refused_with_an_answer(server):
-    from ml.bundle import sha256
     old = server.tmp / "old"
     shutil.copytree(server.tmp / "ready", old)
     np.savez(old / "W.npz", W=np.zeros((10, 8)))  # no b, no scale

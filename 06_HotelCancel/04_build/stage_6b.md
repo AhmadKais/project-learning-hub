@@ -23,7 +23,7 @@ Step by step: [`06_solve/stage_6b.md`](../06_solve/stage_6b.md)
 ## Check
 
 ```bash
-python -m pytest -q            # everything green (48)
+python -m pytest -q            # everything green (49)
 ```
 
 ## The certificate
@@ -37,7 +37,7 @@ PATH, or run the script from "Git Bash".
 | Machine A (training) | Machine B (server) | Reception |
 |---|---|---|
 | `python run_trainer.py` -> Train -> Export bundle | `python server/make_cert.py <B's IP>` | copy `server/cert.pem` from B |
-| `scp -r bundles/v1 user@B:project/bundles/` | `python add_user.py dana secret123` | `python run_client.py <B's IP>` |
+| `scp -r bundles/v1 user@B:project/bundles/` | `python add_user.py dana reception` | `python run_client.py <B's IP>` |
 | | `python run_server.py bundles/v1 0.0.0.0` | log in, score, open a date |
 
 On one computer use 127.0.0.1 everywhere. Windows firewall: allow Python on port 5050 the first
@@ -49,6 +49,8 @@ time it asks. Screenshots: [`06_solve/FINISHED.md`](../06_solve/FINISHED.md).
 - Send a 9 KB line -> `too_large`.
 - Connect without TLS (plain socket) -> no answer.
 - Log in as a reception user and send `deploy` -> `unauthorized`.
+- As admin, send `deploy` with `../v1` or a full path -> `invalid_field`: only a folder name inside
+  `bundles/` is accepted, so nobody can make the server read files from other places.
 
 ## Done when
 

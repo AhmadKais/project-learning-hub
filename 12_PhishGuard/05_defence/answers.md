@@ -130,7 +130,7 @@ Every query uses ? parameters, so the URL is only text. test_sql_injection_is_on
 
 **29. What does the server do with a 70 KB request or a wrong key?**
 
-readline is limited to 64 KB + 1 - too_large; a wrong key - bad_key (hmac.compare_digest). Any error is answered and the connection is closed.
+readline is limited to 64 KB + 1 - too_large; a wrong key - bad_key (its sha256 is not in access_keys; a deploy needs the admin key AND the training station's address). Any error is answered and the connection is closed.
 
 **30. How does the wrong-features query help improve the model?**
 

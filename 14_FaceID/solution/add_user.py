@@ -1,4 +1,6 @@
-"""Add a user:   python add_user.py NAME PASSWORD [operator|admin] [server|training]"""
+"""Add a user:   python add_user.py NAME [operator|admin] [server|training]
+It asks for the password - a password on the command line stays in the shell history."""
+import getpass
 import sys
 
 import config
@@ -6,10 +8,13 @@ from data_access.db import Database
 from data_access.repositories import UserRepository
 from server.auth import hash_password
 
-if len(sys.argv) < 3:
-    sys.exit("usage: python add_user.py NAME PASSWORD [operator|admin] [server|training]")
-role = sys.argv[3] if len(sys.argv) > 3 else "operator"
-where = config.TRAIN_DB if len(sys.argv) > 4 and sys.argv[4] == "training" else config.SERVER_DB
-salt, digest = hash_password(sys.argv[2])
+if len(sys.argv) < 2 or (len(sys.argv) > 2 and sys.argv[2] not in ("operator", "admin")):
+    sys.exit(__doc__)
+role = sys.argv[2] if len(sys.argv) > 2 else "operator"
+where = config.TRAIN_DB if len(sys.argv) > 3 and sys.argv[3] == "training" else config.SERVER_DB
+password = getpass.getpass("password: ")
+if len(password) < 8:
+    sys.exit("at least 8 characters")
+salt, digest = hash_password(password)
 UserRepository(Database(where)).add(sys.argv[1], salt, digest, role)
 print("added", sys.argv[1], "as", role, "in", where.name)

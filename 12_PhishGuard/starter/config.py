@@ -32,5 +32,4 @@ PORT = 5070
 MAX_REQUEST = 64 * 1024
 MAX_CLIENTS = 20
 TIMEOUT = 30
-CLIENT_KEYS = ["liraz-key-123", "class-key-456"]
-ADMIN_KEY = "admin-key-change-me"
+DEPLOY_FROM = ["127.0.0.1"]   # the training station's address - deploy from anywhere else is refused

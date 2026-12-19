@@ -2,7 +2,6 @@
 import queue
 import threading
 
-from data_access.run_repo import RunRepository
 from model.bundle import BundleError, ModelBundle
 from model.callbacks import FunctionCallback
 from model.tokenizer import Tokenizer, load_stopwords
@@ -48,7 +47,7 @@ class Presenter:
 
     def retrain_now(self, on_epoch=None):
         """Get the feedback from the server, train, and keep the bundle until deploy."""
-        rows = self.client.feedback_export(self.cfg["server"]["admin_key"])
+        rows = self.client.feedback_export(self.client.key)      # the admin key typed in the window
         callbacks = [FunctionCallback(on_epoch)] if on_epoch else []
         bundle, info = self.trainer(self.cfg, [r["text"] for r in rows],
                                     [1 if r["label"] == "spam" else 0 for r in rows], callbacks)
@@ -83,7 +82,7 @@ class Presenter:
             self.view.show_error("train first")
             return
         bundle, info, ids = self.trained
-        reply = self.call(self.client.deploy, bundle.to_files(), ids, self.cfg["server"]["admin_key"])
+        reply = self.call(self.client.deploy, bundle.to_files(), ids, self.client.key)
         if reply:
             if self.runs:
                 self.runs.add(bundle, info, "deployed from the app")

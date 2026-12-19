@@ -1,11 +1,11 @@
 """The server commands (Command pattern): one function per cmd, one JSON dict in and out."""
-import hmac
 import threading
 from dataclasses import asdict
 
 from model.bundle import BundleError, ModelBundle
 from model.email_parser import parse
 from model.spam_filter import SpamFilter
+from server.keys import key_hash
 
 
 class ProtocolError(Exception):
@@ -33,8 +33,9 @@ class ModelHolder:
 
 
 class Commands:
-    def __init__(self, holder, scans, feedback, cfg, tokenizer):
+    def __init__(self, holder, scans, feedback, cfg, tokenizer, keys):
         self.holder = holder
+        self.keys = keys
         self.scans = scans
         self.feedback_repo = feedback
         self.cfg = cfg["server"]
@@ -46,13 +47,11 @@ class Commands:
         self.admin_only = {"deploy", "feedback_export"}
 
     def check_key(self, key, cmd):
-        key = str(key)
-        admin = hmac.compare_digest(key, self.cfg["admin_key"])
-        client = any(hmac.compare_digest(key, k) for k in self.cfg["client_keys"])
-        if cmd in self.admin_only and not admin:
-            raise ProtocolError("bad_key", "admin key needed")
-        if not (admin or client):
+        role = self.keys.role_of(key_hash(key))     # the sha256 is looked up, the key is never stored
+        if role is None:
             raise ProtocolError("bad_key", "unknown access key")
+        if cmd in self.admin_only and role != "admin":
+            raise ProtocolError("bad_key", "admin key needed")
 
     def handle(self, msg):
         if not isinstance(msg, dict) or not isinstance(msg.get("cmd"), str):

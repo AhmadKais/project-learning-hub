@@ -10,7 +10,8 @@ from server.id_server import IdServer
 if len(sys.argv) > 1:
     config.HOST = sys.argv[1]
 db = Database(config.SERVER_DB)
-controller = IdController(UserRepository(db), RequestRepository(db), config.SERVER_BUNDLE)
+controller = IdController(UserRepository(db), RequestRepository(db), config.SERVER_BUNDLE,
+                          max_fails=config.MAX_FAILS, lock_minutes=config.LOCK_MINUTES)
 server = IdServer(controller, config)
 server.start()
 model = controller.identifier.bundle.meta["version"] if controller.identifier else "none - deploy one"

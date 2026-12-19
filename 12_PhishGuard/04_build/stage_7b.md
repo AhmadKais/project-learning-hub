@@ -24,20 +24,24 @@ Step by step: [`06_solve/stage_7b.md`](../06_solve/stage_7b.md)
 
 ```bash
 python -m pytest -v tests/test_server.py tests/test_controller.py tests/test_security.py
-python -m pytest -q                       # everything: 57 passed
+python -m pytest -q                       # everything: 58 passed
 ```
 
 ## Run it
 
 ```bash
 python make_cert.py             # once (needs openssl; on Windows it comes with Git)
+python add_key.py liraz client  # prints a key ONCE - copy it
+python add_key.py boss admin    # the admin key, for deploy.py
 python run_server.py            # terminal 1 (machine B)
-python run_app.py               # terminal 2 - access key: liraz-key-123
+python run_app.py               # terminal 2 - type the key
 ```
 
 Two machines: on machine B `python make_cert.py <its-ip>` and `python run_server.py <its-ip>`;
 copy `cert.pem` (never key.pem) to machine A and run `python run_app.py <server-ip>`. Open
-port 5070 in the firewall of machine B. Change the keys in `config.py` before the demo.
+port 5070 in the firewall of machine B. Put machine A's address in `DEPLOY_FROM` in `config.py` on
+machine B: a deploy from any other address is refused, as the proposal says. The keys are made
+with `add_key.py` - no key is in the code, so the public repository never holds a working key.
 `python deploy.py <server-ip>` sends a new model.
 
 ## For your book
@@ -48,5 +52,5 @@ port 5070 in the firewall of machine B. Change the keys in `config.py` before th
 
 ## Done when
 
-- [ ] 57 tests green
+- [ ] 58 tests green
 - [ ] the app on one computer talks to the server on another

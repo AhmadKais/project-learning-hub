@@ -96,3 +96,18 @@ class DatasetRepository:
         return self.db.read(
             "SELECT registrable_domain, COUNT(DISTINCT split) AS splits FROM dataset_urls"
             " WHERE split IN ('train', 'test') GROUP BY registrable_domain HAVING splits > 1")
+
+
+class KeyRepository:
+    """Access keys. Only the sha256 of a key is stored, never the key."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def add(self, name, key_hash, role):
+        self.db.write("INSERT INTO access_keys (name, key_hash, role, created_at) VALUES (?, ?, ?, ?)",
+                      (name, key_hash, role, now()))
+
+    def role_of(self, key_hash):
+        rows = self.db.read("SELECT role FROM access_keys WHERE key_hash = ?", (key_hash,))
+        return rows[0]["role"] if rows else None

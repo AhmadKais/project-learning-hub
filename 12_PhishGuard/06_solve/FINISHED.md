@@ -7,13 +7,15 @@ Everything below was run with the code in [`solution/`](../solution) on the 11,4
 ```bash
 cd solution
 pip install -r requirements.txt
-python -m pytest -q                 # 57 passed
+python -m pytest -q                 # 58 passed
 python tune.py                      # optional: the grid of the proposal, ~40 s
 python train.py                     # both models, thresholds, bundle/ and the training DB (~2 s)
 python evaluate.py                  # the closed test part - once, at the end
 python make_cert.py                 # once: cert.pem + key.pem (uses openssl)
+python add_key.py liraz client      # machine B: prints a new key ONCE (only its sha256 is stored)
+python add_key.py boss admin        # the admin key, for deploy.py
 python run_server.py                # machine B
-python run_app.py                   # the user; access key liraz-key-123
+python run_app.py                   # the user; type the key from add_key.py
 ```
 
 ## Results

@@ -4,6 +4,7 @@ import sys
 import config
 from data_access.db import connect
 from data_access.feedback_repo import FeedbackRepository
+from data_access.key_repo import KeyRepository
 from data_access.scan_repo import ScanRepository
 from model.bundle import BundleError, ModelBundle
 from model.tokenizer import Tokenizer, load_stopwords
@@ -19,7 +20,7 @@ try:
     print("loaded bundle", holder.get().bundle.version)
 except BundleError as e:
     print("no bundle loaded:", e, "- send one with deploy.py")
-commands = Commands(holder, ScanRepository(con), FeedbackRepository(con), cfg, tokenizer)
+commands = Commands(holder, ScanRepository(con), FeedbackRepository(con), cfg, tokenizer, KeyRepository(con))
 if len(sys.argv) > 1:
     cfg["server"]["host"] = sys.argv[1]
 server = SocketServer(commands, cfg["server"])

@@ -6,7 +6,7 @@
 |---|---|
 | TLS | encryption of the connection; the server proves who it is with a certificate |
 | JSON line | one JSON object and "\n" - the end of the line is the end of the message |
-| access key | a secret the app sends with every request; the admin key can also deploy |
+| access key | a long random secret the app sends with every request; the admin key can also deploy. The server keeps only its sha256 |
 | hmac.compare_digest | compares secrets in constant time (no timing attack) |
 | rate limit | at most 120 requests a minute from one connection |
 | MVP | Model-View-Presenter: the view only shows, the presenter decides |
@@ -37,7 +37,8 @@ connection.
 | Attack | Defence |
 |---|---|
 | listening on the network | TLS (`ssl`, self-signed certificate made with openssl) |
-| no key / a wrong key | `bad_key`, compared with `hmac.compare_digest` |
+| no key / a wrong key | `bad_key`: the sha256 of the key is looked up in `access_keys` |
+| a stolen database | it has only sha256 values of random 32-character keys - they cannot be turned back into keys |
 | a 2 GB line | `readline(1 MB + 1)` -> `too_large` |
 | a 1 MB text | `max_text` 100,000 characters |
 | 10,000 requests | 120 a minute per connection -> `rate_limit` |
@@ -70,8 +71,22 @@ The view (Tkinter) has no logic: it calls `presenter.on_check(text)` and the pre
 back `view.show_verdict(reply)`. So `test_presenter.py` tests all the logic with a fake view -
 no window opens.
 
+## All the patterns
+
+| Pattern | Where | Why |
+|---|---|---|
+| Strategy | `Classifier` (ABC): `NBClassifier`, `LogRegClassifier` | the comparator, the threshold and the server use both the same way |
+| Template Method | `Feature.value()` calls `compute()`: `CapsRatio`, `UrlCount`... | one place turns every feature into a float; each feature writes only its own rule |
+| Observer | `Callback`: `LossLogger`, `Checkpoint`, `EarlyStopping`, `FunctionCallback` | the training loop calls them after every epoch and does not know them |
+| Command | `server/protocol.py`: one method per cmd in a table | a new command is one new method; unknown commands are refused in one place |
+| Repository | `ScanRepository`, `FeedbackRepository`, `RunRepository`, `KeyRepository` | all the SQL behind methods |
+| MVP | `view/` / `presenter/` / `model/` (above) | the view only shows; the presenter is tested without a window |
+
+`tests/test_layers.py` checks the layers: `model/` imports no tkinter, socket or sqlite3.
+
 ## Common mistakes
 
-- `key == secret` instead of `hmac.compare_digest`.
+- Keeping the keys themselves in the code, the config or the database - keep only their sha256, and
+  make them with `add_key.py`.
 - Reading `recv(1024)` and hoping the whole JSON is there - read a line.
 - `pickle.load` on a file that came over the network.

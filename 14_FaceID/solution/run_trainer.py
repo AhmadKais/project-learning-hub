@@ -1,5 +1,5 @@
 """Machine A: the training station window.   python run_trainer.py
-First add an admin:   python add_user.py admin PASSWORD admin training"""
+First add an admin:   python add_user.py admin admin training"""
 import config
 from controllers.train_controller import TrainController
 from data_access.db import Database

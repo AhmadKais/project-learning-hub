@@ -66,3 +66,27 @@ client never needs to know the model.
 
 k-NN prediction 0.7 ms; a full round trip over TLS (check, scale, predict, save to history)
 **1.4 ms**. The target was under 20 ms.
+
+
+## The layers and the patterns
+
+```
+views/        Tkinter only - never sockets or SQL
+controllers/  AppController, GradeClient
+server/       ServerController (the protocol), keys, GradeServer (TLS socket)
+data_access/  Database and the repositories - the only place with SQL
+ml/           loader, scalers, k-NN, the indexes, softmax, the network, GradingService, Bundle
+```
+
+| Pattern | Where | Why |
+|---|---|---|
+| Strategy | `Classifier` (ABC): `KNNClassifier`, `MajorityClassifier`, `CentroidClassifier`, `SoftmaxClassifier`, `NeuralNetClassifier` | nested cross-validation runs every model with the same code |
+| Strategy | `NeighbourIndex`: `LinearIndex`, `KDTreeIndex` | k-NN does not know how its neighbours are found - so the two could be timed fairly |
+| Observer | `Callback`: `HistoryLogger`, `Checkpoint`, `EarlyStopping` | the training loop calls them and does not know them |
+| Facade | `GradingService`: check → scale → predict → explain | the server calls one method |
+| Repository | `WineRepository`, `ServerRepository`, `EvaluationRepository` | all the SQL behind methods |
+| MVC | views / controllers / ml + server | the windows never open a socket or a database |
+
+`tests/test_controllers_layers.py` checks the layers (`test_layers`) and that every query uses `?`
+parameters (`test_sql_uses_parameters`).
+

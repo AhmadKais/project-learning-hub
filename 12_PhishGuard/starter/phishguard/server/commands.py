@@ -1,5 +1,4 @@
 """Every cmd of the protocol is one method (Command pattern)."""
-import hmac
 import threading
 from dataclasses import asdict
 
@@ -7,6 +6,7 @@ from phishguard.ml.bundle import Bundle, BundleError
 from phishguard.ml.explainer import sentence
 from phishguard.ml.predictor import Predictor
 from phishguard.models import PhishGuardError
+from phishguard.server.keys import key_hash
 
 
 class CommandError(Exception):
@@ -17,8 +17,9 @@ class CommandError(Exception):
 
 
 class Commands:
-    def __init__(self, scans, cfg, predictor=None):
+    def __init__(self, scans, keys, cfg, predictor=None):
         self.scans = scans
+        self.keys = keys
         self.cfg = cfg
         self.predictor = predictor
         self.lock = threading.Lock()  # the bundle is swapped under this lock
@@ -26,10 +27,10 @@ class Commands:
                       "stats": self.stats, "delete_history": self.delete_history,
                       "deploy": self.deploy}
 
-    def check_key(self, key, cmd):
+    def check_key(self, key, cmd, peer):
         raise NotImplementedError("stage 7b")
 
-    def handle(self, msg):
+    def handle(self, msg, peer="127.0.0.1"):
         raise NotImplementedError("stage 7b")
 
     def scan(self, msg):

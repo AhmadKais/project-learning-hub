@@ -50,3 +50,11 @@ CREATE TABLE IF NOT EXISTS vocabulary_stats (
     count_spam INTEGER NOT NULL,
     count_ham INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS access_keys (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    key_hash TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL CHECK (role IN ('client', 'admin')),
+    created_at TEXT NOT NULL
+);

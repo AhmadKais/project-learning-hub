@@ -12,18 +12,19 @@ Try every function yourself first. Open the solution only after you tried and ra
 
 ## 7b.1 `Commands.check_key` in `phishguard/server/commands.py`
 
-hmac.compare_digest for every key. deploy needs ADMIN_KEY; the other commands a client key or the admin key. Otherwise CommandError("bad_key").
+The role of key_hash(key) from self.keys; none -> CommandError("bad_key"). deploy needs the role admin AND a peer address in cfg.DEPLOY_FROM; otherwise CommandError("bad_key").
 
 <details><summary>Solution</summary>
 
 ```python
-def check_key(self, key, cmd):
-    key = str(key)
-    admin = hmac.compare_digest(key, self.cfg.ADMIN_KEY)
-    if cmd == "deploy" and not admin:
-        raise CommandError("bad_key", "deploy needs the admin key")
-    if not admin and not any(hmac.compare_digest(key, k) for k in self.cfg.CLIENT_KEYS):
+def check_key(self, key, cmd, peer):
+    role = self.keys.role_of(key_hash(key))      # the sha256 is looked up, the key is never stored
+    if role is None:
         raise CommandError("bad_key", "unknown access key")
+    if cmd == "deploy" and role != "admin":
+        raise CommandError("bad_key", "deploy needs the admin key")
+    if cmd == "deploy" and peer not in self.cfg.DEPLOY_FROM:
+        raise CommandError("bad_key", "deploy is accepted only from the training station")
 ```
 
 </details>
@@ -35,12 +36,12 @@ A dict with a string cmd that is in self.table (bad_request / unknown_cmd), the 
 <details><summary>Solution</summary>
 
 ```python
-def handle(self, msg):
+def handle(self, msg, peer="127.0.0.1"):
     if not isinstance(msg, dict) or not isinstance(msg.get("cmd"), str):
         raise CommandError("bad_request", "a JSON object with cmd is needed")
     if msg["cmd"] not in self.table:
         raise CommandError("unknown_cmd", msg["cmd"][:30])
-    self.check_key(msg.get("key", ""), msg["cmd"])
+    self.check_key(msg.get("key", ""), msg["cmd"], peer)
     return dict(status="ok", **self.table[msg["cmd"]](msg))
 ```
 
@@ -102,6 +103,7 @@ Read one line (at most MAX_REQUEST + 1 bytes). Too long -> too_large, not JSON -
 
 ```python
 def serve_client(self, conn):
+    peer = conn.getpeername()[0]        # deploy is accepted only from the training station
     reader = conn.makefile("rb")
     while True:
         line = reader.readline(self.cfg.MAX_REQUEST + 1)
@@ -114,7 +116,7 @@ def serve_client(self, conn):
         except ValueError:
             return self.error(conn, "bad_json", "the line is not JSON")
         try:
-            self.send(conn, self.commands.handle(msg))
+            self.send(conn, self.commands.handle(msg, peer))
         except CommandError as e:
             return self.error(conn, e.code, e.message)  # answer, then close
 ```

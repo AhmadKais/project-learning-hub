@@ -3,7 +3,7 @@ import sys
 
 import config
 from phishguard.data.database import Database
-from phishguard.data.repositories import ScanRepository
+from phishguard.data.repositories import KeyRepository, ScanRepository
 from phishguard.ml.bundle import Bundle, BundleError
 from phishguard.ml.predictor import Predictor
 from phishguard.server.commands import Commands
@@ -17,6 +17,7 @@ try:
     print("loaded model", predictor.bundle.meta["version"])
 except (BundleError, FileNotFoundError) as e:
     print("no model loaded:", e, "- send one with deploy.py")
-commands = Commands(ScanRepository(Database.get(config.SERVER_DB)), config, predictor)
+db = Database.get(config.SERVER_DB)
+commands = Commands(ScanRepository(db), KeyRepository(db), config, predictor)
 print(f"listening on {config.HOST}:{config.PORT} (TLS)")
 SocketServer(commands, config).serve_forever()

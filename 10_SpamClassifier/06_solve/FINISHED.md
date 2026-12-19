@@ -7,13 +7,15 @@ Everything below was run with the code in [`solution/`](../solution) on the 5,17
 ```bash
 cd solution
 pip install -r requirements.txt
-python -m pytest -q                 # 55 passed
+python -m pytest -q                 # 56 passed
 python tune.py                      # optional: the grid search, ~1.5 min
 python train.py                     # both models + 5-fold CV + threshold -> bundle/  (~8 s)
 python evaluate.py                  # the locked test part - once, at the end
 python server/make_cert.py          # once: server/cert.pem + key.pem (uses openssl)
+python add_key.py dana client       # machine B: prints a new key ONCE (only its sha256 is stored)
+python add_key.py boss admin        # the admin key: retrain from feedback and deploy
 python run_server.py                # machine B
-python run_app.py                   # the user's computer; access key dana-key-123
+python run_app.py                   # the user's computer; type the key from add_key.py
 ```
 
 ## Results

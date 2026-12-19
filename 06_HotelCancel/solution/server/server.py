@@ -8,8 +8,9 @@ from server.controller import error
 
 
 class BookingServer:
-    def __init__(self, controller, host, port, cert, key, max_line=8192, timeout=10):
+    def __init__(self, controller, host, port, cert, key, max_line=8192, timeout=10, max_clients=20):
         self.controller = controller
+        self.slots = threading.BoundedSemaphore(max_clients)
         self.host = host
         self.port = port
         self.max_line = max_line
@@ -50,9 +51,25 @@ class BookingServer:
         finally:
             conn.close()
 
+    def welcome(self, conn):
+        """The TLS handshake and a free place - in the client's own thread, so a slow client blocks nobody."""
+        try:
+            conn.settimeout(self.timeout)
+            conn = self.ctx.wrap_socket(conn, server_side=True)
+        except (OSError, ssl.SSLError):
+            conn.close()             # not TLS, or silent for 10 seconds
+            return
+        if not self.slots.acquire(blocking=False):
+            conn.sendall((json.dumps(error("busy", "too many clients")) + "\n").encode())
+            conn.close()
+            return
+        try:
+            self.client(conn)
+        finally:
+            self.slots.release()
+
     def start(self):
-        raw = socket.create_server((self.host, self.port))
-        self.sock = self.ctx.wrap_socket(raw, server_side=True)
+        self.sock = socket.create_server((self.host, self.port))
         self.port = self.sock.getsockname()[1]
 
     def serve_forever(self):
@@ -61,11 +78,9 @@ class BookingServer:
         while True:
             try:
                 conn, _ = self.sock.accept()
-            except ssl.SSLError:
-                continue  # a client that does not speak TLS
             except OSError:
                 break  # socket closed
-            threading.Thread(target=self.client, args=(conn,), daemon=True).start()
+            threading.Thread(target=self.welcome, args=(conn,), daemon=True).start()
 
     def close(self):
         if self.sock:

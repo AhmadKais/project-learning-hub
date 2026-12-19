@@ -1,5 +1,4 @@
 """Every cmd of the protocol is one method (Command pattern)."""
-import hmac
 import threading
 from dataclasses import asdict
 
@@ -7,6 +6,7 @@ from phishguard.ml.bundle import Bundle, BundleError
 from phishguard.ml.explainer import sentence
 from phishguard.ml.predictor import Predictor
 from phishguard.models import PhishGuardError
+from phishguard.server.keys import key_hash
 
 
 class CommandError(Exception):
@@ -17,8 +17,9 @@ class CommandError(Exception):
 
 
 class Commands:
-    def __init__(self, scans, cfg, predictor=None):
+    def __init__(self, scans, keys, cfg, predictor=None):
         self.scans = scans
+        self.keys = keys
         self.cfg = cfg
         self.predictor = predictor
         self.lock = threading.Lock()  # the bundle is swapped under this lock
@@ -26,20 +27,21 @@ class Commands:
                       "stats": self.stats, "delete_history": self.delete_history,
                       "deploy": self.deploy}
 
-    def check_key(self, key, cmd):
-        key = str(key)
-        admin = hmac.compare_digest(key, self.cfg.ADMIN_KEY)
-        if cmd == "deploy" and not admin:
-            raise CommandError("bad_key", "deploy needs the admin key")
-        if not admin and not any(hmac.compare_digest(key, k) for k in self.cfg.CLIENT_KEYS):
+    def check_key(self, key, cmd, peer):
+        role = self.keys.role_of(key_hash(key))      # the sha256 is looked up, the key is never stored
+        if role is None:
             raise CommandError("bad_key", "unknown access key")
+        if cmd == "deploy" and role != "admin":
+            raise CommandError("bad_key", "deploy needs the admin key")
+        if cmd == "deploy" and peer not in self.cfg.DEPLOY_FROM:
+            raise CommandError("bad_key", "deploy is accepted only from the training station")
 
-    def handle(self, msg):
+    def handle(self, msg, peer="127.0.0.1"):
         if not isinstance(msg, dict) or not isinstance(msg.get("cmd"), str):
             raise CommandError("bad_request", "a JSON object with cmd is needed")
         if msg["cmd"] not in self.table:
             raise CommandError("unknown_cmd", msg["cmd"][:30])
-        self.check_key(msg.get("key", ""), msg["cmd"])
+        self.check_key(msg.get("key", ""), msg["cmd"], peer)
         return dict(status="ok", **self.table[msg["cmd"]](msg))
 
     def scan(self, msg):

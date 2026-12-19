@@ -18,6 +18,16 @@ class UserRepository:
         rows = self.db.read("SELECT * FROM users WHERE name = ?", (name,))
         return rows[0] if rows else None
 
+    def log_attempt(self, name, ok, at):
+        self.db.write("INSERT INTO login_attempts (name, ok, at) VALUES (?, ?, ?)", (name, int(ok), at))
+
+    def fails_since(self, name, since):
+        """Failed tries after the last success, newer than `since`."""
+        rows = self.db.read("SELECT COUNT(*) AS n FROM login_attempts WHERE name = ? AND ok = 0 AND at > ? "
+                            "AND id > COALESCE((SELECT MAX(id) FROM login_attempts WHERE name = ? AND ok = 1), 0)",
+                            (name, since, name))
+        return rows[0]["n"]
+
 
 class PeopleRepository:
     def __init__(self, db):

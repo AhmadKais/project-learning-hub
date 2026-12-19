@@ -118,7 +118,7 @@ mean.npy, faces.npy, W.npz, thresholds.json and meta.json with the sha256 of eac
 
 **27. How are passwords stored?**
 
-PBKDF2-SHA256 with a random salt and 200,000 rounds, compared with hmac.compare_digest. A wrong name still does a dummy hash, so the time does not tell which names exist.
+PBKDF2-SHA256 with a random salt and 200,000 rounds, compared with hmac.compare_digest. A wrong name still does a dummy hash, so the time does not tell which names exist. Every try is written in login_attempts, and five failures after the last success lock the name for 15 minutes, as the proposal says.
 
 **28. Which attack is NOT solved?**
 

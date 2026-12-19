@@ -23,8 +23,10 @@ python tune.py                # optional, 2 minutes: grid search with 5-fold CV
 python train.py               # machine A: trains both models, writes bundle/
 python evaluate.py            # ONCE, at the end: the locked test part
 python server/make_cert.py    # once: server/cert.pem + key.pem (needs openssl)
+python add_key.py dana client # machine B: prints a new key ONCE (only its sha256 is stored)
+python add_key.py boss admin  # the admin key: retrain from feedback and deploy
 python run_server.py          # machine B
-python run_app.py             # the user's computer; access key: dana-key-123
+python run_app.py             # the user's computer; type the key from add_key.py
 python -m pytest -q tests
 ```
 

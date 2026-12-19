@@ -82,3 +82,18 @@ class DatasetRepository:
     def leaking_domains(self):
         """The sanity query of the proposal: must return zero rows."""
         raise NotImplementedError("stage 7a")
+
+
+class KeyRepository:
+    """Access keys. Only the sha256 of a key is stored, never the key."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def add(self, name, key_hash, role):
+        self.db.write("INSERT INTO access_keys (name, key_hash, role, created_at) VALUES (?, ?, ?, ?)",
+                      (name, key_hash, role, now()))
+
+    def role_of(self, key_hash):
+        rows = self.db.read("SELECT role FROM access_keys WHERE key_hash = ?", (key_hash,))
+        return rows[0]["role"] if rows else None

@@ -11,7 +11,7 @@ The windows (`views/`) are written - they only show things and call the controll
 the training window (People | Train | Eigenfaces) and the entry station.
 
 ```bash
-python -m pytest -q          # everything: 70 passed (71 with the real-face test)
+python -m pytest -q          # everything: 71 passed (72 with the real-face test)
 python run_trainer.py
 python run_camera.py
 ```
@@ -21,7 +21,7 @@ python run_camera.py
 The full steps, with photo tips and what to do when it fails: [`ADD_YOUR_PHOTOS.md`](../ADD_YOUR_PHOTOS.md).
 
 ```bash
-python add_user.py admin YOUR-PASSWORD admin training
+python add_user.py admin admin training     # asks for the password
 python run_trainer.py        # People tab: your name, tick the consent, "Take 10 photos"
                              # Train tab: Train. You are now person number 41.
 ```
@@ -51,7 +51,7 @@ target is explained, not tuned away.
 | Strangers and non-faces | stage 4: the experiment, the trade-off, the ramps |
 | Results | tuning table, evaluate.py, mean ± std over 5 splits, your own 10 photos (x of 10, and what failed) |
 | System design | the proposal's diagrams + your real classes |
-| Privacy and security | consent, no images on the server, TLS, PBKDF2, sha256, no pickle, spoofing |
+| Privacy and security | consent, no images on the server, TLS, PBKDF2, the login lock, sha256, no pickle, spoofing |
 | Testing | the test files; paste `python -m pytest -v` |
 | User guide | screenshots ([`06_solve/FINISHED.md`](../06_solve/FINISHED.md)) and the two-machine steps |
 | Summary and future | Fisherfaces, a small network on the coefficients, a liveness check |

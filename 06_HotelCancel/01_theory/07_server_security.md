@@ -34,10 +34,11 @@ sequenceDiagram
 | `login` | everyone | role, or `unauthorized` |
 | `booking` | logged in | risk, 3 reasons, flag |
 | `date` | logged in | count, expected cancellations, the list |
-| `deploy` | admin | loads a new bundle; a bad one is refused and the old one stays |
+| `deploy` | admin | loads a new bundle from `bundles/<name>` (a name, never a path); a bad one is refused and the old one stays |
 
 Errors: `bad_request` (not JSON, unknown cmd), `unauthorized`, `invalid_field`, `no_model`,
-`too_large` (a line over 8 KB). A client that is silent for 10 seconds is disconnected.
+`too_large` (a line over 8 KB). A client that is silent for 10 seconds is disconnected, and at
+most 20 clients are served at once (`busy` for the 21st).
 
 ## The certificate
 
@@ -80,10 +81,32 @@ Five bookings with risks 0.998, 0.656, 0.269, 0.210, 0.197 -> about **2.3** canc
 One booking: checking + encoder + model + reasons + saving = about **16 ms**. SQLite in WAL
 mode is important: with the default mode one save took 100 ms on our test disk.
 
+## The layers and the patterns
+
+```
+views/        Tkinter only - never sockets or SQL
+controllers/  TrainController (machine A), ReservationsController (the reception)
+server/       BookingController (the protocol), Auth, BookingServer (TLS socket)
+data_access/  the only place with SQL
+ml/           LeakCheck, TimeSplit, Encoder, the models, Trainer, Bundle, Explainer - no tkinter, socket or sqlite3
+```
+
+`tests/test_layers.py` checks that `ml/` imports none of tkinter, socket and sqlite3.
+
+| Pattern | Where | Why |
+|---|---|---|
+| Strategy | `Model` (ABC): `LogisticGD`, `MLP` | the trainer, the bundle and the server use any model the same way |
+| Observer | `Callback`: `EarlyStopping`, `HistoryLogger`, `QueueCallback` | after every epoch each one does its job; the training loop does not know them |
+| Repository | `UserRepository`, `BookingRepository`, `RunRepository` | all the SQL in one file - change the database, change one file |
+| MVC | views / controllers / ml + server | the windows only draw; a test can drive a controller without a window |
+
 ## Common mistakes
 
 - Reading until the newline with no limit - one client can fill the memory.
 - One thread for all clients - one slow client blocks the whole hotel.
+- The TLS handshake inside `accept()` (a wrapped listening socket): one client that connects and
+  says nothing blocks everybody. The handshake belongs in the client's own thread, with the timeout
+  (`welcome()`; `test_a_silent_client_does_not_block_the_others`).
 - Storing passwords with sha256: it is fast, so guessing is fast. bcrypt is slow on purpose.
 - Printing the error details of the server to the client - it helps attackers.
 

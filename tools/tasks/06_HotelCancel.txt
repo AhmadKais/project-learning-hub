@@ -69,11 +69,11 @@ data_access/repositories.py::RunRepository.all | All runs as dicts, newest first
 server/auth.py::hash_password | bcrypt hash of the password (with a new salt), as text.
 server/auth.py::Auth.login | Return the user row, or None. Unknown user: None (but still spend the time of one bcrypt check). Locked user: None. Right password: reset the wrong tries. Wrong password: count it, and at max_fails lock the account for lock_minutes.
 
-## 6b | The server on machine B and the reception client | tests/test_fields.py tests/test_server.py
+## 6b | The server on machine B and the reception client | tests/test_fields.py tests/test_server.py tests/test_layers.py
 server/fields.py::check_booking | Never trust the network. Refuse (ValueError with the field name) any field that is not allowed - for example reservation_status -, any number outside its range, any text that is empty or longer than 40, a bad date. Return a clean dict with arrival_date_month added.
 server/controller.py::error | The answer for a problem: {"ok": False, "error": code, "message": text}.
 server/controller.py::BookingController.deploy | Load a bundle. If it fails, answer bad_request and KEEP the old bundle. If it works, use it and make a new Explainer.
-server/controller.py::BookingController.handle | Look at cmd: login is open to everyone, all the rest needs a logged-in session, deploy needs the admin role. Unknown cmd -> bad_request.
+server/controller.py::BookingController.handle | Look at cmd: login is open to everyone, all the rest needs a logged-in session, deploy needs the admin role and a plain folder name (letters, digits, - and _) that is looked for inside bundles/ - a path is invalid_field. Unknown cmd -> bad_request.
 server/controller.py::BookingController.login | Check the name and password with Auth. Remember the user in the session.
 server/controller.py::BookingController.booking | no_model if nothing is deployed. Check the fields (invalid_field), transform, predict, save the booking, and answer with the risk, the reasons and the flag (risk >= threshold).
 server/controller.py::BookingController.date | The forecast and the list of bookings for one day.

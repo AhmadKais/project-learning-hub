@@ -61,7 +61,7 @@ phishguard/data/repositories.py::ScanRepository.wrong_features | The proposal's 
 phishguard/data/repositories.py::DatasetRepository.leaking_domains | The proposal's sanity query: domains that are in train AND test. Must return no rows.
 
 ## 7b | The server, the client and the screens | tests/test_server.py tests/test_controller.py tests/test_security.py
-phishguard/server/commands.py::Commands.check_key | hmac.compare_digest for every key. deploy needs ADMIN_KEY; the other commands a client key or the admin key. Otherwise CommandError("bad_key").
+phishguard/server/commands.py::Commands.check_key | The role of key_hash(key) from self.keys; none -> CommandError("bad_key"). deploy needs the role admin AND a peer address in cfg.DEPLOY_FROM; otherwise CommandError("bad_key").
 phishguard/server/commands.py::Commands.handle | A dict with a string cmd that is in self.table (bad_request / unknown_cmd), the key check, then {"status": "ok", ...the answer}.
 phishguard/server/commands.py::Commands.scan | No model -> no_model. A PhishGuardError -> bad_url. Save the scan; reply with the result (without raw_values and contributions), scan_id and the sentence.
 phishguard/server/commands.py::Commands.deploy | Build the bundle from the files; a BundleError -> bad_bundle and the old model stays. A good one is saved and swapped in under the lock.

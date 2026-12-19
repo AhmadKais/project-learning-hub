@@ -54,3 +54,11 @@ CREATE TABLE IF NOT EXISTS dataset_urls (
     added_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_dataset_domain ON dataset_urls(registrable_domain);
+
+CREATE TABLE IF NOT EXISTS access_keys (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    key_hash TEXT NOT NULL UNIQUE,
+    role TEXT NOT NULL CHECK (role IN ('client', 'admin')),
+    created_at TEXT NOT NULL
+);

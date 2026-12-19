@@ -11,12 +11,14 @@ import config
 from make_cert import make_cert
 from phishguard.controllers.scan_client import ScanClient, ServerError
 from phishguard.data.database import Database
-from phishguard.data.repositories import ScanRepository
+from phishguard.data.repositories import KeyRepository, ScanRepository
 from phishguard.ml.predictor import Predictor
 from phishguard.server.commands import Commands
+from phishguard.server.keys import key_hash
 from phishguard.server.socket_server import SocketServer
 
 pytestmark = pytest.mark.skipif(shutil.which("openssl") is None, reason="openssl needed")
+ADMIN = "admin-key-only-for-the-tests"
 
 
 @pytest.fixture(scope="module")
@@ -25,7 +27,11 @@ def server(small_bundle, tmp_path_factory):
     cfg = types.SimpleNamespace(**{k: getattr(config, k) for k in dir(config) if k.isupper()})
     cfg.CERT, cfg.KEY, cfg.BUNDLE_DIR = tmp / "c.pem", tmp / "k.pem", tmp / "bundle"
     make_cert(cfg.CERT, cfg.KEY)
-    commands = Commands(ScanRepository(Database.get(":memory:")), cfg, Predictor(small_bundle))
+    db = Database.get(":memory:")
+    keys = KeyRepository(db)
+    keys.add("liraz", key_hash("liraz-key-123"), "client")
+    keys.add("boss", key_hash(ADMIN), "admin")
+    commands = Commands(ScanRepository(db), keys, cfg, Predictor(small_bundle))
     srv = SocketServer(commands, cfg, port=0)
     srv.start()
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -74,5 +80,17 @@ def test_deploy(server, small_bundle):
         client(server).deploy(files, "liraz-key-123")
     bad = dict(files, **{"features.json": json.dumps(["x"] * 18)})
     with pytest.raises(ServerError, match="bad_bundle"):
-        client(server).deploy(bad, cfg.ADMIN_KEY)
-    assert client(server).deploy(files, cfg.ADMIN_KEY)["version"] == "pg-test"
+        client(server).deploy(bad, ADMIN)
+    assert client(server).deploy(files, ADMIN)["version"] == "pg-test"
+    cfg.DEPLOY_FROM = ["10.0.0.5"]                      # now the training station is another computer
+    with pytest.raises(ServerError, match="only from the training station"):
+        client(server).deploy(files, ADMIN)
+    cfg.DEPLOY_FROM = ["127.0.0.1"]
+
+
+def test_keys_are_stored_only_as_sha256():
+    db = Database.get(":memory:")
+    KeyRepository(db).add("liraz", key_hash("liraz-key-123"), "client")
+    row = db.read("SELECT * FROM access_keys")[0]
+    assert "liraz-key-123" not in row.values() and KeyRepository(db).role_of(key_hash("liraz-key-123")) == "client"
+    assert KeyRepository(db).role_of(key_hash("guess")) is None

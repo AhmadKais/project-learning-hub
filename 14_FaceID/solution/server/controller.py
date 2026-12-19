@@ -17,8 +17,9 @@ def error(code, message=""):
 
 
 class IdController:
-    def __init__(self, users, requests, bundle_dir, cropper=None):
+    def __init__(self, users, requests, bundle_dir, cropper=None, max_fails=5, lock_minutes=15):
         self.users = users
+        self.max_fails, self.lock_minutes = max_fails, lock_minutes
         self.cropper = cropper
         self.requests = requests
         self.bundle_dir = Path(bundle_dir)
@@ -46,8 +47,13 @@ class IdController:
         return error("bad_request", f"unknown cmd {cmd}")
 
     def login(self, msg, session):
-        user = self.users.get(str(msg.get("name", "")))
-        if not check_password(user, str(msg.get("password", ""))):
+        name = str(msg.get("name", ""))
+        if self.users.fails_since(name, time.time() - self.lock_minutes * 60) >= self.max_fails:
+            return error("unauthorized", f"too many failed tries - wait {self.lock_minutes} minutes")
+        user = self.users.get(name)
+        ok = check_password(user, str(msg.get("password", "")))
+        self.users.log_attempt(name, ok, time.time())
+        if not ok:
             return error("unauthorized", "wrong name or password")
         session["user"] = {"name": user["name"], "role": user["role"]}
         return {"ok": True, "role": user["role"]}

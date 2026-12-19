@@ -24,7 +24,7 @@ Step by step: [`06_solve/stage_6a.md`](../06_solve/stage_6a.md)
 ```bash
 python -m pytest -v tests/test_bundle.py tests/test_repositories.py tests/test_auth.py
 python train.py mlp            # now it also saves bundles/v1 and the run
-python add_user.py dana secret123
+python add_user.py dana reception
 ```
 
 Open `hotelcancel.db` with "DB Browser for SQLite": the run and its epochs are there, and the

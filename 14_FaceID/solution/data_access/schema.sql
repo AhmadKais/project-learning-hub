@@ -9,6 +9,15 @@ CREATE TABLE IF NOT EXISTS users (
     created_at    TEXT NOT NULL
 );
 
+-- every login try; 5 failures after the last success lock the name for 15 minutes
+CREATE TABLE IF NOT EXISTS login_attempts (
+    id   INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    ok   INTEGER NOT NULL CHECK (ok IN (0, 1)),
+    at   REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS attempts_name ON login_attempts (name, at);
+
 -- a photographed person can only exist with a signed consent
 CREATE TABLE IF NOT EXISTS people (
     id           INTEGER PRIMARY KEY,

@@ -6,7 +6,7 @@
 |---|---|
 | TLS | encryption between the app and the server; the app checks the server's certificate |
 | JSON line | one JSON object and "\n" - the line end is the message end |
-| access key / admin key | the app's secret / the secret that can also deploy a model |
+| access key / admin key | the app's secret / the secret that can also deploy a model - long random strings from `add_key.py`; the server keeps only their sha256 |
 | sha256 | a fingerprint of the model files - one changed byte changes it completely |
 | feature contract | the names and ORDER of the 18 features, checked when a model is loaded |
 
@@ -41,7 +41,9 @@ the link works, and could run code. `test_never_visits_the_scanned_url` searches
 | SQL injection in the URL | `?` parameters | test_sql_injection_is_only_text |
 | a link the user clicks by mistake | the URL is shown as plain text | (the views use Label, never a link) |
 | someone listening | TLS, the client checks the certificate | test_scan_feedback_history_stats |
-| a wrong key / no key | `hmac.compare_digest` | test_errors_close_the_connection |
+| a wrong key / no key | the sha256 of the key is looked up in `access_keys` | test_errors_close_the_connection |
+| a stolen database | only sha256 values of random keys - they cannot be turned back | test_keys_are_stored_only_as_sha256 |
+| a deploy from a strange computer | only from `DEPLOY_FROM` (the training station) | test_deploy |
 | a changed model file | sha256 in meta.json | test_changed_weight_is_refused |
 | features in another order | the contract check | test_swapped_feature_order_is_refused |
 | a pickle with code | JSON only | test_ml_and_data_have_no_gui_and_no_pickle |
@@ -61,6 +63,28 @@ ORDER BY ABS(AVG(f.contribution)) DESC LIMIT 5;
 ```
 
 `training_runs`, `run_metrics` and `dataset_urls` live in the training database on machine A.
+
+## The layers and the patterns
+
+```
+phishguard/views/        Tkinter only - the URL is shown as text, never a link
+phishguard/controllers/  AppController, ScanClient
+phishguard/server/       Commands (the protocol), SocketServer (TLS), keys
+phishguard/data/         Database and the repositories - the only place with SQL
+phishguard/ml/           parser, the 18 features, scaler, logistic regression, forest, bundle, predictor
+```
+
+| Pattern | Where | Why |
+|---|---|---|
+| Template Method | `Feature.value()` calls `compute()`: `UrlLength`, `HasAtSign`, `CharEntropy`... | the extractor treats the 18 features the same; each one writes only its own rule |
+| Strategy | `LogisticRegression` and `RandomForestModel`: the same `fit` / `predict_proba` | the evaluator compares them with the same code |
+| Observer | `Callback`: `Checkpoint`, `EarlyStopping`, `ReduceLR` | the training loop calls them and does not know them |
+| Command | `Commands`: one method per cmd in a table | adding a command does not touch the socket code |
+| Repository | `ScanRepository`, `RunRepository`, `DatasetRepository`, `KeyRepository` | all the SQL behind methods |
+| Singleton | `Database.get(path)` | one connection per file for the whole server |
+| MVC | views / controllers / ml + server | the windows never open a socket or a database |
+
+`tests/test_security.py` checks that `ml/` and `data/` never import tkinter or pickle.
 
 ## Common mistakes
 

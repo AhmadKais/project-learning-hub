@@ -5,7 +5,7 @@ Build guide for this stage: [`04_build/stage_6b.md`](../04_build/stage_6b.md)
 Run the tests of this stage from your project folder:
 
 ```bash
-python -m pytest -v tests/test_fields.py tests/test_server.py
+python -m pytest -v tests/test_fields.py tests/test_server.py tests/test_layers.py
 ```
 
 Try every function yourself first. Open the solution only after you tried and ran the test.
@@ -81,7 +81,7 @@ def deploy(self, folder):
 
 ## 6b.4 `BookingController.handle` in `server/controller.py`
 
-Look at cmd: login is open to everyone, all the rest needs a logged-in session, deploy needs the admin role. Unknown cmd -> bad_request.
+Look at cmd: login is open to everyone, all the rest needs a logged-in session, deploy needs the admin role and a plain folder name (letters, digits, - and _) that is looked for inside bundles/ - a path is invalid_field. Unknown cmd -> bad_request.
 
 <details><summary>Solution</summary>
 
@@ -101,7 +101,10 @@ def handle(self, msg, session):
     if cmd == "deploy":
         if session["user"]["role"] != "admin":
             return error("unauthorized", "admin only")
-        return self.deploy(msg.get("folder", ""))
+        name = str(msg.get("folder", ""))
+        if not NAME.match(name):
+            return error("invalid_field", "folder is a bundle name inside bundles/, like v2")
+        return self.deploy(self.root / name)
     return error("bad_request", f"unknown cmd {cmd}")
 ```
 

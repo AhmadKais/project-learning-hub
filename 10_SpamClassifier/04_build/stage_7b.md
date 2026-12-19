@@ -20,15 +20,17 @@ Step by step: [`06_solve/stage_7b.md`](../06_solve/stage_7b.md)
 
 ```bash
 python -m pytest -v tests/test_server.py tests/test_layers.py
-python -m pytest -q                         # everything: 55 passed
+python -m pytest -q                         # everything: 56 passed
 ```
 
 ## Run it on one machine
 
 ```bash
 python server/make_cert.py      # once (needs openssl; on Windows it comes with Git)
+python add_key.py dana client   # prints a key ONCE - copy it
+python add_key.py boss admin    # the admin key, for the Retrain tab and deploy.py
 python run_server.py            # terminal 1
-python run_app.py               # terminal 2 - access key: dana-key-123
+python run_app.py               # terminal 2 - type the key
 ```
 
 ## Run it on two machines
@@ -42,7 +44,8 @@ python run_server.py 192.168.1.20
 
 Copy `server/cert.pem` (never key.pem) to machine A into the same folder, then
 `python run_app.py 192.168.1.20`. Open port 5060 in the Windows firewall of machine B.
-Change `client_keys` and `admin_key` in `config.yaml` before the demo.
+The keys are made on machine B with `add_key.py`; there is no key in `config.yaml` or in the
+code, so the public repository never holds a working key.
 
 ## For your book
 
@@ -53,5 +56,5 @@ Change `client_keys` and `admin_key` in `config.yaml` before the demo.
 
 ## Done when
 
-- [ ] 55 tests green
+- [ ] 56 tests green
 - [ ] the app on one computer talks to the server on another

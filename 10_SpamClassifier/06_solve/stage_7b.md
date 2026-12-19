@@ -12,19 +12,17 @@ Try every function yourself first. Open the solution only after you tried and ra
 
 ## 7b.1 `Commands.check_key` in `server/protocol.py`
 
-Compare keys with hmac.compare_digest. deploy and feedback_export need the admin key; every other command needs a client key or the admin key. Otherwise ProtocolError("bad_key").
+Look up the role of key_hash(key) in self.keys. None -> ProtocolError("bad_key", "unknown access key"). deploy and feedback_export need the role admin -> else ProtocolError("bad_key").
 
 <details><summary>Solution</summary>
 
 ```python
 def check_key(self, key, cmd):
-    key = str(key)
-    admin = hmac.compare_digest(key, self.cfg["admin_key"])
-    client = any(hmac.compare_digest(key, k) for k in self.cfg["client_keys"])
-    if cmd in self.admin_only and not admin:
-        raise ProtocolError("bad_key", "admin key needed")
-    if not (admin or client):
+    role = self.keys.role_of(key_hash(key))     # the sha256 is looked up, the key is never stored
+    if role is None:
         raise ProtocolError("bad_key", "unknown access key")
+    if cmd in self.admin_only and role != "admin":
+        raise ProtocolError("bad_key", "admin key needed")
 ```
 
 </details>

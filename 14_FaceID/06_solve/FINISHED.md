@@ -9,14 +9,14 @@ Everything below was run with the code in [`solution/`](../solution) on the Oliv
 cd solution
 pip install -r requirements.txt
 python download_data.py                       # 400 photos + sample JPEGs in data/samples/
-python -m pytest -q                           # 70 passed (+1 with the real faces)
+python -m pytest -q                           # 71 passed (+1 with the real faces)
 python tune.py                                # optional: the grid of the proposal, ~35 s
-python add_user.py admin ADMIN-PASS admin training
+python add_user.py admin admin training     # asks for the password
 python train.py                               # ~2 s: the model, thresholds, bundles/current
 python evaluate.py                            # the closed test photos - once, at the end
 python make_cert.py                           # once: cert.pem + key.pem (openssl)
-python add_user.py ryan OPERATOR-PASS operator
-python add_user.py admin ADMIN-PASS admin
+python add_user.py ryan operator
+python add_user.py admin admin
 python run_server.py                          # machine B - "model: none - deploy one"
 python deploy.py admin ADMIN-PASS             # from machine A
 python run_camera.py                          # the entry station

@@ -77,9 +77,23 @@ def test_admin_deploy_bad_bundle_keeps_old(server, booking):
     c = client(server)
     c.login("boss", "boss123")
     with pytest.raises(ServerError, match="bad_request"):
-        c.send({"cmd": "deploy", "folder": str(tmp / "missing")})
+        c.send({"cmd": "deploy", "folder": "missing"})
+    for path in (str(tmp / "v1"), "../v1", "/etc"):          # a name inside bundles/, never a path
+        with pytest.raises(ServerError, match="invalid_field"):
+            c.send({"cmd": "deploy", "folder": path})
+    assert c.send({"cmd": "deploy", "folder": "v1"})["ok"]
     assert "cancel_prob" in c.score(booking)
     c.close()
+
+
+def test_a_silent_client_does_not_block_the_others(server, booking):
+    srv, _ = server
+    silent = socket.create_connection(("127.0.0.1", srv.port))     # connects and says nothing
+    c = client(server)
+    c.login("dana", "secret123")
+    assert "cancel_prob" in c.score(booking)
+    c.close()
+    silent.close()
 
 
 def test_plain_tcp_is_refused(server):

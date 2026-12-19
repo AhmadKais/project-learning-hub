@@ -25,6 +25,7 @@ class SocketServer:
         self.send(conn, {"status": "error", "error": code, "message": message})
 
     def serve_client(self, conn):
+        peer = conn.getpeername()[0]        # deploy is accepted only from the training station
         reader = conn.makefile("rb")
         while True:
             line = reader.readline(self.cfg.MAX_REQUEST + 1)
@@ -37,7 +38,7 @@ class SocketServer:
             except ValueError:
                 return self.error(conn, "bad_json", "the line is not JSON")
             try:
-                self.send(conn, self.commands.handle(msg))
+                self.send(conn, self.commands.handle(msg, peer))
             except CommandError as e:
                 return self.error(conn, e.code, e.message)  # answer, then close
 

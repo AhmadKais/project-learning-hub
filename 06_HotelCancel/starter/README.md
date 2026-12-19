@@ -13,7 +13,7 @@ python download_data.py              # 119,390 bookings, Antonio et al. 2019, CC
 python -m pytest -q
 python train.py mlp                  # or: logistic, or compare
 python server/make_cert.py
-python add_user.py dana secret123
+python add_user.py dana reception
 python run_server.py bundles/v1
 python run_client.py
 python run_trainer.py

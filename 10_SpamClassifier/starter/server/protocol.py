@@ -1,11 +1,11 @@
 """The server commands (Command pattern): one function per cmd, one JSON dict in and out."""
-import hmac
 import threading
 from dataclasses import asdict
 
 from model.bundle import BundleError, ModelBundle
 from model.email_parser import parse
 from model.spam_filter import SpamFilter
+from server.keys import key_hash
 
 
 class ProtocolError(Exception):
@@ -33,8 +33,9 @@ class ModelHolder:
 
 
 class Commands:
-    def __init__(self, holder, scans, feedback, cfg, tokenizer):
+    def __init__(self, holder, scans, feedback, cfg, tokenizer, keys):
         self.holder = holder
+        self.keys = keys
         self.scans = scans
         self.feedback_repo = feedback
         self.cfg = cfg["server"]

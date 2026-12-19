@@ -27,8 +27,8 @@ python -m pytest -v tests/test_server.py
 ```bash
 # machine B (the server)
 python make_cert.py <B's ip>                    # needs openssl (on Windows it comes with Git)
-python add_user.py ryan SOME-PASSWORD operator  # the entry station's user
-python add_user.py admin ADMIN-PASSWORD admin   # who may deploy
+python add_user.py ryan operator    # the entry station's user (asks for the password)
+python add_user.py admin admin      # who may deploy
 python run_server.py <B's ip>                   # "model: none - deploy one"
 
 # machine A (training): copy cert.pem from B (never key.pem)

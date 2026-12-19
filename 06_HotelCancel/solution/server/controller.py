@@ -1,7 +1,13 @@
 """Turn one request into one answer. No sockets here."""
+import re
+from pathlib import Path
+
 from ml.bundle import Bundle, BundleError
 from ml.explainer import Explainer
 from server.fields import check_booking
+
+
+NAME = re.compile(r"^[A-Za-z0-9_-]{1,40}$")    # a bundle folder inside bundles/, never a path
 
 
 def error(code, text=""):
@@ -9,9 +15,10 @@ def error(code, text=""):
 
 
 class BookingController:
-    def __init__(self, auth, bookings, bundle_folder=None):
+    def __init__(self, auth, bookings, bundle_folder=None, bundles_root="bundles"):
         self.auth = auth
         self.bookings = bookings
+        self.root = Path(bundle_folder).parent if bundle_folder else Path(bundles_root)
         self.bundle = None
         if bundle_folder:
             self.deploy(bundle_folder)
@@ -41,7 +48,10 @@ class BookingController:
         if cmd == "deploy":
             if session["user"]["role"] != "admin":
                 return error("unauthorized", "admin only")
-            return self.deploy(msg.get("folder", ""))
+            name = str(msg.get("folder", ""))
+            if not NAME.match(name):
+                return error("invalid_field", "folder is a bundle name inside bundles/, like v2")
+            return self.deploy(self.root / name)
         return error("bad_request", f"unknown cmd {cmd}")
 
     def login(self, msg, session):

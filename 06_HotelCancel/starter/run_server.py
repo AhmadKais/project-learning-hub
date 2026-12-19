@@ -12,12 +12,12 @@ from server.server import BookingServer
 def main():
     con = connect(config.DB_PATH)
     auth = Auth(UserRepository(con), config.MAX_FAILS, config.LOCK_MINUTES)
-    controller = BookingController(auth, BookingRepository(con))
+    controller = BookingController(auth, BookingRepository(con), bundles_root=config.BUNDLES)
     if len(sys.argv) > 1:
         print(controller.deploy(sys.argv[1]))
     host = sys.argv[2] if len(sys.argv) > 2 else config.HOST
     server = BookingServer(controller, host, config.PORT, config.CERT, config.KEY,
-                           config.MAX_LINE, config.TIMEOUT)
+                           config.MAX_LINE, config.TIMEOUT, config.MAX_CLIENTS)
     print(f"listening on {host}:{config.PORT} (TLS)")
     server.serve_forever()
 

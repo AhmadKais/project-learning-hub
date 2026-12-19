@@ -8,11 +8,11 @@ Everything below was run with the code in [`solution/`](../solution) on the real
 cd solution
 pip install -r requirements.txt
 python download_data.py
-python -m pytest -q                     # 48 passed
+python -m pytest -q                     # 49 passed
 python train.py mlp                     # trains, saves bundles/v1 and a run in the database
 python train.py compare                 # random split vs split by time
 python server/make_cert.py              # once: cert.pem + key.pem (uses openssl)
-python add_user.py dana secret123
+python add_user.py dana reception
 python run_server.py bundles/v1         # machine B
 python run_client.py                    # reception (another terminal)
 python run_trainer.py                   # machine A: the training screen
