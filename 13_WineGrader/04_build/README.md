@@ -14,7 +14,7 @@ says what to read, what to write, how to check it, and what goes into the book.
 | [6](stage_6.md) | 3 weeks | tuning, callbacks, learned weights with the incremental trick | the tuning table, the weights |
 | [6b](stage_6b.md) | 2 weeks | softmax and the network with backprop; nested CV for all models | gradient check; the nested table |
 | [7a](stage_7a.md) | 1 week | the bundle, the grading service, the database | a changed bundle is refused |
-| [7b](stage_7b.md) | 2 weeks | the TLS server, the client, the lab windows | two machines working |
+| [7b](stage_7b.md) | 2 weeks | the TLS server, the client, the lab windows | the whole system working (one computer is enough) |
 | [8](stage_8.md) | 2 weeks | evaluate.py, the k-d tree measurement, the book | submission |
 
 ## Getting started (once)

@@ -13,7 +13,8 @@ experts already tasted. That is k-NN. The hard parts are what "similar" means wh
 0.05 and another 440 (scaling, weights), how the votes count when good wines are rare, how to
 search fast (a k-d tree - and measuring whether it pays), and how to measure honestly (1,177
 exact copies, nested cross-validation). Softmax and a small network are the "eager" models you
-compare against. The system runs on two machines: training, and a TLS server for the lab.
+compare against. The system has two parts: training, and a TLS server for the lab. They are
+separate programs - one computer is enough to run them all.
 
 ## What is in this folder
 
@@ -23,8 +24,9 @@ compare against. The system runs on two machines: training, and a TLS server for
 | [`02_examples/`](02_examples) | 4 notebooks on the real wines | Run All, then change numbers and run again |
 | [`03_exercises/`](03_exercises/exercises.py) | 14 small functions + tests + `solutions.py` | `pytest test_exercises.py -k ex01 -v` |
 | [`04_build/`](04_build/README.md) | the 8 stages of your proposal, one page each | your plan for the year |
-| [`05_defence/`](05_defence/questions.md) | 30 questions and answers | test yourself every few weeks |
+| [`05_defence/`](05_defence/questions.md) | 42 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 61 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
+| [`07_guide/`](07_guide/README.md) | how to run everything, every feature, every file and the ready-made code explained | when you run, demo or defend the project |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 

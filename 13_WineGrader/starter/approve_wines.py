@@ -29,6 +29,10 @@ elif cmd == "list":
         print(f"#{r['id']}: alcohol {r['alcohol']}, volatile acidity {r['volatile_acidity']}, "
               f"red {r['is_red']}, quality {r['quality']}{mark}")
 elif cmd == "approve" and len(sys.argv) > 2:
+    waiting = {r["id"] for r in repo.waiting()}
+    for wine_id in sys.argv[2:]:
+        if not wine_id.isdigit() or int(wine_id) not in waiting:
+            sys.exit(f"#{wine_id} is not waiting - see: python approve_wines.py list")
     for wine_id in sys.argv[2:]:
         repo.approve(int(wine_id))
     print("approved:", ", ".join(sys.argv[2:]))

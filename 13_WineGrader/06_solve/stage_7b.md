@@ -162,7 +162,7 @@ def show(self, reply):
     near = reply["neighbours"]
     same = sum(n[1] == grade for n in near)
     self.why.config(text=f"{same} of the {len(near)} most similar wines are {grade}.")
-    wine = [float(t) for t in self.form.texts()]
+    wine = self.controller.parse(self.form.texts())     # "9,4" is fine here too
     rows = [["wine #", "-"] + [n[0] for n in near],
             ["grade", "?"] + [n[1] for n in near],
             ["distance", "0"] + [n[2] for n in near]]

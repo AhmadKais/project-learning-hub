@@ -35,7 +35,9 @@ python approve_wines.py list
 python approve_wines.py approve 6498
 ```
 
-On two computers: run `make_cert.py` with the server's IP, copy `cert.pem` (not `key.pem`!) to
+Every step on one computer, with the real output: [`07_guide/run_it.md`](../07_guide/run_it.md).
+
+Optional, on two computers: run `make_cert.py` with the server's IP, copy `cert.pem` (not `key.pem`!) to
 the other computer, and put the training station's IP in `DEPLOY_FROM`.
 
 ## For your book
@@ -50,4 +52,4 @@ the other computer, and put the training station's IP in `DEPLOY_FROM`.
 ## Done when
 
 - [ ] 78 tests green (stages 1-7b)
-- [ ] the client grades a wine through the server
+- [ ] the client grades a wine through the server ([`07_guide/run_it.md`](../07_guide/run_it.md) - one computer is enough)

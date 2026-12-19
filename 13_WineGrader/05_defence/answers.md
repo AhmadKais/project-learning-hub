@@ -135,3 +135,86 @@ A wine sent from the lab waits in pending_wines; it reaches the training databas
 **30. What protects the server?**
 
 TLS with a certificate the client checks; access keys stored as sha256; admin-only deploy, only from the training station; 20 clients, 20 requests per second, a line limit and a timeout; every wine checked on the server (12 numbers, ranges); ? parameters in all SQL. A round trip takes 1.4 ms.
+
+## The window, the server loop and the database
+
+**31. Follow one click on "Grade this wine" all the way to the server and back.**
+
+`ClassifyView.grade` -> `AppController.grade` (`parse`: 12 boxes -> 12 numbers) ->
+`GradeClient.send` (one JSON line with the key, over TLS) -> on the server `GradeServer.serve_client`
+reads the line -> `ServerController.handle` checks the key and the role -> `grade` ->
+`GradingService.grade` (`check_wine`, scale, k-NN, the 5 neighbours) -> `ServerRepository.add_grading`
+saves it -> the answer goes back the same way -> `ClassifyView.show` paints the grade and the table.
+
+**32. The lab window has no thread. Why is that fine here?**
+
+A round trip takes about 1.4 ms, so the window never freezes long enough to notice. If a request
+took seconds (a big upload, a slow network, training) the window would stop answering: then the
+work runs in a thread, puts its result in a queue, and the window reads the queue with `after()` -
+the thread never touches a widget, because Tk is not thread-safe.
+
+**33. The server closes a connection after 30 quiet seconds. What happens on the next click?**
+
+`GradeClient.send` sends, reads an empty line (or gets an `OSError`), closes, connects again and
+sends once more. The user sees nothing. Only when the second try fails too: "cannot reach the
+server: ...".
+
+**34. "9,4" and "abc" in a box - where is each caught? And a bad wine sent straight to the server?**
+
+`AppController.parse` reads "9,4" as 9.4 and stops "abc" with a message that names the box - it
+never leaves the computer. But the server trusts nobody: `check_wine` checks 12 numbers, not
+NaN, inside `RANGES` -> `bad_input`. And the database has `CHECK` on every column, the last
+wall.
+
+**35. Why are there two bundle folders?**
+
+`train.py` writes `bundles/current` (machine A); the server loads only `bundles/server` (machine B),
+which only `deploy` writes. On one computer both programs share the folder, but the server never
+reads a bundle that training is still writing, and it runs only what an admin deployed.
+
+**36. Why is a deploy written to a new folder and renamed under a lock?**
+
+If the files were written over the old ones, a request in the middle would read half a new model,
+and a broken bundle would kill the working one. So: write `incoming_...`, load and check it
+(the sha256, the feature names), and only then swap folders and `self.service` together under
+`self.lock`. A bad bundle is deleted and "the old model stays".
+
+**37. How does the server limit the number of clients?**
+
+`threading.BoundedSemaphore(20)`. Each client thread takes a slot with `acquire(blocking=False)`
+and gives it back in `finally`. The 21st gets `{"error": "busy", "message": "too many clients"}`
+and is closed - it does not wait.
+
+**38. What do `check_same_thread=False` and the lock do?**
+
+The server has one thread per client and one shared connection (the Singleton). By default sqlite3
+refuses a connection from another thread; `check_same_thread=False` allows it. But then two
+threads could use it at the same moment, so every `read`, `write` and `write_many` takes
+`self.lock`. The first allows sharing, the second makes it safe.
+
+**39. Why do keys need no salt? What if a key is lost?**
+
+Salt protects passwords that people choose: many are the same or in a word list, so one table of
+hashes breaks them all. A key is 24 random bytes from `secrets` - nobody can guess it or find it in
+a table, so sha256 is enough. The server cannot show a lost key; `add_key.py NAME` again makes a
+new one for that name and the old one stops working.
+
+**40. Why does the server use the linear search?**
+
+Measured in `evaluate.py`: both find the same neighbours (1000 of 1000), but with 12 features the
+tree still computes 4,177 distances of 4,255 and takes 7.38 ms against 0.63. It prunes well with 2
+features (2.2% of the wines) and almost nothing with 12 (98.1%) - the curse of dimensionality.
+So `SERVER_INDEX = "linear"`.
+
+**41. Where is the look of the window decided?**
+
+In `views/style.py`. The colours are the lines at the top (`MAIN`, `BG`, `GOOD`, `BAD`...): change
+them and every screen changes. `apply` sets the ttk "clam" theme, the fonts, the title bar and the
+matplotlib colours once; the screens only use names like `Accent.TButton` and `Big`.
+
+**42. `pending` deletes the waiting wines when it hands them over. What can go wrong?**
+
+If the answer is lost on the way (the network breaks after the server deleted them), the wines
+are gone. A fix in two steps: `pending` only sends them, and a second command `ack` with their ids
+deletes them after machine A saved them. Today it is small (the lab can send them again), but
+it is a real weakness.

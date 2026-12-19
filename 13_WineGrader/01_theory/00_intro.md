@@ -21,6 +21,9 @@ experts already tasted: *"high, because 3 of the 5 wines most like it were grade
 | the other family | softmax and a small network, trained with backpropagation | [07](07_softmax_and_network.md) |
 | two machines | the model bundle, the TLS server, security | [08](08_two_machines_security.md) |
 
+Training, the server and the lab are separate programs. One computer is enough: run each in its
+own terminal (the steps: [`07_guide/run_it.md`](../07_guide/run_it.md)); a second computer is optional.
+
 ## Two families of learning
 
 - **The lazy learner** - k-NN keeps all the wines and does the work when a question comes.
