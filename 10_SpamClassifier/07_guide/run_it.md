@@ -7,6 +7,9 @@ with its own database file.
 
 ## 0. Once: Python and the packages
 
+Already made the `.venv` in the repo root ([`00_common/`](../../00_common/README.md))? Then just
+activate it and go to the project folder - it has everything; skip `python -m venv`.
+
 Python 3.10 or newer. In a terminal, in the project folder (`solution/` or your copy of
 `starter/`):
 
