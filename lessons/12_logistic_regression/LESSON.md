@@ -31,8 +31,8 @@ flowchart LR
 ![points systems in everyday life](figs/points_world.png)
 
 Banks, insurance companies, universities and doctors all use **points systems**: each fact about you gets some points, the
-total decides. Many of them are, in fact, logistic regressions whose points were learned from past data. Dani's PhishGuard
-is one more.
+total decides. Many of them are, in fact, logistic regressions whose points were learned from past data. Liraz's PhishGuard
+is one more, and so are Laith's, Eran's and Kosai's first models.
 
 ## Words you need
 
@@ -197,7 +197,9 @@ do better.
 
 Without a brake, the model can make some weights huge to fit noise in the training URLs (overfitting, Lesson 01).
 Regularisation adds a penalty for big weights. In scikit-learn the knob is **C**, and it works **backwards**: **small C =
-strong brake** → all weights pulled toward 0. Dani tries C ∈ {0.01, 0.1, 1, 10} with cross-validation (Lesson 05).
+strong brake** → all weights pulled toward 0. Written by hand it is the opposite and simpler: add `reg × w` to every
+gradient, so **big reg = strong brake**. Liraz tries reg ∈ {0, 0.001, 0.01, 0.1} (with three learning rates) by
+cross-validation grouped by domain (Lesson 05).
 
 ## 6. Why the features must be scaled
 

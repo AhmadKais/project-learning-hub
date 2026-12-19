@@ -39,7 +39,7 @@ flowchart LR
 
 ## Part 1 — Why a ranking needs its own scores
 
-> 📖 Kosai tries accuracy first: "of 200 CVs, how many are correctly placed in 'good' or 'bad'?" It says 90 %. Hila shrugs:
+> 📖 Hila's developer tries accuracy first: "of 200 CVs, how many are correctly placed in 'good' or 'bad'?" It says 90 %. Hila shrugs:
 > *"I don't care about the order of CVs 150 to 200. I never see them."*
 
 ![people look at the top](figs/results_page.png)

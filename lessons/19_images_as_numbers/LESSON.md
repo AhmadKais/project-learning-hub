@@ -11,7 +11,7 @@ stretch the brightness (equalisation) and shrink the numbers around 0 (normalisa
 ```mermaid
 flowchart LR
     C["camera frame<br/>640×480×3 (BGR)"] --> G["2 · grey<br/>one table"]
-    G --> F["crop & resize<br/>48×48"]
+    G --> F["crop & resize<br/>64×64"]
     F --> E["4 · equalise<br/>(stretch brightness)"]
     E --> N["3 · normalise<br/>(x/255 − 0.5013) / 0.2916"]
     N --> M["the network<br/>(Lesson 20)"]
@@ -19,11 +19,11 @@ flowchart LR
 
 ## The story
 
-> Ryan's app watches a face through the laptop camera and says "happy", "sad", "surprised"… In his bright bedroom it
-> works well. In the classroom — dim light, a window behind the student — it says "neutral" to everything. Nothing
+> Ryan's FaceID looks at a face through the laptop camera and says who it is — or "unknown person". In Ryan's bright bedroom
+> it works well. In the classroom — dim light, a window behind the student — it says "unknown" to everyone. Nothing
 > crashed. The problem is in **how the computer sees** the picture: for the computer, a picture is just a table of
 > numbers, and a dark picture is a table of **small** numbers it was never trained on. This lesson is about that table,
-> and the two tricks that make dark and bright faces look alike to the network.
+> and the two tricks that make dark and bright faces look alike to the model.
 
 ### 🌍 Real world
 
@@ -37,7 +37,7 @@ flowchart LR
 | word | meaning |
 |---|---|
 | **pixel** | one dot of the picture; in grey: a number from 0 (black) to 255 (white) |
-| **resolution** | how many pixels: 48 × 48 = 2,304 numbers |
+| **resolution** | how many pixels: Ryan's faces are 64 × 64 = 4,096 numbers |
 | **channel** | one table of numbers; colour pictures have 3 (red, green, blue) |
 | **histogram** | a chart of how many pixels have each brightness |
 | **normalisation** | rescaling the numbers so they are small and around 0 (Lesson 02's z-score) |
@@ -54,7 +54,8 @@ Start smaller — a smiley of 8 × 8 = 64 numbers:
 
 ![a smiley as numbers](figs/pixel_art.png)
 
-Now a real-sized face. *(The lessons draw their own faces — FER-2013 pictures may not be shared.)* A 48 × 48 grey face is **2,304 numbers**. The
+Now a real-sized face. *(The lessons draw their own faces.)* A 48 × 48 grey face is **2,304 numbers**; Ryan's 64 × 64
+faces are **4,096**. The
 dark pupil of the eye is a cluster of small numbers (6, 7, 11, 20); the white around it is near 200. The network never
 "sees a face" — it sees this table.
 
@@ -64,8 +65,8 @@ dark pupil of the eye is a cluster of small numbers (6, 7, 11, 20); the white ar
 
 A colour picture has three tables: how much **R**ed, **G**reen and **B**lue in each pixel. OpenCV (the camera library)
 stores them in the order **B, G, R**. Show a camera frame in a window without `cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)` and
-faces turn blue. FaceEmotion turns every face into **one grey table** anyway (`COLOR_BGR2GRAY`): colour doesn't tell the
-emotion, and one table is 3× less work.
+faces turn blue. FaceID turns every face into **one grey table** anyway (`COLOR_BGR2GRAY` in `FaceCropper`): colour doesn't tell
+who it is, and one table is 3× less work.
 
 ## 3. Normalisation — small numbers around 0
 
@@ -88,9 +89,12 @@ step 2:  (x − 0.5013) / 0.2916            → a z-score: mean ≈ 0, spread �
 ![normalisation](figs/normalise.png)
 
 **Where do 0.5013 and 0.2916 come from?** They are the average and the standard deviation (Lesson 00 §2–3) of **all
-pixels of all training faces** (after equalisation, §4). They live in `config.py` and must be used **everywhere** — with
-other numbers the camera faces become numbers the network never saw, and accuracy collapses with no error message (the same
-bug as Lesson 18 §5).
+pixels of all training faces** (after equalisation, §4) of last year's emotion project. Whatever the numbers are, they are
+learned on the training faces, saved, and used **everywhere** — with other numbers the camera faces become numbers the model
+never saw, and accuracy collapses with no error message (the same bug as Lesson 18 §5).
+
+**Ryan's FaceID** does step 1 (`normalise()`: equalise, then ÷ 255). Step 2 is done by PCA: it subtracts the **average
+face** — one average per pixel, learned on the training faces and saved in the bundle (`PCA.mean`).
 
 ## 4. Histogram equalisation — make a dark face look normal
 
@@ -101,7 +105,7 @@ Watch the same face as the room gets darker and brighter. On the left the camera
 
 ![the light changes](figs/light_change.gif)
 
-When the light drops to 25 %, **every one of the 2,304 numbers changes** — the average pixel falls from about 120 to 22. A
+When the light drops to 25 %, **every one of the 2,304 numbers of this drawn face changes** — the average pixel falls from about 120 to 22. A
 network trained on normal faces has never seen a face made of such small numbers. After equalisation the face looks almost
 the same in every light. (Notice one cost: in very dark pictures equalisation also stretches the camera's **noise** — the
 grainy background.)
@@ -136,10 +140,10 @@ new pixels: 0 0 0 0 128 128 128 212 212 255     (the same picture, but using the
 In words: each grey level moves to "the share of pixels darker than or equal to it". Crowded ranges get stretched apart;
 empty ranges are skipped. The middle chart in the picture shows this mapping.
 
-⚠️ Equalisation is part of the preparation, so it must happen in **training and with the camera**. That's why Ryan's
-`dataset.py` has an `EqualizeHist` step in **both** `build_train_transform` and `build_eval_transform`, and
-`test_eval_transform_matches_realtime_preprocessing` checks a face becomes the same numbers on both paths. (This was a real
-bug fixed in the project.)
+⚠️ Equalisation is part of the preparation, so it must happen in **training and with the camera**. In Ryan's FaceID
+there is only **one** function for it, `normalise()` in `ml/cropper.py`, and both paths call it: the training photos
+(`ml/dataset.py`) and the camera photos (`FaceCropper.from_jpeg`, `Identifier.identify_gray`). One function cannot
+disagree with itself. (Last year's emotion project had two copies of this step — and a real bug when one was missing.)
 
 ## 🧪 Worked example: the whole preparation in a few lines
 
@@ -165,14 +169,14 @@ print(((pixels / 255 - MEAN) / STD).round(2))        # [-1.72 -1.32  0.    0.97 
 
 | student says | the truth |
 |---|---|
-| "The network sees the face like we do" | It sees 2,304 numbers. Change the light and every number changes. |
+| "The model sees the face like we do" | It sees 4,096 numbers. Change the light and every number changes. |
 | "Normalise the camera with its own average" | That's skew. Use the saved training numbers. |
 | "Equalisation is just to make pictures prettier" | It is part of the input preparation — the model's contract. |
-| "Colour helps recognise emotions" | Not much — and grey is 3× less data. FaceEmotion uses one grey table. |
+| "Colour helps recognise a face" | Not much — and grey is 3× less data. FaceID uses one grey table. |
 
 ## 📝 Summary
 
-> * A grey picture = a table of numbers 0 (black) … 255 (white); 48 × 48 = 2,304 numbers. Colour = 3 tables (OpenCV: **BGR**).
+> * A grey picture = a table of numbers 0 (black) … 255 (white); 64 × 64 = 4,096 numbers. Colour = 3 tables (OpenCV: **BGR**).
 > * **Equalisation** stretches the brightness using the cumulative histogram, so dark and bright faces look alike.
 > * **Normalisation**: x / 255, then (x − 0.5013) / 0.2916 — the training average and std, saved in `config.py`.
 > * Both steps are part of the model: the **same** preparation in training and with the camera, or silent wrong answers.
@@ -211,10 +215,11 @@ Pure **red** — the order is B, G, R, so the 255 is the red channel.
 x = −1.0 × 0.2916 + 0.5013 = 0.2097 → × 255 = **53**.
 </details>
 
-<details><summary>6. 🔴 Ryan's app normalises camera faces with the camera's own average and std. Why can that ruin the predictions?</summary>
+<details><summary>6. 🔴 Ryan computes a new average face from today's camera photos and subtracts that one. Why can that ruin the answers?</summary>
 
-The network learned with 0.5013 / 0.2916. Another average shifts every number by a different amount than in training — the
-face becomes numbers the network never saw. It's train/serve skew (Lesson 18).
+The model learned with the average face of the **training** photos. Another average shifts every pixel by a different amount
+than in training — the face becomes numbers the model never saw. It's train/serve skew (Lesson 18). That is why the average
+face is saved in the bundle.
 </details>
 
 ## 8. In your project

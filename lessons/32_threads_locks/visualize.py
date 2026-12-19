@@ -8,7 +8,7 @@ from common import *  # noqa: F401,F403
 
 L = Lesson(__file__)
 
-# ---------------------------------------------------------------- 1. the race, step by step (Liraz's guide)
+# ---------------------------------------------------------------- 1. the race, step by step
 RACE = [("t1", "A", "read score → 0", 0), ("t2", "B", "read score → 0", 0), ("t3", "A", "add 800 → 800", 0),
         ("t4", "B", "add 500 → 500", 0), ("t5", "A", "write score = 800", 800), ("t6", "B", "write score = 500", 500)]
 LOCKED = [("t1", "A", "take the lock", 0), ("t2", "B", "try the lock → WAIT", 0),
@@ -18,8 +18,8 @@ LOCKED = [("t1", "A", "take the lock", 0), ("t2", "B", "try the lock → WAIT", 
 
 def draw_race(ax, steps, k, title, final_note):
     blank(ax)
-    ax.text(0.24, 0.92, "thread A (player A)", ha="center", fontsize=12.5, weight="bold", color=BLUE)
-    ax.text(0.62, 0.92, "thread B (player B)", ha="center", fontsize=12.5, weight="bold", color=ORANGE)
+    ax.text(0.24, 0.92, "thread A (agent A)", ha="center", fontsize=12.5, weight="bold", color=BLUE)
+    ax.text(0.62, 0.92, "thread B (agent B)", ha="center", fontsize=12.5, weight="bold", color=ORANGE)
     for i, (t, who, what, score) in enumerate(steps[:k]):
         y = 0.8 - i * 0.11
         ax.text(0.03, y, t, fontsize=11, color=INK2)
@@ -101,27 +101,27 @@ if L.wanted("deadlock"):
     arrow(a1, (0.35, 0.65), (0.42, 0.5), color=RED, text="waits", fontsize=10)
     arrow(a1, (0.8, 0.6), (0.62, 0.45), text="holds", fontsize=10)
     arrow(a1, (0.65, 0.75), (0.58, 0.85), color=RED, text="waits", fontsize=10)
-    a1.text(0.5, 0.15, "DEADLOCK: both wait forever.  The game freezes, no error.", ha="center", fontsize=13,
+    a1.text(0.5, 0.15, "DEADLOCK: both wait forever.  The server freezes, no error.", ha="center", fontsize=13,
             color=RED, weight="bold")
     a1.set_title("two locks, taken in opposite order", fontsize=13)
     blank(a2)
-    box(a2, 0.3, 0.55, 0.4, 0.25, "ONE lock\naround the whole game state\n(players, scores, state)",
+    box(a2, 0.3, 0.55, 0.4, 0.25, "one lock per shared thing\n(the model, the database,\nthe login tokens)",
         color=GREEN, fill="#d5ecd5", weight="bold")
-    a2.text(0.5, 0.35, "every handler: with self._lock: …  - short, then release", ha="center", fontsize=12)
+    a2.text(0.5, 0.35, "every use: with self.lock: …  - short, then release", ha="center", fontsize=12)
     a2.text(0.5, 0.22, "and ALWAYS `with`: released even if an exception happens", ha="center", fontsize=12)
-    a2.set_title("LanGame: ONE lock → no deadlock", fontsize=13)
+    a2.set_title("never two locks at once → no deadlock", fontsize=13)
     L.save(fig, "deadlock")
 
 # ---------------------------------------------------------------- 4. don't hold the lock while doing slow things
 if L.wanted("hold_short"):
     fig, axes = plt.subplots(2, 1, figsize=(13, 5.6), sharex=True)
     for ax, title, spans in [
-            (axes[0], "WRONG: send to 10 clients while holding the lock - every other thread waits",
-             [("A", 0, 2, "update", ORANGE), ("A", 2, 32, "send to 10 sockets (slow)", RED),
-              ("B", 0, 32, "waiting for the lock …", GRID), ("B", 32, 34, "update", ORANGE)]),
-            (axes[1], "RIGHT: update under the lock, copy what to send, release, THEN send",
-             [("A", 0, 2, "update + copy", ORANGE), ("A", 2, 32, "send (no lock)", BLUE),
-              ("B", 2, 4, "update", ORANGE), ("B", 4, 34, "send (no lock)", BLUE)])]:
+            (axes[0], "WRONG: build the new model while holding the lock - every request waits",
+             [("A", 0, 30, "deploy: build the new model under the lock (slow)", RED), ("A", 30, 32, "swap", ORANGE),
+              ("B", 0, 32, "a request waits for the lock …", GRID), ("B", 32, 34, "use", ORANGE)]),
+            (axes[1], "RIGHT: build outside, hold the lock only for the swap (Laith's ModelHolder)",
+             [("A", 0, 30, "deploy: build the new model (no lock)", BLUE), ("A", 30, 32, "swap", ORANGE),
+              ("B", 2, 4, "use", ORANGE), ("B", 14, 16, "use", ORANGE), ("B", 32, 34, "use", ORANGE)])]:
         for who, a, b, what, col in spans:
             y = 1 if who == "A" else 0
             ax.barh(y, b - a, left=a, color=col, height=0.6)
@@ -136,24 +136,24 @@ if L.wanted("hold_short"):
 if L.wanted("tk_queue"):
     fig, ax = plt.subplots(figsize=(14, 4.8))
     blank(ax)
-    box(ax, 0.02, 0.35, 0.22, 0.3, "reader thread\nrecv() → feed() → Message", color=AQUA)
+    box(ax, 0.02, 0.35, 0.22, 0.3, "training thread\nfit(): one epoch\n→ loss, AUC", color=AQUA)
     box(ax, 0.38, 0.4, 0.22, 0.2, "queue.Queue\n(thread-safe)", color=VIOLET, weight="bold")
-    box(ax, 0.74, 0.35, 0.24, 0.3, "Tkinter main thread\nroot.after(50, poll)\n→ update the widgets", color=BLUE)
+    box(ax, 0.74, 0.35, 0.24, 0.3, "Tkinter main thread\nafter(200, poll)\n→ draw the live chart", color=BLUE)
     arrow(ax, (0.24, 0.5), (0.38, 0.5), text="put()", fontsize=11)
     arrow(ax, (0.6, 0.5), (0.74, 0.5), text="get_nowait()", fontsize=11)
-    ax.text(0.5, 0.12, "Only the main thread may touch Tkinter widgets.  The reader thread never calls them - "
-                       "it drops messages into the queue.", ha="center", fontsize=12)
-    ax.set_title("The client: network in one thread, GUI in another, a queue between them")
+    ax.text(0.5, 0.12, "Only the main thread may touch Tkinter widgets.  The training thread never calls them - "
+                       "it drops each epoch into the queue.", ha="center", fontsize=12)
+    ax.set_title("The training station: training in one thread, the window in another, a queue between them")
     L.save(fig, "tk_queue")
 
 # ================================================================ expanded lesson: more pictures
-# ---------------------------------------------------------------- 6. LanGame's threads as lanes in time
+# ---------------------------------------------------------------- 6. a server's threads as lanes in time (Kosai)
 if L.wanted("thread_lanes"):
-    lanes = [("main: accept()", [(0, 1.2, "accept liraz"), (3.0, 0.8, "accept noa"), (6.5, 0.6, "accept dan")], MUTED),
-             ("player liraz", [(1.2, 10.8, "waiting in recv() …"), (8.1, 0.4, "ANSWER")], BLUE),
-             ("player noa", [(3.8, 8.2, "waiting in recv() …"), (9.6, 0.4, "ANSWER")], AQUA),
-             ("player dan", [(7.1, 4.9, "waiting in recv() …"), (11.2, 0.4, "ANSWER")], VIOLET),
-             ("timer (15 s)", [(5.0, 7.0, "sleeping until the question closes …")], YELLOW)]
+    lanes = [("main: accept()", [(0, 1.2, "accept dana"), (3.0, 0.8, "accept noa"), (6.5, 0.6, "accept admin")], MUTED),
+             ("agent dana", [(1.2, 10.8, "waiting in recv() …"), (8.1, 0.4, "SCORE")], BLUE),
+             ("agent noa", [(3.8, 8.2, "waiting in recv() …"), (9.6, 0.4, "SCORE")], AQUA),
+             ("admin", [(7.1, 4.9, "waiting in recv() …"), (11.2, 0.4, "DEPLOY")], VIOLET),
+             ("agent eli", [(5.0, 7.0, "connected, reading the risk list …")], YELLOW)]
     fig, ax = plt.subplots(figsize=(14, 4.8))
     for i, (name, bars, col) in enumerate(lanes):
         y = len(lanes) - 1 - i
@@ -167,13 +167,13 @@ if L.wanted("thread_lanes"):
         ax.text(-0.2, y, name, ha="right", va="center", fontsize=11)
     for t, lab in [(8.1, "lock"), (9.6, "lock"), (11.2, "lock")]:
         ax.annotate("", (t + 0.2, 4.55), (t + 0.2, 4.95), arrowprops=dict(arrowstyle="->", color=RED))
-    ax.text(9.6, 4.98, "each ANSWER updates the shared scores → inside `with self._lock:`", ha="center", fontsize=11,
+    ax.text(9.6, 4.98, "each request writes to the shared database → inside `with self.lock:` (Database.write)", ha="center", fontsize=11,
             color=RED)
     ax.set_xlim(-3.2, 12.5)
     ax.set_ylim(-0.6, 5.3)
     ax.set_yticks([])
     ax.set_xlabel("seconds")
-    ax.set_title("LanGame's server: five threads at the same time - most of them just WAITING (striped)", fontsize=13)
+    ax.set_title("Kosai's server: five threads at the same time - most of them just WAITING (striped)", fontsize=13)
     L.save(fig, "thread_lanes")
 
 # ---------------------------------------------------------------- 7. locks and deadlocks in the real world

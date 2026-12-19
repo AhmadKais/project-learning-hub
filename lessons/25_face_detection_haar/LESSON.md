@@ -22,11 +22,11 @@ flowchart LR
 
 ## The story
 
-> Before EmotionNet can say "happy", someone must find **where** the face is in the 640 × 480 camera picture and cut it
-> out. That means checking about **100,000 small windows** per picture, 25 times a second. Think of a **security guard at
+> Before Ryan's FaceID can say who is at the camera, someone must find **where** the face is in the 640 × 480 camera
+> picture and cut it out. That means checking about **100,000 small windows** per picture, 25 times a second. Think of a **security guard at
 > a stadium gate** with 100,000 people to check. He can't interview each one. So he uses a quick first look ("no ticket in
 > hand? → out"), and only those who pass get a closer look, and only a few get the full check. The **Viola–Jones face
-> detector** (2001) works exactly like that guard — and it's what Ryan's `HaarCascadeDetector` uses.
+> detector** (2001) works exactly like that guard — and it's what Ryan's `FaceCropper` uses.
 
 ### 🌍 Real world
 
@@ -130,7 +130,7 @@ usually makes one or two. `detectMultiScale` groups overlapping windows; `minNei
 
 ### The real detector, on a drawn scene
 
-This is OpenCV's actual `haarcascade_frontalface_default.xml` — the file Ryan's `HaarCascadeDetector` loads — on three
+This is OpenCV's actual `haarcascade_frontalface_default.xml` — the file Ryan's `FaceCropper` loads — on three
 drawn faces in a noisy background:
 
 ![the real OpenCV cascade](figs/opencv_real.png)
@@ -142,7 +142,12 @@ with `minNeighbors = 2` or `5` leaves exactly **3**.
 |---|---|---|---|
 | `scaleFactor = 1.1` | the window grows 10 % per round | slow | misses sizes in between |
 | `minNeighbors = 5` | how many windows must agree | false faces | missed faces |
-| `minSize = (60, 60)` | ignore smaller faces | slow, background noise | misses people far away |
+| `minSize = (40, 40)` (Ryan) | ignore smaller faces | slow, background noise | misses people far away |
+
+Ryan's call, in `FaceCropper.find_face`: `detectMultiScale(gray, 1.1, 5, minSize=(40, 40))`, then the **biggest** box.
+The detector is also Ryan's first guard against things that are **not a face**: a photo of a wall, noise or a colour ramp
+finds no face and is refused before any model sees it (`test_noise_and_a_ramp_have_no_face`). Ryan's training photos are
+already cut to 64 × 64, so `is_small_face` first adds a border and enlarges them 3× — the detector needs room around a face.
 
 ## 🧪 Worked example: the integral image and a Haar feature in numpy
 
@@ -193,7 +198,8 @@ print(0.995 ** 22, 0.5 ** 22 * 100_000)         # 0.896..., 0.0238...
    with 4 reads; check by direct adding.
 2. **Be the cascade (10 min).** 30 cut-out pictures (faces and objects). Stage 1: "two dark spots side by side?" Stage 2:
    "a darker band under them?" Count how many each stage removes.
-3. **Live:** in `04_detection_and_realtime.ipynb` change `minNeighbors` from 1 to 10 on the same picture.
+3. **Live:** in `14_FaceID/02_examples/01_faces_and_preparation.ipynb` add a cell that calls
+   `cropper.detector.detectMultiScale(gray, 1.1, n)` for n = 1 … 10 on the same picture and counts the boxes.
 
 ## 7. Do it yourself
 

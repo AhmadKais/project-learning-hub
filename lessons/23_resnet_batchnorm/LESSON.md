@@ -2,6 +2,8 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 20–22 &nbsp;·&nbsp; **After this:** Lessons 24, 26
+> **This year:** background. It was written for last year's emotion project. Ryan's FaceID has no deep network — read
+> it to understand what the big face models do, and why 400 photos are far too few for one.
 
 **In one sentence:** EmotionNet stacks residual blocks — layers that only learn a *correction* and pass their input
 around them on a shortcut — plus BatchNorm (a z-score inside the network) and Dropout (random switch-offs), and the switch
@@ -24,7 +26,7 @@ flowchart LR
 > change the rule: every student also gets **a copy of the original note**, and only whispers what they want to *add or
 > correct*. The message survives 20 people. Deep networks had exactly this problem until 2015 — the learning signal got
 > lost on its way back through many layers — and the fix, **ResNet**, is exactly the "copy of the note": a shortcut around
-> every block. This lesson builds Ryan's network, EmotionNet, piece by piece, and explains the two switches every student
+> every block. This lesson builds last year's emotion network, EmotionNet, piece by piece, and explains the two switches every student
 > forgets: `train()` and `eval()`.
 
 ### 🌍 Real world
@@ -159,7 +161,7 @@ recognise each emotion → less overfitting. **0 weights.**
 
 ### On the project's real trained network
 
-The small network trained in the FaceEmotion notebook (`_smallnet.pt`), shown the **same** drawn face five times in each
+The small network trained in last year's emotion notebook (`_smallnet.pt`), shown the **same** drawn face five times in each
 mode:
 
 ![train vs eval](figs/train_vs_eval.png)

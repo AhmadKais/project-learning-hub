@@ -129,7 +129,7 @@ a · b = 12 + 12 = 24 · |a| = √(9 + 16) = 5 · |b| = 5 · cos = 24 ÷ 25 = **
 
 ## Part 5 — Why not just the distance?
 
-> 📖 Kosai's first idea was the straight-line distance between arrows (like the wines in Lesson 02). Hila tests it with a
+> 📖 The first idea was the straight-line distance between arrows (like the wines in Lesson 02). Hila tests it with a
 > trick: she takes a perfect CV and pastes it 5 times.
 
 ![length trap](figs/length_trap.png)
@@ -144,7 +144,7 @@ If every arrow was already divided by its length (L2 normalisation, Lesson 07), 
 
 $$\cos(a, b) = \frac{a\cdot b}{1\times 1} = a\cdot b$$
 
-Kosai normalises every CV row **once**, when the program starts. Ranking 200 CVs is then just 200 dot products — fast.
+The CV search normalises every CV row **once**, when the program starts. Ranking 200 CVs is then just 200 dot products — fast.
 
 ```mermaid
 flowchart LR
@@ -163,7 +163,7 @@ flowchart LR
 
 ### Who resembles whom?
 
-Kosai's 200 CVs come from 10 job types. Take 6 CVs from each of 5 types and compare **every pair** with cosine:
+The 200 CVs come from 10 job types. Take 6 CVs from each of 5 types and compare **every pair** with cosine:
 
 ![30 real CVs compared](figs/cv_matrix.png)
 
@@ -177,7 +177,7 @@ mention Python.)
 
 The advert "Backend Python developer" against the 200 CVs. Green = a CV a human marked as relevant. 8 of the top 10 are
 relevant. But the **top two are wrong**: CVs that **copied the job advert** into their text. Cosine measures *shared words*,
-not skill. That's why Kosai's system has a **reliability check** (`RankExplainer.warning_for`) that warns when a CV repeats
+not skill. That's why the CV search has a **reliability check** (`RankExplainer.warning_for`) that warns when a CV repeats
 the advert's sentences but lacks its skills.
 
 ### 🌍 Real world

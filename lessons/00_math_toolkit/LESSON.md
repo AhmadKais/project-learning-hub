@@ -264,7 +264,7 @@ this receipt, with "importance" instead of prices.
 * **√25** ("square root") goes back: what side gives 25 tiles? **5**.
 * 5³ = 5 × 5 × 5 = 125 (a cube). 10⁶ = a 1 with six zeros = 1,000,000. Anything to the power 0 = 1.
 
-🌍 A "4K" TV has 3,840 × 2,160 ≈ 8.3 million pixels. A 48 × 48 face photo (Ryan's project) has 48² = 2,304 pixels.
+🌍 A "4K" TV has 3,840 × 2,160 ≈ 8.3 million pixels. A 64 × 64 face photo (Ryan's FaceID) has 64² = 4,096 pixels.
 
 ## 7. Logarithms — "how many times do I multiply?"
 

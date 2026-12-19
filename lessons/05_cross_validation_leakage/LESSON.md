@@ -128,7 +128,7 @@ pack of cards suit by suit, so every fold gets the same share. On the real wines
 
 ![stratified vs random folds](figs/stratified.png)
 
-Seif writes this himself in `stratified_kfold`: group the wine indices by grade, shuffle each group, deal each group round
+Seif writes this by hand in `stratified_kfold`: group the wine indices by grade, shuffle each group, deal each group round
 the folds one by one.
 
 ## Part 5 — Leakage: the test must know NOTHING
@@ -239,8 +239,35 @@ for train, test in outer_splits:                       # 5 times
     result = evaluate_split(model_with(tuned.best, w), X, y, train, test, ...)
 ```
 
-Seif's proof that nothing leaks: `test_nested_never_sees_outer_test` scrambles the outer test labels and runs again — the
-chosen settings must stay **identical**, because the procedure never looked at them.
+Seif's proof that nothing leaks: `test_outer_test_fold_is_never_seen` writes the row number into the first column, spies
+on the tuning and the weight learning, and checks that no row of the outer test fold ever reaches them.
+
+## Part 7 — Rows that belong together: split by time, by domain, by person
+
+> 📖 Sami's friend tests her model on wines she picked at random. That is fine for wines: one bottle tells you nothing
+> about the next. But often the rows are **not** independent — and then a random split leaks.
+
+A random split assumes every row is a stranger to every other row. Four projects this year break that assumption, and
+each one splits by the thing that ties the rows together:
+
+| Project | What ties the rows | A random split would … | So they split by |
+|---|---|---|---|
+| Eran — HotelCancel | **time**: 2017 bookings look different from 2015 ones | train on 2017 and test on 2016 — "predict" the past | arrival date: train before 2017, validation Jan–Mar 2017, test from April 2017 |
+| Dani — MatchPredict | **time**: a team's rating grows match by match | let a 2023 match teach the model about a 2019 match | years: test = 2020 on, opened once |
+| Liraz — PhishGuard | **domain**: one phishing kit makes hundreds of URLs on one domain | let the model remember "evil.ru is bad" | domain: every URL of a domain in the same part |
+| Ryan — FaceID | **person**: ten photos of the same face | — (here it is the other way round: each person must be in train **and** test) | person: 6 / 2 / 2 photos of **each** person |
+
+The price is real and measured. Eran's logistic model: a random split says **82.1 %** (AUC 0.898), the split by time
+**76.7 %** (AUC 0.863). The random split is not "better" — it is a lie about the future. And a column can leak by itself:
+the `reservation_status` column *is* the answer (`Canceled` / `Check-Out`), and with it the accuracy jumps to 99.4 % —
+`LeakCheck` finds it and drops it.
+
+<details><summary>✅ Quick check: Liraz puts 80 % of the URLs of <code>secure-login.evil.ru</code> in train and 20 % in test. What happens?</summary>
+
+The test score goes up, and means nothing: the model only has to recognise a domain it has already seen. A new phishing
+domain tomorrow gets no help from that. `domain_split` keeps every domain whole, and `test_split_by_domain_has_no_leak`
+checks that no domain is in two parts.
+</details>
 
 ---
 
@@ -335,6 +362,7 @@ Per outer fold: 20 settings × 3 inner folds = 60, plus 1 final = 61. Times 5 ou
 > * **Leakage** = the test helped build the model. Guards: remove duplicates first, fit every learning step on train only
 >   (Pipeline), choose settings on validation, test once.
 > * **Nested CV**: an inner loop **chooses**, an outer loop **measures**.
+> * When rows belong together (the same time, domain or person), split by **that**, not at random.
 
 ## Class activities
 

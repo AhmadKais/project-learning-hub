@@ -47,7 +47,7 @@ flowchart LR
 ### 🌍 Where BM25 lives
 
 BM25 isn't a school exercise: it's the default ranking in **Elasticsearch** and **Apache Lucene** (the engines behind the
-search boxes of Wikipedia, GitHub, many online shops and job sites). Kosai is building the real thing, in small.
+search boxes of Wikipedia, GitHub, many online shops and job sites). The CV search builds the real thing, in small.
 
 ---
 
@@ -90,11 +90,11 @@ growing and approaches 2.5. (Like 100 ÷ 101.5 and 1000 ÷ 1001.5 — both almos
 ![saturation](figs/saturation.gif)
 
 The animation sweeps k1: **small k1** → the first mention is almost all that counts; **big k1** → almost a straight line,
-like TF-IDF. Kosai uses 1.5, a common default.
+like TF-IDF. The CV search uses 1.5, a common default.
 
 ### 🖼️ The keyword stuffer, on the real CVs
 
-Kosai takes a real QA tester's CV, which ranks far down for "Backend Python developer", and pastes "Python" into it 15 times:
+Take a real QA tester's CV, which ranks far down for "Backend Python developer", and paste "Python" into it 15 times:
 
 ![the keyword stuffer](figs/stuffer.png)
 
@@ -132,13 +132,13 @@ The knob **b** says how strongly: b = 0 → the bracket is always 1 → length i
 A shop's search for "red shoes": a short product page titled "Red running shoes" should beat a 30-page catalogue that
 mentions red shoes once on page 17. That's length correction.
 
-### Kosai's experiment, on the project's data
+### The experiment, on the 200 CVs
 
 ![b experiment](figs/b_experiment.png)
 
 With b = 0 the top-10 CVs are on average **136 terms** long (average CV: 100) — long CVs flood the top. With b = 0.75 they
-are 79. On this data the precision of the top 10 hardly changes (0.86–0.88). **That is a result too** — Kosai shows both
-charts in his book and explains them.
+are 79. On this data the precision of the top 10 hardly changes (0.86–0.88). **That is a result too** — a good report shows both
+charts in the project book and explains them.
 
 <details><summary>✅ Quick check: with b = 0, does length matter at all?</summary>
 
@@ -184,7 +184,7 @@ can see where each top CV's points came from:
 
 The three real Python developers earn their points from **skills** (django, postgresql, docker…). The first two CVs earn
 most of theirs from the advert's ordinary words — "looking", "strong", "experience" — because they **copied the advert**
-(the trap from Lesson 08). BM25 doesn't fix that; Kosai's reliability warning does.
+(the trap from Lesson 08). BM25 doesn't fix that; the CV search's reliability warning does.
 
 ## Part 5 — The inverted index: don't read what you don't need
 
@@ -302,7 +302,7 @@ log(tf) also grows slowly but has no ceiling — 1,000 mentions would still keep
 can never give more than a fixed amount, and k1 lets you tune how quickly it gets there.
 </details>
 
-<details><summary>7. 🔴 Kosai sets b = 1 and a 20-word CV that says "Python Django" jumps to the top. Why?</summary>
+<details><summary>7. 🔴 Someone sets b = 1 and a 20-word CV that says "Python Django" jumps to the top. Why?</summary>
 
 With b = 1 the bracket is |d| ÷ avgdl = 0.2, so the bottom is tiny and every match is worth a lot. Very short CVs get a huge
 bonus — that's why b is usually below 1.

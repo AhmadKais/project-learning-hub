@@ -97,7 +97,7 @@ a group of 10 URLs, all phishing:     shares 1.0 and 0.0  →  1 − 1.0² − 0
 
 ![Gini](figs/gini.png)
 
-### Choosing between two questions (Dani's guide)
+### Choosing between two questions (Liraz's guide)
 
 10 URLs: 5 good, 5 phishing. Gini of the whole group = 0.5.
 

@@ -23,8 +23,8 @@ flowchart LR
 > A small shop has **one notebook** with the day's total, and **two cashiers**. Cashier A sells for 800 ₪: she reads the
 > total (0), takes out her calculator… Meanwhile cashier B sells for 500 ₪: she reads the total — still 0 — adds 500, writes
 > **500**. Then A finishes: 0 + 800 = 800, and writes **800** over it. The evening total says 800. **500 ₪ disappeared**, and
-> nobody did anything wrong individually. Liraz's game server has exactly this problem: one thread per player, all updating
-> the same scores. This lesson shows the bug happening for real, and the fix: **only one cashier may hold the pen at a
+> nobody did anything wrong individually. Every server this year has exactly this risk: one thread per client, all
+> using the same model, the same database connection and the same table of logged-in users. This lesson shows the bug happening for real, and the fix: **only one cashier may hold the pen at a
 > time** — a lock.
 
 ### 🌍 Real world
@@ -50,12 +50,12 @@ trains can never meet head-on. Online ticket shops must lock the last seat while
 
 ## 1. Why threads at all
 
-`conn.recv()` **waits** until bytes arrive (Lesson 31). With one loop for 4 players, the server would sit waiting for player 1
-while player 2's answer piles up. So: **one thread per player** (`ClientHandler`), plus the thread that accepts new players,
-plus **timer** threads that close a question after 15 seconds. They all share **one** game state — fast and convenient, and
-dangerous.
+`conn.recv()` **waits** until bytes arrive (Lesson 31). With one loop for 4 bank agents, Kosai's server would sit waiting
+for agent 1 while agent 2's request piles up. So: **one thread per client** (`client_thread` in every server), plus the
+thread that accepts new clients. They all share the model, the database and the login tokens — fast and convenient, and
+dangerous. And on the training station, the training runs in its own thread so the window doesn't freeze (§7).
 
-![LanGame's threads in time](figs/thread_lanes.png)
+![a server's threads in time](figs/thread_lanes.png)
 
 ## 2. The race condition, step by step
 
@@ -107,7 +107,7 @@ kind of bug. With the lock: **0 lost, always**.
 
 ```python
 with self._lock:                      # take the pen (wait if another thread has it)
-    player.score += points            # critical section: one thread at a time
+    self.total += amount              # critical section: one thread at a time
                                       # the pen is released here — even if an error happened
 ```
 
@@ -138,31 +138,41 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓
 Always use `with`: if you call `acquire()` and an error happens before `release()`, the lock is never released and every
 other thread waits forever.
 
-## 5. Deadlock — and LanGame's simple rule
+## 5. Deadlock — and the simple rule
 
 ![deadlock](figs/deadlock.png)
 
 With **two** locks: thread A holds lock 1 and waits for lock 2; thread B holds lock 2 and waits for lock 1. Both wait forever —
-the game freezes, no error message. LanGame uses **one lock** around the whole game state: nothing to get in the wrong
-order.
+the server freezes, no error message. The projects keep it simple: **one lock per shared thing** (the model, the
+database, the tokens), and a thread never takes a second lock while holding one — nothing to get in the wrong order.
 
 ## 6. Hold the lock briefly
 
 ![hold the lock briefly](figs/hold_short.png)
 
-Sending a message to 10 players takes time (the network). If a thread does that **while holding the lock**, every other
-thread waits. Do the update and **copy** what must be sent while holding the lock; release it; then send.
+Loading a new model or sending a long answer takes time. If a thread does that **while holding the lock**, every other
+thread waits. Do the slow part **outside**, and hold the lock only for the moment of change. Laith's `ModelHolder` does
+exactly this when a new model is deployed:
+
+```python
+def swap(self, bundle):
+    new_filter = SpamFilter(bundle)      # slow: build the new model - no lock, the old one keeps answering
+    with self.lock:
+        self.filter = new_filter         # fast: one assignment - nobody ever sees half a model
+```
 
 ## 7. Threads and the window (Tkinter)
 
 ![thread + queue + Tkinter](figs/tk_queue.png)
 
-Tkinter allows only its **main thread** to touch the window. The client's network thread puts incoming messages into a
-`queue.Queue` (safe for threads); the window checks the queue every 50 ms with `root.after(50, poll)`. (The same idea as
-Ryan's camera thread, Lesson 26.)
+Tkinter allows only its **main thread** to touch the window. On every training station the training runs in its own
+thread and puts each epoch's numbers into a `queue.Queue` (safe for threads); the window checks the queue with
+`after(200, poll)` and draws the live chart (Eran: `QueueCallback` in `controllers/train_controller.py`, `poll` in
+`views/train_view.py`).
 
-**SQLite and threads:** a database connection may only be used by the thread that created it → `Database.get_connection()`
-gives each thread its own (Lesson 33).
+**SQLite and threads:** by default a connection may only be used by the thread that created it. Kosai opens **one**
+connection with `check_same_thread=False` and puts **every** use of it under one lock (`Database.write`, `read` in
+`data_access/db.py`) — one thread at a time, as the cashiers' pen (Lesson 33).
 
 ## 🧪 Worked example: the race and the fix in 20 lines
 
@@ -202,14 +212,14 @@ Expect a large loss without the lock, and exactly 8,000 with it.
 | "Python has the GIL, I don't need locks" | The GIL protects single instructions, not your read–add–write. |
 | "The tests pass, so there's no race" | Races depend on timing — they hide from tests. Reason about them; run the demo. |
 | "More locks = safer" | More locks = deadlock risk. One lock, held briefly. |
-| "Send the broadcast inside the lock, to be safe" | Every other thread then waits for the network. Copy inside, send outside. |
+| "Load the new model inside the lock, to be safe" | Every other thread then waits for the slow load. Build outside, swap inside. |
 
 ## 📝 Summary
 
-> * Threads let the server **wait** for many players at once; they **share** the game state.
+> * Threads let the server **wait** for many clients at once; they **share** the model, the database, the tokens.
 > * `x += 1` is **read, add, write**; two threads can interleave → **lost updates** (a race), rare and hidden from tests.
 > * A **lock** makes the **critical section** one-at-a-time; always `with lock:`.
-> * Two locks taken in different orders → **deadlock**. LanGame: **one** lock, held **briefly** (copy inside, send outside).
+> * Two locks taken in different orders → **deadlock**. The projects: one lock per shared thing, held **briefly** (build outside, swap inside).
 > * Only Tkinter's main thread touches the window: other threads → `queue.Queue` → `root.after(50, poll)`.
 
 ## 9. Activities
@@ -217,8 +227,8 @@ Expect a large loss without the lock, and exactly 8,000 with it.
 1. **Two cashiers (10 min).** Two students both add their number to a total on the board: read it, walk to the calculator,
    come back, write. Start them together → a lost update. Then give the class **one** marker as the lock.
 2. **Run both demos** and change `THREADS`, `ADDS`.
-3. **Find the critical sections (10 min).** In `GameEngine`, list every method that touches `players` or `state` — each must
-   be inside `with self._lock:`.
+3. **Find the critical sections (10 min).** In your own server, list every object that more than one client thread uses
+   (the model, the database, the tokens) — each use must be inside a `with ...lock:`.
 
 ## 10. Do it yourself
 
@@ -232,10 +242,11 @@ Expect a large loss without the lock, and exactly 8,000 with it.
 If an error happens in between, `release()` never runs → deadlock. `with` always releases.
 </details>
 
-<details><summary>3. The timer thread closes the question while a player's thread records an answer. What keeps it correct?</summary>
+<details><summary>3. An admin deploys a new model while a reception thread is scoring a booking. What keeps it correct?</summary>
 
-Both change the state under the same lock, so one finishes before the other starts; and inside the lock the state check
-(`state == QUESTION`, Lesson 30) decides whether the answer still counts.
+The scoring thread takes the model with `get()` (under the lock) and then uses its own reference to the old model until it
+finishes; the deploy builds the new model outside the lock and swaps it in one assignment. Every request sees either the old
+model or the new one — never half of each.
 </details>
 
 ## 11. In your project

@@ -1,7 +1,8 @@
 # Lesson 14 — The SVM: the widest street between two classes (and how to get a probability out of it)
 
 > **For:** Dani (MatchPredict stage 4) &nbsp;·&nbsp; **Time:** 2 × 45 min
-> **Before:** Lessons 02, 04, 05, 11, 12 &nbsp;·&nbsp; **After this:** the comparison chapter of Laith's book
+> **Before:** Lessons 02, 04, 05, 11, 12 &nbsp;·&nbsp; **This year:** no project uses an SVM; the **calibration** part
+> (§4) is for Dani, whose MatchPredict promises probabilities you can trust
 
 **In one sentence:** the SVM draws the fence between two classes that stays as far as possible from both — and because
 its answer is a distance, not a probability, we "calibrate" it into an honest percentage.
@@ -30,7 +31,7 @@ flowchart LR
 * A **road** between two neighbourhoods: planners put it where it leaves the most room on both sides.
 * A **football referee** standing between two teams: the fairest place is in the middle of the gap.
 * SVMs were *the* best classifiers for text and handwriting in the late 1990s and 2000s (before deep learning), and are still
-  used for small and medium text problems — like Laith's.
+  used for small and medium text problems — like spam filtering.
 
 ## Words you need
 
@@ -113,7 +114,7 @@ a message at distance −0.5   → σ(−2.05) = 0.11
 a message at distance +0.5   → σ(4.65) = 0.99
 ```
 
-In Laith's code:
+In scikit-learn (last year's spam filter did exactly this):
 
 ```python
 base = make_pipeline(MaxAbsScaler(), LinearSVC(C=self.c, random_state=config.RANDOM_SEED))
@@ -134,6 +135,11 @@ says "3 %" or "97 %": the **order** of his days is right (rainier days get 97 %)
 were independent → over-confident). The calibrated SVM uses the whole range. **Analogy:** a weather forecaster who says
 "0 % or 100 %" every day vs. one who says "30 %" when unsure — the second can be trusted.
 
+**Dani measures exactly this.** MatchPredict cuts its predictions into 10 bins by p(home win) and compares, in each bin,
+the predicted chance with how often the home team really won (`ml/evaluator.py` → `calibration`). In a calibrated model
+the two columns match. Dani also checks it by continent — log loss from 0.790 (South America) to 0.926 (Africa) — because a
+model can be good on average and clearly worse for one group.
+
 ## 5. The fair comparison
 
 ![precision-recall comparison](figs/pr_compare.png)
@@ -141,7 +147,7 @@ were independent → over-confident). The calibrated SVM uses the whole range. *
 Same validation SMS, same rule (precision ≥ 0.98, best recall — Lesson 04): NB catches 89 % of spam, the SVM 88 % — almost
 the same. **Fair** means: the same split, the same cleaning, scaler and C chosen inside CV, both calibrated, one rule.
 
-**Why NB stays Laith's main model** even if the SVM were a little better: the project requires an **exact reason** for
+**Why NB was the main model** even if the SVM were a little better: the project requires an **exact reason** for
 every verdict. In NB the reason *is* the model; after calibration, the SVM's reason is only an approximation.
 
 ## 🧪 Worked example: the widest street in scikit-learn

@@ -43,13 +43,13 @@ flowchart LR
 
 > 📖 Rana expected the program to answer "fake" or "good". Instead it says things like *0.83* and *0.12*.
 
-Most models don't say "yes/no". They say **how sure** they are. Laith's Naive Bayes, Dani's logistic regression and forest,
-Ryan's network — all of them produce a number between 0 and 1. Turning the number into a decision needs one more thing: a
+Most models don't say "yes/no". They say **how sure** they are. Laith's Naive Bayes, Liraz's logistic regression and forest,
+Kosai's and Eran's networks, Ryan's softmax — all of them produce a number between 0 and 1. Turning the number into a decision needs one more thing: a
 **line**.
 
 ### 🖼️ On the real PhishGuard URLs
 
-Dani's model scored 3,429 URLs it had never seen. Here are their scores — legitimate URLs in blue, phishing in orange:
+A logistic regression trained on the PhishGuard URLs (in this lesson's `visualize.py`) scored 3,429 URLs it had never seen. Here are their scores — legitimate URLs in blue, phishing in orange:
 
 ![real scores: two overlapping piles](figs/score_piles.png)
 
@@ -160,7 +160,7 @@ each ✓ is one square under the staircase.
 | AUC | meaning |
 |---|---|
 | 1.0 | every fake scores above every good link — a perfect line exists |
-| 0.9 – 0.99 | very good (Dani's real model: **0.965**) |
+| 0.9 – 0.99 | very good (the model in these pictures: **0.965**; Laith's spam filter: 0.996) |
 | 0.5 | coin flip — the scores are useless |
 | below 0.5 | worse than a coin… flip the answers and it's good! (usually a bug: labels swapped) |
 
@@ -177,11 +177,15 @@ Pairs: (0.9, 0.5) ✓ (0.9, 0.1) ✓ (0.6, 0.5) ✓ (0.6, 0.1) ✓ (0.3, 0.5) �
 
 ![the two rules](figs/rules.png)
 
-| | Laith's spam filter | Dani's PhishGuard |
+| | Laith's spam filter | Rana's link checker (our story) |
 |---|---|---|
 | the painful mistake | hiding a customer's message (FP) | letting a fake bank link through (FN) |
 | so we demand | precision ≥ 0.98 | catch rate (recall) ≥ 0.95 |
 | then pick | among lines with precision ≥ 0.98, the one that catches the most spam | among lines with recall ≥ 0.95, the **highest** (fewest false alarms) |
+
+Liraz's PhishGuard states a precision rule too: **precision ≥ 0.90**, the lowest line that reaches it (so it catches as
+many fakes as it can). And a third rule, when each mistake has a **price**: Eran (an empty room 100 €, a guest without a
+room 300 €) and Kosai try every line and keep the one with the **smallest total cost** on validation.
 
 ### ✍️ Rana's rule on her 10 links: "catch rate ≥ 0.8, as few false alarms as possible"
 
@@ -271,13 +275,13 @@ high line: a hidden customer message (FP) is expensive.
 The highest line that blocks all 5 fakes: just below link 7 (0.40), e.g. 0.35 → false alarms 2 of 5 = **0.4**.
 </details>
 
-<details><summary>7. 🔴 Model A has AUC 0.95, model B has AUC 0.90. Is A always better for Dani?</summary>
+<details><summary>7. 🔴 Model A has AUC 0.95, model B has AUC 0.90. Is A always better for Laith?</summary>
 
-Not necessarily. AUC averages over all lines. Dani only cares about the region where recall ≥ 0.95. B's curve might be
-higher exactly there. Compare the false-alarm rate **at recall 0.95**, which is what PhishGuard's evaluator does.
+Not necessarily. AUC averages over all lines. Laith only cares about the region where precision ≥ 0.98. B's curve might be
+better exactly there. Compare the recall **at precision 0.98**, which is what Laith's `ThresholdSelector` does.
 </details>
 
-<details><summary>8. 🔴 Dani gets AUC = 0.12. Is the model terrible?</summary>
+<details><summary>8. 🔴 Liraz gets AUC = 0.12. Is the model terrible?</summary>
 
 It's actually very good but **upside down** — almost always the good links score higher. Most likely the labels are swapped
 (1 = legitimate). Check `y = (label == "bad")`.
@@ -336,8 +340,8 @@ It's actually very good but **upside down** — almost always the good links sco
 <details><summary>🎓 <b>For the defence (advanced)</b></summary>
 
 * **Laith's algorithm:** for t = 0.50, 0.51 … 0.99 compute precision and recall on validation; keep the t with precision ≥
-  0.98 and the highest recall; if none reaches 0.98, **raise an error** (never silently use 0.5).
-  Dani: if no line reaches 0.95, fall back to `config.DEFAULT_THRESHOLD`.
+  0.98 and the highest recall; if none reaches 0.98, take the most precise line and **say so** in `threshold.json`
+  (never silently use 0.5). Liraz: the lowest t with precision ≥ 0.90; if none, 1.0 (block nothing automatically).
 * **AUC as pairs on real URLs:**
 
   ![AUC as pairs](figs/auc_pairs.png)

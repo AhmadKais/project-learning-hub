@@ -127,8 +127,8 @@ change weight 2 from 1 to 3:
    from scratch:  1 × 4 + 3 × 1 = 7   ✓ the same
 ```
 
-One addition instead of recomputing all 11 features → Seif's run dropped from ~5 minutes to ~20 seconds.
-`test_incremental_matches_full_recompute` checks that the fast way gives exactly the slow way's score.
+One addition instead of recomputing all 12 features → 48 tries per round × 5 folds take about 30 seconds in Seif's code.
+`test_incremental_equals_from_scratch` checks that the fast way gives exactly the slow way's distances.
 
 ## 5. Callbacks — small helpers that listen
 
@@ -147,12 +147,13 @@ flowchart LR
 
 ## 6. The honest result
 
-| weights | nested macro-F1 (real data, Seif's guide) |
+| weights | nested macro-F1 (real data, Seif's WineGrader) |
 |---|---|
-| all equal | 0.583 ± 0.018 |
-| learned | 0.579 ± 0.015 |
+| all equal | 0.583 |
+| learned | 0.582 ± 0.017 |
 
-Inside the inner folds the learning helped a little (0.581 → 0.585); on the untouched outer folds the gain **disappeared**.
+On all the wines the learning seemed to help (F1 0.588 → 0.597: chlorides × 2, density × 0). On the untouched outer folds
+the gain **disappeared**: three folds changed three *different* features.
 That's overfitting to the inner folds — exactly what nested CV (Lesson 05) is built to catch. The conclusion for the book:
 *once the features are scaled, no wine feature is useless or dominant enough for re-weighting to help.*
 
@@ -165,6 +166,30 @@ search (2 passes, 3 folds, a sample of 2,400 wines):
 
 One noise column is removed (weight 0), the other is halved, and the score goes up from 0.543 to 0.565. So when there **is**
 something to fix, the search fixes it. On the real 11 features, there was nothing to fix.
+
+## 6b. Weights as reasons (Kosai, Eran, Laith, Liraz)
+
+Seif learns weights to measure distance better. In a **logistic regression** the weights are learned too — by gradient
+descent (Lesson 12) — and they give something extra for free: a **reason** for every answer. Each feature pushes the score
+by **weight × its scaled value**:
+
+```
+a customer (scaled values):   months_late x = +2.0    LIMIT_BAL x = +1.0    delay_trend x = +0.5
+Kosai's trained weights:      w = +0.699              w = −0.155            w = +0.166
+pushes:                       +1.398                  −0.155                +0.083
+```
+
+`months_late` pushes the risk up the most → it is reason 1: *"late in 2 of the last 6 months"*. `LIMIT_BAL` pushes
+**down** (a big limit means the bank already trusts the customer), so it is not a reason for a high risk.
+
+| Project | Which pushes become reasons |
+|---|---|
+| Kosai — CreditDefault | the 3 biggest **positive** pushes, never a one-hot that is 0 (`Explainer.reasons`) |
+| Eran — HotelCancel | the biggest pushes, written in hotel words: "+" raises the risk, "−" lowers it (`Explainer.reasons`) |
+| Liraz — PhishGuard | the 3 biggest pushes by size, up or down (`Explainer.explain`) |
+| Laith — SpamClassifier | Naive Bayes: the words with the biggest log-odds (Lesson 11) |
+
+⚠️ The values must be **scaled** first (Lesson 02). On raw values a feature measured in thousands would always win.
 
 ## 🧪 Worked example: coordinate search on made-up scores
 

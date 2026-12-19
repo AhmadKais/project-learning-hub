@@ -19,11 +19,11 @@ flowchart LR
 
 ## The story
 
-> Ryan's little sister asks: *"How can a computer know that a face is happy?"* Ryan explains with a **factory**. At the
-> door, 2,304 workers each look at one pixel. They pass notes to the next room, where each worker combines a few notes:
-> *"I see a dark curve here"*. The next room combines those: *"the corners of the mouth go up"*. The last room has 7
-> workers — one per emotion — who each shout how sure they are. Nobody told the workers what to look for: they **learned**
-> it from 28,709 labelled faces. Each worker is a **neuron**, each room a **layer**, the factory a **neural network**.
+> Seif's little sister asks: *"How can a computer know that a wine is good?"* Seif explains with a **factory**. At the
+> door, 12 workers each read one lab measurement (alcohol, acidity, sugar …). They pass notes to the next room, where each
+> of 32 workers combines a few notes: *"a lot of alcohol and little volatile acid"*. The last room has 3 workers — low,
+> medium, high — who each shout how sure they are. Nobody told the workers what to look for: they **learned** it from
+> about 5,000 graded wines. Each worker is a **neuron**, each room a **layer**, the factory a **neural network**.
 
 ![the factory](figs/factory.png)
 
@@ -47,7 +47,7 @@ enough. Artificial neurons borrow only that idea; a network is a lot of simple a
 | **layer** | many neurons side by side, all reading the same inputs | one room |
 | **logits** | the raw scores of the last layer, any numbers | the last room's shouts |
 | **softmax** | turns the logits into probabilities that add up to 1 | |
-| **cross-entropy** | the loss: −ln(probability given to the correct emotion) | |
+| **cross-entropy** | the loss: −ln(probability given to the correct class) | |
 
 ---
 
@@ -55,7 +55,7 @@ enough. Artificial neurons borrow only that idea; a network is a lot of simple a
 
 ![a neuron](figs/neuron.png)
 
-Ryan's guide, by hand. Inputs x = (0.5, −1.0, 2.0), weights w = (0.8, 0.3, −0.4), bias b = 0.1:
+By hand (the same arithmetic as every project's `forward`). Inputs x = (0.5, −1.0, 2.0), weights w = (0.8, 0.3, −0.4), bias b = 0.1:
 
 ```
 step 1  multiply each input by its weight:   0.5 × 0.8 = 0.4      −1.0 × 0.3 = −0.3      2.0 × (−0.4) = −0.8
@@ -92,8 +92,10 @@ never separate them:
 At first the border is meaningless; after a few hundred rounds it wraps around the inner ring. Look closely: the border is
 made of **straight pieces** — each ReLU neuron contributes one "fold", and many folds make a curve.
 
-Each layer builds new, more complex features from the previous layer's features. In a face network: edges → eyes and
-mouth corners → whole expressions (Lesson 22).
+Each layer builds new, more complex features from the previous layer's features. In a big face network: edges → eyes and
+mouth corners → whole faces (Lesson 22). This year's networks are small — one hidden layer: Kosai's and Eran's give one
+probability (default, cancel), Seif's gives three. Ryan and Dani use **softmax regression**: the last room alone, no hidden
+layer (Ryan's inputs are already good features: 50 PCA numbers per face).
 
 ## 4. Watch numbers flow through a network
 
@@ -141,8 +143,9 @@ p − y = (0.785, −0.825, 0.039)
 → push the correct logit UP (its value is negative), push the others DOWN by the probability they wrongly got
 ```
 
-That's why PyTorch joins them in one layer — `nn.CrossEntropyLoss` takes the **logits** — and why Ryan's `forward()` returns
-logits; softmax is applied only to display the percentages.
+That's why PyTorch joins them in one layer — `nn.CrossEntropyLoss` takes the **logits**. The projects, written in numpy,
+use the same shortcut by hand: their backward pass starts directly from **p − y** (Seif: `output_grad` in `ml/netfit.py`;
+Ryan and Dani: `SoftmaxClassifier.backward`, `SoftmaxGD.backward`), never from the derivative of softmax alone.
 
 ## 🧪 Worked example: one neuron, softmax and cross-entropy in numpy
 
@@ -207,7 +210,7 @@ e¹ = 2.718, e⁰ = 1, e⁻¹ = 0.368, total 4.086 → **(0.665, 0.245, 0.090)**
 
 <details><summary>3. Logits (3, 3, 3). Softmax, and the loss if the truth is class 0?</summary>
 
-All equal → (⅓, ⅓, ⅓); loss = −ln ⅓ = **1.099**. For 7 emotions: ln 7 = 1.946 — the loss of pure guessing, a useful number
+All equal → (⅓, ⅓, ⅓); loss = −ln ⅓ = **1.099**. For Ryan's 40 people: ln 40 = 3.689 — the loss of pure guessing, a useful number
 to recognise at the start of training.
 </details>
 
@@ -222,9 +225,9 @@ No — e^(z+10) = e^z × e^10, and the e^10 cancels in the division. Softmax onl
 logits. (Real code subtracts the largest logit first for exactly this reason: it avoids overflow.)
 </details>
 
-<details><summary>6. 🟡 A layer has 2,304 inputs and 64 neurons. How many weights and biases?</summary>
+<details><summary>6. 🟡 Seif's network: 12 inputs and 32 hidden neurons, then 3 outputs. How many weights and biases?</summary>
 
-2,304 × 64 = **147,456** weights + **64** biases.
+12 × 32 = **384** weights + **32** biases, then 32 × 3 = **96** weights + **3** biases: **515** numbers in all.
 </details>
 
 <details><summary>7. 🔴 Show that two layers without activation are one layer: y = W₂(W₁x).</summary>

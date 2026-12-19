@@ -2,6 +2,7 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §1 (percentages); Lesson 27 (nights); Python classes &nbsp;·&nbsp; **After this:** Lesson 30
+> **This year:** background. It was written for last year's hotel project (HotelManager). No project this year needs it, but a chain of small rules is a design pattern worth knowing.
 
 **In one sentence:** build the price as a chain of small rules — base, weekend, long stay, extras, VAT — each adding
 visible invoice lines, and remember that the order of the rules changes the total.
@@ -17,7 +18,7 @@ flowchart LR
 ## The story
 
 > A guest checks out and gets an invoice: **4,445.06 ₪**. She frowns: *"7 nights at 450 is 3,150. Why 4,445?"* A bad
-> program answers "that's what the computer says". Eran's program prints **every line**: the base price, the weekend
+> program answers "that's what the computer says". Last year's hotel program printed **every line**: the base price, the weekend
 > surcharge, the long-stay discount, breakfast, VAT — and she can check each one with a calculator. Building the price as
 > a **chain of rules**, each adding visible lines, is the algorithm of this lesson. And it turns out that **the order of
 > the rules changes the price**.
@@ -135,7 +136,7 @@ part of the algorithm."*
 
 Adding "returning guests −5 %" = one new class + one line in the engine's list. No other rule, test or file changes.
 
-**Money:** round each line to the agora (2 decimals) and then add. Eran's code uses `round(x, 2)`; this lesson's script uses
+**Money:** round each line to the agora (2 decimals) and then add. The hotel project used `round(x, 2)`; this lesson's script uses
 Python's `Decimal`, which avoids float surprises like 0.1 + 0.2 = 0.30000000000000004.
 
 ## 🧪 Worked example: a rule chain in 30 lines

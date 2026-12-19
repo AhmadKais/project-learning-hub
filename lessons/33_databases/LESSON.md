@@ -54,7 +54,7 @@ flowchart LR
 
 ---
 
-## 0. Eran's tables at a glance
+## 0. The hotel's tables at a glance (the story)
 
 ```mermaid
 erDiagram
@@ -91,6 +91,20 @@ erDiagram
         text description
     }
 ```
+
+### This year's projects
+
+Every project keeps its data in SQLite, with the same four tools:
+
+| Project | Tables | A CHECK that guards it | An index for its important WHERE |
+|---|---|---|---|
+| Kosai — CreditDefault | runs, epochs, scores, users, login_attempts, exports | `risk BETWEEN 0 AND 1` | `scores (risk DESC)` — the risk list |
+| Eran — HotelCancel | users, runs, epochs, bookings | `role IN ('reception', 'admin')` | `bookings (arrival)` — the bookings of a day |
+| Dani — MatchPredict | runs, epochs, ratings, predictions, users, login_attempts | `neutral IN (0, 1)` | `ratings (team, date)` — a team's rating on a day |
+| Laith — SpamClassifier | scans, training_runs, feedback, metrics, vocabulary_stats, access_keys | `verdict IN ('ham', 'spam')` | `scans (scanned_at)` — this week's errors |
+| Liraz — PhishGuard | scans, features_log, training_runs, run_metrics, dataset_urls, access_keys | `probability BETWEEN 0 AND 1` | `dataset_urls (registrable_domain)` — the leak query |
+| Seif — WineGrader | wines, folds, evaluations, learned_weights, confusion, predictions, api_keys, gradings, pending_wines | `volatile_acidity BETWEEN 0 AND 2` | `wines (grade, is_red)` |
+| Ryan — FaceID | users, login_attempts, people, runs, epochs, requests | `source IN ('olivetti', 'consented')` | `login_attempts (name, at)` — the lockout count |
 
 ## 1. Constraints — the database says no (Monday's problem)
 
@@ -170,8 +184,9 @@ this question for every room.
 
 An index is a **sorted copy** of some columns, kept as a tree — like the index at the back of a book, or a phone book sorted by
 name: you don't read every page to find "Cohen". The cost: a little disk space and slightly slower inserts. Put an index on
-the columns your important `WHERE` uses: Eran's `(room_id, check_in, check_out)`, Liraz's `(category, difficulty)`. Put the
-`EXPLAIN QUERY PLAN` output in the book as proof.
+the columns your important `WHERE` uses: the story's hotel `(room_id, check_in, check_out)`; Kosai's `scores (risk DESC)` for
+the risk list; Kosai's, Dani's and Ryan's `login_attempts (username, at)` for "how many wrong passwords in the last 15 minutes?".
+Put the `EXPLAIN QUERY PLAN` output in the book as proof.
 
 ## 4. Parameters, never string formatting (the search box)
 
@@ -237,7 +252,7 @@ print(len(con.execute("SELECT * FROM rooms WHERE number = ?", (evil,)).fetchall(
 | student says | the truth |
 |---|---|
 | "Python already validates, the CHECKs are extra work" | They guard against every *other* way data gets in. |
-| "I'll commit after every INSERT, it's safer" | Then a crash leaves half a game / half an invoice. Commit once per action. |
+| "I'll commit after every INSERT, it's safer" | Then a crash leaves half a training run / half an invoice. Commit once per action (Kosai's `write_many`: a whole month of customers, one commit). |
 | "Index every column" | Each index costs space and insert time. Index what you search by. |
 | "Foreign keys work by default" | Not in SQLite. `PRAGMA foreign_keys = ON` on every connection. |
 | "Dates as '2/3/2026' are fine" | They don't sort as dates. ISO `'2026-03-02'` does. |
@@ -267,9 +282,10 @@ print(len(con.execute("SELECT * FROM rooms WHERE number = ?", (evil,)).fetchall(
 `CHECK (check_out > check_in)` fails → `IntegrityError` → the row is never stored.
 </details>
 
-<details><summary>2. LanGame: `DELETE FROM games WHERE id = 3`. Which rows disappear?</summary>
+<details><summary>2. Kosai: `DELETE FROM runs WHERE id = 3`. Which rows disappear?</summary>
 
-The game, and — because of `ON DELETE CASCADE` (with foreign keys ON) — its players and answers. The questions stay.
+The run, and — because of `ON DELETE CASCADE` (with foreign keys ON) — its epochs. The other runs, the users and the scores
+stay. Without `PRAGMA foreign_keys = ON` the epochs would stay behind, pointing at a run that no longer exists.
 </details>
 
 <details><summary>3. The query plan says `SCAN bookings`. What does it mean and what do you do?</summary>

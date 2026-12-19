@@ -147,7 +147,8 @@ recall    = 5 ÷ (5 + 2)  =  5 ÷ 7  = 0.71     "it caught 5 of the 7 spam"
 * A **smoke alarm** must have high **recall** — a missed fire kills. We accept that it beeps when you burn toast (false alarms).
 * A **court** wants high **precision** — "guilty" must be right, so we accept that some guilty people go free.
 * **Laith's spam filter:** precision matters most — a hidden customer is expensive.
-* **Dani's PhishGuard:** recall matters most — one missed phishing site can empty a bank account.
+* **Eran's HotelCancel:** a wrong "will cancel" (FP) means the hotel overbooks and a guest has no room (300 €); a missed
+  cancellation (FN) only leaves a room empty (100 €). So precision matters more, and Eran's line ends high (0.86).
 
 <details><summary>✅ Quick check: TP 40, FP 10, FN 20. Precision? Recall? Which one is weaker?</summary>
 
@@ -227,7 +228,8 @@ Accuracy 9,980 ÷ 10,000 = **99.8 %**. Recall 0 ÷ 20 = **0**. Useless, despite 
 
 ## Part 8 — More than two classes (wine grades, emotions)
 
-> 📖 Seif's wines are "low", "medium" or "high". Ryan's faces have 7 emotions. There is no single "positive".
+> 📖 Seif's wines are "low", "medium" or "high". Dani's matches end in a win, a draw or a loss. Ryan's faces belong to
+> one of 40 people. There is no single "positive".
 
 The confusion matrix just grows: **row = truth, column = prediction, the diagonal = correct**. To get precision and recall,
 take **one class at a time** and treat it as "positive", all the others as "negative":
@@ -305,10 +307,10 @@ Sick: 100. TP = 100. Healthy: 99,900; FP = 2 % = 1,998. Precision = 100 ÷ 2,098
 wrong.
 </details>
 
-<details><summary>8. 🔴 Ryan's model has 7 emotions; "disgust" has only 111 test faces of 7,178. Why does he report macro-F1, not accuracy?</summary>
+<details><summary>8. 🔴 Most of Seif's wines are "medium"; "high" and "low" are rarer. Why does Seif report macro-F1, not accuracy?</summary>
 
-A model that never predicts "disgust" loses only 111 faces (1.5 %) of accuracy. In macro-F1, disgust's F1 = 0 counts as
-1/7 of the score — the weakness becomes visible.
+Seif's own baseline "always answer medium" gets accuracy **0.437** — it looks like something. Its macro-F1 is **0.203**: the
+F1 of "low" and "high" are 0, and each counts as 1/3 of the score. The weakness becomes visible. Seif's k-NN: macro-F1 0.582.
 </details>
 
 ## Common mistakes

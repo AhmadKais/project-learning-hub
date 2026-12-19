@@ -119,21 +119,23 @@ if L.wanted("handshake"):
 if L.wanted("architecture"):
     fig, ax = plt.subplots(figsize=(14, 6))
     blank(ax)
-    box(ax, 0.38, 0.3, 0.26, 0.4, "", color=ORANGE, fill=LIGHT_ORANGE)
-    ax.text(0.51, 0.66, "GameServer  (0.0.0.0 : 5050)", ha="center", fontsize=12, weight="bold")
-    box(ax, 0.41, 0.5, 0.2, 0.1, "accept loop", color=INK2, fontsize=11)
-    box(ax, 0.41, 0.34, 0.2, 0.12, "GameEngine (FSM)\nONE lock", color=VIOLET, fontsize=11)
+    box(ax, 0.38, 0.22, 0.3, 0.52, "", color=ORANGE, fill=LIGHT_ORANGE)
+    ax.text(0.53, 0.7, "BookingServer  (machine B : 5050)", ha="center", fontsize=12, weight="bold")
+    box(ax, 0.41, 0.55, 0.24, 0.1, "accept loop", color=INK2, fontsize=11)
+    box(ax, 0.41, 0.38, 0.24, 0.12, "BookingController\n(login, booking, date)", color=VIOLET, fontsize=11)
+    box(ax, 0.41, 0.25, 0.24, 0.09, "at most 20 clients", color=INK2, fontsize=10.5)
     for i in range(3):
         y = 0.75 - i * 0.28
-        box(ax, 0.02, y, 0.18, 0.16, f"client {i + 1}\nTkinter + reader thread", color=BLUE, fontsize=10.5)
-        box(ax, 0.23, y + 0.02, 0.13, 0.12, f"ClientHandler\nthread {i + 1}", color=AQUA, fontsize=10)
+        box(ax, 0.02, y, 0.18, 0.16, f"reception app {i + 1}\nTkinter", color=BLUE, fontsize=10.5)
+        box(ax, 0.23, y + 0.02, 0.13, 0.12, f"welcome()\nthread {i + 1}", color=AQUA, fontsize=10)
         arrow(ax, (0.2, y + 0.08), (0.23, y + 0.08), style="<|-|>")
-        arrow(ax, (0.36, y + 0.08), (0.41, 0.4), color=MUTED)
-    box(ax, 0.72, 0.38, 0.2, 0.24, "Timer threads\n(close question,\nnext question)", color=GREEN, fontsize=11)
-    arrow(ax, (0.72, 0.5), (0.61, 0.42), color=MUTED)
-    ax.text(0.51, 0.04, "broadcast(): the server sends every state change to all clients - "
-                        "the server decides, clients only display", ha="center", fontsize=12)
-    ax.set_title("LanGame: one server, one thread per client, one lock around the game state", fontsize=13)
+        arrow(ax, (0.36, y + 0.08), (0.41, 0.44), color=MUTED)
+    box(ax, 0.75, 0.38, 0.2, 0.24, "SQLite\n(users, bookings,\nruns)", color=GREEN, fontsize=11)
+    arrow(ax, (0.65, 0.44), (0.75, 0.5), color=MUTED)
+    ax.text(0.53, 0.06, "one JSON line in, one JSON line out, over TLS - the server checks every field and decides",
+            ha="center", fontsize=12)
+    ax.set_title("Eran's HotelCancel: one server, one thread per client (every project this year is built like this)",
+                 fontsize=13)
     L.save(fig, "architecture")
 
 # ================================================================ expanded lesson: more pictures

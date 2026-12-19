@@ -2,6 +2,9 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 45 – 60 min
 > **Before:** Lesson 00 §2; Lessons 23, 25 &nbsp;·&nbsp; **After this:** the real-time chapter of the book
+> **This year:** background. It was written for last year's emotion app, which labelled every camera frame. Ryan's FaceID
+> sends **one** photo when the user presses the button, so there is nothing to smooth — but the frame budget still
+> applies to the live preview: a new frame every 100 ms with Tkinter's `after()`, which must never block the window.
 
 **In one sentence:** read the camera in its own thread and always show the newest frame, and average the last few
 frames' probabilities so the label stays calm — accepting a tiny delay.
@@ -22,7 +25,7 @@ flowchart LR
 
 ## The story
 
-> Ryan's app finally runs with the camera. Two things look bad in the demo:
+> Last year's emotion app finally runs with the camera. Two things look bad in the demo:
 >
 > 1. The picture **stutters** — the window freezes for a moment every second.
 > 2. When the student half-smiles, the label **flickers**: happy, neutral, happy, happy, neutral … eight times a second.

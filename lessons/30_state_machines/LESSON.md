@@ -2,6 +2,7 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Python `Enum`, classes &nbsp;·&nbsp; **After this:** Lessons 32, 33
+> **This year:** background. It was written for last year's hotel and quiz-game projects (HotelManager, LanGame). No project this year needs it, but every server here has states too (logged in or not).
 
 **In one sentence:** keep the program in exactly one named state at a time and allow only the arrows you drew — then
 illegal actions (cancel after check-in, a late answer) are not "forgotten checks" but simply impossible.
@@ -13,7 +14,7 @@ illegal actions (cancel after check-in, a late answer) are not "forgotten checks
 > **At the hotel:** a receptionist presses "cancel" on a booking — but the guest had already **checked in** and is asleep
 > in the room. The program happily cancels it and gives the room to someone else.
 >
-> **In Liraz's quiz game:** a player's answer arrives a split second **after** the question closed — and still gets
+> **In last year's quiz game:** a player's answer arrives a split second **after** the question closed — and still gets
 > points. Another player answers the same question **twice** and gets points twice.
 >
 > In both programs the rules were scattered `if`s, and someone forgot one. A **state machine** fixes this by design: the
@@ -45,7 +46,7 @@ to yellow" — it simply cannot happen.
 
 ---
 
-## 1. Eran: a booking's life cycle
+## 1. The hotel: a booking's life cycle
 
 ```mermaid
 stateDiagram-v2
@@ -73,7 +74,7 @@ error *"Cannot cancel: the guest has already checked in"*.
 CHECKED_OUT don't. The availability check (Lesson 27) asks only that. So cancelling frees the room **immediately**, without
 deleting anything.
 
-## 2. Liraz: the game server
+## 2. The quiz game: the game server
 
 ```mermaid
 stateDiagram-v2
@@ -126,7 +127,7 @@ checked in"). An `Enum` has **only** the legal states.
 * **Testing is easy:** put the engine in a state, send an event, check the new state and the reply. No network, no window.
 * **The diagram in the book *is* the code:** every circle is an `Enum` value, every arrow a method.
 
-## 5. Liraz: time-based scoring
+## 5. The quiz game: time-based scoring
 
 ![scoring](figs/scoring.png)
 
@@ -203,15 +204,15 @@ print([points_for(t, True) for t in (0, 3, 7.5, 13.2, 14.9)], points_for(2, Fals
 
 > * A **state machine**: one state at a time (an `Enum`), arrows = allowed **transitions**, **guards** = conditions.
 > * No arrow → the action is impossible → a clear error message.
-> * Eran: CONFIRMED → CHECKED_IN → CHECKED_OUT, or CONFIRMED → CANCELLED; `blocks_room` drives availability.
-> * Liraz: LOBBY → QUESTION ⇄ SCORING → GAME_OVER; the **server's** timer moves the state.
+> * The hotel: CONFIRMED → CHECKED_IN → CHECKED_OUT, or CONFIRMED → CANCELLED; `blocks_room` drives availability.
+> * The quiz game: LOBBY → QUESTION ⇄ SCORING → GAME_OVER; the **server's** timer moves the state.
 > * Score = round(1000 × (15 − t) / 15), at least 100 if correct, 0 if wrong; ties on the leaderboard sorted by name.
 
 ## 7. Activities
 
 1. **Human FSM (10 min).** Students hold state cards. The teacher calls events; the "current state" student passes the token
    along an arrow — or shouts the error.
-2. **Fill the table (10 min).** Eran: 4 states × 3 events (check in / check out / cancel) — which cells are errors, and what
+2. **Fill the table (10 min).** The hotel: 4 states × 3 events (check in / check out / cancel) — which cells are errors, and what
    does each error message say?
 3. **Score by hand (5 min).** Correct at 1.5 s, 6 s, 12 s; wrong at 2 s.
 

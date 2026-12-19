@@ -19,9 +19,9 @@ flowchart LR
 
 ## The story
 
-> Dani's grandmother gets an SMS: *"Your PayPal account is locked. Verify here: http://paypal.com.secure-login.xyz/verify"*.
-> She asks Dani: *"It says PayPal — is it real?"* Dani looks and says *"No! The real owner of this address is
-> 'secure-login.xyz', not PayPal."* How did he know so fast? He looked at **clues**: where "paypal" appears, the strange
+> Liraz's grandmother gets an SMS: *"Your PayPal account is locked. Verify here: http://paypal.com.secure-login.xyz/verify"*.
+> She asks Liraz: *"It says PayPal — is it real?"* Liraz looks and says *"No! The real owner of this address is
+> 'secure-login.xyz', not PayPal."* How did she know so fast? She looked at **clues**: where "paypal" appears, the strange
 > ending ".xyz", the words "verify" and "login", no HTTPS. A model can't "look" — it needs each clue as a **number**.
 > Turning a URL into well-chosen numbers is called **feature engineering**, and it decides how good PhishGuard can be.
 
@@ -30,7 +30,7 @@ flowchart LR
 * Your **browser** (Chrome, Firefox, Safari) warns *"Deceptive site ahead"* — it checks addresses against lists of known
   phishing pages, and services like Google Safe Browsing use machine learning to find new ones.
 * **E-mail providers** score every link in every e-mail before it reaches you.
-* Banks and the Israeli National Cyber Directorate publish the same advice Dani's features encode: check the real domain,
+* Banks and the Israeli National Cyber Directorate publish the same advice Liraz's features encode: check the real domain,
   beware of urgent words, don't trust the padlock alone.
 
 ## Words you need
@@ -63,22 +63,30 @@ Practise on four hosts — watch each one being read from the right:
 read the host **from the right**. That's the feature `brand_in_subdomain`: a brand name appears in the subdomain but not in
 the real domain.
 
-## 2. Features computed by hand (Dani's guide)
+## 2. Liraz's 18 features, for two real-looking links
+
+Computed by Liraz's `FeatureExtractor` (`12_PhishGuard/solution/phishguard/ml/`):
 
 | feature | `https://www.google.com/search?q=x` | `http://paypal.com.secure-login.xyz/verify/account` |
 |---|---|---|
 | url_length (characters) | 33 | 49 |
 | host_length | 14 (`www.google.com`) | 27 |
+| path_depth | 1 | 2 |
+| num_subdomains | 1 (www) | 2 (paypal, com) |
+| has_ip_host · has_at_sign · has_port · is_punycode | 0 · 0 · 0 · 0 | 0 · 0 · 0 · 0 |
+| uses_https | 1 | 0 |
 | num_dots | 2 | 3 |
 | num_hyphens | 0 | 1 |
-| num_subdomains | 1 (www) | 2 (paypal, com) |
-| has_https | 1 | 0 |
-| suspicious_word_count | 0 | 5 (paypal, secure, login, verify, account) |
-| suspicious_tld | 0 (com) | 1 (xyz) |
-| entropy | 4.19 | 4.40 |
-| brand_in_subdomain | 0 | 1 |
+| num_digits_ratio | 0 | 0 |
+| has_suspicious_word (how many lure words) | 0 | 4 (secure, login, verify, account) |
+| brand_in_path_not_host | 0 | 1 (paypal is not the real domain) |
+| tld_is_rare | 0 (com) | 1 (xyz) |
+| char_entropy (of the host) | 2.84 | 4.06 |
+| longest_token_length | 6 | 7 |
+| vowel_ratio | 0.33 | 0.35 |
 
-This is what the model actually receives for the fake PayPal link — one row of 20 numbers:
+The pictures in this lesson use a similar set of 20 features (`_viz/url_features.py`, from last year's PhishGuard). Here
+is that row of 20 numbers for the fake PayPal link:
 
 ![one URL becomes 20 numbers](figs/feature_card.png)
 
@@ -250,4 +258,4 @@ safe (or the reverse) — confidently and silently. That's train/serve skew.
 | <a href="https://www.youtube.com/watch?v=v68zYyaEmEA"><img src="https://img.youtube.com/vi/v68zYyaEmEA/mqdefault.jpg" width="240" alt="video"></a> | **3Blue1Brown — Solving Wordle using information theory**. Entropy used to play a word game — great fun, for the curious. |
 
 **Play with it:**
-* Google — [Phishing quiz](https://phishingquiz.withgoogle.com/) — can you beat Dani's model?
+* Google — [Phishing quiz](https://phishingquiz.withgoogle.com/) — can you beat Liraz's model?

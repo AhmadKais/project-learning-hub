@@ -167,7 +167,8 @@ causes errors around it). k = 15: smooth. k = 151: not local any more — mostly
 
 Real data (5,320 wines, all 11 features, 5-fold CV): macro-F1 (Lesson 03) rises from 0.54 at k = 1 to ≈ 0.58 around
 k = 21, then stays flat. Alpha: macro-F1 stays about the same up to ≈ 0.4–0.5 while the recall of *high* wines rises from
-0.45 to ≈ 0.6 — so Seif's tuning rule prefers alpha = 0.5.
+0.45 to ≈ 0.6 — so Seif's tuning rule prefers alpha = 0.5. (Seif's grid on all the wines chose z-score, p = 1, alpha = 0.5,
+k = 17.)
 
 ## 7. Proving it is right
 

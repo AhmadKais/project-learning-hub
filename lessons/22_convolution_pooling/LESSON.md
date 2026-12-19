@@ -2,6 +2,8 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 19, 20 &nbsp;·&nbsp; **After this:** Lesson 23
+> **This year:** background. It was written for last year's emotion project (EmotionNet, a CNN). Ryan's FaceID uses
+> PCA + softmax instead — read this lesson to answer the defence question "why not a convolutional network?"
 
 **In one sentence:** instead of one giant layer looking at all pixels at once, a CNN slides small stencils (filters) over
 the picture, making maps of where each pattern appears — and stacks of such layers see edges, then face parts, then
@@ -113,9 +115,9 @@ gradient descent** (Lesson 21), and they end up looking like edge and blob detec
 With several input maps (e.g. 64 maps in), each filter is 3 × 3 × 64: it looks at the same 3 × 3 spot on all 64 maps and adds
 everything up.
 
-### The filters Ryan's network really learned
+### The filters a real network learned (last year's emotion project)
 
-These are the 32 first-layer filters of the small network trained on FER-2013 in the project's notebook (`_smallnet.pt`).
+These are the 32 first-layer filters of the small network trained on FER-2013 in last year's emotion notebook (`_smallnet.pt`).
 Nobody designed them:
 
 ![real learned filters](figs/learned_filters.png)

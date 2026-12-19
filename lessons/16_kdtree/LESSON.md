@@ -57,7 +57,7 @@ point in the sky). A kd-tree is halving in several directions at once.
 
 ![building the tree](figs/kd_build.gif)
 
-The rule (Seif's guide):
+The rule (Seif's `KDTreeIndex`, `LEAF_SIZE = 16`):
 
 1. If ≤ 16 wines are left (8 in the animation, to see it), stop: this box is a **leaf**.
 2. Otherwise find the feature with the **largest spread** (max − min).
@@ -154,7 +154,8 @@ share of wines measured: 2 %    9 %   21 %   36 %   59 %
 ```
 
 With 2 features the tree skips almost everything. With all 11 it measures most wines anyway — and the Python overhead
-of walking the tree makes it ~10× **slower** than numpy measuring all of them at once (Seif's guide). Two reasons:
+of walking the tree makes it ~12× **slower** than numpy measuring all of them at once (Seif's measurement with 12
+features: 0.66 ms for the linear search, 7.83 ms for the tree). Two reasons:
 
 1. **Too few cuts per feature.** 4,000 wines / leaves of 16 → about 8 levels → 8 cuts in total. In 2-D that's 4 cuts per
    feature (a fine grid). In 11-D some features are never cut — the boxes are long slabs, and the "far side" is rarely far.

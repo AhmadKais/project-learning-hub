@@ -72,7 +72,7 @@ red hat a word is.**
 
 ### Step 1 — TF: count in this document
 
-`python` appears 2 times in CV 1 → TF = 2. (Kosai uses the raw count; Laith divides by the message length — Part 6.)
+`python` appears 2 times in CV 1 → TF = 2. (The CV search uses the raw count; Laith divides by the message length — Part 6.)
 
 ### Step 2 — DF: in how many documents?
 
@@ -86,7 +86,7 @@ docker: CV 1                → DF = 1     (java, spring, pandas: also 1)
 
 ### Step 3 — IDF: rare → big weight
 
-Kosai's formula (N = 3 documents):
+The CV search's formula (N = 3 documents):
 
 $$\text{idf} = \ln\frac{1+N}{1+\text{DF}} + 1$$
 
@@ -159,8 +159,8 @@ After normalising, only the **proportions** remain — which words, in what mix 
 ![real CV](figs/real_cv.png)
 
 **Left:** the words this CV repeats. **Right:** the words with the highest TF-IDF — the ones that make it **different**:
-skills like `figma`, `webpack` — and the candidate's **name** (rare!). A name is not a skill — that's exactly why Kosai's
-pipeline removes personal data **before** counting (Lesson 06).
+skills like `figma`, `webpack` — and the candidate's **name** (rare!). A name is not a skill — that's exactly why the CV
+search's pipeline removes personal data **before** counting (Lesson 06).
 
 ## Part 4 — On Laith's real SMS
 
@@ -190,14 +190,15 @@ for doc in docs:
 ![the set() bug](figs/df_bug.png)
 
 Without `set()`, a spam e-mail that shouts "free" 500 times gives "free" a DF of 501 — it looks like the commonest word in
-the world, gets a tiny IDF, and the spam signal disappears. Tests: `test_document_frequency_counts_documents_not_occurrences`
-(Kosai), the vocabulary test (Laith).
+the world, gets a tiny IDF, and the spam signal disappears. Laith's `FeatureEngineer.fit` counts
+`set(tokens)` for each message; Laith's tests `test_vocab_comes_from_train_only` and `test_idf_rare_word_counts_more`
+guard the vocabulary and the IDF.
 
 ## Part 6 — ⚠️ The two projects use slightly different formulas
 
 | | TF | IDF | check values |
 |---|---|---|---|
-| ResumeMatch (Kosai) | raw count | `ln((1 + N) / (1 + df)) + 1` | N = 3: df 2 → 1.2877, df 1 → 1.6931, df 3 → 1.0000 |
+| the CV search (Hila's story) | raw count | `ln((1 + N) / (1 + df)) + 1` | N = 3: df 2 → 1.2877, df 1 → 1.6931, df 3 → 1.0000 |
 | SpamClassifier (Laith) | count ÷ number of terms in the message | `ln(N / (1 + df)) + 1` | N = 1000: "the" (1000) ≈ 1.0, "meeting" (100) ≈ 3.3, "viagra" (5) ≈ 6.1 |
 
 Laith's "meeting", step by step: N ÷ (1 + df) = 1000 ÷ 101 = 9.90 → ln(9.90) = 2.29 → + 1 = **3.29**.
@@ -262,7 +263,7 @@ Row 1: eggs 1, ham 0, spam 2. Row 2: eggs 1, ham 1, spam 0.
 **2** — it's in two documents. The 3 times inside doc 1 don't matter for DF.
 </details>
 
-<details><summary>3. 🟡 N = 5 CVs, "docker" in 1 of them. Kosai's IDF, every step.</summary>
+<details><summary>3. 🟡 N = 5 CVs, "docker" in 1 of them. the CV search's IDF, every step.</summary>
 
 (1 + 5) ÷ (1 + 1) = 6 ÷ 2 = 3 → ln(3) = 1.0986 → + 1 = **2.0986**.
 </details>
@@ -285,7 +286,7 @@ length √(9 + 16) = 5 → **(0.6, 0.8)**. (30, 40) has length 50 → also **(0.
 <details><summary>7. 🔴 A word appears in every training SMS. Laith's IDF with N = 1000, df = 1000? What's strange?</summary>
 
 1000 ÷ 1001 = 0.999 → ln = −0.001 → + 1 = **0.999**. Slightly below 1 — Laith's version (no `1 +` on top) can go a bit below 1
-for very common words; Kosai's can't. Both effectively "weaken, don't delete".
+for very common words; the CV search's can't. Both effectively "weaken, don't delete".
 </details>
 
 <details><summary>8. 🔴 Why can TF-IDF think "java" in "Java developer" and "java" in "I love java coffee" are the same?</summary>

@@ -138,9 +138,12 @@ Once you see these three parts, you understand the shape of every machine-learni
 | project | one example | features | label |
 |---|---|---|---|
 | Laith — SpamClassifier | one SMS | which words it contains | spam / ham |
-| Ryan — FaceEmotion | one 48×48 photo of a face | 2,304 pixel brightnesses | 7 emotions |
-| Dani — PhishGuard | one URL | 20 numbers (length, dots, "@", …) | phishing / legitimate |
-| Seif — WineGrader | one wine | 11 chemical measurements | quality 3 … 9 |
+| Ryan — FaceID | one 64×64 photo of a face | 4,096 pixel brightnesses | one of 40 people, or "unknown" |
+| Liraz — PhishGuard | one URL | 18 numbers (length, dots, "@", …) | phishing / legitimate |
+| Seif — WineGrader | one wine | 11 chemical measurements + red/white | grade low / medium / high |
+| Kosai — CreditDefault | one bank customer | 26 numbers (limit, bills, months late …) | pays / defaults next month |
+| Eran — HotelCancel | one booking | lead time, deposit, channel … | cancelled / not |
+| Dani — MatchPredict | one football match | the two teams' Elo ratings, home or neutral | win / draw / loss |
 
 <details><summary>✅ Quick check: for a "will this student pass the exam?" model, what are the example, two features, and the label?</summary>
 
@@ -184,8 +187,10 @@ Choosing good features is a big part of every project:
 
 * Laith turns words into counts (Lesson 06, 07).
 * Ryan's photos are already numbers — every pixel is a brightness 0–255 (Lesson 19).
-* Dani invents 20 numbers that describe a URL (Lesson 18).
+* Liraz invents 18 numbers that describe a URL (Lesson 18).
 * Seif's wines come as numbers from the laboratory, but on very different scales (Lesson 02).
+* Kosai turns six months of bills into trends, and Eran turns a booking into numbers (Lesson 02).
+* Dani turns a team's whole history into one number: its Elo rating.
 
 ## Part 4 — How does the computer "find the rule"?
 
@@ -220,8 +225,8 @@ Read the table like a story: a low cut-off catches almost all spam but also hide
 never hides a customer but lets a lot of spam through. t = 5 is the best balance **for accuracy**. (In Lesson 03 you'll see
 that "best" depends on what mistakes cost — Maya may prefer t = 10, because a lost customer costs more than one spam.)
 
-**This is learning.** Real models have more numbers to choose than one cut-off (Laith's Naive Bayes has thousands, Ryan's
-network has millions), and they use cleverer ways than trying every value (Lesson 12, 21) — but the idea never changes:
+**This is learning.** Real models have more numbers to choose than one cut-off (Laith's Naive Bayes has thousands, Seif's
+network has hundreds), and they use cleverer ways than trying every value (Lesson 12, 21) — but the idea never changes:
 **a rule with unknown numbers + examples + a way to measure "how good" → choose the numbers that are best on the examples.**
 
 <details><summary>✅ Quick check: 5 SMS have 0, 2, 7, 12, 1 digits and labels ham, ham, spam, spam, spam. How many does "digits ≥ 5 → spam" get right?</summary>

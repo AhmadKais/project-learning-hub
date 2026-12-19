@@ -2,6 +2,7 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 27; Python `min`/`max` with `key` &nbsp;·&nbsp; **After this:** the experiment chapter of the book; Lesson 29
+> **This year:** background. It was written for last year's hotel project (HotelManager). No project this year needs it, but comparing strategies by measurement is a skill every book needs.
 
 **In one sentence:** when several rooms are free, the rule for choosing one decides who gets turned away later — so we
 write three rules, measure them on 200 simulated months, and program them so the hotel can swap the rule with one line.
@@ -133,7 +134,7 @@ families arrive and there's no 4-bed room left — refused. Best-Fit keeps the b
 
 Best-Fit refuses the fewest guests and wastes the fewest beds — but **First-Fit earns the most**. Why? The price is per
 **room**: a couple in the 620 ₪ family room pays more than in a 450 ₪ double. Which strategy is "best" is a **business
-decision**; the measurement gives the manager the facts. (This is exactly the discussion Eran's book needs.)
+decision**; the measurement gives the manager the facts. (This is exactly the discussion a project book needs.)
 
 Why 200 months and not 1? One random month is luck (Lesson 05).
 

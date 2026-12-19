@@ -1,4 +1,4 @@
-"""Lesson 06 - text preprocessing: the two pipelines (Spam and ResumeMatch) shown step by step."""
+"""Lesson 06 - text preprocessing: the two pipelines (the CV search and Laith's SpamClassifier) shown step by step."""
 import csv
 import re
 import sys
@@ -22,8 +22,7 @@ except LookupError:                       # first run: python -c "import nltk; n
 from nltk.stem.snowball import SnowballStemmer
 
 STEM = SnowballStemmer("english").stem
-TOKEN_PATTERN = r"\.?[A-Za-z֐-׿][A-Za-z0-9֐-׿+#.]*(?<!\.)"     # ResumeMatch config.py
-URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)                       # Spam email_parser.py
+TOKEN_PATTERN = r"\.?[A-Za-z֐-׿][A-Za-z0-9֐-׿+#.]*(?<!\.)"     # the CV search of lessons 06-10
 WORD_RE = re.compile(r"[a-z']+")
 
 
@@ -74,24 +73,27 @@ sms = "WINNER!! You have won a FREE prize. Click http://win-now.com to claim it 
 
 
 def spam_steps():
+    """The steps of Laith's real code (10_SpamClassifier/solution): parse() and Tokenizer."""
+    solution = Path(__file__).resolve().parents[2] / "10_SpamClassifier" / "solution"
+    sys.path.insert(0, str(solution))
+    from model.email_parser import parse
+    from model.tokenizer import REPEAT, WORD, Tokenizer, load_stopwords
+    tok = Tokenizer(load_stopwords(solution / "data" / "stopwords.txt"))
+    m = parse(sms)
     steps = [("0. the raw message", [sms], ["keep"])]
-    letters = [c for c in sms if c.isalpha()]
-    caps = sum(c.isupper() for c in letters) / len(letters)
-    steps.append((f"1. MEASURE first: caps_ratio = {caps:.2f}, exclamation_count = {sms.count('!')}, "
-                  f"url_count = 1", [sms], ["keep"]))
-    no_url = URL_RE.sub("URLTOKEN", sms)
-    steps.append(("2. replace every URL with URLTOKEN", [no_url], ["changed"]))
-    parts = no_url.split("URLTOKEN")
-    low = [p.lower() for p in parts]
-    steps.append(("3. lower-case (but keep URLTOKEN)", ["URLTOKEN".join(low)], ["changed"]))
-    toks = WORD_RE.findall(low[0]) + ["URLTOKEN"] + WORD_RE.findall(low[1])
-    steps.append(("4. words = runs of letters  [a-z']+", toks, ["keep"] * len(toks)))
-    st = ["keep" if t == "URLTOKEN" else ("drop" if len(t) < 3 or t in STOP else "keep") for t in toks]
-    steps.append(("5. drop words shorter than 3 letters and stop-words", toks, st))
-    kept = [t for t, s in zip(toks, st) if s == "keep"]
-    bigrams = [f"{a} {b}" for a, b in zip(kept, kept[1:])]
-    steps.append(("6. n-grams (1, 2): words + adjacent pairs", kept + bigrams,
-                  ["keep"] * len(kept) + ["new"] * len(bigrams)))
+    steps.append((f"1. MEASURE first: caps_ratio = {m.caps_ratio:.2f}, links = {m.urls}", [sms], ["keep"]))
+    steps.append(("2. links -> URLTOKEN, money -> MONEYTOKEN, long numbers -> PHONETOKEN", [" ".join(m.text.split())],
+                  ["changed"]))
+    low = REPEAT.sub(r"\1\1", m.text.lower())
+    steps.append(("3. lower-case (and 'freeeee' -> 'free')", [" ".join(low.split())], ["changed"]))
+    words = [w.strip("'") for w in WORD.findall(low)]
+    steps.append(("4. words = runs of  [a-z0-9']+", words, ["keep"] * len(words)))
+    kept = tok.words(m.text)
+    st = ["keep" if w in kept else "drop" for w in words]
+    steps.append(("5. drop stop-words and words shorter than 3 letters", words, st))
+    pairs = tok.tokens(m.text)[len(kept):]
+    steps.append(("6. add the pairs of neighbours (joined with _)", kept + pairs,
+                  ["keep"] * len(kept) + ["new"] * len(pairs)))
     return steps
 
 

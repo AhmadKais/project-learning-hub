@@ -20,7 +20,7 @@ flowchart LR
 
 ## The story
 
-> **Hila is a recruiter at a software company.** A job for a "C++ developer" gets 200 CVs. She asks Kosai's program to
+> **Hila is a recruiter at a software company.** A job for a "C++ developer" gets 200 CVs. She asks the CV search to
 > find the CVs that mention C++. The program finds **none** — although she *knows* at least ten do. The reason is not the
 > clever ranking maths. It's the very first step, where the program cut the text into words and turned "C++" into "C".
 > This lesson is about that first step — the one that decides what the computer is allowed to see.
@@ -69,7 +69,7 @@ You use text cleaning every day without noticing:
 
 ## Part 2 — Cutting text into tokens (and the C++ disaster)
 
-> 📖 Kosai's first version used the most common Python line for cutting text: `re.findall(r"\w+", text)`.
+> 📖 The first version of the CV search used the most common Python line for cutting text: `re.findall(r"\w+", text)`.
 
 A **regular expression** describes what a token looks like. `\w+` means "one or more letters, digits or underscores". Watch
 both patterns slide along the same sentence:
@@ -81,7 +81,7 @@ technical words:
 
 ![tokenizers compared](figs/tokenizers.png)
 
-### 🧠 Reading Kosai's pattern, piece by piece
+### 🧠 Reading the CV search's pattern, piece by piece
 
 ```
 \.?                      maybe one dot at the very start            → keeps .NET
@@ -112,7 +112,7 @@ letters (unless you lower-case first) and "500" is digits.</details>
 But be careful about **when**. Laith's spam filter measures **how much an SMS shouts** (`caps_ratio` = capital letters ÷ all
 letters). "WINNER!! CLAIM NOW" has a lot; "ok see u later" has none. If you lower-case first, every SMS has caps_ratio 0 and
 the signal is gone. So Laith **measures first, then lower-cases** — order matters
-(`test_parse_measures_caps_before_lowercasing`).
+(`test_caps_measured_before_lowercase`).
 
 ## Part 4 — Stop-words: the words that are everywhere
 
@@ -168,15 +168,15 @@ bigrams, the search can tell them apart. Other examples: "New York" ≠ "new" + 
 
 ## Part 7 — The two pipelines, step by step
 
-### Kosai's CV pipeline
+### The CV-search pipeline
 
-![ResumeMatch pipeline](figs/resume_pipeline.gif)
+![CV-search pipeline](figs/resume_pipeline.gif)
 
 | step | what happens | result |
 |---|---|---|
 | 0. raw | | `Noa Saleh, noa96@mail.com. Developed REST APIs in C++ and Node.js; used Machine Learning with Docker.` |
 | 1. scrub personal data | names, e-mails, phones removed — they must not influence the ranking, and they're private | `Developed REST APIs in C++ and Node.js; used Machine Learning with Docker.` |
-| 2. tokenize | Kosai's careful pattern (Part 2) | `Developed · REST · APIs · in · C++ · and · Node.js · used · Machine · Learning · with · Docker` |
+| 2. tokenize | the careful pattern (Part 2) | `Developed · REST · APIs · in · C++ · and · Node.js · used · Machine · Learning · with · Docker` |
 | 3. lower-case | so "Docker" = "docker" | `developed · rest · apis · in · c++ · …` |
 | 4. drop stop-words | in, and, with disappear | `developed · rest · apis · c++ · node.js · used · machine · learning · docker` |
 | 5. stem | words cut to roots | `develop · rest · api · c++ · node.j · use · machin · learn · docker` |
@@ -191,12 +191,15 @@ candidate.
 
 | step | what happens | why |
 |---|---|---|
-| 1. **measure first** | count capitals (caps_ratio), "!" and links on the **raw** text | after lower-casing, caps_ratio would always be 0 |
-| 2. links → `URLTOKEN` | every URL becomes the same token | "there is a link" is a spam signal; the exact address (bit.ly/x7) never repeats |
-| 3. lower-case (keep `URLTOKEN`) | | |
-| 4. words = runs of letters `[a-z']+` | | numbers and symbols are dropped |
+| 1. **measure first** | count capitals (caps_ratio), HTML tags and links on the **raw** text | after lower-casing, caps_ratio would always be 0 |
+| 2. links → `URLTOKEN`, £500 → `MONEYTOKEN`, 5+ digits → `PHONETOKEN` | every link, price and phone number becomes one shared token | "there is a link / a price" is a spam signal; the exact address (bit.ly/x7) never repeats |
+| 3. lower-case, "freeeee" → "free" | | |
+| 4. words = runs of `[a-z0-9']+` | | symbols are dropped |
 | 5. drop words < 3 letters and stop-words | "a", "to", "you", "now" go | |
-| 6. n-grams (1, 2) | words + neighbouring pairs | "click here" means more than "click" + "here" |
+| 6. add neighbouring pairs | `click_here` next to `click` and `here` | "click here" means more than "click" + "here" |
+
+The animation above runs Laith's real `parse()` and `Tokenizer` (`10_SpamClassifier/solution/model/`), so it always shows
+what that code does.
 
 ### The order matters
 
@@ -213,7 +216,7 @@ What goes wrong if you swap steps?
 
 ## Part 8 — The contract: the same cleaning, always
 
-> 📖 Kosai's app works perfectly in testing. In the demo, a job advert for "Developing web services" finds nothing. The app
+> 📖 The CV search works perfectly in testing. In the demo, a job advert for "Developing web services" finds nothing. The app
 > forgot to stem the advert: `developing` ≠ `develop`.
 
 The cleaning is **part of the model**. The words the model learned were cleaned in a certain way; every new text must be
@@ -232,7 +235,7 @@ flowchart TB
 
 The projects protect against this:
 
-* **Kosai:** `TextPreprocessor.fingerprint()` — a code made from all cleaning settings, saved with the index and checked when
+* **The CV search:** `TextPreprocessor.fingerprint()` — a code made from all cleaning settings, saved with the index and checked when
   loading. Different settings → a loud error instead of silent zero matches.
 * **Laith:** the feature names and their order are saved in `features.json` and checked when loading.
 
@@ -281,9 +284,10 @@ print(clean("Developed REST APIs in C++ and Node.js; used Machine Learning with 
 
 <details><summary>4. 🟡 Run Laith's pipeline on: "Call NOW to claim your £500 prize!! www.cash4u.com"</summary>
 
-1. measure: capitals C, N, O, W = 4 of all letters; 2 "!"; 1 link. 2. → `… prize!! URLTOKEN`. 3. lower-case.
-4. words: call, now, to, claim, your, prize, URLTOKEN (£500 has no letters). 5. drop "to" (short) and "now", "your"
-(stop-words) → `call, claim, prize, URLTOKEN`. 6. bigrams: `call claim, claim prize, prize URLTOKEN`.
+1. measure: capitals C, N, O, W = 4 of the 34 letters → caps_ratio **0.12**; 1 link. 2. the link → `URLTOKEN`, £500 →
+`MONEYTOKEN`. 3. lower-case. 4. words: call, now, to, claim, your, moneytoken, prize, urltoken. 5. drop the stop-words
+"now", "to", "your" → `call, claim, moneytoken, prize, urltoken`. 6. pairs: `call_claim, claim_moneytoken, moneytoken_prize,
+prize_urltoken`. (Checked by running Laith's `parse` and `Tokenizer.tokens`.)
 </details>
 
 <details><summary>5. 🟡 List the bigrams of: develop · rest · api · docker.</summary>
@@ -294,7 +298,7 @@ print(clean("Developed REST APIs in C++ and Node.js; used Machine Learning with 
 <details><summary>6. 🟡 Write a regex for an Israeli mobile number like 050-1234567.</summary>
 
 `05[0-9]-[0-9]{7}` — "05", one digit, a dash, exactly seven digits (`{7}` = seven times). Laith's spam SMS have many numbers
-like these; this is how PII scrubbers find phones too.
+like these; Laith's parser turns every number of 5 or more digits into `PHONETOKEN`, and PII scrubbers find phones the same way.
 </details>
 
 <details><summary>7. 🔴 The app finds no CV for "Docker" although many mention it. Two possible pipeline bugs?</summary>
@@ -333,8 +337,7 @@ hundreds of spam SMS. One shared token turns 300 useless rare words into one str
 
 1. **Be the pipeline (10 min).** Each student gets one step on a card. Pass a paper strip with a sentence around; each
    student applies only their step, out loud.
-2. **Break the tokenizer (10 min).** Pairs try words like `F#`, `R`, `3D`, `Vue.js`, `C` on regex101.com with Kosai's
-   pattern. Which ones are a real problem for a CV search?
+2. **Break the tokenizer (10 min).** Pairs try words like `F#`, `R`, `3D`, `Vue.js`, `C` on regex101.com with the CV search's pattern. Which ones are a real problem for a CV search?
 3. **Order matters (5 min).** What if bigrams are added **before** removing stop-words? (Junk terms like `in c++`.)
 4. **Zipf in Hebrew (10 min).** Count the words in a page of a Hebrew news article. Is the top of the list "של", "את",
    "ה"…?

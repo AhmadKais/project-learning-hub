@@ -206,8 +206,8 @@ wine is squeezed into 0.2–0.4 and their differences almost vanish:
 
 ![one outlier squeezes min-max](figs/outlier.png)
 
-**Ryan's pixels** are a natural min-max: a pixel is 0 (black) to 255 (white), so `pixel / 255` gives 0 … 1. Then he
-also does a z-score with the dataset's average 0.5013 and std 0.2916 (Lesson 19).
+**Ryan's pixels** are a natural min-max: a pixel is 0 (black) to 255 (white), so `pixel / 255` gives 0 … 1 (after
+evening out the light, Lesson 19). Then PCA subtracts the average face — a centring step, like the first half of a z-score.
 
 ## Part 5 — The golden rule: learn on training, reuse forever
 
@@ -241,18 +241,19 @@ new_s     = scaler.transform([[13.0, 142]])   # (13 − 10.51) ÷ 1.23 = 2.02, .
 | model | needs scaling? | why |
 |---|---|---|
 | k-NN (Seif, Lesson 15) | **yes, always** | it measures distances — exactly Sami's problem |
-| SVM (Laith, Lesson 14) | **yes** | it measures distances to the border |
-| logistic regression (Dani, Lesson 12) | **yes** | it learns by gradient descent, which zig-zags without scaling |
-| neural networks (Ryan, Lesson 20) | **yes** | same reason |
+| logistic regression (Liraz, Kosai, Eran, Laith, Lesson 12) | **yes** | it learns by gradient descent, which zig-zags without scaling |
+| neural networks and softmax (Kosai, Eran, Seif, Ryan, Dani, Lesson 20) | **yes** | same reason |
+| SVM (Lesson 14) | **yes** | it measures distances to the border |
 | Naive Bayes (Laith, Lesson 11) | no | it counts words |
-| decision trees / forests (Dani, Lesson 13) | no | it asks "is alcohol > 10.5?" — units don't matter |
+| decision trees / forests (Liraz, Lesson 13) | no | it asks "is alcohol > 10.5?" — units don't matter |
 
 **Gradient descent and scaling.** Models that learn by "walking downhill" (Lesson 00 §9) walk in a long narrow valley when the
 features are unscaled — they zig-zag from wall to wall. After scaling, the valley is round and they walk straight down:
 
 ![gradient descent with and without scaling](figs/gradient_descent.gif)
 
-That's why the SVM in Laith's project prints *"failed to converge"* without a scaler.
+That's why Liraz z-scores her 18 URL numbers with a `Scaler` before her logistic regression learns, and why Kosai first
+takes the signed log of the bills — most are a few thousand, a few are huge (`signed_log` in `ml/preprocess.py`).
 
 ---
 
@@ -310,7 +311,7 @@ min 2, max 11, range 9 → (2−2)/9 = **0**, (5−2)/9 = **0.33**, (11−2)/9 =
 average 7 · distances −3, −1, 1, 3 · squares 9, 1, 1, 9 · average 5 · std √5 = 2.24 → **−1.34, −0.45, 0.45, 1.34**.
 </details>
 
-<details><summary>4. 🟡 A pixel is 200. What is it after /255? And after the FaceEmotion normalisation (x − 0.5013) / 0.2916?</summary>
+<details><summary>4. 🟡 A pixel is 200. What is it after /255? And after a z-score with average 0.5013 and std 0.2916?</summary>
 
 200 / 255 = **0.784**. (0.784 − 0.5013) ÷ 0.2916 = **0.97** — about one step brighter than the average pixel.
 </details>
@@ -327,7 +328,7 @@ std = **0** → dividing by 0 → `nan` or `inf`. The fix in the projects: if st
 simply adds nothing.
 </details>
 
-<details><summary>7. 🔴 Dani's random forest gets the same accuracy with and without scaling, but his logistic regression gets better with scaling. Why?</summary>
+<details><summary>7. 🔴 Liraz's random forest gets the same accuracy with and without scaling, but her logistic regression gets better with scaling. Why?</summary>
 
 A tree only asks "is feature > some value?" — dividing a feature by its std just moves the question's value, the answers
 don't change. Logistic regression learns by gradient descent, which is slow and zig-zags on unscaled features, and its
@@ -337,7 +338,7 @@ don't change. Logistic regression learns by gradient descent, which is slow and 
 <details><summary>8. 🔴 Seif scales all wines first, then splits them into folds. Why is that a (small) leak?</summary>
 
 The average and std were computed with the validation wines too, so information from the validation fold entered the
-training. The projects scale **inside** each fold: fit on that fold's training part only (`tuning.prepare_folds`).
+training. The projects scale **inside** each fold: fit on that fold's training part only (WineGrader: `ml/tuning.py` → `scaled_folds`).
 </details>
 
 ## Common mistakes

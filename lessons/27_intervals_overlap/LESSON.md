@@ -2,6 +2,7 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Python `date`, `and` / `or` / `not` &nbsp;·&nbsp; **After this:** Lessons 28, 30, 33
+> **This year:** background. It was written for last year's hotel project (HotelManager). No project this year needs it, but date ranges appear in many systems — a good defence question.
 
 **In one sentence:** write a stay as [check-in, check-out) — nights, not days — and two stays collide exactly when
 `a < d and c < b`: two comparisons that cover every possible case.
@@ -80,7 +81,7 @@ In words: **"ours starts before theirs ends, and theirs starts before ours ends.
 Watch a 3-night stay slide past ours [3, 7): both lights must be ✓ to collide. The moment its check-in reaches 7 (our
 check-out day), `c < b` becomes 7 < 7 = false → free.
 
-## 3. All eight cases (from Eran's guide)
+## 3. All eight cases (from last year's hotel guide)
 
 ![eight cases](figs/eight_cases.png)
 

@@ -250,7 +250,8 @@ toy model:  log-odds(free) = ln(0.1875) − ln(0.0625) = −1.674 − (−2.773)
 
 On the real data: *claim*, *prize*, *URLTOKEN* push hardest to spam; *later*, *lor*, *ask* to ham. These numbers **are**
 the model — so the app can say *"flagged because of: claim (+5.6), prize (+5.4), a link (+4.5)"*. That's why Naive Bayes
-is Laith's **main** model, even if the SVM (Lesson 14) were slightly more accurate.
+is Laith's **main** model. Laith's logistic regression (Lesson 12) reaches almost the same F1 (0.963 against 0.964), but the
+naive Bayes reasons are the ones a customer can read.
 
 ## 10. How good is it on SMS it never saw?
 

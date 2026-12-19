@@ -18,9 +18,9 @@ flowchart LR
 
 ## The story
 
-> Back in Ryan's factory (Lesson 20): a smiling face came in, and the last room shouted "sad". Wrong. Someone has to tell
+> Back in Seif's factory (Lesson 20): a high-grade wine came in, and the last room shouted "low". Wrong. Someone has to tell
 > **each worker** how to change their habits — but which workers caused the mistake, and by how much? The boss starts at
-> the end: *"Sad-shouter, you were too loud. Who gave you your notes? You, and you — your notes pushed toward sad, so
+> the end: *"Low-shouter, you were too loud. Who gave you your notes? You, and you — your notes pushed toward low, so
 > change them a bit."* Each worker passes the blame **backwards** to whoever fed them, in proportion to how much they
 > mattered. That is **backpropagation**. Then every worker adjusts a little — that's one **step** of training. Repeat a
 > million times.
@@ -102,8 +102,8 @@ w2 = −1 − 0.1 × (−2)  = −0.8         b2 = 1 − 0.1 × (−2)  = 1.2
 z1 = 0.1 × 2 − 0.2 = 0.0     h = 0     y = −0.8 × 0 + 1.2 = 1.2     L = (1.2 − 1)² = 0.04
 ```
 
-The loss fell from **1.0 to 0.04** in one step. EmotionNet does exactly this — for 4.9 million weights at once, averaged
-over 128 faces.
+The loss fell from **1.0 to 0.04** in one step. Seif's network does exactly this — for all its 515 numbers at once,
+averaged over a batch of 64 wines.
 
 ⚠️ Notice h became exactly 0. If z1 goes negative, ReLU's slope is 0 and that neuron stops learning ("dead ReLU") — one
 reason for BatchNorm (Lesson 23) and a gentle start (warm-up, §5).
@@ -135,8 +135,11 @@ A long narrow valley, with noisy gradients (each batch gives a slightly differen
 | **momentum** | keep a running average of the gradients | a heavy ball: keeps rolling, smooths the noise |
 | **Adam** | momentum **and** each weight gets its own step size | a ball that also adjusts its speed per direction |
 
-**AdamW** (Ryan's optimiser) = Adam + **weight decay**: every step, pull each weight a tiny bit toward 0 (w = w − lr × λ ×
-w, λ = 0.0001) — a brake against memorising, like C in Lesson 12.
+**AdamW** (the usual choice for big networks) = Adam + **weight decay**: every step, pull each weight a tiny bit toward 0
+(w = w − lr × λ × w, λ = 0.0001) — a brake against memorising, like C in Lesson 12.
+
+This year's projects, all written in numpy: plain gradient descent (Kosai, Eran, Ryan, Dani) and **momentum 0.9** (Seif:
+`sgd_step` in `ml/netfit.py`). The brake is added by hand to the gradient: Ryan's `backward` returns `Z.T @ g + lam × W`.
 
 ## 5. The learning-rate schedule — warm-up, then cosine
 
@@ -162,11 +165,11 @@ The same small network (11 → 32 → 32 → 3) learning the wine grades, with f
 
 ## 7. Batches, steps, epochs
 
-| word | FaceEmotion |
+| word | this year's projects |
 |---|---|
-| batch | 128 faces; the gradient is the **average** over them |
-| step | one `zero_grad → backward → step` |
-| epoch | one pass over all 28,709 training faces ≈ 225 steps |
+| batch | Kosai and Seif 64 rows, Ryan 60 faces, Eran 128 bookings — the gradient is the **average** over them. Dani uses all the matches in every step ("full batch") |
+| step | one `forward → backward → step` |
+| epoch | one pass over all the training rows (Eran: about 40 epochs) |
 
 ## 8. Common mistakes
 
@@ -237,9 +240,10 @@ No — overfitting (Lessons 01, 24). It's doing its job on the training data too
 0.3 − 0.2 × (−0.5) = 0.3 + 0.1 = **0.4** (negative slope → increasing the weight lowers the loss → go up).
 </details>
 
-<details><summary>5. 🟡 28,709 faces, batch 128. Steps per epoch? Steps in 50 epochs?</summary>
+<details><summary>5. 🟡 Ryan trains on 40 people × 6 photos, batch 60. Steps per epoch? Steps in 50 epochs? And with 250 photos?</summary>
 
-28,709 ÷ 128 = 224.3 → **225** steps (the last batch is smaller). × 50 = **11,250** steps.
+240 ÷ 60 = **4** steps per epoch; × 50 = **200** steps. With 250 photos: 250 ÷ 60 = 4.17 → **5** steps (the last batch has
+only 10 photos).
 </details>
 
 <details><summary>6. 🔴 Gears: A → B ×3, B → C ×0 (a ReLU that is "off"), C → loss ×5. dLoss/dA?</summary>
