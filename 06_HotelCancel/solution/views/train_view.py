@@ -3,6 +3,7 @@ import queue
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from views import style
 from views.widgets import LiveChart, labeled_combo, labeled_entry
 
 
@@ -11,10 +12,11 @@ class TrainView(tk.Tk):
         super().__init__()
         self.controller = controller
         self.title("HotelCancel - training station")
-        self.status = ttk.Label(self, text="ready", relief="sunken")
-        self.status.pack(side="bottom", fill="x")
-        left = ttk.LabelFrame(self, text="Settings")
-        left.pack(side="left", fill="y", padx=6, pady=6)
+        self.geometry("1120x720")
+        style.apply(self, "HotelCancel", "training station - machine A")
+        self.status = style.status_bar(self, "ready")
+        left = ttk.LabelFrame(self, text="Settings", padding=8)
+        left.pack(side="left", fill="y", padx=10, pady=10)
         self.kind = labeled_combo(left, 0, "model", ["mlp", "logistic"])
         self.hidden = labeled_entry(left, 1, "hidden neurons", 32)
         self.lr = labeled_entry(left, 2, "learning rate", 0.02)
@@ -25,16 +27,16 @@ class TrainView(tk.Tk):
                                                                           sticky="we", pady=2)
         ttk.Button(left, text="Random vs time split", command=self.compare).grid(
             row=7, columnspan=2, sticky="we", pady=2)
-        self.train_btn = ttk.Button(left, text="Train", command=self.train)
+        self.train_btn = ttk.Button(left, text="Train", style="Accent.TButton", command=self.train)
         self.train_btn.grid(row=8, columnspan=2, sticky="we", pady=2)
         ttk.Button(left, text="Export bundle", command=self.export).grid(row=9, columnspan=2,
                                                                          sticky="we", pady=2)
         right = ttk.Frame(self)
-        right.pack(side="left", fill="both", expand=True)
+        right.pack(side="left", fill="both", expand=True, padx=(0, 10), pady=10)
         self.chart = LiveChart(right)
         self.chart.pack(fill="both", expand=True)
         self.log = tk.Text(right, height=12, width=80)
-        self.log.pack(fill="both")
+        self.log.pack(fill="both", pady=(8, 0))
 
     def write(self, text):
         self.log.insert("end", text + "\n")

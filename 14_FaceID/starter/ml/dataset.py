@@ -19,7 +19,7 @@ def load_consented(folder):
         for png in sorted(person.glob("*.png")):
             X.append(normalise(cv2.imread(str(png), cv2.IMREAD_GRAYSCALE)))
             names.append(person.name)
-    return np.array(X).reshape(len(X), -1), names
+    return np.array(X).reshape(len(X), 64 * 64), names     # 64 * 64, not -1: the folder may be empty
 
 
 def split_per_person(names, seed, sizes=(6, 2, 2)):

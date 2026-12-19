@@ -4,9 +4,10 @@ from tkinter import ttk
 
 from controllers.app_controller import EXAMPLE_RED
 from ml.errors import WineGraderError
+from views import style
 from views.widgets import LABELS, Table, WineForm
 
-COLOURS = {"low": "#b03a2e", "medium": "#b9770e", "high": "#1e8449"}
+COLOURS = {"low": style.BAD, "medium": "#b9770e", "high": style.GOOD}
 
 
 class ClassifyView(ttk.Frame):
@@ -18,13 +19,13 @@ class ClassifyView(ttk.Frame):
         self.form = WineForm(left)
         self.form.pack()
         self.form.fill(EXAMPLE_RED)
-        ttk.Button(left, text="Grade this wine", command=self.grade).pack(fill="x", pady=(8, 2))
+        ttk.Button(left, text="Grade this wine", style="Accent.TButton", command=self.grade).pack(fill="x", pady=(8, 2))
         ttk.Button(left, text="Example: a red wine", command=lambda: self.form.fill(EXAMPLE_RED)).pack(fill="x")
         right = ttk.Frame(self, padding=(14, 0, 0, 0))
         right.pack(side="left", fill="both", expand=True)
-        self.answer = tk.Label(right, text="-", font=("Helvetica", 22, "bold"))
+        self.answer = tk.Label(right, text="-", font="Big", fg=style.MUTED)
         self.answer.pack(anchor="w")
-        self.why = ttk.Label(right, text="Fill the lab results and press Grade.")
+        self.why = ttk.Label(right, text="Fill the lab results and press Grade.", font="Large")
         self.why.pack(anchor="w", pady=(0, 8))
         self.table = Table(right, ["feature", "this wine", "1", "2", "3", "4", "5"],
                            [150, 80, 70, 70, 70, 70, 70], height=15)
@@ -34,7 +35,7 @@ class ClassifyView(ttk.Frame):
         try:
             reply = self.controller.grade(self.form.texts())
         except WineGraderError as e:
-            self.answer.config(text="-", fg="black")
+            self.answer.config(text="-", fg=style.MUTED)
             self.why.config(text="Fix the box named below and grade again.")
             self.table.show([])
             self.status(str(e), error=True)

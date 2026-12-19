@@ -10,15 +10,17 @@ class AddWineView(ttk.Frame):
         super().__init__(parent, padding=10)
         self.controller, self.status = controller, status
         self.form = WineForm(self, "The new wine")
-        self.form.grid(row=0, column=0, rowspan=3, sticky="n")
-        ttk.Label(self, text="tasting score (0-10):").grid(row=0, column=1, sticky="nw", padx=14)
-        self.quality = ttk.Entry(self, width=6)
-        self.quality.grid(row=0, column=2, sticky="nw")
-        ttk.Button(self, text="Send for approval", command=self.send).grid(row=1, column=1, columnspan=2,
-                                                                         sticky="new", padx=14)
-        self.note = ttk.Label(self, text="A new wine is used for learning only after the admin approves it.",
+        self.form.grid(row=0, column=0, sticky="n")
+        side = ttk.Frame(self, padding=(16, 4))
+        side.grid(row=0, column=1, sticky="n")
+        ttk.Label(side, text="tasting score (0-10):").grid(row=0, column=0, sticky="w")
+        self.quality = ttk.Entry(side, width=6)
+        self.quality.grid(row=0, column=1, sticky="w", padx=6)
+        ttk.Button(side, text="Send for approval", style="Accent.TButton", command=self.send).grid(
+            row=1, columnspan=2, sticky="we", pady=10)
+        self.note = ttk.Label(side, text="A new wine is used for learning only after the admin approves it.",
                               wraplength=280)
-        self.note.grid(row=2, column=1, columnspan=2, sticky="nw", padx=14, pady=8)
+        self.note.grid(row=2, columnspan=2, sticky="w")
 
     def send(self):
         try:

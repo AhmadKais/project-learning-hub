@@ -5,6 +5,8 @@ from tkinter import ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
+from views import style
+
 
 class LiveChart(ttk.Frame):
     """Loss and validation AUC, redrawn after every epoch."""
@@ -34,7 +36,7 @@ class LiveChart(ttk.Frame):
         self.ax1.set_title("loss")
         self.ax1.legend(fontsize=8)
         self.ax2.clear()
-        self.ax2.plot(e, [h["val_auc"] for h in self.history], color="green")
+        self.ax2.plot(e, [h["val_auc"] for h in self.history], color=style.CHART[2])
         self.ax2.set_title("validation AUC")
         self.fig.tight_layout()
         self.canvas.draw()

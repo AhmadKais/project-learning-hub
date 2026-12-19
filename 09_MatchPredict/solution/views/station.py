@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+from views import style
 from views.train_tab import TrainTab
 from views.widgets import Chart, Table
 
@@ -13,9 +14,9 @@ class Station(tk.Tk):
         super().__init__()
         self.controller = controller
         self.title("MatchPredict - training station")
-        self.geometry("1050x650")
-        self.bar = tk.Label(self, text="Choose K and H and press Train", anchor="w", padx=8)
-        self.bar.pack(side="bottom", fill="x")
+        self.geometry("1080x720")
+        style.apply(self, "MatchPredict", "training station - machine A")
+        self.bar = style.status_bar(self, "Choose K and H and press Train")
         self.tabs = ttk.Notebook(self)
         self.tabs.pack(fill="both", expand=True)
         self.train = TrainTab(self.tabs, controller, self.status, self.show_runs)
@@ -25,7 +26,7 @@ class Station(tk.Tk):
         self.show_runs()
 
     def status(self, text, error=False):
-        self.bar.config(text=text, fg="#b03a2e" if error else "black")
+        self.bar.config(text=text, fg=style.BAD if error else style.TEXT)
 
     def ratings_tab(self):
         tab = ttk.Frame(self.tabs, padding=10)
@@ -35,7 +36,7 @@ class Station(tk.Tk):
         self.teams = ttk.Entry(row, width=70)
         self.teams.insert(0, TEAMS)
         self.teams.pack(side="left", padx=6)
-        ttk.Button(row, text="Show", command=self.show_ratings).pack(side="left")
+        ttk.Button(row, text="Show", style="Accent.TButton", command=self.show_ratings).pack(side="left")
         self.chart = Chart(tab, (9, 4.5))
         self.chart.pack(fill="both", expand=True, pady=6)
         return tab
@@ -56,7 +57,7 @@ class Station(tk.Tk):
         for team, rows in history.items():
             if rows:
                 ax.plot([int(r["date"][:4]) + int(r["date"][5:7]) / 12 for r in rows],
-                        [r["rating"] for r in rows], label=team, linewidth=1)
+                        [r["rating"] for r in rows], label=team, linewidth=1.4)
         ax.set_ylabel("Elo rating")
         if len(missing) < len(teams):
             ax.legend(fontsize=8, ncol=3)

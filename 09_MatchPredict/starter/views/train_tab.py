@@ -21,7 +21,7 @@ class TrainTab(ttk.Frame):
                                                   ("K kind", self.imp, ["same K", "K by importance"])]):
             ttk.Label(form, text=label).grid(row=i, column=0, sticky="w", pady=3)
             ttk.Combobox(form, textvariable=var, values=values, width=16).grid(row=i, column=1, pady=3)
-        self.button = ttk.Button(form, text="Train", command=self.train)
+        self.button = ttk.Button(form, text="Train", style="Accent.TButton", command=self.train)
         self.button.grid(row=4, columnspan=2, pady=8)
         self.top = Table(form, ["team", "rating"], [120, 70], height=10)
         self.top.grid(row=5, columnspan=2, pady=4)
@@ -33,7 +33,8 @@ class TrainTab(ttk.Frame):
         for i, (label, entry) in enumerate([("server", self.host), ("admin", self.user), ("password", self.password)]):
             ttk.Label(box, text=label).grid(row=i, column=0, sticky="w")
             entry.grid(row=i, column=1, pady=1)
-        ttk.Button(box, text="Deploy", command=self.deploy).grid(row=3, columnspan=2, pady=4)
+        ttk.Button(box, text="Deploy", style="Accent.TButton", command=self.deploy).grid(row=3, columnspan=2,
+                                                                                       pady=4)
         self.curve = Chart(self, (6.5, 4.5))
         self.curve.pack(side="left", fill="both", expand=True, padx=10)
         self.after(100, self.poll)

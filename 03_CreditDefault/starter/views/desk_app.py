@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from controllers.credit_client import ServerError
+from views import style
 from views.customer_tab import CustomerTab
 from views.risk_tab import RiskTab
 
@@ -12,12 +13,12 @@ class DeskApp(tk.Tk):
         super().__init__()
         self.controller = controller
         self.title("CreditDefault - agent desk")
-        self.geometry("1050x620")
-        self.bar = tk.Label(self, text="", anchor="w", padx=8)
-        self.bar.pack(side="bottom", fill="x")
+        self.geometry("1080x680")
+        style.apply(self, "CreditDefault", "agent desk - who should we call this month?")
+        self.bar = style.status_bar(self)
         self.login = ttk.Frame(self, padding=40)
         self.login.pack(expand=True)
-        ttk.Label(self.login, text="CreditDefault", font=("Helvetica", 20, "bold")).grid(columnspan=2, pady=10)
+        ttk.Label(self.login, text="Log in", font="Title").grid(columnspan=2, pady=10)
         self.entries = []
         for i, (label, show) in enumerate([("server", ""), ("user name", ""), ("password", "*")]):
             ttk.Label(self.login, text=label + ":").grid(row=i + 1, column=0, sticky="e")
@@ -25,12 +26,13 @@ class DeskApp(tk.Tk):
             e.grid(row=i + 1, column=1, pady=3)
             self.entries.append(e)
         self.entries[0].insert(0, controller.cfg.HOST)
-        ttk.Button(self.login, text="Log in", command=self.connect).grid(row=4, columnspan=2, pady=10)
+        ttk.Button(self.login, text="Log in", style="Accent.TButton", command=self.connect).grid(
+            row=4, columnspan=2, pady=10)
         self.entries[2].bind("<Return>", lambda e: self.connect())
         self.protocol("WM_DELETE_WINDOW", self.quit_app)
 
     def status(self, text, error=False):
-        self.bar.config(text=text, fg="#b03a2e" if error else "black")
+        self.bar.config(text=text, fg=style.BAD if error else style.TEXT)
 
     def connect(self):
         try:
@@ -47,7 +49,8 @@ class DeskApp(tk.Tk):
         self.risk_tab.refresh()
         try:
             m = self.controller.model()
-            self.status(f"logged in as {role} - model {m['model_version']} ({m['main']}), threshold {m['threshold']:.2f}")
+            self.status(f"logged in as {role} - model {m['model_version']} ({m['main']}), "
+                        f"threshold {m['threshold']:.2f}")
         except ServerError as e:
             self.status(self.controller.message(e), error=True)
 

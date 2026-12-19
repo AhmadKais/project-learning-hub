@@ -1,4 +1,4 @@
-# Stage 6a - The checked bundle, the database and the passwords
+# Stage 6a - The signed bundle, the database and the passwords
 
 Build guide for this stage: [`04_build/stage_6a.md`](../04_build/stage_6a.md)
 

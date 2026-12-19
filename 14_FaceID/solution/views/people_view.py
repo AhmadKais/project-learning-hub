@@ -36,10 +36,11 @@ class PeopleView(ttk.Frame):
 
     def refresh(self):
         self.table.delete(*self.table.get_children())
-        for r in self.controller.people_rows():
+        self.table.tag_configure("odd", background="#eef5f7")
+        for i, r in enumerate(self.controller.people_rows()):
             acc = "-" if r["accuracy"] is None else f"{r['accuracy']:.0%}"
-            self.table.insert("", "end", values=(r["name"], r["source"], r["photos"],
-                                                 r["consent_date"] or "-", acc))
+            self.table.insert("", "end", values=(r["name"], r["source"], r["photos"], r["consent_date"] or "-", acc),
+                              tags=("odd",) if i % 2 else ())
 
     def add(self, get_faces):
         try:

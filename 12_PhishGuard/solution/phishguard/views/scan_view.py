@@ -2,6 +2,8 @@
 import tkinter as tk
 from tkinter import ttk
 
+from phishguard.views import style
+
 
 class ScanView(ttk.Frame):
     def __init__(self, parent, controller):
@@ -14,18 +16,19 @@ class ScanView(ttk.Frame):
         entry = ttk.Entry(top, textvariable=self.url, width=70)
         entry.pack(side="left", padx=6)
         entry.bind("<Return>", lambda e: self.c.scan(self.url.get()))
-        ttk.Button(top, text="Scan", command=lambda: self.c.scan(self.url.get())).pack(side="left")
-        self.verdict = ttk.Label(self, text="", font=("", 22, "bold"))
+        ttk.Button(top, text="Scan", style="Accent.TButton", command=lambda: self.c.scan(self.url.get())).pack(
+            side="left")
+        self.verdict = ttk.Label(self, text="", font="Big")
         self.verdict.pack(pady=(18, 4))
         self.bar = ttk.Progressbar(self, length=420, maximum=100)
         self.bar.pack()
         self.numbers = ttk.Label(self, text="")
         self.numbers.pack(pady=4)
-        self.host = ttk.Label(self, text="", font=("TkFixedFont", 11))
+        self.host = ttk.Label(self, text="", font="Large")
         self.host.pack(pady=4)
         box = ttk.LabelFrame(self, text="Why (the 3 features that pushed the most)", padding=8)
         box.pack(fill="x", pady=8)
-        self.reasons = [ttk.Label(box, text="", font=("TkFixedFont", 10)) for _ in range(3)]
+        self.reasons = [ttk.Label(box, text="", font="TkFixedFont") for _ in range(3)]
         for r in self.reasons:
             r.pack(anchor="w")
         self.sentence = ttk.Label(self, text="", wraplength=620)
@@ -46,7 +49,7 @@ class ScanView(ttk.Frame):
     def show(self, r):
         bad = r["verdict"] == "suspicious"
         self.verdict.config(text="SUSPICIOUS" if bad else "looks legitimate",
-                            foreground="#b5485d" if bad else "#2e7d32")
+                            foreground=style.BAD if bad else style.GOOD)
         self.bar["value"] = r["probability"] * 100
         self.numbers.config(text=f"risk {r['probability']:.0%}   ·   threshold {r['threshold']:.2f}"
                                  f"   ·   model {r['model_version']}   ·   {r['elapsed_ms']} ms")

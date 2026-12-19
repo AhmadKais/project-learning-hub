@@ -88,6 +88,6 @@ low, so it is flagged.
 | `data_access/` | db, wine_repository, eval_repository, server_repository, schema.sql | all the SQL |
 | `server/` | controller, grade_server, keys | the grading server on machine B |
 | `controllers/` | grade_client, app_controller | between the windows and the server |
-| `views/` | widgets, app, classify_view, model_view, history_view, add_wine_view | Tkinter only |
+| `views/` | style (colours and fonts), widgets, app, classify_view, model_view, history_view, add_wine_view | Tkinter only |
 | `tests/` | 15 test files | pytest |
 | root | config, import_data, analyse, evaluate, train, add_key, make_cert, run_server, deploy, approve_wines, run_client | scripts |

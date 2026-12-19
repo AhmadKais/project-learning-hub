@@ -8,11 +8,11 @@ from matplotlib.figure import Figure
 
 class TrainTab(ttk.Frame):
     def __init__(self, parent, presenter):
-        super().__init__(parent, padding=8)
+        super().__init__(parent, padding=10)
         self.p = presenter
         top = ttk.Frame(self)
         top.pack(fill="x")
-        self.train_btn = ttk.Button(top, text="Retrain with feedback", command=self.start)
+        self.train_btn = ttk.Button(top, text="Retrain with feedback", style="Accent.TButton", command=self.start)
         self.train_btn.pack(side="left")
         ttk.Button(top, text="Deploy to the server", command=self.p.on_deploy).pack(side="left", padx=6)
         self.fig = Figure(figsize=(7, 3), dpi=90)

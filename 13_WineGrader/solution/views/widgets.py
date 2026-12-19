@@ -39,5 +39,6 @@ class Table(ttk.Frame):
 
     def show(self, rows):
         self.tree.delete(*self.tree.get_children())
-        for r in rows:
-            self.tree.insert("", "end", values=r)
+        self.tree.tag_configure("odd", background="#f7f1ee")
+        for i, r in enumerate(rows):
+            self.tree.insert("", "end", values=r, tags=("odd",) if i % 2 else ())

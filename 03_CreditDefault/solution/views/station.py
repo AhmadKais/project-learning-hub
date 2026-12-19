@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+from views import style
 from views.train_tab import COLORS, TrainTab
 from views.widgets import Chart, Table
 
@@ -11,9 +12,9 @@ class Station(tk.Tk):
         super().__init__()
         self.controller = controller
         self.title("CreditDefault - training station")
-        self.geometry("1100x680")
-        self.bar = tk.Label(self, text="Choose the settings and press Train both", anchor="w", padx=8)
-        self.bar.pack(side="bottom", fill="x")
+        self.geometry("1120x740")
+        style.apply(self, "CreditDefault", "training station - machine A")
+        self.bar = style.status_bar(self, "Choose the settings and press Train both")
         self.tabs = ttk.Notebook(self)
         self.tabs.pack(fill="both", expand=True)
         self.train = TrainTab(self.tabs, controller, self.status, self.after_training)
@@ -32,7 +33,7 @@ class Station(tk.Tk):
         self.show_runs()
 
     def status(self, text, error=False):
-        self.bar.config(text=text, fg="#b03a2e" if error else "black")
+        self.bar.config(text=text, fg=style.BAD if error else style.TEXT)
 
     def after_training(self):
         self.show_runs()
@@ -41,14 +42,14 @@ class Station(tk.Tk):
     def show_roc(self):
         data, cfg = self.controller.chart_data(), self.controller.cfg
         self.roc_ax.clear()
-        self.roc_ax.plot([0, 1], [0, 1], "--", color="gray")
+        self.roc_ax.plot([0, 1], [0, 1], "--", color=style.MUTED)
         for model, (fpr, tpr) in data["roc"].items():
             self.roc_ax.plot(fpr, tpr, color=COLORS[model], label=model)
         self.roc_ax.set(xlabel="payers we call", ylabel="defaulters we find", title="ROC (validation)")
         self.roc_ax.legend()
         self.cost_ax.clear()
         self.cost_ax.plot([t for t, _ in data["cost"]], [c for _, c in data["cost"]], color=COLORS[data["main"]])
-        self.cost_ax.axvline(data["threshold"], color="gray", linestyle="--")
+        self.cost_ax.axvline(data["threshold"], color=style.MUTED, linestyle="--")
         self.cost_ax.set(xlabel="threshold", ylabel="cost", title=f"cost of the {data['main']} "
                          f"(call {cfg.CALL_COST}, missed default {cfg.MISS_COST})")
         self.chart.draw()

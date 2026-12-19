@@ -83,7 +83,7 @@ the users marked wrong. Here the Google sign-in page was a false alarm, and the 
 | `phishguard/data/` | database, repositories, schema.sql | all the SQL |
 | `phishguard/server/` | commands, socket_server | the scan server on machine B |
 | `phishguard/controllers/` | app_controller, scan_client | between the screens and the server |
-| `phishguard/views/` | app, scan_view, history_view, stats_view | Tkinter only |
+| `phishguard/views/` | app, scan_view, history_view, stats_view, style (colours and fonts) | Tkinter only |
 | `phishguard/models.py` | UrlParts, ScanResult, PhishGuardError | the domain objects |
 | `tests/` | 14 test files | pytest |
 | root | config, train, tune, evaluate, deploy, make_cert, run_server, run_app | scripts |

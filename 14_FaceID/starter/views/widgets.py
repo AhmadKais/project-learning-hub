@@ -6,6 +6,8 @@ from tkinter import ttk
 import cv2
 import numpy as np
 
+from views import style
+
 
 def to_photo(img, zoom=1):
     """A grey (h x w) or colour (h x w x 3, BGR) uint8 array as a Tk PhotoImage (through PNG)."""
@@ -19,7 +21,7 @@ class LoginBox(ttk.Frame):
 
     def __init__(self, master, title, on_login, host=None):
         super().__init__(master, padding=30)
-        ttk.Label(self, text=title, font=("TkDefaultFont", 15, "bold")).grid(columnspan=2, pady=(0, 14))
+        ttk.Label(self, text=title, font="Title").grid(columnspan=2, pady=(0, 14))
         self.fields = {}
         rows = [("server", host)] if host is not None else []
         for row, (label, value) in enumerate(rows + [("name", ""), ("password", "")], start=1):
@@ -28,9 +30,9 @@ class LoginBox(ttk.Frame):
             entry.insert(0, value)
             entry.grid(row=row, column=1, pady=4)
             self.fields[label] = entry
-        self.message = ttk.Label(self, foreground="#b00020")
+        self.message = ttk.Label(self, foreground=style.BAD)
         self.message.grid(row=9, columnspan=2, pady=6)
-        ttk.Button(self, text="Log in", command=self.submit).grid(row=10, columnspan=2)
+        ttk.Button(self, text="Log in", style="Accent.TButton", command=self.submit).grid(row=10, columnspan=2)
         self.on_login = on_login
         self.fields["password"].bind("<Return>", lambda e: self.submit())
 

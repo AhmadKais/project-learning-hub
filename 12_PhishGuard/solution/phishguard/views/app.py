@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from phishguard.views import style
 from phishguard.views.history_view import HistoryView
 from phishguard.views.scan_view import ScanView
 from phishguard.views.stats_view import StatsView
@@ -11,16 +12,18 @@ class App(tk.Tk):
     def __init__(self, controller):
         super().__init__()
         self.title("PhishGuard")
+        self.geometry("1040x700")
+        style.apply(self, "PhishGuard", "is this link a phishing page? check before you click")
         self.c = controller
         controller.view = self
-        top = ttk.Frame(self, padding=6)
+        top = ttk.Frame(self, padding=(10, 8))
         top.pack(fill="x")
         ttk.Label(top, text="access key").pack(side="left")
         self.key = tk.StringVar()
         ttk.Entry(top, textvariable=self.key, show="*", width=22).pack(side="left", padx=4)
-        ttk.Button(top, text="Connect", command=lambda: controller.connect(self.key.get())).pack(side="left")
-        self.status = ttk.Label(self, text="not connected", relief="sunken")
-        self.status.pack(side="bottom", fill="x")
+        ttk.Button(top, text="Connect", style="Accent.TButton",
+                   command=lambda: controller.connect(self.key.get())).pack(side="left")
+        self.status = style.status_bar(self, "not connected")
         self.tabs = ttk.Notebook(self)
         self.tabs.pack(fill="both", expand=True)
         self.scan_view = ScanView(self.tabs, controller)

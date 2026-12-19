@@ -53,7 +53,7 @@ and "Dhoni have luck to win some big title. so we will win:)" - ham full of spam
 
 The verdict, the probability, the threshold, the model and the time. The five features that
 decided, with their weight (+ spam, - ham), and one sentence. "The verdict is wrong" sends
-feedback. The history below comes from the server's database. One of 5 verdicts was marked
+feedback. The history below comes from the server's database. One of the 6 verdicts was marked
 wrong, so the alert (more than 5% wrong this week) is on in the status bar.
 
 ![check a message](screens/check.png)
@@ -61,7 +61,7 @@ wrong, so the alert (more than 5% wrong this week) is on in the status bar.
 ## Tab 2 - retrain with the feedback
 
 Gets the feedback from the server (admin key), trains both models again with it, shows the
-logistic regression's loss live (early stopping stopped at epoch 71), and compares with the
+logistic regression's loss live (early stopping stopped at epoch 64), and compares with the
 model on the server. "Deploy to the server" sends the new bundle.
 
 ![retrain](screens/retrain.png)
@@ -81,6 +81,6 @@ matrix of the main model.
 | `server/` | protocol, socket_server, make_cert | the TLS server on machine B |
 | `data_access/` | db, scan_repo, feedback_repo, run_repo, schema.sql | all the SQL |
 | `presenter/` | presenter, scan_client | the app logic and the network client |
-| `view/` | main_window, check_tab, train_tab, compare_tab | Tkinter only |
+| `view/` | main_window, check_tab, train_tab, compare_tab, style (colours and fonts) | Tkinter only |
 | `tests/` | 14 test files | pytest |
 | root | config.py, config.yaml, train, tune, evaluate, deploy, run_server, run_app | scripts |

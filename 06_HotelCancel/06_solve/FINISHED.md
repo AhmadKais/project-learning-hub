@@ -74,7 +74,7 @@ All bookings for 15 July 2017 and the expected number of cancellations (the sum 
 | `server/` | server, controller, fields, auth, make_cert | the TLS server on machine B |
 | `data_access/` | db, repositories, schema.sql | all the SQL |
 | `controllers/` | train_controller, reservations_controller | between screens and services |
-| `views/` | train_view, reservations_app, login_view, booking_tab, date_tab, widgets | Tkinter |
+| `views/` | train_view, reservations_app, login_view, booking_tab, date_tab, widgets, style (colours and fonts) | Tkinter |
 | `tests/` | 14 test files | pytest |
 | root | config, train, run_server, run_client, run_trainer, add_user, download_data | scripts |
 

@@ -4,18 +4,21 @@ from tkinter import ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
+from phishguard.views import style
+
 
 class StatsView(ttk.Frame):
     def __init__(self, parent, controller):
         super().__init__(parent, padding=10)
-        ttk.Button(self, text="Refresh", command=controller.load_stats).pack(anchor="w")
-        self.model = ttk.Label(self, text="", justify="left")
+        ttk.Button(self, text="Refresh", style="Accent.TButton", command=controller.load_stats).pack(anchor="w")
+        self.model = ttk.Label(self, text="", justify="left", font="Large")
         self.model.pack(anchor="w", pady=6)
         self.fig = Figure(figsize=(8, 2.8), dpi=85)
         self.ax = self.fig.add_subplot(111)
         self.canvas = FigureCanvasTkAgg(self.fig, master=self)
         self.canvas.get_tk_widget().pack(fill="x")
-        ttk.Label(self, text="Features behind the verdicts marked wrong:").pack(anchor="w", pady=(8, 0))
+        ttk.Label(self, text="Features behind the verdicts marked wrong:", font="Bold",
+                  foreground=style.MAIN).pack(anchor="w", pady=(10, 4))
         self.wrong = ttk.Treeview(self, columns=["feature", "times", "avg_contribution"],
                                   show="headings", height=5)
         for name in ["feature", "times", "avg_contribution"]:
@@ -31,8 +34,8 @@ class StatsView(ttk.Frame):
         days = list(reversed(stats["daily"]))[-14:]
         self.ax.clear()
         x = range(len(days))
-        self.ax.bar(x, [d["scans"] for d in days], 0.5, label="scans", color="#9bb7d4")
-        self.ax.bar(x, [d["flagged"] for d in days], 0.5, label="suspicious", color="#b5485d")
+        self.ax.bar(x, [d["scans"] for d in days], 0.5, label="scans", color="#a9bccf")
+        self.ax.bar(x, [d["flagged"] for d in days], 0.5, label="suspicious", color=style.BAD)
         self.ax.set_xlim(-1, max(len(days), 7))
         self.ax.set_xticks(list(x), [d["day"][5:] for d in days])
         self.ax.legend()

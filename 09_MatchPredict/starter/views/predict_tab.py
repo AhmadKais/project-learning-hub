@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from controllers.match_client import ServerError
+from views import style
 from views.widgets import Chart
 
 
@@ -19,10 +20,10 @@ class PredictTab(ttk.Frame):
             box.grid(row=0, column=2 * col + 1, padx=4)
         self.neutral = tk.BooleanVar(value=False)
         ttk.Checkbutton(form, text="neutral ground", variable=self.neutral).grid(row=0, column=4, padx=8)
-        ttk.Button(form, text="Predict", command=self.predict).grid(row=0, column=5, padx=4)
+        ttk.Button(form, text="Predict", style="Accent.TButton", command=self.predict).grid(row=0, column=5, padx=4)
         self.home.set("Israel")
         self.away.set("Norway")
-        self.words = ttk.Label(self, text="", font=("Helvetica", 13))
+        self.words = ttk.Label(self, text="", font="Title")
         self.words.pack(pady=10)
         self.chart = Chart(self, (7, 3))
         self.chart.pack(fill="both", expand=True)
@@ -43,7 +44,7 @@ class PredictTab(ttk.Frame):
         ax.set_axis_on()
         labels = [f"{home} wins", "draw", f"{away} wins"]
         values = [p["home_win"], p["draw"], p["away_win"]]
-        bars = ax.barh(labels[::-1], values[::-1], color=["#b03a2e", "#999999", "#3a6ea5"])
+        bars = ax.barh(labels[::-1], values[::-1], color=[style.CHART[1], "#9aa5b1", style.CHART[2]])
         for bar, v in zip(bars, values[::-1]):
             ax.text(v + 0.01, bar.get_y() + bar.get_height() / 2, f"{v:.0%}", va="center")
         ax.set_xlim(0, 1)

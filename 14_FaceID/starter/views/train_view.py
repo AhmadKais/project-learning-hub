@@ -5,6 +5,8 @@ from tkinter import messagebox, ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
+from views import style
+
 
 class TrainView(ttk.Frame):
     def __init__(self, master, controller, cfg, on_done):
@@ -19,7 +21,7 @@ class TrainView(ttk.Frame):
             self.fields[label].insert(0, str(value))
             self.fields[label].pack(anchor="w", pady=(0, 6))
         ttk.Label(left, text=f"patience {cfg.PATIENCE} · batch {cfg.BATCH}").pack(anchor="w")
-        self.button = ttk.Button(left, text="Train", command=self.train)
+        self.button = ttk.Button(left, text="Train", style="Accent.TButton", command=self.train)
         self.button.pack(anchor="w", pady=8)
         self.result = ttk.Label(left, text="", justify="left")
         self.result.pack(anchor="w", pady=8)
@@ -31,7 +33,7 @@ class TrainView(ttk.Frame):
             self.deploy_fields[label] = ttk.Entry(box, width=18, show="*" if label == "password" else "")
             self.deploy_fields[label].insert(0, value)
             self.deploy_fields[label].pack(anchor="w")
-        ttk.Button(box, text="Deploy", command=self.deploy).pack(anchor="w", pady=6)
+        ttk.Button(box, text="Deploy", style="Accent.TButton", command=self.deploy).pack(anchor="w", pady=6)
         self.fig = Figure(figsize=(6.6, 4.4), dpi=90)
         self.loss_ax, self.acc_ax = self.fig.add_subplot(211), self.fig.add_subplot(212)
         self.canvas = FigureCanvasTkAgg(self.fig, master=self)
@@ -57,7 +59,7 @@ class TrainView(ttk.Frame):
         self.loss_ax.plot(epochs, [h["train_loss"] for h in self.history], label="train loss")
         self.loss_ax.plot(epochs, [h["val_loss"] for h in self.history], label="validation loss")
         self.loss_ax.legend(fontsize=8)
-        self.acc_ax.plot(epochs, [h["val_acc"] for h in self.history], color="tab:green")
+        self.acc_ax.plot(epochs, [h["val_acc"] for h in self.history], color=style.CHART[2])
         self.acc_ax.set_ylabel("val accuracy")
         self.acc_ax.set_xlabel("epoch")
         self.canvas.draw_idle()

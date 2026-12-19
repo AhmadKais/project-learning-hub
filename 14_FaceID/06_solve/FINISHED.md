@@ -91,6 +91,6 @@ The Eigenfaces tab: the mean face, the first 16 eigenfaces and the variance kept
 | `data_access/` | db, repositories, people_store, schema.sql | all the SQL and the consented photos |
 | `server/` | controller, id_server, auth | the identification server on machine B |
 | `controllers/` | training, train_controller, camera_controller, id_client | between the windows and the rest |
-| `views/` | widgets, trainer_app, people_view, train_view, eigenfaces_view, camera_app | Tkinter only |
+| `views/` | style (colours and fonts), widgets, trainer_app, people_view, train_view, eigenfaces_view, camera_app | Tkinter only |
 | `tests/` | 14 test files | pytest |
 | root | config, download_data, add_user, add_person, tune, train, evaluate, check_own, make_cert, deploy, run_server, run_trainer, run_camera | scripts |

@@ -1,6 +1,6 @@
 import numpy as np
 
-from ml.dataset import choose_strangers, labels, load_olivetti, rows_of, split_per_person
+from ml.dataset import choose_strangers, labels, load_consented, load_olivetti, rows_of, split_per_person
 
 
 def test_load_olivetti_names_and_values(tmp_path, faces):
@@ -43,3 +43,8 @@ def test_labels_and_rows():
     names = ["a", "b", "a", "c"]
     assert list(labels(names, ["a", "b"])) == [0, 1, 0, -1]
     assert list(rows_of(names, ["c", "b"])) == [1, 3]
+
+
+def test_load_consented_when_the_last_person_was_deleted(tmp_path):
+    X, names = load_consented(tmp_path)      # the folder is there, nobody is in it
+    assert X.shape == (0, 4096) and names == []

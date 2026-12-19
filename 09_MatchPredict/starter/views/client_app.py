@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from controllers.match_client import ServerError
+from views import style
 from views.predict_tab import PredictTab
 from views.tournament_tab import TournamentTab
 from views.widgets import Table
@@ -15,13 +16,14 @@ class ClientApp(tk.Tk):
         super().__init__()
         self.controller, self.sample_path = controller, sample_path
         self.title("MatchPredict")
-        self.geometry("1000x620")
-        tk.Label(self, text=NOTICE, bg="#fff3cd", anchor="w", padx=8).pack(side="bottom", fill="x")
-        self.bar = tk.Label(self, text="", anchor="w", padx=8)
-        self.bar.pack(side="bottom", fill="x")
+        self.geometry("1040x700")
+        style.apply(self, "MatchPredict", "World Cup and friendlies - who will win?")
+        tk.Label(self, text=NOTICE, bg="#fff3cd", fg="#7a5d00", anchor="w", padx=10, pady=3).pack(side="bottom",
+                                                                                                fill="x")
+        self.bar = style.status_bar(self)
         self.login = ttk.Frame(self, padding=40)
         self.login.pack(expand=True)
-        ttk.Label(self.login, text="MatchPredict", font=("Helvetica", 20, "bold")).grid(columnspan=2, pady=10)
+        ttk.Label(self.login, text="Log in", font="Title").grid(columnspan=2, pady=10)
         self.entries = []
         for i, (label, show) in enumerate([("server", ""), ("user name", ""), ("password", "*")]):
             ttk.Label(self.login, text=label + ":").grid(row=i + 1, column=0, sticky="e")
@@ -29,12 +31,13 @@ class ClientApp(tk.Tk):
             e.grid(row=i + 1, column=1, pady=3)
             self.entries.append(e)
         self.entries[0].insert(0, controller.cfg.HOST)
-        ttk.Button(self.login, text="Log in", command=self.connect).grid(row=4, columnspan=2, pady=10)
+        ttk.Button(self.login, text="Log in", style="Accent.TButton", command=self.connect).grid(
+            row=4, columnspan=2, pady=10)
         self.entries[2].bind("<Return>", lambda e: self.connect())
         self.protocol("WM_DELETE_WINDOW", self.quit_app)
 
     def status(self, text, error=False):
-        self.bar.config(text=text, fg="#b03a2e" if error else "black")
+        self.bar.config(text=text, fg=style.BAD if error else style.TEXT)
 
     def connect(self):
         try:

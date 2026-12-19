@@ -2,6 +2,8 @@
 import tkinter as tk
 from tkinter import filedialog, ttk
 
+from views import style
+
 COLUMNS = ["ref", "nights", "segment", "deposit", "cancel_prob"]
 
 
@@ -16,10 +18,11 @@ class DateTab(ttk.Frame):
         ttk.Label(top, text="arrival day").pack(side="left")
         self.day = tk.StringVar(value="2017-07-15")
         ttk.Entry(top, textvariable=self.day, width=12).pack(side="left", padx=4)
-        ttk.Button(top, text="Show", command=lambda: self.on_load(self.day.get())).pack(side="left")
+        ttk.Button(top, text="Show", style="Accent.TButton",
+                   command=lambda: self.on_load(self.day.get())).pack(side="left")
         ttk.Button(top, text="Export CSV", command=self.export).pack(side="right")
-        self.summary = ttk.Label(self, text="", font=("", 12, "bold"))
-        self.summary.pack(pady=6)
+        self.summary = ttk.Label(self, text="", font="Title", foreground=style.MAIN)
+        self.summary.pack(pady=8)
         self.table = ttk.Treeview(self, columns=COLUMNS, show="headings", height=15)
         for c in COLUMNS:
             self.table.heading(c, text=c)
@@ -29,8 +32,9 @@ class DateTab(ttk.Frame):
     def show(self, reply):
         self.rows = reply["bookings"]
         self.table.delete(*self.table.get_children())
-        for r in self.rows:
-            self.table.insert("", "end", values=[r[c] for c in COLUMNS])
+        self.table.tag_configure("odd", background="#f3f1ea")
+        for i, r in enumerate(self.rows):
+            self.table.insert("", "end", values=[r[c] for c in COLUMNS], tags=("odd",) if i % 2 else ())
         self.summary.config(text=f"{reply['day']}: {reply['count']} bookings, "
                                  f"about {reply['expected']} expected to cancel")
 

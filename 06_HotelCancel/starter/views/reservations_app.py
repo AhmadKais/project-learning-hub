@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from controllers.reservations_controller import ServerError
+from views import style
 from views.booking_tab import BookingTab
 from views.date_tab import DateTab
 from views.login_view import LoginView
@@ -13,8 +14,11 @@ class ReservationsApp(tk.Tk):
         super().__init__()
         self.controller = controller
         self.title("HotelCancel - reception")
+        self.geometry("1000x680")
+        style.apply(self, "HotelCancel", "reception - which bookings may cancel?")
+        self.status = style.status_bar(self)
         self.login_view = LoginView(self, self.login)
-        self.login_view.pack()
+        self.login_view.pack(expand=True)
         self.protocol("WM_DELETE_WINDOW", self.quit_app)
 
     def call(self, fn, *args):
@@ -37,8 +41,7 @@ class ReservationsApp(tk.Tk):
         self.date_tab = DateTab(tabs, self.load_day, self.controller.export_csv)
         tabs.add(self.booking_tab, text="Booking")
         tabs.add(self.date_tab, text="Arrival day")
-        self.status = ttk.Label(self, text=f"logged in: {name}")
-        self.status.pack(side="bottom", fill="x")
+        self.status.config(text=f"logged in: {name}")
 
     def score(self, booking):
         try:

@@ -3,9 +3,10 @@ import tkinter as tk
 from tkinter import ttk
 
 from controllers.credit_client import ServerError
+from views import style
 from views.widgets import Chart
 
-COLORS = {"logistic": "#3a6ea5", "network": "#b03a2e"}
+COLORS = {"logistic": style.CHART[0], "network": style.CHART[1]}
 
 
 class TrainTab(ttk.Frame):
@@ -28,7 +29,7 @@ class TrainTab(ttk.Frame):
             ttk.Label(form, text=label).grid(row=i + 2, column=0, sticky="w", pady=3)
             self.vars[key] = tk.StringVar(value=str(value))
             ttk.Combobox(form, textvariable=self.vars[key], values=values, width=8).grid(row=i + 2, column=1)
-        self.button = ttk.Button(form, text="Train both", command=self.train)
+        self.button = ttk.Button(form, text="Train both", style="Accent.TButton", command=self.train)
         self.button.grid(row=6, columnspan=2, pady=8)
         self.result = ttk.Label(form, text="", justify="left")
         self.result.grid(row=7, columnspan=2, sticky="w")
@@ -37,10 +38,12 @@ class TrainTab(ttk.Frame):
         self.host, self.user = ttk.Entry(box, width=16), ttk.Entry(box, width=16)
         self.password = ttk.Entry(box, width=16, show="*")
         self.host.insert(0, cfg.HOST)
-        for i, (label, entry) in enumerate([("server", self.host), ("manager", self.user), ("password", self.password)]):
+        rows = [("server", self.host), ("manager", self.user), ("password", self.password)]
+        for i, (label, entry) in enumerate(rows):
             ttk.Label(box, text=label).grid(row=i, column=0, sticky="w")
             entry.grid(row=i, column=1, pady=1)
-        ttk.Button(box, text="Deploy", command=self.deploy).grid(row=3, columnspan=2, pady=4)
+        ttk.Button(box, text="Deploy", style="Accent.TButton", command=self.deploy).grid(row=3, columnspan=2,
+                                                                                       pady=4)
         self.chart = Chart(self, (7, 4.6))
         self.chart.pack(side="left", fill="both", expand=True, padx=10)
         self.chart.fig.clear()          # two charts instead of one: the loss above, the AUC below

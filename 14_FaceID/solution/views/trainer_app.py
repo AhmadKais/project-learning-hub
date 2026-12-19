@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+from views import style
 from views.eigenfaces_view import EigenfacesView
 from views.people_view import PeopleView
 from views.train_view import TrainView
@@ -13,8 +14,10 @@ class TrainerApp(tk.Tk):
         super().__init__()
         self.controller, self.cfg = controller, cfg
         self.title("FaceID - training station")
-        self.geometry("1000x640")
-        self.login = LoginBox(self, "FaceID training station (admin)", self.try_login)
+        self.geometry("1040x720")
+        style.apply(self, "FaceID", "training station - machine A")
+        self.status = style.status_bar(self, "only an admin can log in here")
+        self.login = LoginBox(self, "Admin log in", self.try_login)
         self.login.pack(expand=True)
 
     def try_login(self, values):
@@ -29,8 +32,7 @@ class TrainerApp(tk.Tk):
         tabs.add(self.people, text="People")
         tabs.add(self.train, text="Train")
         tabs.add(self.faces, text="Eigenfaces")
-        self.status = ttk.Label(self, text=f"logged in as {values['name']}", relief="sunken", anchor="w")
-        self.status.pack(fill="x", side="bottom")
+        self.status.config(text=f"logged in as {values['name']}")
         return None
 
     def after_training(self):

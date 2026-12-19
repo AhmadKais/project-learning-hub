@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from controllers.credit_client import ServerError
+from views import style
 
 MONTHS = ["now", "1 month ago", "2 months ago", "3 months ago", "4 months ago", "5 months ago"]
 EXAMPLE = {"LIMIT_BAL": 50000, "SEX": 1, "EDUCATION": 2, "MARRIAGE": 2, "AGE": 31,
@@ -21,7 +22,8 @@ class CustomerTab(ttk.Frame):
         top = ttk.LabelFrame(self, text="The customer", padding=8)
         top.pack(side="left", fill="y")
         for i, (field, label) in enumerate([("customer_ref", "customer (C + number)"), ("LIMIT_BAL", "credit limit"),
-                                            ("SEX", "sex (1 male, 2 female)"), ("EDUCATION", "education (1-3, 0 other)"),
+                                            ("SEX", "sex (1 male, 2 female)"),
+                                            ("EDUCATION", "education (1-3, 0 other)"),
                                             ("MARRIAGE", "marriage (1, 2, 0 other)"), ("AGE", "age")]):
             ttk.Label(top, text=label).grid(row=i, column=0, sticky="w", padx=(0, 6))
             self.entries[field] = tk.Entry(top, width=12)
@@ -36,14 +38,14 @@ class CustomerTab(ttk.Frame):
         row = ttk.Frame(top)
         row.grid(row=15, columnspan=4, pady=8)
         ttk.Button(row, text="Example", command=self.example).pack(side="left")
-        ttk.Button(row, text="Score", command=self.score).pack(side="left", padx=6)
+        ttk.Button(row, text="Score", style="Accent.TButton", command=self.score).pack(side="left", padx=6)
         right = ttk.Frame(self, padding=(20, 0))
         right.pack(side="left", fill="both", expand=True)
-        self.risk = ttk.Label(right, text="", font=("Helvetica", 28, "bold"))
+        self.risk = ttk.Label(right, text="", font="Big")
         self.risk.pack(anchor="w", pady=(10, 0))
-        self.decision = ttk.Label(right, text="", font=("Helvetica", 13))
+        self.decision = ttk.Label(right, text="", font="Title")
         self.decision.pack(anchor="w")
-        self.reasons = ttk.Label(right, text="", font=("Helvetica", 12), justify="left")
+        self.reasons = ttk.Label(right, text="", font="Large", justify="left")
         self.reasons.pack(anchor="w", pady=12)
 
     def example(self):
@@ -63,7 +65,7 @@ class CustomerTab(ttk.Frame):
             if e.field in self.entries:
                 self.entries[e.field].config(bg="#f5b7b1")     # the bad box in red
             return self.status(self.controller.message(e), error=True)
-        self.risk.config(text=f"risk {answer['risk']:.0%}", foreground="#b03a2e" if answer["call"] else "#1e8449")
+        self.risk.config(text=f"risk {answer['risk']:.0%}", foreground=style.BAD if answer["call"] else style.GOOD)
         self.decision.config(text="call this customer" if answer["call"] else "no call needed")
         self.reasons.config(text="Why:\n" + "\n".join(f"  - {r}" for r in answer["reasons"]))
         saved = " and saved to the risk list" if texts["customer_ref"].strip() else ""

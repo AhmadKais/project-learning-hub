@@ -4,6 +4,8 @@ from tkinter import ttk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
+from views import style
+
 from ml.errors import WineGraderError
 
 
@@ -13,7 +15,7 @@ class ModelView(ttk.Frame):
         self.controller, self.status = controller, status
         top = ttk.Frame(self)
         top.pack(fill="x")
-        self.text = ttk.Label(top, text="", justify="left", font=("Courier", 10))
+        self.text = ttk.Label(top, text="", justify="left", font="TkFixedFont")
         self.text.pack(side="left")
         ttk.Button(top, text="Refresh", command=self.refresh).pack(side="right")
         self.figure = Figure(figsize=(7, 3.6), dpi=90)
@@ -36,8 +38,8 @@ class ModelView(ttk.Frame):
         self.text.config(text="\n".join(lines))
         self.figure.clear()
         ax = self.figure.add_subplot(111)
-        ax.barh(info["features"], info["weights"], color="#7d3c98")
-        ax.axvline(1, color="grey", lw=0.8, ls="--")
+        ax.barh(info["features"], info["weights"], color=style.MAIN)
+        ax.axvline(1, color=style.MUTED, lw=0.8, ls="--")
         ax.set_xlabel("learned weight (1 = like the others, 0 = ignored)")
         ax.invert_yaxis()
         self.figure.tight_layout()

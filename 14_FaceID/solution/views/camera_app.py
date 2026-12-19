@@ -6,9 +6,10 @@ from tkinter import filedialog, ttk
 import cv2
 import numpy as np
 
+from views import style
 from views.widgets import LoginBox, to_photo
 
-WORDS = {"unknown": ("Unknown person", "#b26a00"), "not_a_face": ("Not a face", "#b00020")}
+WORDS = {"unknown": ("Unknown person", "#b26a00"), "not_a_face": ("Not a face", style.BAD)}
 
 
 class CameraApp(tk.Tk):
@@ -16,8 +17,9 @@ class CameraApp(tk.Tk):
         super().__init__()
         self.controller, self.cfg = controller, cfg
         self.title("FaceID - entry station")
-        self.geometry("880x520")
-        self.login = LoginBox(self, "FaceID entry station", self.try_login, host=cfg.HOST)
+        self.geometry("920x620")
+        style.apply(self, "FaceID", "entry station - who is at the door?")
+        self.login = LoginBox(self, "Operator log in", self.try_login, host=cfg.HOST)
         self.login.pack(expand=True)
         self.protocol("WM_DELETE_WINDOW", self.quit_app)
 
@@ -32,22 +34,22 @@ class CameraApp(tk.Tk):
 
     def build(self, host, model):
         text = f"connected to {host} (TLS) · model {model['version']} · k={model['k']} · {model['people']} people"
-        ttk.Label(self, text=text, relief="sunken", anchor="w").pack(side="bottom", fill="x")
+        style.status_bar(self, text)
         left = ttk.LabelFrame(self, text="Camera", padding=8)
         left.pack(side="left", fill="both", padx=10, pady=10)
         self.preview = ttk.Label(left, text="no camera - use Load file", width=40, anchor="center")
         self.preview.pack(pady=6)
         buttons = ttk.Frame(left)
         buttons.pack()
-        ttk.Button(buttons, text="Take photo", command=self.take).pack(side="left", padx=4)
+        ttk.Button(buttons, text="Take photo", style="Accent.TButton", command=self.take).pack(side="left", padx=4)
         ttk.Button(buttons, text="Load file...", command=self.load).pack(side="left", padx=4)
         right = ttk.LabelFrame(self, text="Result", padding=10)
         right.pack(side="left", fill="both", expand=True, padx=10, pady=10)
-        self.answer = ttk.Label(right, text="-", font=("TkDefaultFont", 22, "bold"))
+        self.answer = ttk.Label(right, text="-", font="Big", foreground=style.MUTED)
         self.answer.pack(anchor="w")
         self.bar = ttk.Progressbar(right, length=280, maximum=1.0)
         self.bar.pack(anchor="w", pady=4)
-        self.details = ttk.Label(right, text="", justify="left", foreground="#555")
+        self.details = ttk.Label(right, text="", justify="left", foreground=style.MUTED, font="Large")
         self.details.pack(anchor="w", pady=4)
         ttk.Label(right, text="How the model sees the face (rebuilt from k numbers):").pack(anchor="w", pady=(12, 2))
         self.recon = ttk.Label(right)
@@ -90,7 +92,7 @@ class CameraApp(tk.Tk):
             self.show_error(str(e))
 
     def show(self, a):
-        text, colour = WORDS.get(a["result"], (a["result"], "#2e7d32"))
+        text, colour = WORDS.get(a["result"], (a["result"], style.GOOD))
         self.answer.config(text=text, foreground=colour)
         self.bar["value"] = a["confidence"]
         if "reason" in a:
@@ -106,7 +108,7 @@ class CameraApp(tk.Tk):
             self.recon.config(image="")
 
     def show_error(self, text):
-        self.answer.config(text="Error", foreground="#b00020")
+        self.answer.config(text="Error", foreground=style.BAD)
         self.details.config(text=text)
 
     def quit_app(self):
