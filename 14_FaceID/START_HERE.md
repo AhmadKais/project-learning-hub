@@ -25,6 +25,7 @@ station.
 | [`04_build/`](04_build/README.md) | the 7 stages of your proposal, one page each | your plan for the year |
 | [`05_defence/`](05_defence/questions.md) | 30 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 53 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
+| [`ADD_YOUR_PHOTOS.md`](ADD_YOUR_PHOTOS.md) | how to add yourself (with consent), train, deploy and test 8 of 10 | after stage 7 |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 

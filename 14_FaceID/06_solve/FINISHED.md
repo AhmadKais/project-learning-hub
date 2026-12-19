@@ -34,7 +34,7 @@ python run_trainer.py                         # the training station window
 | power iteration vs numpy.linalg.eigh < 1e-6 | 8e-16 (first 20), 5e-7 (all 100) |
 | gradient check < 1e-6 | yes |
 | identification on the server < 200 ms (requirement < 100 ms) | 16 ms (the face detector is most of it) |
-| your own face, 8 of 10 new photos | for you to measure with `check_own.py` |
+| your own face, 8 of 10 new photos | for you to measure - see [`ADD_YOUR_PHOTOS.md`](../ADD_YOUR_PHOTOS.md) |
 
 | Model on the same 80 photos | Accuracy |
 |---|---|
@@ -93,4 +93,4 @@ The Eigenfaces tab: the mean face, the first 16 eigenfaces and the variance kept
 | `controllers/` | training, train_controller, camera_controller, id_client | between the windows and the rest |
 | `views/` | widgets, trainer_app, people_view, train_view, eigenfaces_view, camera_app | Tkinter only |
 | `tests/` | 14 test files | pytest |
-| root | config, download_data, add_user, tune, train, evaluate, check_own, make_cert, deploy, run_server, run_trainer, run_camera | scripts |
+| root | config, download_data, add_user, add_person, tune, train, evaluate, check_own, make_cert, deploy, run_server, run_trainer, run_camera | scripts |

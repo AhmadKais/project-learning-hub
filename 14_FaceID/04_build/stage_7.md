@@ -18,6 +18,8 @@ python run_camera.py
 
 ## Add yourself (with consent - your own is enough)
 
+The full steps, with photo tips and what to do when it fails: [`ADD_YOUR_PHOTOS.md`](../ADD_YOUR_PHOTOS.md).
+
 ```bash
 python add_user.py admin YOUR-PASSWORD admin training
 python run_trainer.py        # People tab: your name, tick the consent, "Take 10 photos"
