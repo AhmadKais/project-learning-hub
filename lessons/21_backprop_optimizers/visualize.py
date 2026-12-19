@@ -118,20 +118,37 @@ if L.wanted("optimizers"):
 
 # ---------------------------------------------------------------- 4. the schedule: warm-up then cosine
 if L.wanted("schedule"):
+    phish = HUB / "12_PhishGuard" / "solution"
+    sys.path.insert(0, str(phish))
+    import config as pg_config
+    from phishguard.ml.pipeline import train_all
+    hist = train_all(pg_config)[2]["history"]
+    ep = [r["epoch"] for r in hist]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(15, 4.8), gridspec_kw={"width_ratios": [1.2, 1]})
+    a1.plot(ep, [r["val_f1"] for r in hist], "o-", color=BLUE, label="validation F1")
+    best = max(hist, key=lambda r: r["val_f1"])
+    a1.plot(best["epoch"], best["val_f1"], "o", color=GREEN, ms=14, mfc="none", mew=3, label=f"best: epoch {best['epoch']}")
+    a1.set_xlabel("epoch")
+    a1.set_ylabel("validation F1")
+    b = a1.twinx()
+    b.step(ep, [r["lr"] for r in hist], where="post", color=ORANGE, lw=3, label="learning rate")
+    b.set_ylim(0, 0.12)
+    b.set_ylabel("learning rate", color=ORANGE)
+    b.grid(False)
+    a1.legend(loc="lower right")
+    a1.set_title(f"Liraz's real run: lr halved after 5 epochs without a better F1, stop at epoch {ep[-1]}",
+                 fontsize=12)
     lr_max = 1e-3
-    ep = np.arange(1, 51)
-    lr = [lr_max * (0.1 + 0.9 * e / 3) if e <= 3 else 0.5 * lr_max * (1 + math.cos(math.pi * (e - 3) / 47)) for e in ep]
-    fig, ax = plt.subplots(figsize=(12, 4.6))
-    ax.plot(ep, lr, "o-", color=VIOLET, ms=4)
-    ax.axvspan(0.5, 3.5, color=YELLOW, alpha=0.15)
-    ax.text(2, 1.1e-3, "warm-up", ha="center", fontsize=12)
-    ax.text(27, 0.75e-3, "cosine decay: big steps first, tiny steps to settle", fontsize=12)
-    for e in (1, 3, 15, 27, 40, 50):
-        ax.annotate(f"{lr[e - 1]:.1e}", (e, lr[e - 1]), xytext=(e, lr[e - 1] + 1.2e-4), ha="center", fontsize=10)
-    ax.set_xlabel("epoch")
-    ax.set_ylabel("learning rate")
-    ax.set_ylim(0, 1.2e-3)
-    ax.set_title("FaceEmotion's schedule: 3 warm-up epochs, then cosine over 47 (lr_max = 1e-3)")
+    e2 = np.arange(1, 51)
+    lr = [lr_max * (0.1 + 0.9 * e / 3) if e <= 3 else 0.5 * lr_max * (1 + math.cos(math.pi * (e - 3) / 47)) for e in e2]
+    a2.plot(e2, lr, "o-", color=VIOLET, ms=4)
+    a2.axvspan(0.5, 3.5, color=YELLOW, alpha=0.15)
+    a2.text(2, 1.05e-3, "warm-up", ha="center", fontsize=11)
+    a2.set_ylim(0, 1.15e-3)
+    a2.set_xlabel("epoch")
+    a2.set_title("big picture networks: warm-up, then cosine (no project)", fontsize=12)
+    caption(fig, "Left: PhishGuard's logistic regression on the real URLs (ReduceLR + EarlyStopping). "
+                 "Right: the planned schedule of large networks, for comparison.")
     L.save(fig, "schedule")
 
 # ================================================================ expanded lesson: more pictures

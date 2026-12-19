@@ -226,7 +226,7 @@ positive test. It's also why Laith must look at precision, not accuracy: spam is
 Accuracy 9,980 ÷ 10,000 = **99.8 %**. Recall 0 ÷ 20 = **0**. Useless, despite 99.8 %.
 </details>
 
-## Part 8 — More than two classes (wine grades, emotions)
+## Part 8 — More than two classes (wine grades, match results, faces)
 
 > 📖 Seif's wines are "low", "medium" or "high". Dani's matches end in a win, a draw or a loss. Ryan's faces belong to
 > one of 40 people. There is no single "positive".
@@ -291,8 +291,9 @@ is expensive.
 
 <details><summary>5. 🟡 A model flags nothing at all as spam. What are TP and FP? What is its precision?</summary>
 
-TP = 0, FP = 0 → precision = 0 ÷ 0, undefined. The projects define it as 0 (or 1) by convention — check your skeleton's
-docstring — and the guard in the code above avoids the crash.
+TP = 0, FP = 0 → precision = 0 ÷ 0, undefined. Each project picks a convention and guards it: Laith's and Liraz's
+`precision` is 1.0 then ("it made no false alarm"), Kosai's is 0.0 ("it found nothing"). Know your project's choice and
+why — the guard in the code above avoids the crash.
 </details>
 
 <details><summary>6. 🟡 An airport scanner: of 1,000 bags, 2 contain a weapon. It flags 50 bags, including both weapons. Precision and recall?</summary>

@@ -106,7 +106,7 @@ The loss fell from **1.0 to 0.04** in one step. Seif's network does exactly this
 averaged over a batch of 64 wines.
 
 ⚠️ Notice h became exactly 0. If z1 goes negative, ReLU's slope is 0 and that neuron stops learning ("dead ReLU") — one
-reason for BatchNorm (Lesson 23) and a gentle start (warm-up, §5).
+reason for BatchNorm (the extra Lesson 23) and a gentle start (warm-up, §5).
 
 **In PyTorch** — the three lines of every training step:
 
@@ -141,17 +141,27 @@ A long narrow valley, with noisy gradients (each batch gives a slightly differen
 This year's projects, all written in numpy: plain gradient descent (Kosai, Eran, Ryan, Dani) and **momentum 0.9** (Seif:
 `sgd_step` in `ml/netfit.py`). The brake is added by hand to the gradient: Ryan's `backward` returns `Z.T @ g + lam × W`.
 
-## 5. The learning-rate schedule — warm-up, then cosine
+## 5. The learning-rate schedule — smaller steps near the bottom
+
+Big steps travel fast; near the bottom of the valley they make the model shake around it. So the step size can **change**
+during training. Liraz's `ReduceLR` (`phishguard/ml/callbacks.py`) does it by **reacting**: after 5 epochs without a better
+validation F1, it halves the learning rate.
 
 ![schedule](figs/schedule.png)
 
+**Left — Liraz's real run** (logistic regression, lr 0.1): the best F1 comes at epoch 6. Epochs 7 – 11 are not better →
+after epoch 11 the lr becomes 0.1 × 0.5 = **0.05**. Still nothing better, and 10 epochs after the best, `EarlyStopping`
+ends the run at epoch 16; the checkpoint gives back epoch 6 (Lesson 24).
+
+**Right — the planned kind** that large picture networks use (no project this year):
+
 ```
-epochs 1–3 (warm-up):     lr = lr_max × (0.1 + 0.9 × t / 3)          rises from 10 % to 100 % of 0.001
+epochs 1–3 (warm-up):     lr = lr_max × (0.1 + 0.9 × t / 3)          rises from 10 % to 100 % of lr_max
 epochs 4–50 (cosine):     lr = 0.5 × lr_max × (1 + cos(π × t / 47))  falls smoothly to 0
 ```
 
 Start gently (random weights → wild gradients); big steps in the middle to travel; tiny steps at the end to settle into
-the bottom instead of shaking around it.
+the bottom instead of shaking around it. The other projects keep one fixed lr — and choose it by a grid (Lesson 24).
 
 ## 6. Watch a real network train
 
@@ -208,7 +218,8 @@ print("loss after one step:", round(((y - t) ** 2).item(), 2))                  
 > * **Update**: w ← w − lr × slope. In PyTorch: `zero_grad()`, `backward()`, `step()`.
 > * **Learning rate**: too small crawls, too big jumps. **Momentum** smooths, **Adam** adapts per weight, **AdamW** adds a
 >   brake (weight decay).
-> * **Schedule**: warm up gently, big steps in the middle, tiny steps at the end (cosine).
+> * **Schedule**: smaller steps near the bottom — Liraz halves the lr after 5 epochs without progress (ReduceLR);
+>   big networks plan it (warm-up, then cosine).
 
 ## 9. Activities
 

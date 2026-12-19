@@ -1,7 +1,7 @@
 # Lesson 20 — A neural network from zero: neurons, layers, softmax, cross-entropy
 
 > **For:** Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) · Seif (WineGrader stage 6b) · Eran (HotelCancel stage 4) · Kosai (CreditDefault stage 5) &nbsp;·&nbsp; **Time:** 3 × 45 min
-> **Before:** Lesson 00 §5, §8; Lessons 12 (logistic regression), 19 &nbsp;·&nbsp; **After this:** Lessons 21, 22
+> **Before:** Lesson 00 §5, §8; Lessons 12 (logistic regression), 19 &nbsp;·&nbsp; **After this:** Lesson 21
 
 **In one sentence:** a neural network is many tiny "multiply, add, bend" units arranged in layers, each layer building
 more complex clues from the one before, ending in one score per class that softmax turns into probabilities.
@@ -93,7 +93,7 @@ At first the border is meaningless; after a few hundred rounds it wraps around t
 made of **straight pieces** — each ReLU neuron contributes one "fold", and many folds make a curve.
 
 Each layer builds new, more complex features from the previous layer's features. In a big face network: edges → eyes and
-mouth corners → whole faces (Lesson 22). This year's networks are small — one hidden layer: Kosai's and Eran's give one
+mouth corners → whole faces (the extra Lesson 22). This year's networks are small — one hidden layer: Kosai's and Eran's give one
 probability (default, cancel), Seif's gives three. Ryan and Dani use **softmax regression**: the last room alone, no hidden
 layer (Ryan's inputs are already good features: 50 PCA numbers per face).
 
@@ -132,7 +132,7 @@ If the truth is class 1 (probability 0.175): L = −ln(0.175) = **1.743**. If th
 
 ![softmax during training](figs/softmax.gif)
 
-During training the "happy" logit is pushed up, its probability rises, the loss falls toward 0.
+During training the "high" logit (the truth, for this wine) is pushed up, its probability rises, the loss falls toward 0.
 
 **A beautiful result (for the defence):** for softmax + cross-entropy, how much each logit should change is simply
 **p − y** (y = 1 for the correct class, 0 for the others):
@@ -178,7 +178,7 @@ print("p - y =", (p - np.array([0, 1, 0])).round(3))       # [ 0.786 -0.825  0.0
 | "Put softmax in forward() *and* use CrossEntropyLoss — double safe" | Softmax twice → a wrong loss and slow learning. |
 | "0.9 probability = right 90 % of the time" | Only if the model is calibrated (Lessons 14, 24). |
 | "ReLU(−0.6) = −0.6" | 0. Negative in → 0 out. |
-| "More layers are always better" | More layers need more data and time, and can overfit (Lessons 23, 24). |
+| "More layers are always better" | More layers need more data and time, and can overfit (Lesson 24; the extra Lesson 23). |
 
 ## 📝 Summary
 

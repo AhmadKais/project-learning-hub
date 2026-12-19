@@ -58,7 +58,7 @@ if L.wanted("gini"):
 
 # ---------------------------------------------------------------- 2. a tree growing (2-D toy data you can SEE)
 # Two real URL features overlap too much to see anything, so the pictures use a toy set with two
-# overlapping classes; the real 20-feature numbers are in the importance chart below.
+# overlapping classes; the real 18-feature numbers are in the importance chart below.
 from sklearn.datasets import make_moons
 X2, y2 = make_moons(1500, noise=0.32, random_state=3)
 Xtr, Xte, ytr, yte = train_test_split(X2, y2, test_size=0.5, random_state=0, stratify=y2)
@@ -111,7 +111,7 @@ if L.wanted("tree_diagram"):
     fig, ax = plt.subplots(figsize=(17, 7))
     plot_tree(t, feature_names=names, class_names=["phish", "legit"], filled=True, rounded=True, fontsize=10,
               impurity=True, proportion=False, ax=ax)
-    ax.set_title("A depth-3 tree learned from the 20 PhishGuard features (orange = mostly phishing, blue = mostly legitimate)")
+    ax.set_title("A depth-3 tree learned from Liraz's 18 PhishGuard features (orange = mostly phishing, blue = mostly legitimate)")
     L.save(fig, "tree_diagram")
 
 # ---------------------------------------------------------------- 4. forest: many trees, one vote
@@ -160,7 +160,7 @@ if L.wanted("forest_growing"):
         a2.set_title("more trees: smoother, steadier, better")
     L.animate(fig, upd, len(ns), "forest_growing", fps=1)
 
-# ---------------------------------------------------------------- 5. feature importance (all 20 features)
+# ---------------------------------------------------------------- 5. feature importance (all 18 features)
 if L.wanted("importance"):
     Xa_tr, Xa_te, ya_tr, ya_te = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
     rf = RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1).fit(Xa_tr, ya_tr)
@@ -170,8 +170,8 @@ if L.wanted("importance"):
     ax.barh(range(len(order)), imp[order], color=AQUA)
     ax.set_yticks(range(len(order)), [names[i] for i in order])
     ax.set_xlabel("importance (how much the feature reduced Gini, over all 300 trees)")
-    ax.set_title(f"Random forest on all 20 features: test accuracy {rf.score(Xa_te, ya_te):.3f}")
-    print(f"  forest accuracy on 20 features: {rf.score(Xa_te, ya_te):.3f}")
+    ax.set_title(f"Random forest on all 18 features: test accuracy {rf.score(Xa_te, ya_te):.3f}")
+    print(f"  forest accuracy on 18 features: {rf.score(Xa_te, ya_te):.3f}")
     L.save(fig, "importance")
 
 print("  depth: train/test", [(d, round(a, 3), round(b, 3)) for d, (a, b) in zip(depths, acc)])
@@ -191,7 +191,7 @@ if L.wanted("follow_url"):
             place(T.children_right[node], x + dx, y_ - 1, dx / 2)
     place(0, 0.5, 3, 0.25)
     pred = t.predict(Xa_te)
-    sample = Xa_te[np.flatnonzero((ya_te == 1) & (pred == 1) & (Xa_te[:, names.index("digit_ratio")] > 0.02))[0]]
+    sample = Xa_te[np.flatnonzero((ya_te == 1) & (pred == 1) & (Xa_te[:, names.index("num_digits_ratio")] > 0.02))[0]]
     path = t.decision_path(sample.reshape(1, -1)).indices.tolist()
     fig, ax = plt.subplots(figsize=(15, 7.5))
 

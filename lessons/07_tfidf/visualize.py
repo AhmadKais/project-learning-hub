@@ -1,7 +1,6 @@
-"""Lesson 07 - bag of words and TF-IDF, built step by step on a tiny example and on the real CVs."""
+"""Lesson 07 - bag of words and TF-IDF (Laith's formula), step by step on three tiny SMS and on the real SMS."""
 import csv
 import math
-import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -12,15 +11,30 @@ from common import *  # noqa: F401,F403
 
 L = Lesson(__file__)
 
-docs = {"CV 1": "python python sql docker", "CV 2": "java sql spring", "CV 3": "python sql pandas"}
-terms = ["python", "sql", "docker", "java", "spring", "pandas"]
+docs = {"SMS 1": "free free prize call", "SMS 2": "call later sorry", "SMS 3": "free lunch call"}
+terms = ["free", "prize", "call", "later", "sorry", "lunch"]
 names = list(docs)
 C = np.array([[d.split().count(t) for t in terms] for d in docs.values()], float)
+TF = C / C.sum(1, keepdims=True)               # Laith: count / tokens in the message
 N = len(docs)
 df = (C > 0).sum(0)
-idf = np.log((1 + N) / (1 + df)) + 1           # ResumeMatch's smoothed IDF
-T = C * idf
+idf = np.log(N / (1 + df)) + 1                 # Laith's IDF
+T = TF * idf
 U = T / np.linalg.norm(T, axis=1, keepdims=True)
+
+SOLUTION = Path(__file__).resolve().parents[2] / "10_SpamClassifier" / "solution"
+sys.path.insert(0, str(SOLUTION))
+from model.email_parser import parse  # noqa: E402
+from model.tokenizer import Tokenizer, load_stopwords  # noqa: E402
+
+TOK = Tokenizer(load_stopwords(SOLUTION / "data" / "stopwords.txt"))
+
+
+def sms_tokens():
+    """Every SMS as Laith's tokens, and its label."""
+    with open(data("sms_spam.csv"), encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    return [TOK.tokens(parse(r["text"]).text) for r in rows], np.array([r["label"] == "spam" for r in rows])
 
 
 def heat(ax, M, rows, cols, title, fmt="{:.0f}", cmap="Blues", highlight_cols=None, vmax=None):
@@ -46,9 +60,9 @@ if L.wanted("bag_of_words"):
     blank(a0)
     for i, (n, d) in enumerate(docs.items()):
         a0.text(0.02, 0.8 - i * 0.3, f"{n}:  “{d}”", fontsize=14, family="monospace")
-    a0.set_title("three tiny CVs (already preprocessed)")
+    a0.set_title("three tiny SMS (already cleaned)")
     heat(a1, C, names, terms, "bag of words: count every term")
-    caption(fig, "Each CV becomes a row of numbers.  The order of the words is forgotten — hence 'bag'.")
+    caption(fig, "Each SMS becomes a row of numbers.  The order of the words is forgotten — hence 'bag'.")
     L.save(fig, "bag_of_words")
 
 # ---------------------------------------------------------------- 2. TF-IDF, step by step
@@ -57,17 +71,18 @@ if L.wanted("tfidf_build"):
     gs = fig.add_gridspec(2, 1, height_ratios=[3, 1.2])
     ax, axi = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
     steps = [
-        ("1. count the terms in each CV (tf)", C, "{:.0f}", None),
-        ("2. df = in how many CVs does each term appear?", C, "{:.0f}", "df"),
-        ("3. idf = ln((1+N)/(1+df)) + 1   — rare terms get MORE weight", C, "{:.0f}", "idf"),
-        ("4. tf × idf   — 'python' twice in CV 1, and rarer than 'sql'", T, "{:.2f}", "idf"),
-        ("5. divide each row by its length (L2) — every CV now has length 1", U, "{:.2f}", "idf"),
+        ("1. count the tokens in each SMS", C, "{:.0f}", None),
+        ("2. tf = count ÷ tokens in the SMS", TF, "{:.2f}", None),
+        ("3. df = in how many SMS is each token?", TF, "{:.2f}", "df"),
+        ("4. idf = ln(N / (1 + df)) + 1   — rare tokens get MORE weight", TF, "{:.2f}", "idf"),
+        ("5. tf × idf   — 'prize' and 'call' are once each in SMS 1, but prize is rare", T, "{:.2f}", "idf"),
+        ("6. divide each row by its length (L2) — every SMS now has length 1", U, "{:.2f}", "idf"),
     ]
     frames = [i for i in range(len(steps)) for _ in range(3)]
 
     def upd(k):
         title, M, fmt, extra = steps[frames[k]]
-        heat(ax, M, names, terms, title, fmt=fmt, cmap="Oranges" if M is not C else "Blues")
+        heat(ax, M, names, terms, title, fmt=fmt, cmap="Oranges" if M is T or M is U else "Blues")
         axi.clear()
         axi.axis("off")
         if extra:
@@ -86,80 +101,59 @@ if L.wanted("tfidf_build"):
     upd(len(frames) - 1)
     L.save(fig, "tfidf_final")
 
-# ---------------------------------------------------------------- 3. the IDF curve
+# ---------------------------------------------------------------- 3. the IDF curve, real SMS
+if L.wanted("idf_curve") or L.wanted("tf_idf_map"):
+    all_docs, labels = sms_tokens()
+    Nr = len(all_docs)
+    DF = Counter(t for d in all_docs for t in set(d))
 if L.wanted("idf_curve"):
-    Nc = 200
-    d = np.arange(1, Nc + 1)
+    d = np.arange(1, Nr + 1)
     fig, ax = plt.subplots(figsize=(12, 5))
-    ax.plot(d, np.log(Nc / d), color=MUTED, ls="--", label="plain:  ln(N / df)")
-    ax.plot(d, np.log((1 + Nc) / (1 + d)) + 1, color=BLUE, label="ResumeMatch:  ln((1+N)/(1+df)) + 1")
-    ax.plot(d, np.log(Nc / (1 + d)) + 1, color=ORANGE, label="SpamClassifier:  ln(N/(1+df)) + 1")
-    for word, dfv in [("kubernetes", 5), ("python", 60), ("experience", 190)]:
-        v = math.log((1 + Nc) / (1 + dfv)) + 1
-        ax.plot(dfv, v, "o", color=INK, ms=8)
-        ax.annotate(f"{word}  (df={dfv})", (dfv, v), xytext=(dfv + 8, v + 0.35), fontsize=12)
-    ax.set_xlabel("df = number of documents containing the term   (N = 200 CVs)")
+    ax.semilogx(d, np.log(Nr / (1 + d)) + 1, color=ORANGE, lw=3, label="Laith:  ln(N / (1 + df)) + 1")
+    ax.semilogx(d, np.log((1 + Nr) / (1 + d)) + 1, color=MUTED, ls="--", label="scikit-learn:  ln((1+N)/(1+df)) + 1")
+    for word in ["ringtone", "prize", "free", "call"]:
+        v = math.log(Nr / (1 + DF[word])) + 1
+        ax.plot(DF[word], v, "o", color=INK, ms=8)
+        ax.annotate(f"{word}  (df={DF[word]}, idf={v:.2f})", (DF[word], v), xytext=(10, 8), textcoords="offset points",
+                    fontsize=12)
+    ax.set_xlabel(f"df = number of SMS containing the token (log scale)   N = {Nr:,} SMS")
     ax.set_ylabel("idf weight")
-    ax.set_title("Rare terms get a big weight; a term in every document gets the minimum")
+    ax.set_title("Rare tokens get a big weight; a token in almost every SMS gets about 1")
     ax.legend()
     L.save(fig, "idf_curve")
 
-# ---------------------------------------------------------------- 4. real CVs: count vs tf-idf
-from nltk.corpus import stopwords
-STOP = set(stopwords.words("english")) | {"and", "the", "of", "in", "to", "a", "with", "for", "on", "as", "an", "at", "by", "is", "it", "from",
-        "new", "led", "used", "using", "wrote", "years", "experience", "team", "work", "worked", "responsible",
-        "involving", "built", "completed", "applied", "personal", "project", "online", "course", "members",
-        "trained", "documentation", "migration", "legacy", "component", "code", "reviews", "email", "phone"}
-if L.wanted("real_cv"):
-    with open(data("resumes.csv"), encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    tok = [[w for w in re.findall(r"[a-z][a-z+#.]*[a-z+#]|[a-z]", r["text"].lower()) if w not in STOP]
-           for r in rows]
-    Nr = len(tok)
-    dfr = Counter(t for doc in tok for t in set(doc))
-    i = 1
-    cnt = Counter(tok[i])
-    raw = cnt.most_common(8)
-    weights = {t: c * (math.log((1 + Nr) / (1 + dfr[t])) + 1) for t, c in cnt.items()}
-    best = sorted(weights.items(), key=lambda kv: -kv[1])[:8]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 5))
-    a1.barh(range(8)[::-1], [c for _, c in raw], color=BLUE)
-    a1.set_yticks(range(8)[::-1], [f"{t}  (in {dfr[t]} CVs)" for t, _ in raw])
-    a1.set_title("raw counts: the words this CV repeats")
-    a2.barh(range(8)[::-1], [w for _, w in best], color=ORANGE)
-    a2.set_yticks(range(8)[::-1], [f"{t}  (in {dfr[t]} CVs)" for t, _ in best])
-    a2.set_title("tf × idf: the words that make it DIFFERENT")
-    caption(fig, f"CV {rows[i]['id']} ({rows[i]['role']}) among the project's {Nr} CVs.  Rare skills rise - and so does "
-                 "the candidate's NAME: that is why ResumeMatch scrubs personal data first.")
-    L.save(fig, "real_cv")
-
 # ================================================================ expanded lesson: more pictures
-# ---------------------------------------------------------------- 5. TF x IDF as a map: frequent here AND rare elsewhere
+# ---------------------------------------------------------------- 5. TF x IDF as a map: one real spam SMS
 if L.wanted("tf_idf_map"):
+    msg = "Win a £1000 cash prize or a prize worth £5000"
+    toks = TOK.words(parse(msg).text)
     fig, ax = plt.subplots(figsize=(11, 6.5))
-    tf = np.linspace(0, 6, 200)
-    idfv = np.linspace(1, 5.7, 200)
+    tf = np.linspace(0, 0.5, 200)
+    idfv = np.linspace(1, 9, 200)
     TT, II = np.meshgrid(tf, idfv)
     cs = ax.contourf(TT, II, TT * II, levels=14, cmap="Oranges")
     fig.colorbar(cs, ax=ax, label="TF × IDF  (the weight)")
-    words = [("experience", 5, 1.05, "in this CV 5×,\nbut in 190 of 200 CVs", (-150, 22)),
-             ("python", 2, 2.2, "2×, in 60 CVs", (8, 6)),
-             ("kubernetes", 3, 4.5, "3×, in only 5 CVs\n→ the strongest", (8, 6)), ("figma", 1, 4.9, "1×, in 3 CVs", (8, 6))]
-    for w, x, y, note, off in words:
+    placed = []
+    for w, c in Counter(toks).items():
+        x, y = c / len(toks), math.log(Nr / (1 + DF[w])) + 1
         ax.plot(x, y, "o", color=INK, ms=9)
-        ax.annotate(f"{w}\n{note}", (x, y), xytext=off, textcoords="offset points", fontsize=11)
-    ax.set_xlabel("TF: how often in THIS document")
-    ax.set_ylabel("IDF: how rare in the OTHER documents")
-    ax.set_xlim(0, 6.9)
-    ax.set_title("A word weighs a lot only when it is frequent here AND rare elsewhere (the dark corner)")
+        low = any(px == x and abs(py - y) < 0.3 for px, py in placed)
+        placed.append((x, y))
+        ax.annotate(f"{w}: {c}× here, in {DF[w]} SMS", (x, y), xytext=(10, -16 if low else 4),
+                    textcoords="offset points", fontsize=12)
+    ax.set_xlabel(f"TF: share of THIS message ({len(toks)} words)")
+    ax.set_ylabel("IDF: how rare in the OTHER messages")
+    ax.set_title("A real spam SMS: a word weighs a lot only when frequent here AND rare elsewhere")
+    caption(fig, msg)
     L.save(fig, "tf_idf_map")
 
-# ---------------------------------------------------------------- 6. L2 normalisation: the long CV shrinks to the same circle
+# ---------------------------------------------------------------- 6. L2 normalisation: three SMS, one circle
 if L.wanted("l2_arrows"):
     fig, ax = plt.subplots(figsize=(7.5, 7.5))
-    a = np.array([2.58, 1.69])                 # CV 1: python, docker
-    b = 4 * a                                  # the same CV pasted 4 times
-    c = np.array([1.29, 1.69 * 1.0])           # CV 3-like: python 1, pandas-ish
+    i_free, i_prize = idf[terms.index("free")], idf[terms.index("prize")]
+    arrows = [(np.array([0.5 * i_free, 0.5 * i_prize]), BLUE, "'free prize'"),
+              (np.array([2 / 3 * i_free, 1 / 3 * i_prize]), RED, "'free free prize'"),
+              (np.array([0.0, i_prize]), AQUA, "'prize'")]
     steps = np.linspace(0, 1, 12)
 
     def upd(k):
@@ -167,21 +161,18 @@ if L.wanted("l2_arrows"):
         ax.clear()
         th = np.linspace(0, np.pi / 2, 100)
         ax.plot(np.cos(th), np.sin(th), color=MUTED, ls="--")
-        ax.text(0.72, 0.78, "length 1", color=MUTED, fontsize=11)
-        for v, col, name in [(a, BLUE, "CV 1"), (b, RED, "CV 1 pasted 4×"), (c, AQUA, "CV 3")]:
-            n = np.linalg.norm(v)
-            w = v * ((1 - t) + t / n)
+        ax.text(0.05, 1.03, "length 1", color=MUTED, fontsize=11)
+        for v, col, name in arrows:
+            w = v * ((1 - t) + t / np.linalg.norm(v))
             ax.annotate("", w, (0, 0), arrowprops=dict(arrowstyle="-|>", color=col, lw=3, mutation_scale=20))
-            lim = 11.5 * (1 - t) + 1.5 * t
-            dy = -0.12 * lim if name.endswith("4×") else 0.02 * lim
-            ax.text(w[0] + 0.01 * lim, w[1] + dy, f"{name}\nlength {np.linalg.norm(w):.2f}", color=col, fontsize=11)
-        ax.set_xlim(0, lim)
-        ax.set_ylim(0, lim * 0.65)
+            ax.text(w[0] + 0.03, w[1] + 0.02, f"{name}\nlength {np.linalg.norm(w):.2f}", color=col, fontsize=11)
+        ax.set_xlim(0, 1.6)
+        ax.set_ylim(0, 1.6)
         ax.set_aspect("equal")
-        ax.set_xlabel("weight of 'python'")
-        ax.set_ylabel("weight of 'docker'")
-        ax.set_title("dividing by the length: every arrow shrinks to length 1" if t > 0 else
-                     "before: the pasted CV is 4× longer - it would win every comparison")
+        ax.set_xlabel("weight of 'free'")
+        ax.set_ylabel("weight of 'prize'")
+        ax.set_title("dividing by the length: every arrow ends on the circle" if t > 0 else
+                     "before: three rows of different lengths")
     frames = [0] * 4 + list(range(len(steps))) + [len(steps) - 1] * 5
     L.animate(fig, lambda i: upd(frames[i]), len(frames), "l2_arrows", fps=3)
 
@@ -204,30 +195,27 @@ if L.wanted("df_bug"):
 
 # ---------------------------------------------------------------- 8. real SMS: the words with the highest TF-IDF in spam vs ham
 if L.wanted("spam_ham_words"):
-    with open(data("sms_spam.csv"), encoding="utf-8") as f:
-        sms = list(csv.DictReader(f))
-    toks = [[w for w in re.findall(r"[a-z']+", r["text"].lower()) if len(w) >= 3 and w not in STOP] for r in sms]
-    lab = np.array([r["label"] == "spam" for r in sms])
+    toks, lab = sms_tokens()
     Ns = len(toks)
     dfs = Counter(t for d in toks for t in set(d))
     idfs = {t: math.log(Ns / (1 + c)) + 1 for t, c in dfs.items()}
     score = {0: Counter(), 1: Counter()}
     for d, y in zip(toks, lab):
-        if not d:
+        words = [t for t in d if "_" not in t]
+        if not words:
             continue
-        cnt = Counter(d)
-        vec = {t: (c / len(d)) * idfs[t] for t, c in cnt.items()}
+        vec = {t: (c / len(d)) * idfs[t] for t, c in Counter(d).items()}
         norm = math.sqrt(sum(v * v for v in vec.values()))
-        for t, v in vec.items():
-            score[int(y)][t] += v / norm
+        for t in set(words):
+            score[int(y)][t] += vec[t] / norm
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.6))
     for ax, y, col, name in [(axes[0], 0, BLUE, "ham"), (axes[1], 1, ORANGE, "spam")]:
         n = (lab == y).sum()
-        top = [(t, s / n) for t, s in score[y].most_common(12)]
-        ax.barh(range(12)[::-1], [s for _, s in top], color=col)
+        top = [(t, sc / n) for t, sc in score[y].most_common(12)]
+        ax.barh(range(12)[::-1], [sc for _, sc in top], color=col)
         ax.set_yticks(range(12)[::-1], [t for t, _ in top])
         ax.set_xlabel("average TF-IDF weight per message")
         ax.set_title(f"the 12 heaviest words in {name} ({n:,} SMS)")
-    caption(fig, "Laith's real SMS, Laith's formula (count ÷ length, ln(N / (1 + df)) + 1, L2). Each class has its own "
-                 "'fingerprint' of heavy words - that's what the models learn from.")
+    caption(fig, "Laith's real tokens and formula (count ÷ length, ln(N / (1 + df)) + 1, L2); single words shown. "
+                 "Each class has its own 'fingerprint'.")
     L.save(fig, "spam_ham_words")

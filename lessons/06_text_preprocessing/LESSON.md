@@ -10,34 +10,35 @@ the same — and every small choice in that cleaning decides what the computer i
 
 ```mermaid
 flowchart LR
-    A["raw text"] --> B["1 · cut into<br/>tokens"]
-    B --> C["2 · lower-case"]
-    C --> D["3 · drop<br/>stop-words"]
-    D --> E["4 · stem"]
-    E --> F["5 · add<br/>bigrams"]
-    F --> G["terms to count<br/>(Lesson 07)"]
+    A["raw SMS"] --> M["0 · measure<br/>(capitals, links)"]
+    M --> T["1 · special tokens<br/>(links, money, phones)"]
+    T --> B["2 · lower-case"]
+    B --> C["3 · cut into<br/>words"]
+    C --> D["4 · drop stop-words<br/>and short words"]
+    D --> F["5 · add<br/>word pairs"]
+    F --> G["tokens to count<br/>(Lesson 07)"]
 ```
 
 ## The story
 
-> **Hila is a recruiter at a software company.** A job for a "C++ developer" gets 200 CVs. She asks the CV search to
-> find the CVs that mention C++. The program finds **none** — although she *knows* at least ten do. The reason is not the
-> clever ranking maths. It's the very first step, where the program cut the text into words and turned "C++" into "C".
-> This lesson is about that first step — the one that decides what the computer is allowed to see.
+> **Laith's first spam filter** cuts every SMS with `text.split()` — at the spaces. It learns that `FREE!!` is a spam word,
+> but the next message says `free!` and the filter has never seen that word. A message with `£500` and another with `£250`
+> look like two unrelated words; every phone number is a new word that appears once. The maths that comes later (Lessons
+> 07, 11, 12) is fine. The problem is the very first step — the one that decides what the computer is allowed to see.
 
 ## Words you need
 
 | word | simple meaning | example |
 |---|---|---|
-| **text** | for the computer: a long string of characters | `"Developed REST APIs in C++"` |
-| **token** | one piece the text is cut into | `Developed`, `REST`, `C++` |
+| **text** | for the computer: a long string of characters | `"WINNER!! Call 09061701461 now"` |
+| **token** | one piece the text is cut into | `winner`, `call`, `PHONETOKEN` |
 | **tokenizing** | cutting text into tokens | |
-| **lower-casing** | making every letter small, so "Python" = "python" | |
-| **stop-word** | a very common word that carries no meaning on its own | the, and, in, with |
-| **stemming** | cutting a word to a common root, so its forms match | developed / developing → develop |
-| **n-gram** | n neighbouring tokens glued into one term; **bigram** = 2 | "machine learning" |
-| **term** | a token after all cleaning — what will be counted | `develop`, `machin learn` |
-| **vocabulary** | the list of all different terms | |
+| **lower-casing** | making every letter small, so "FREE" = "free" | |
+| **stop-word** | a very common word that carries no meaning on its own | the, and, you, to |
+| **special token** | one shared word that replaces a whole kind of thing | every link → `URLTOKEN` |
+| **stemming** | cutting a word to a common root, so its forms match | winning / wins → win |
+| **n-gram** | n neighbouring words glued into one token; **bigram** = 2 | `call_later` |
+| **vocabulary** | the list of all different tokens | |
 | **pipeline** | the fixed order of cleaning steps | |
 | **regular expression (regex)** | a mini-language that describes a pattern of characters | `[a-z]+` = "one or more small letters" |
 
@@ -45,18 +46,18 @@ flowchart LR
 
 ## Part 1 — Why cleaning decides everything
 
-> 📖 Hila types "Python". One CV says "python", another "PYTHON", a third "Python3". For her they're the same skill. For the
-> computer, `"Python" == "python"` is **False**.
+> 📖 Laith types `"FREE" == "free"` into Python. The answer is **False**. For the filter they are two different words, and
+> what it learned about one tells it nothing about the other.
 
-The computer cannot read. To compare a CV with a job advert it will **count words** (Lesson 07). So we must turn the text
-into a clean list of words, and every decision matters:
+The computer cannot read. To tell spam from ham it will **count words** (Lesson 07). So we must turn the text into a clean
+list of words, and every decision matters:
 
-| question | what we want | what goes wrong without cleaning |
+| question | what Laith wants | what goes wrong without cleaning |
 |---|---|---|
-| Is "Python" the same word as "python"? | yes | the CV is missed |
-| Is "developed" the same as "development"? | for search: yes | "developer" job misses "developed APIs" |
-| Is "C++" a word? | for Hila: absolutely | C++ becomes "C", every C++ developer vanishes |
-| Do "the" and "and" matter? | no | they're in every CV and drown the real words |
+| Is "FREE!!" the same word as "free"? | yes | the spam word is missed |
+| Is "£500" a different word from "£250"? | no — both say "there is a price" | each price appears once and teaches nothing |
+| Is every phone number a new word? | no — "there is a number" is the signal | 560 spam SMS have one, none teach anything |
+| Do "you" and "to" matter? | no | they're in almost every SMS and drown the real words |
 
 ### 🌍 Real world
 
@@ -64,30 +65,32 @@ You use text cleaning every day without noticing:
 
 * **Google** finds "running shoes" when you type "Run Shoe" — it lower-cases and matches word forms.
 * **Your phone's search** in contacts finds "Noa" when you type "noa".
-* **Online shops** treat "iphone", "iPhone" and "I-Phone" as one product.
+* **Gmail's spam filter** sees "FREE", "Free" and "fr3e" — spammers misspell on purpose to slip past word lists.
 * **Hebrew search engines** must remove prefixes: "ובבית" (and in the house) should match "בית" (house).
 
-## Part 2 — Cutting text into tokens (and the C++ disaster)
+## Part 2 — Cutting text into words
 
-> 📖 The first version of the CV search used the most common Python line for cutting text: `re.findall(r"\w+", text)`.
+> 📖 Laith's second try uses the most common Python line for cutting text: `re.findall(r"\w+", text)`.
 
-A **regular expression** describes what a token looks like. `\w+` means "one or more letters, digits or underscores". Watch
-both patterns slide along the same sentence:
+A **regular expression** describes what a token looks like. `\w+` means "one or more letters, digits or underscores". Laith's
+`Tokenizer` uses `[a-z0-9']+` on the **lower-cased** text — letters, digits and the apostrophe. Watch both patterns slide
+along the same SMS:
 
 ![the regex scanning a sentence](figs/regex_scan.gif)
 
-The red pattern cuts `C++` into `C`, `.NET` into `NET`, and `Node.js` into two tokens. Hila's C++ developers vanish. On more
-technical words:
+`\w+` cuts `don't` into `don` + `t` and a link into `www`, `win`, `com` — three junk words. Laith's pattern keeps `don't`
+whole (then drops it: it is a stop-word), and the link was already replaced by `URLTOKEN` before cutting (Part 7). On more
+SMS words:
 
 ![tokenizers compared](figs/tokenizers.png)
 
-### 🧠 Reading the CV search's pattern, piece by piece
+### 🧠 Reading Laith's patterns, piece by piece
 
 ```
-\.?                      maybe one dot at the very start            → keeps .NET
-[A-Za-z֐-׿]              then one letter, English or Hebrew         → a token never starts with a digit, so 3.5 isn't a word
-[A-Za-z0-9֐-׿+#.]*       then any number of letters, digits, + # .  → C++, C#, Node.js, ASP.NET stay whole
-(?<!\.)                  the token may NOT end with a dot           → "Docker." at the end of a sentence becomes Docker
+[a-z0-9']+          one or more small letters, digits or '     → "don't" stays one word, "!!" and "?" are dropped
+(.)\1{2,}           one character, then the SAME one 2+ times  → "freeeee" -> "free"  (replaced by two copies)
+https?://\S+|www\.\S+   http:// or https:// or www., then everything up to a space   → one link
+\b\d{5,}\b          5 or more digits, alone                    → a phone number (PHONETOKEN)
 ```
 
 **Regex mini-dictionary:**
@@ -98,18 +101,20 @@ technical words:
 | `[a-z]` | one character in this range | `[0-9]` | one digit |
 | `*` | the thing before: zero or more times | `a*` | "", a, aaa |
 | `+` | the thing before: one or more times | `[a-z]+` | cat, hello |
-| `?` | the thing before: maybe (0 or 1) | `colou?r` | color, colour |
+| `?` | the thing before: maybe (0 or 1) | `https?` | http, https |
+| `{5,}` | the thing before: 5 or more times | `\d{5,}` | 09061, 08712300220 |
 | `\.` | a real dot | | . |
 | `.` | **any** character (careful!) | | a, 7, % |
+| `\b` | a word edge (not a character) | `\bwin\b` | win, not winner |
 
 ✍️ **Try it:** what does `[a-z]+` find in `"win £500 NOW!!"`? <details><summary>answer</summary>Only `win` — "NOW" is capital
 letters (unless you lower-case first) and "500" is digits.</details>
 
 ## Part 3 — Lower-casing
 
-> 📖 Simple: make every letter small. "Docker" → "docker". Now "Python", "python" and "PYTHON" are one word.
+> 📖 Simple: make every letter small. "FREE" → "free". Now "Free", "free" and "FREE" are one word.
 
-But be careful about **when**. Laith's spam filter measures **how much an SMS shouts** (`caps_ratio` = capital letters ÷ all
+But be careful about **when**. Laith's filter measures **how much an SMS shouts** (`caps_ratio` = capital letters ÷ all
 letters). "WINNER!! CLAIM NOW" has a lot; "ok see u later" has none. If you lower-case first, every SMS has caps_ratio 0 and
 the signal is gone. So Laith **measures first, then lower-cases** — order matters
 (`test_caps_measured_before_lowercase`).
@@ -122,7 +127,7 @@ the signal is gone. So Laith **measures first, then lower-cases** — order matt
 
 **Left:** the commonest "spam words" are just the commonest English words — they're in ham too, so they can't tell spam from
 ham. **Right:** after dropping stop-words (and words shorter than 3 letters), the real spam signal appears: **call, free, txt,
-claim, prize, cash, win**.
+claim, prize, cash, win**. Laith's list is `data/stopwords.txt` — 179 words, loaded by `load_stopwords`.
 
 ### Why are a few words everywhere? Zipf's law
 
@@ -134,56 +139,53 @@ called **Zipf's law**: the 2nd commonest word appears about half as often as the
 
 Words that are everywhere carry no information — so we drop them, and the important words become louder.
 
-## Part 5 — Stemming: one key for a family of words
+## Part 5 — Special tokens: one word for a whole kind of thing
 
-> 📖 A job asks for "development experience". A CV says "I developed three apps". Same skill, different words.
+> 📖 Laith looks at the phone numbers in spam: `09061701461`, `08712300220`, `87121`… Almost every one appears in only one
+> or two messages. The model can't learn anything from a word it sees once.
 
-**Stemming** chops the end of a word with simple rules ("remove -ing", "remove -ed", "remove -ment") so a family of words
-becomes one **key**:
+What *does* repeat is the **kind** of thing: "this message has a phone number", "a price", "a link". So Laith's `parse()`
+replaces each with one shared word **before** cutting:
+
+| replaced | by | in spam | in ham (4,827) |
+|---|---|---|---|
+| a link (`http://…`, `www.…`) | `URLTOKEN` | 106 of 747 | 2 |
+| a price (`£500`, `$10`, `150p`) | `MONEYTOKEN` | 388 | 12 |
+| a number of 5+ digits | `PHONETOKEN` | 560 | 3 |
+
+(Counted on all 5,574 messages with Laith's `parse` and `Tokenizer`.) Hundreds of useless one-time words become three of the
+strongest spam signals in the whole vocabulary.
+
+## Part 6 — Stemming (a choice Laith does NOT make) and bigrams
+
+### Stemming: one key for a family of words
+
+**Stemming** chops the end of a word with simple rules ("remove -ing", "remove -s") so a family of words becomes one **key**:
 
 ![stem families](figs/stem_families.png)
 
-Notice:
+Search engines stem. Laith's tokenizer **doesn't**, and that is a decision you should be able to defend:
 
-* **Stems are not always real words:** `manag`, `machin`, `compani`. That's fine — they're only matching keys, like a
-  locker number.
-* **Stemmers are rough:** Snowball even turns `node.js` into `node.j` (it removes an "s" ending). Harmless — the job
-  advert gets exactly the same treatment, so the keys still match. "learner" (a person) stays different from "learn". "Running" and "runs" → `run`, but "runner" →
-  `runner`.
-* A smarter cousin, **lemmatization**, uses a dictionary to return real words ("better" → "good"). It's slower; the
-  projects use stemming.
+* SMS are short and full of slang (`txt`, `2nite`, `u`) that no stemmer knows — `txt` never becomes `text`.
+* Spam is written by people who repeat the **same** words ("call", "claim", "win"), so most families are already one word.
+* Stems are rough: `won` stays `won`, `winner` stays `winner`. A stemmer adds a library and a step, for little gain.
 
-## Part 6 — Bigrams: when two words together mean something new
+Want to know for sure? It is a perfect **experiment for your book**: add Snowball stemming to `Tokenizer.words`, retrain, and
+compare F1 on the same validation set (Lesson 05).
 
-> 📖 Two CVs reach Hila's "machine learning engineer" job. One says "Built machine learning models"; the other "Learning to
-> repair a sewing machine". Both contain `machin` and `learn`.
+### Bigrams: when two words together mean something new
+
+> 📖 "call" is in **329** spam SMS — and in **223** ham SMS ("call me later"). On its own, the word is only a weak hint.
 
 ![why bigrams](figs/bigrams.png)
 
-A **bigram** glues every pair of neighbouring terms into one more term. Only CV 1 contains the term **machin learn**. With
-bigrams, the search can tell them apart. Other examples: "New York" ≠ "new" + "york"; "click here" (spam!) means more than
-"click" and "here".
+A **bigram** glues every pair of neighbouring words into one more token (Laith joins them with `_`). `call_later` is in 50
+ham messages and **no** spam; `please_call` is in 46 spam and only 10 ham. The pair says what the single words can't.
 
-**Why not trigrams (3 words)?** The vocabulary would explode, and each 3-word term appears so rarely that it barely helps.
+**Why not trigrams (3 words)?** The vocabulary would explode, and each 3-word token appears so rarely that it barely helps.
+Laith keeps `ngram=2` — another setting worth one line in the book.
 
 ## Part 7 — The two pipelines, step by step
-
-### The CV-search pipeline
-
-![CV-search pipeline](figs/resume_pipeline.gif)
-
-| step | what happens | result |
-|---|---|---|
-| 0. raw | | `Noa Saleh, noa96@mail.com. Developed REST APIs in C++ and Node.js; used Machine Learning with Docker.` |
-| 1. scrub personal data | names, e-mails, phones removed — they must not influence the ranking, and they're private | `Developed REST APIs in C++ and Node.js; used Machine Learning with Docker.` |
-| 2. tokenize | the careful pattern (Part 2) | `Developed · REST · APIs · in · C++ · and · Node.js · used · Machine · Learning · with · Docker` |
-| 3. lower-case | so "Docker" = "docker" | `developed · rest · apis · in · c++ · …` |
-| 4. drop stop-words | in, and, with disappear | `developed · rest · apis · c++ · node.js · used · machine · learning · docker` |
-| 5. stem | words cut to roots | `develop · rest · api · c++ · node.j · use · machin · learn · docker` |
-| 6. add bigrams | every neighbouring pair becomes one more term | `… · machin learn · learn docker · …` |
-
-**Why scrub names first?** Fairness and privacy: a model must not learn that "Noa" or a certain e-mail domain is a good
-candidate.
 
 ### Laith's SMS pipeline
 
@@ -201,43 +203,55 @@ candidate.
 The animation above runs Laith's real `parse()` and `Tokenizer` (`10_SpamClassifier/solution/model/`), so it always shows
 what that code does.
 
+### Liraz's URL: parts first, then words
+
+A URL is not a sentence, so Liraz doesn't clean it like an SMS. `UrlParser.parse` first cuts it into its **parts** with plain
+`split` — no regex — like a browser does (Lesson 18):
+
+![a URL becomes parts and words](figs/url_pipeline.png)
+
+Only then do a few features look at **words**: `[a-z0-9]+` on the lower-cased address gives `paypal`, `secure`, `login`,
+`verify`…; `has_suspicious_word` counts the lure words (login, verify, secure …) and `longest_token_length` finds a long
+random-looking word. The key lesson is the same as Laith's: **the parts decide the meaning**. `paypal` is in this address,
+but the site is `secure-login.xyz`.
+
 ### The order matters
 
 ```mermaid
 flowchart LR
-    A["measure caps, !, links<br/>(on RAW text)"] --> B["links → URLTOKEN"] --> C["lower-case"] --> D["words [a-z']+"] --> E["drop stop-words<br/>& short words"] --> F["add bigrams"]
+    A["measure caps, !, links<br/>(on RAW text)"] --> B["links → URLTOKEN"] --> C["lower-case"] --> D["words [a-z0-9']+"] --> E["drop stop-words<br/>& short words"] --> F["add bigrams"]
 ```
 
 What goes wrong if you swap steps?
 
 * lower-case **before** measuring → caps_ratio is always 0.
-* bigrams **before** dropping stop-words → junk terms like `in c++`, `and node.js`.
-* tokenize with `[a-z]+` **before** replacing links → `www`, `cash4u`, `com` become words.
+* bigrams **before** dropping stop-words → junk pairs like `to_claim`, `you_have`.
+* cut into words **before** replacing links → `www`, `cash4u`, `com` become words.
 
 ## Part 8 — The contract: the same cleaning, always
 
-> 📖 The CV search works perfectly in testing. In the demo, a job advert for "Developing web services" finds nothing. The app
-> forgot to stem the advert: `developing` ≠ `develop`.
+> 📖 Laith's filter works well in testing. In the app, a spam SMS slips through: the app's copy of the code forgot to
+> replace links, so the model sees `www`, `win`, `com` instead of `URLTOKEN` — a word it learned is very spammy.
 
 The cleaning is **part of the model**. The words the model learned were cleaned in a certain way; every new text must be
-cleaned in exactly the same way. If not, there's **zero match and no error message** — the worst kind of bug.
+cleaned in exactly the same way. If not, the words don't match and there is **no error message** — the worst kind of bug.
 
 ```mermaid
 flowchart TB
-    subgraph TRAIN["when building the index / training"]
-        T1["200 CVs"] --> P1["pipeline v4"] --> T2["terms"]
+    subgraph TRAIN["train.py"]
+        T1["5,574 SMS"] --> P1["parse + Tokenizer"] --> T2["tokens"]
     end
-    subgraph USE["when the app is used"]
-        U1["new job advert"] --> P2["pipeline v4<br/>(the SAME one)"] --> U2["terms"]
+    subgraph USE["the app and the server"]
+        U1["a new SMS"] --> P2["parse + Tokenizer<br/>(the SAME code)"] --> U2["tokens"]
     end
-    P1 -. "fingerprint must match" .- P2
+    P1 -. "one module, imported by both" .- P2
 ```
 
 The projects protect against this:
 
-* **The CV search:** `TextPreprocessor.fingerprint()` — a code made from all cleaning settings, saved with the index and checked when
-  loading. Different settings → a loud error instead of silent zero matches.
-* **Laith:** the feature names and their order are saved in `features.json` and checked when loading.
+* **Laith:** there is **one** `parse` and **one** `Tokenizer`, imported by training, the app and the server; the vocabulary
+  and the feature names are saved in the bundle (`vectorizer.json`, `features.json`) and checked when loading.
+* **Liraz:** the same `FeatureExtractor` runs in training and in the app, and the bundle saves the feature names in order.
 
 ---
 
@@ -245,41 +259,40 @@ The projects protect against this:
 
 ```python
 import re
-from nltk.corpus import stopwords                      # once: import nltk; nltk.download("stopwords")
-from nltk.stem.snowball import SnowballStemmer
 
-STOP = set(stopwords.words("english"))
-stem = SnowballStemmer("english").stem
-TOKEN = r"\.?[A-Za-z][A-Za-z0-9+#.]*(?<!\.)"
+STOP = {"you", "have", "a", "to", "it", "now", "the", "your"}
+URL = re.compile(r"https?://\S+|www\.\S+")
 
 def clean(text):
-    tokens = re.findall(TOKEN, text)                      # 1. cut
-    tokens = [t.lower() for t in tokens]                  # 2. lower-case
-    tokens = [t for t in tokens if t not in STOP]         # 3. drop stop-words
-    tokens = [stem(t) for t in tokens]                    # 4. stem
-    bigrams = [a + " " + b for a, b in zip(tokens, tokens[1:])]   # 5. pairs
-    return tokens + bigrams
+    caps = sum(c.isupper() for c in text) / max(1, sum(c.isalpha() for c in text))   # 0. measure first
+    text = URL.sub(" URLTOKEN ", text)                                              # 1. special token
+    words = re.findall(r"[a-z0-9']+", text.lower())                                 # 2-3. lower-case, cut
+    words = [w for w in words if w not in STOP and len(w) >= 3]                     # 4. drop
+    pairs = [a + "_" + b for a, b in zip(words, words[1:])]                         # 5. pairs
+    return round(caps, 2), words + pairs
 
-print(clean("Developed REST APIs in C++ and Node.js; used Machine Learning with Docker."))
-# ['develop', 'rest', 'api', 'c++', 'node.j', 'use', 'machin', 'learn', 'docker',
-#  'develop rest', 'rest api', 'api c++', 'c++ node.j', ..., 'machin learn', 'learn docker']
+print(clean("WINNER!! You have won a FREE prize. Click http://win-now.com to claim it now"))
+# (0.21, ['winner', 'won', 'free', 'prize', 'click', 'urltoken', 'claim',
+#         'winner_won', 'won_free', 'free_prize', 'prize_click', 'click_urltoken', 'urltoken_claim'])
 ```
+
+(Laith's real list has 179 stop-words, and `won` is one of them — so his tokens are the same without `won`.)
 
 ## Try it yourself
 
-<details><summary>1. 🟢 Lower-case and drop stop-words: "The Python and the Java developers".</summary>
+<details><summary>1. 🟢 Lower-case and drop stop-words: "You have WON a FREE ticket".</summary>
 
-`python`, `java`, `developers` (then stemmed: `python`, `java`, `develop`).
+`won`, `free`, `ticket` — with Laith's list `won` goes too (it is a stop-word): `free`, `ticket`.
 </details>
 
-<details><summary>2. 🟢 Which tokens does `\w+` give for "Used C# and ASP.NET"?</summary>
+<details><summary>2. 🟢 Which tokens does `\w+` give for "Don't miss it: www.win.com"?</summary>
 
-`Used`, `C`, `and`, `ASP`, `NET` — C# and ASP.NET are broken.
+`Don`, `t`, `miss`, `it`, `www`, `win`, `com` — the apostrophe and the link are broken into junk.
 </details>
 
-<details><summary>3. 🟢 Stem with Snowball: "running", "runs", "runner". Do they all match?</summary>
+<details><summary>3. 🟢 Stem with Snowball: "win", "winning", "winner", "won". Do they all match?</summary>
 
-`run`, `run`, `runner` — the first two match; "runner" stays different (a person, not an action). Stemmers are rough.
+`win`, `win`, `winner`, `won` — only the first two match. Stemmers are rough; that's one reason Laith doesn't stem.
 </details>
 
 <details><summary>4. 🟡 Run Laith's pipeline on: "Call NOW to claim your £500 prize!! www.cash4u.com"</summary>
@@ -290,55 +303,56 @@ print(clean("Developed REST APIs in C++ and Node.js; used Machine Learning with 
 prize_urltoken`. (Checked by running Laith's `parse` and `Tokenizer.tokens`.)
 </details>
 
-<details><summary>5. 🟡 List the bigrams of: develop · rest · api · docker.</summary>
+<details><summary>5. 🟡 List the bigrams of: free · entry · weekly · comp.</summary>
 
-`develop rest`, `rest api`, `api docker` — always one fewer than the words.
+`free_entry`, `entry_weekly`, `weekly_comp` — always one fewer than the words.
 </details>
 
 <details><summary>6. 🟡 Write a regex for an Israeli mobile number like 050-1234567.</summary>
 
-`05[0-9]-[0-9]{7}` — "05", one digit, a dash, exactly seven digits (`{7}` = seven times). Laith's spam SMS have many numbers
-like these; Laith's parser turns every number of 5 or more digits into `PHONETOKEN`, and PII scrubbers find phones the same way.
+`05[0-9]-[0-9]{7}` — "05", one digit, a dash, exactly seven digits (`{7}` = seven times). Laith's parser only knows "5 or more
+digits in a row" (`\b\d{5,}\b`) — with the dash, `050-1234567` is not caught. Is that a problem for UK spam? For Israeli SMS?
 </details>
 
-<details><summary>7. 🔴 The app finds no CV for "Docker" although many mention it. Two possible pipeline bugs?</summary>
+<details><summary>7. 🔴 The server gives a different spam probability than train.py for the same SMS. Two possible bugs?</summary>
 
-The job text is not cleaned with the same pipeline (not lower-cased / not stemmed), or the tokenizer keeps the trailing
-dot (`docker.` ≠ `docker`).
+The server cleans the text differently (its own copy of the cleaning, a different stop-word file), or it loads a vocabulary
+from another bundle. One `parse`/`Tokenizer` module and one bundle with its names checked prevent both.
 </details>
 
 <details><summary>8. 🔴 Why does Laith replace every link with the same word URLTOKEN instead of keeping the real address?</summary>
 
-Each spam address (bit.ly/x7Kq) appears once or twice — the model can't learn from it. But "contains a link" appears in
-hundreds of spam SMS. One shared token turns 300 useless rare words into one strong signal.
+Each spam address (bit.ly/x7Kq) appears once or twice — the model can't learn from it. But "contains a link" appears in 106
+spam SMS and only 2 ham. One shared token turns many useless rare words into one strong signal.
 </details>
 
 ## Common mistakes
 
 | student says | the truth |
 |---|---|
-| "Stemming gives real words" | `machin`, `learn`, `compani` — matching keys, not words. Fine. |
-| "Lower-case first, it's simpler" | Not in Spam: you destroy `caps_ratio` before measuring it. |
+| "`text.split()` is enough" | `FREE!!` ≠ `free`, `now.` ≠ `now`. Cut with a pattern after lower-casing. |
+| "Lower-case first, it's simpler" | You destroy `caps_ratio` before measuring it. |
 | "More n-grams = better" | Trigrams multiply the vocabulary for little gain. Measure it. |
-| "`\w+` is a good tokenizer" | Not for technical words: see Part 2. |
-| "I'll clean the job advert a bit differently, it's just one text" | Then it won't match the CVs. Same pipeline, always. |
+| "Stemming always helps" | Not on short slang SMS — and it's an experiment, not a rule. |
+| "The app can clean a bit differently, it's just one SMS" | Then its words don't match the model's. One module, always. |
 
 ## 📝 Summary
 
 > * The computer counts words, so **cleaning decides what it can see**.
-> * **Tokenize** with a pattern that respects your domain (C++, .NET, Node.js).
-> * **Lower-case** so forms match — but measure capital-letter features first.
+> * **Measure first** (capitals, links), then **replace** links, prices and phone numbers with shared tokens.
+> * **Lower-case** and **cut** with a pattern (`[a-z0-9']+`), not at spaces.
 > * **Drop stop-words**: by Zipf's law a few words are everywhere and say nothing.
-> * **Stem** so word families share a key; stems needn't be real words.
-> * **Bigrams** keep meaning that lives in word pairs ("machine learning").
-> * The **same pipeline** must run at training and in the app — guard it with a fingerprint.
+> * **Bigrams** keep meaning that lives in word pairs (`call_later` is ham, `please_call` is spam).
+> * Stemming is a choice — Laith doesn't stem, and can test it as an experiment.
+> * The **same pipeline** must run at training and in the app — one module, imported by both.
 
 ## Class activities
 
-1. **Be the pipeline (10 min).** Each student gets one step on a card. Pass a paper strip with a sentence around; each
-   student applies only their step, out loud.
-2. **Break the tokenizer (10 min).** Pairs try words like `F#`, `R`, `3D`, `Vue.js`, `C` on regex101.com with the CV search's pattern. Which ones are a real problem for a CV search?
-3. **Order matters (5 min).** What if bigrams are added **before** removing stop-words? (Junk terms like `in c++`.)
+1. **Be the pipeline (10 min).** Each student gets one step on a card. Pass a paper strip with an SMS around; each student
+   applies only their step, out loud.
+2. **Break the tokenizer (10 min).** Pairs try SMS words like `£5.99`, `u'll`, `2nite`, `fr33`, `050-1234567` on
+   regex101.com with Laith's patterns. Which ones are a real problem for a spam filter?
+3. **Order matters (5 min).** What if pairs are added **before** removing stop-words? (Junk pairs like `to_claim`.)
 4. **Zipf in Hebrew (10 min).** Count the words in a page of a Hebrew news article. Is the top of the list "של", "את",
    "ה"…?
 
@@ -361,5 +375,5 @@ must still be able to explain it. To see it working, follow your project's `07_g
 | <a href="https://www.youtube.com/watch?v=rhzKDrUiJVk"><img src="https://img.youtube.com/vi/rhzKDrUiJVk/mqdefault.jpg" width="240" alt="video"></a> | **Web Dev Simplified — Learn regular expressions in 20 minutes**. Part 2's mini-language, from zero. |
 
 **Play with it:**
-* regex101 — [test TOKEN_PATTERN live](https://regex101.com/) (choose the Python flavour; paste a CV sentence).
+* regex101 — [test Laith's patterns live](https://regex101.com/) (choose the Python flavour; paste a spam SMS).
 * At home: change one step's order in the worked example and see what breaks.

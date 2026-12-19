@@ -1,7 +1,7 @@
 # Lesson 25 — Finding the face: Haar features, the integral image and the cascade
 
 > **For:** Ryan (FaceID stage 5) &nbsp;·&nbsp; **Time:** 2 × 45 min
-> **Before:** Lesson 00 §5; Lesson 19 &nbsp;·&nbsp; **After this:** Lesson 26
+> **Before:** Lesson 00 §5; Lesson 19 &nbsp;·&nbsp; **After this:** Lessons 31-33 (the server)
 
 **In one sentence:** to find a face fast, check simple light/dark patterns (computed in 4 reads each thanks to the
 integral image) in a chain of quick tests that throws away almost every non-face window at the first steps.

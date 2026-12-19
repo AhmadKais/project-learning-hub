@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "_viz"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_viz"))
 import numpy as np
 from common import *  # noqa: F401,F403
 from matplotlib.patches import FancyArrowPatch

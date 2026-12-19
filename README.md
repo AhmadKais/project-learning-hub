@@ -27,9 +27,10 @@ computer is enough), an SQLite database with constraints, hashed passwords or ke
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your
 folder's `START_HERE.md`.
 
-**[`lessons/`](lessons/README.md)** — 39 illustrated lessons (a maths toolkit + one per algorithm or idea), written so you
-can **learn alone**: a story, real-world examples, animations and charts made from real data, diagrams, runnable worked
-examples, checked videos, exercises with answers and a one-card summary. Open [`lessons/LESSONS.html`](lessons/LESSONS.html)
+**[`lessons/`](lessons/README.md)** — 30 illustrated lessons (a maths toolkit + one per algorithm or idea, each used by
+this year's projects; 9 optional ones in `lessons/extra/`), written so you can **learn alone**: a story, real-world
+examples, animations and charts made from real data, diagrams, runnable worked examples, checked videos, exercises with
+answers and a one-card summary. Open [`lessons/LESSONS.html`](lessons/LESSONS.html)
 to see them all in one page. Your `START_HERE.md` lists your lessons in order, and every lesson ends with
 "In your project": the files and functions of each project that use it.
 
@@ -77,7 +78,7 @@ wrote and understood.
 | `python tools/build_notebooks.py [project]` | converts the sources to `.ipynb`, **runs** them and saves the outputs |
 | `python tools/build_lessons.py` | redraws every lesson's pictures / animations / videos and rebuilds `lessons/LESSONS.html` |
 | `python tools/lesson_projects.py` | rewrites every lesson's "In your project" table, after checking each file and function in the solutions |
-| `python tools/make_resume_data.py` | regenerates the synthetic CVs that lessons 06-10 draw from (`lessons/_data/`) |
+| `python tools/make_resume_data.py` | regenerates the synthetic CVs that the extra lessons 09-10 draw from (`lessons/_data/`) |
 | `USE_SOLUTIONS=1 pytest <project>/03_exercises` | checks that the solutions pass their own tests |
 
 Data sources and licences: each project's `04_build/` (the README or the stage that loads the data). The lessons'

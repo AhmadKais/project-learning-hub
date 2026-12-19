@@ -143,30 +143,31 @@ def data(*where) -> Path:
 
 
 def phish_features():
-    """(X, y, names) for the PhishGuard URLs, with the 20 features of _viz/url_features.py (the first PhishGuard pack).
+    """(X, y, names) for Liraz's PhishGuard URLs, with the 18 features of her own FeatureExtractor.
 
     y = 1 for phishing.  Cached in _viz/_phish_cache.npz (git-ignored) because extraction takes a few seconds.
     """
-    import csv
     import numpy as np
-    sys.path.insert(0, str(Path(__file__).parent))
-    import url_features as uf
+    solution = HUB / "12_PhishGuard" / "solution"
+    sys.path.insert(0, str(solution))
+    from phishguard.ml.dataset import load_urls
+    from phishguard.ml.extractor import FEATURE_NAMES, FeatureExtractor
     cache = Path(__file__).with_name("_phish_cache.npz")
     if cache.exists():
         z = np.load(cache)
-        return z["X"], z["y"], list(uf.FEATURE_NAMES)
-    with open(data("12_PhishGuard", "phishing_urls.csv"), encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    X = np.array([uf.extract(r["URL"]) for r in rows], float)
-    y = np.array([r["Label"] == "bad" for r in rows], int)
+        if z["X"].shape[1] == len(FEATURE_NAMES):
+            return z["X"], z["y"], list(FEATURE_NAMES)
+    df = load_urls(solution / "data" / "phishing_urls.csv")
+    X = FeatureExtractor().matrix(df["url"]).astype(float)
+    y = df["label"].to_numpy()
     np.savez(cache, X=X, y=y)
-    return X, y, list(uf.FEATURE_NAMES)
+    return X, y, list(FEATURE_NAMES)
 
 
 def cartoon_face(size=48, mouth="smile", light=1.0, seed=0):
     """A drawn grey-scale face, size x size, values 0..255 (uint8).
 
-    FER-2013 faces may not be redistributed, so the lessons draw their own: an oval face with
+    Used where a picture needs a simple, made-up face: an oval face with
     eyes, brows, nose and a mouth (smile / frown / open / flat), soft shading and a little noise.
     """
     import numpy as np

@@ -37,7 +37,7 @@ If a lesson uses a word you don't know, look here first.
 | **train/serve skew** | the app prepares the input differently from training — silent wrong answers | studying in English, exam in Hebrew | 18, 19 |
 | **learning curve** | a chart of how good the model gets as it sees more examples | 10 SMS → 87 %, 3,901 SMS → 98 % | 01 |
 | **lazy learner** | a model that only stores the examples and does the work when asked | k-NN | 15 |
-| **domain shift** | the new examples look different from the training examples | a network trained on photos shown a drawing | 19, 23 |
+| **domain shift** | the new examples look different from the training examples | a network trained on photos shown a drawing | 19 |
 
 ## Measuring
 
@@ -57,8 +57,8 @@ If a lesson uses a word you don't know, look here first.
 | **ROC curve** | recall vs false-alarm rate for every threshold | | 04 |
 | **AUC** | area under the ROC curve; chance a random positive scores above a random negative | 0.5 = coin flip, 1 = perfect | 04 |
 | **calibration** | when the model says 70 %, it is right about 70 % of the time | a weather forecaster you can trust | 14, 24 |
-| **P@k (precision at k)** | of the first k results, how many are right | 8 of the top 10 CVs are good → 0.8 | 10 |
-| **MRR** | how high the first good result is, on average (1/position) | first good result at position 2 → 0.5 | 10 |
+| **P@k (precision at k)** | of the first k results, how many are right | 8 of the top 10 CVs are good → 0.8 | extra 10 |
+| **MRR** | how high the first good result is, on average (1/position) | first good result at position 2 → 0.5 | extra 10 |
 | **base rate** | how common the positive class is before any test | 1 in 100 people has the disease | 03 |
 | **harmonic mean** | a strict average that is pulled down by the weakest value | F1 of precision and recall | 03 |
 | **calibration / reliability** | when the model says 70 %, it is right 70 % of the time | an honest weather forecaster | 14 |
@@ -84,7 +84,7 @@ If a lesson uses a word you don't know, look here first.
 | **median** | the middle value after sorting (Lesson 00) | the middle salary, not pulled up by one millionaire |
 | **variance** | the average squared distance from the average (std²) (Lesson 00) | (4 + 0 + 0 + 4) ÷ 4 = 2 |
 | **cumulative** | adding up as you go (Lesson 19) | the share of pixels darker than or equal to each grey level |
-| **half-open interval [a, b)** | from a, up to but not including b (Lesson 27) | a hotel stay: nights, not days; Python's `range(a, b)` |
+| **half-open interval [a, b)** | from a, up to but not including b (the extra Lesson 27) | a hotel stay: nights, not days; Python's `range(a, b)` |
 
 ## Text and search
 
@@ -102,9 +102,9 @@ If a lesson uses a word you don't know, look here first.
 | **IDF** | rare across documents → big weight | 07 |
 | **TF-IDF** | TF × IDF: frequent here and rare elsewhere = important | 07 |
 | **normalisation (L2)** | dividing a vector by its length so long and short texts compare fairly | 07, 08 |
-| **BM25** | a better TF-IDF: repetition and length are corrected | 09 |
-| **inverted index** | for each word, the list of documents that contain it — like a book's index | 09 |
-| **ranking** | ordering results from best to worst | 08–10 |
+| **BM25** | a better TF-IDF: repetition and length are corrected | extra 09 |
+| **inverted index** | for each word, the list of documents that contain it — like a book's index | extra 09 |
+| **ranking** | ordering results from best to worst | extra 09, 10 |
 
 ## Models
 
@@ -153,32 +153,32 @@ If a lesson uses a word you don't know, look here first.
 | **epoch** | one pass over all training examples | 21 |
 | **batch** | the group of examples used for one step | 21 |
 | **optimiser (SGD, Adam)** | the rule that uses the slopes to change the weights | 21 |
-| **convolution / filter / kernel** | a small window of weights sliding over the picture | 22 |
-| **feature map** | the output picture of one filter | 22 |
-| **pooling / stride** | making the picture smaller | 22 |
-| **CNN** | a network made of convolutions | 22 |
-| **residual block / ResNet** | layers with a shortcut: output = F(x) + x | 23 |
-| **BatchNorm** | z-score inside the network, per batch | 23 |
-| **dropout** | randomly switching off neurons during training | 23 |
+| **convolution / filter / kernel** | a small window of weights sliding over the picture | extra 22 |
+| **feature map** | the output picture of one filter | extra 22 |
+| **pooling / stride** | making the picture smaller | extra 22 |
+| **CNN** | a network made of convolutions | extra 22 |
+| **residual block / ResNet** | layers with a shortcut: output = F(x) + x | extra 23 |
+| **BatchNorm** | z-score inside the network, per batch | extra 23 |
+| **dropout** | randomly switching off neurons during training | extra 23 |
 | **augmentation** | random small changes to training pictures | 24 |
 | **class weights** | rare classes cost more when wrong | 24 |
 | **label smoothing** | target 91 % instead of 100 % | 24 |
 | **early stopping / checkpoint** | stop when validation stops improving; keep the best weights | 24 |
 | **Haar feature, integral image, cascade** | the fast face detector | 25 |
-| **temporal smoothing** | averaging the last few frames' answers | 26 |
+| **temporal smoothing** | averaging the last few frames' answers | extra 26 |
 | **dead ReLU** | a neuron whose input stays negative, so its slope is 0 and it stops learning | 21 |
 | **weight decay** | pulling every weight a little toward 0 each step — a brake against memorising — e.g. AdamW | 21 |
-| **receptive field** | how much of the original picture one number of a layer depends on — e.g. 3 × 3 → 5 × 5 → 7 × 7 | 22 |
-| **filter / stencil** | a small table of weights slid over the picture — e.g. a vertical-edge detector | 22 |
+| **receptive field** | how much of the original picture one number of a layer depends on — e.g. 3 × 3 → 5 × 5 → 7 × 7 | extra 22 |
+| **filter / stencil** | a small table of weights slid over the picture — e.g. a vertical-edge detector | extra 22 |
 
 ## Systems
 
 | Word | Plain meaning | Lesson |
 |---|---|---|
-| **interval [a, b)** | from a, up to but not including b | 27 |
-| **strategy pattern** | interchangeable rules behind one interface | 28 |
-| **finite state machine (FSM)** | the program is always in one state; only allowed arrows move it | 30 |
-| **guard** | a condition that must be true for a transition | 30 |
+| **interval [a, b)** | from a, up to but not including b | extra 27 |
+| **strategy pattern** | interchangeable rules behind one interface | extra 28 |
+| **finite state machine (FSM)** | the program is always in one state; only allowed arrows move it | extra 30 |
+| **guard** | a condition that must be true for a transition | extra 30 |
 | **client / server** | the program that asks / the program that answers and decides | 31 |
 | **socket, IP, port** | the phone line, the building's address, the apartment number | 31 |
 | **TCP** | reliable, ordered stream of bytes | 31 |

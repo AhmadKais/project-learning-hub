@@ -352,7 +352,7 @@ The best model is at the bottom of the orange line — and you can only draw the
 | what you see | diagnosis | what to try |
 |---|---|---|
 | bad on training **and** on validation | **underfitting** | a more powerful model, better features, train longer |
-| great on training, bad on validation | **overfitting** | a simpler model, more examples, a "brake" (regularisation — Lessons 12, 23), stop earlier (Lesson 24) |
+| great on training, bad on validation | **overfitting** | a simpler model, more examples, a "brake" (regularisation — Lesson 12; dropout — Seif's network), stop earlier (Lesson 24) |
 | good on both, close to each other | 🎉 | test it once on the test pile, write the grade in your book |
 
 ### 🌍 Real world: models that learned the wrong thing
@@ -442,7 +442,7 @@ Example: one flight. Features: e.g. hour of departure, airport, weather (rain 0/
 
 <details><summary>3. 🟢 Normal programming or machine learning? (a) the price of a hotel stay, (b) reading a handwritten postcode, (c) the winner of a tic-tac-toe position.</summary>
 
-(a) normal — the hotel has exact price rules (Lesson 29). (b) machine learning — no one can write rules for every
+(a) normal — the hotel has exact price rules. (Will the guest **cancel**? That one is Eran's machine learning.) (b) machine learning — no one can write rules for every
 handwriting. (c) normal — the rules of the game decide it.
 </details>
 
@@ -561,8 +561,8 @@ must still be able to explain it. To see it working, follow your project's `07_g
 * **Generalisation** = doing well on examples never seen. It is the only thing that counts.
 * **Hyper-parameter** = a setting *you* choose (k, C, the threshold, the degree) — chosen on validation, never on test.
   **Parameter** = a number the model learns during training (a weight, a cut-off).
-* **Supervised** learning (this lesson, all four ML projects) = examples come with labels. **Unsupervised** = no labels, the
+* **Supervised** learning (this lesson, all seven projects) = examples come with labels. **Unsupervised** = no labels, the
   computer looks for groups by itself (e.g. grouping customers).
-* **Classification** (spam/ham, 7 emotions) vs **regression** (a number: minutes to arrive, a price). WineGrader predicts a
+* **Classification** (spam/ham, 40 people) vs **regression** (a number: minutes to arrive, a price). WineGrader predicts a
   quality score — it can be treated as either.
 </details>

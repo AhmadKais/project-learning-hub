@@ -51,7 +51,7 @@ You will see `(.venv)` at the start of the prompt. Every time you open a new ter
 Every project was tested on Windows 11 and on Linux with Python 3.12: the tests, every step of its
 `07_guide/run_it.md`, the server and every window.
 
-No project needs PyTorch: every model is written with numpy. (Only the teacher needs it, to redraw lessons 22-24.)
+No project needs PyTorch: every model is written with numpy. (Only the teacher needs it, to redraw the extra lessons 22 and 23.)
 
 ## 4. Run a notebook
 
@@ -89,8 +89,8 @@ E       assert 5.0 == 7.0 ± 7.0e-06
 4. Only after 20 honest minutes: open `solutions.py`, read **one** function, close it, and write yours again
    from memory.
 
-Stuck on your **project** rather than an exercise? Your folder's `06_solve/HINTS.md` has hints, numbers to check
-against and the common traps for every hard function of your skeleton — in the order of `TASKS.md`.
+Stuck on your **project** rather than an exercise? Your folder's `06_solve/` has one file per stage (`stage_N.md`, in the
+order of `04_build/`): the tests to run, then the solution of every function of that stage. Try first, open it last.
 5. Bring the question to the lesson — with the red test output copied.
 
 ## Useful references

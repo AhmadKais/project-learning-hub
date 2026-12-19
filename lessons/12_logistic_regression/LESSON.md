@@ -38,7 +38,7 @@ is one more, and so are Laith's, Eran's and Kosai's first models.
 
 | word | meaning | Rana's version |
 |---|---|---|
-| **feature x** | one number about the link (Lesson 18) | has_at_symbol = 1 |
+| **feature x** | one number about the link (Lesson 18) | has_at_sign = 1 |
 | **weight w** | the points that feature is worth; can be negative | @ is worth +0.8 |
 | **bias b** | the starting points, before looking at any feature | everyone starts at −1.0 |
 | **z** | the total: Σ wᵢ·xᵢ + b — any number | |
@@ -58,9 +58,9 @@ Rana's first guess of the points (invented weights — the real ones are learned
 
 | feature | weight |
 |---|---|
-| has_at_symbol (an @ in the URL) | +0.8 |
-| brand_in_subdomain ("paypal" before the real domain) | +1.2 |
-| has_https | −1.5 (HTTPS lowers suspicion) |
+| has_at_sign (an @ in the URL) | +0.8 |
+| brand_in_path_not_host ("paypal" in the address, but not the real site) | +1.2 |
+| uses_https | −1.5 (HTTPS lowers suspicion) |
 | num_dots | +0.05 per dot |
 | bias (start) | −1.0 |
 
@@ -84,8 +84,8 @@ Positive z leans phishing, negative leans legitimate. But "0.35" isn't a probabi
 
 ![contributions](figs/contributions.png)
 
-Each bar is weight × value — the explanation PhishGuard shows: "this URL was flagged mostly because of a brand name in
-the subdomain".
+Each bar is weight × value — the explanation PhishGuard shows: "this URL was flagged mostly because a famous brand name is in the address but it
+is not the site".
 
 ## 2. Step 2: squash into a probability — the sigmoid
 
@@ -169,7 +169,7 @@ Read step 5 in words: *"the model said too little for a phishing URL, so the wei
 ![gradient descent learning the boundary](figs/gd_boundary.gif)
 
 Two features only (digit ratio, URL length), so we can draw it. Left: the black line is where p = 0.5; it turns step by
-step. Right: the average loss falls. (Two features can't separate the classes well — the real model uses all 20.)
+step. Right: the average loss falls. (Two features can't separate the classes well — the real model uses all 18.)
 
 ```python
 for epoch in range(2000):
@@ -180,15 +180,16 @@ for epoch in range(2000):
 
 ### The points it really learned
 
-On all 20 PhishGuard features (scaled first, Part 6), trained on 70 % of the real URLs:
+On all 18 of Liraz's features (scaled first, Part 6), trained on 70 % of the real URLs:
 
 ![the real learned weights](figs/real_weights.png)
 
-Long URLs, an "@", suspicious words and many digits push towards phishing; HTTPS pushes (a little) towards legitimate. Some
-weights look surprising (many hyphens → legitimate?). That happens when features are **correlated**: url_length already
-counts the hyphens, so the hyphen weight "corrects" it. Read single weights carefully — and say so in the defence.
+Lure words, an "@", many digits and long site names push towards phishing; HTTPS pushes (a little) towards legitimate.
+Some weights look surprising (many hyphens or subdomains → legitimate?). That happens when features are **correlated**:
+`host_length` and `num_dots` already grow with every hyphen and subdomain, so these weights "correct" them. Read single
+weights carefully — and say so in the defence.
 
-The accuracy, 77 %, is honest: telling phishing from real URLs by the text of the URL alone is **hard**. Lesson 13's trees
+The accuracy, 78 %, is honest: telling phishing from real URLs by the text of the URL alone is **hard**. Lesson 13's trees
 do better.
 
 ## 5. Regularisation — a brake on big weights
@@ -203,7 +204,7 @@ cross-validation grouped by domain (Lesson 05).
 
 ## 6. Why the features must be scaled
 
-`url_length` is around 50; `has_https` is 0 or 1. Gradient descent then zig-zags (Lesson 02 §4), and the weights can't be
+`url_length` is around 50; `uses_https` is 0 or 1. Gradient descent then zig-zags (Lesson 02 §4), and the weights can't be
 compared. So a `StandardScaler` comes first, inside the `Pipeline` — fitted on training URLs only and saved with the
 model.
 
@@ -215,7 +216,7 @@ import numpy as np
 def sigmoid(z):
     return 1 / (1 + np.exp(-z))
 
-# 6 tiny URLs, 2 features: has_at_symbol, brand_in_subdomain.  y = 1 phishing
+# 6 tiny URLs, 2 features: has_at_sign, brand_in_path_not_host.  y = 1 phishing
 X = np.array([[1, 1], [1, 0], [0, 1], [0, 0], [0, 0], [0, 0]], float)
 y = np.array([1, 1, 1, 0, 0, 0], float)
 
@@ -286,7 +287,7 @@ p = 0.5, error = +0.5, slopes 0.5, 0.5, 0.5 → w = (−0.25, −0.25), b = −0
 **0**; **+1** (σ(1) = 1 ÷ 1.368 = 0.73); **−1** (the sigmoid is symmetric: σ(−z) = 1 − σ(z)).
 </details>
 
-<details><summary>6. 🟡 After training, the weight of has_https is −0.18. A URL changes from http to https. What happens to z? To p?</summary>
+<details><summary>6. 🟡 After training, the weight of uses_https is −0.18. A URL changes from http to https. What happens to z? To p?</summary>
 
 z goes down by 0.18 (if the features are scaled, by 0.18 × one scaled step). p goes down a little — https makes it look a
 bit less like phishing.

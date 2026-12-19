@@ -1,18 +1,18 @@
 # Lesson 24 — Training in practice: augmentation, class weights, label smoothing, early stopping
 
 > **For:** Eran (HotelCancel stage 4) · Kosai (CreditDefault stage 4) · Liraz (PhishGuard stage 5) · Seif (WineGrader stage 6b) · Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) · Laith (SpamClassifier stage 5) &nbsp;·&nbsp; **Time:** 2 × 45 min
-> **Before:** Lessons 01, 21, 23 &nbsp;·&nbsp; **After this:** the evaluation chapter (Lesson 03 for 7 classes)
+> **Before:** Lessons 01, 21 &nbsp;·&nbsp; **After this:** the evaluation chapter (Lesson 03 for 3 grades)
 
-**In one sentence:** four standard tricks — change the training pictures a little every time, make mistakes on a rare
-class cost more, don't demand 100 % certainty, and keep the best epoch — turn a network that memorises into one that
-generalises.
+**In one sentence:** four standard tricks — make mistakes on a rare class cost more, keep the best epoch, don't demand
+100 % certainty, and (for pictures) change the training examples a little every time — turn a model that memorises into
+one that generalises.
 
 ## 🗺️ The map of this lesson
 
 ```mermaid
 flowchart LR
     P1["problem: memorises"] --> F1["1 · augmentation"]
-    P2["problem: ignores rare<br/>'disgust'"] --> F2["2 · class weights"]
+    P2["problem: ignores the rare<br/>'high' wines"] --> F2["2 · class weights"]
     P3["problem: wrong labels,<br/>over-confidence"] --> F3["3 · label smoothing"]
     P4["problem: when to stop?"] --> F4["4 · early stopping<br/>+ checkpoint"]
 ```
@@ -30,7 +30,7 @@ flowchart LR
 >
 > | trick | used this year by |
 > |---|---|
-> | 1 · augmentation | nobody — it is for pictures fed to big networks (last year's emotion project); Ryan's FaceID trains on PCA numbers |
+> | 1 · augmentation | nobody — it is for models that learn from pictures; for Ryan it is a good defence question ("why not?") |
 > | 2 · class weights | Seif (in the network); Kosai measured them and decided against |
 > | 3 · label smoothing | nobody — a defence question ("why not?") |
 > | 4 · early stopping and checkpoints | everyone who trains with epochs: Kosai, Eran, Liraz, Seif, Ryan, Dani |
@@ -40,7 +40,7 @@ flowchart LR
 * **Self-driving car companies** augment their camera pictures with fake rain, fog, darkness and glare, so the car has "seen"
   bad weather it was never driven in.
 * **Medical image models** have few pictures of rare diseases — they use class weights (or show rare cases more often), the
-  same fix as "disgust".
+  same fix as Seif's "high" wines.
 * **A student revising**: practising the same 20 questions until you memorise them is overfitting; practising with the
   numbers changed every time is augmentation. Stopping when your practice-exam grade stops improving is early stopping.
 
@@ -61,28 +61,30 @@ flowchart LR
 
 ## 1. Augmentation — more data for free (pictures only)
 
-*No project uses this year — it belongs to networks that learn from raw pictures. The pictures below come from last year's
-emotion project.*
+*No project uses it this year. Ryan is the one who could: he has only 6 training photos per person, and "why didn't you
+augment?" is a good defence question. (His answer: PCA + softmax is fast and already reaches 0.938; augmentation is the
+first idea for "future work".)*
 
 ![augmentation](figs/augmentation.png)
 
-Every epoch, before a face enters the network, it is changed a little at random:
+Every epoch, before a face enters the model, it is changed a little at random:
 
 | change | why it's allowed |
 |---|---|
-| horizontal flip | a smile is still a smile in the mirror |
+| horizontal flip | a face is still the same person in the mirror |
 | rotation up to 10° | people tilt their heads |
 | a small crop | the face detector isn't perfectly centred |
 | erase a small rectangle | a hand, glasses, hair in front of the face |
 
-Watch one stored face over 16 epochs — the network gets a slightly different picture every time:
+Watch one stored face over 16 epochs — the model gets a slightly different picture every time:
 
 ![augmentation, live](figs/augment_live.gif)
 
-The network never sees the exact same picture twice, so memorising becomes hard → typically a few % better on new faces.
+The model never sees the exact same picture twice, so memorising becomes hard → typically a few % better on new faces.
 
 ⚠️ **Training only.** The validation, test and camera pictures are never changed — otherwise scores change on every run, and
-the camera would see "random" faces. That's why last year's emotion project had two separate transforms.
+the camera would see "random" faces. A project with augmentation keeps two separate preparations: one for training, one
+for everything else.
 
 ## 2. Imbalance — class weights
 
@@ -110,14 +112,15 @@ the **threshold** (Lesson 04) do the balancing. Both decisions are right — bec
 
 ### What class weights really do — measured
 
-Last year's small emotion network (8 epochs on a laptop CPU, with class weights and label smoothing), on all 7,178
-FER-2013 test faces — 7 classes, and one of them (disgust) very rare:
+Seif's own network (`NeuralNetClassifier`: 32 hidden neurons, dropout 0.2, z-scored wines) trained twice on the same 4,255
+wines — with and without class weights — and tested on the same 1,065 (the average of 3 runs):
 
 ![per-class results](figs/per_class_real.png)
 
-Look at **disgust**: recall 0.75 (it finds most disgust faces) but precision 0.05 (most faces it *calls* disgust aren't). The
-weight made disgust mistakes so expensive that the young network now says "disgust" too often. This chart is exactly what to look at: **per-class
-precision and recall**, never just accuracy (Lesson 03).
+Look at **high**: with the weights, recall rises from 0.49 to **0.72** — the network now finds most high wines. The price:
+its precision falls (0.60 → 0.44: more wines it *calls* high aren't), medium recall falls, and accuracy drops from 0.61 to
+0.56. Neither version is "the right one" — it depends on what a mistake costs the sommelier. This chart is exactly what to
+look at: **per-class precision and recall**, never just accuracy (Lesson 03).
 
 ## 3. Label smoothing — don't demand 100 % certainty
 
@@ -127,18 +130,18 @@ precision and recall**, never just accuracy (Lesson 03).
 
 $$y_i = (1 - \varepsilon)\times\text{onehot}_i + \frac{\varepsilon}{K}\qquad \varepsilon = 0.1$$
 
-**Step by step (truth = happy):**
+**Step by step (Seif's 3 grades, truth = high):**
 
 ```
-normal target ("onehot"):   [0, 0, 0, 1, 0, 0, 0]                       100 % happy
-(1 − ε) × onehot:           [0, 0, 0, 0.9, 0, 0, 0]
-ε / K = 0.1 / 7 = 0.014    → add to every position:
-smoothed target:            [0.014, 0.014, 0.014, 0.914, 0.014, 0.014, 0.014]     (adds up to 1)
+normal target ("onehot"):   [0, 0, 1]                  100 % high
+(1 − ε) × onehot:           [0, 0, 0.9]
+ε / K = 0.1 / 3 = 0.033    → add to every position:
+smoothed target:            [0.033, 0.033, 0.933]      (adds up to 1)
 ```
 
 The loss becomes Σ yᵢ × (−ln pᵢ) — a bit of loss for every class. The right panel: with the normal target the loss is lowest
-at 100 % (it never stops pushing); with smoothing the loss is lowest at about **91 %**. The network stops chasing certainty on
-labels that may be wrong, and its shown confidence ("81 % happy") becomes more honest.
+at 100 % (it never stops pushing); with smoothing the loss is lowest at about **93 %**. The network stops chasing certainty on
+labels that may be wrong, and its shown confidence ("81 % high") becomes more honest.
 
 ## 4. When to stop — early stopping and checkpoints
 
@@ -220,17 +223,19 @@ for epoch, acc in enumerate(val_acc, start=1):
 
 ## 📝 Summary
 
+> * **Class weights** = total ÷ (K × count): rare classes cost more (Seif's high wines 1.76, medium 0.76). Measured: high
+>   recall 0.49 → 0.72, accuracy 0.61 → 0.56. Check per-class precision and recall.
+> * **Early stopping**: keep the best validation epoch (checkpoint), stop after `patience` epochs without improvement.
+> * **Label smoothing** ε = 0.1: target 0.933 / 0.033 for 3 grades — no chasing 100 % on possibly wrong labels.
 > * **Augmentation**: random flips, small rotations, crops, erasing — training pictures only.
-> * **Class weights** = total ÷ (K × count): rare classes cost more (Seif's high wines 1.76, medium 0.76). Check per-class precision and recall.
-> * **Label smoothing** ε = 0.1: target 0.914 / 0.014 — no chasing 100 % on possibly wrong labels.
-> * **Early stopping**: keep the best validation epoch (checkpoint), stop after 8 epochs without improvement.
-> * Read the **curves**: training ↓ validation ↑ = overfitting; stuck at ln 7 = 1.95 = a bug.
+> * Read the **curves**: training ↓ validation ↑ = overfitting; stuck at ln K (Seif: ln 3 = 1.10) = a bug.
 
 ## 7. Activities
 
-1. **Augment by hand (5 min).** Hold a printed face mirrored, tilted, half-covered: still the same emotion? Which change is
+1. **Augment by hand (5 min).** Hold a printed face mirrored, tilted, half-covered: still the same person? Which change is
    *not* allowed? (Upside down — webcams don't see that.)
-2. **Weights (10 min).** Compute all 7 class weights from the chart's counts.
+2. **Weights (10 min).** Compute Laith's two class weights: 4,827 ham and 747 spam. (5,574 / (2 × 4,827) = 0.58 and
+   5,574 / (2 × 747) = 3.73.) Then Seif's three.
 3. **Be the early-stopping helper (10 min).** Read 20 validation accuracies aloud; students track "best" and "patience" and
    shout STOP.
 

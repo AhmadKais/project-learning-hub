@@ -1,7 +1,7 @@
 # Lesson 31 — TCP is a stream: sockets, the protocol and message framing
 
 > **For:** Eran (HotelCancel stage 6a, 6b) · Kosai (CreditDefault stage 6b) · Dani (MatchPredict stage 6b) · Laith (SpamClassifier stage 7a, 7b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 7b) · Ryan (FaceID stage 6a, 6b) &nbsp;·&nbsp; **Time:** 2 × 45 min
-> **Before:** Python bytes/strings, JSON &nbsp;·&nbsp; **After this:** Lessons 32, 30
+> **Before:** Python bytes/strings, JSON &nbsp;·&nbsp; **After this:** Lessons 32, 33
 
 **In one sentence:** TCP delivers a reliable stream of bytes with no message boundaries, so every message must end with
 a marker (a newline) and the receiver must collect bytes in a buffer until a full message has arrived.

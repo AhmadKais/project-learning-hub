@@ -64,7 +64,7 @@ if L.wanted("entropy"):
 # ---------------------------------------------------------------- 3. the features before any model
 X, y, names = phish_features()
 if L.wanted("distributions"):
-    feats = ["url_length", "num_digits", "entropy", "num_slashes", "suspicious_word_count", "num_query_params"]
+    feats = ["url_length", "num_digits_ratio", "char_entropy", "path_depth", "has_suspicious_word", "num_subdomains"]
     fig, axes = plt.subplots(2, 3, figsize=(15, 8))
     for ax, f in zip(axes.ravel(), feats):
         j = names.index(f)
@@ -76,7 +76,8 @@ if L.wanted("distributions"):
         ax.set_title(f"{f}   (means {X[y == 0, j].mean():.2f} vs {X[y == 1, j].mean():.2f})", fontsize=12)
         ax.set_yticks([])
     axes[0, 0].legend()
-    caption(fig, "11,430 real URLs.  No single feature separates the classes - each one shifts the odds a little.  "
+    caption(fig, f"{len(y):,} real URLs, Liraz's FeatureExtractor.  No single feature separates the classes - "
+                 "each one shifts the odds a little.  "
                  "The model combines them.")
     L.save(fig, "distributions")
 
@@ -96,7 +97,7 @@ if L.wanted("skew"):
     blank(a0)
     box(a0, 0.02, 0.62, 0.3, 0.2, "train.py", color=INK2)
     box(a0, 0.02, 0.18, 0.3, 0.2, "the app (scan)", color=INK2)
-    box(a0, 0.42, 0.38, 0.32, 0.24, "ONE class:\nURLFeatureExtractor", color=GREEN, fill="#d5ecd5", weight="bold")
+    box(a0, 0.42, 0.38, 0.32, 0.24, "ONE class:\nFeatureExtractor", color=GREEN, fill="#d5ecd5", weight="bold")
     arrow(a0, (0.32, 0.72), (0.42, 0.55))
     arrow(a0, (0.32, 0.28), (0.42, 0.45))
     box(a0, 0.8, 0.38, 0.18, 0.24, "model", color=BLUE)
@@ -116,8 +117,8 @@ for s in strings:
     print(f"  H({s!r}) = {entropy(s):.3f}")
 
 # ================================================================ expanded lesson: more pictures
-sys.path.insert(0, str(HUB / "lessons" / "_viz"))
-import url_features as uf  # noqa: E402
+from phishguard.ml.extractor import FEATURE_NAMES, FeatureExtractor  # noqa: E402  (path set by phish_features)
+from phishguard.ml.parser import registrable_domain  # noqa: E402
 
 # ---------------------------------------------------------------- 5. read the host from the RIGHT (animated)
 if L.wanted("read_right"):
@@ -127,9 +128,9 @@ if L.wanted("read_right"):
     def upd(step):
         blank(ax, (0, 1), (0, 1))
         for r_, h in enumerate(hosts):
-            pr = uf.parse("http://" + h)
+            site = registrable_domain(h)
             labels = h.split(".")
-            n_tld = len(pr["tld"].split("."))
+            n_tld = len(site.split(".")) - 1
             y = 0.82 - r_ * 0.22
             x = 0.03
             for j, lab in enumerate(labels):
@@ -150,7 +151,7 @@ if L.wanted("read_right"):
                 if j < len(labels) - 1:
                     ax.text(x - 0.009, y + 0.03, ".", fontsize=16)
             if step >= len(labels):
-                ax.text(0.78, y + 0.03, f"→ belongs to '{pr['domain']}.{pr['tld']}'", fontsize=12, color=GREEN)
+                ax.text(0.78, y + 0.03, f"→ belongs to '{site}'", fontsize=12, color=GREEN)
         ax.set_title("Read the host from the RIGHT: TLD → the real owner → whatever the owner chose to write", fontsize=13)
     frames = [s_ for s_ in range(6) for _ in range(2)] + [5] * 4
     L.animate(fig, lambda i: upd(frames[i]), len(frames), "read_right", fps=2)
@@ -191,32 +192,32 @@ if L.wanted("questions"):
 # ---------------------------------------------------------------- 7. entropy on the real URLs
 if L.wanted("entropy_real"):
     X, y, names = phish_features()
-    e = X[:, names.index("entropy")]
+    e = X[:, names.index("char_entropy")]
     fig, ax = plt.subplots(figsize=(12, 4.8))
-    bins = np.linspace(2.5, 5.6, 50)
+    bins = np.linspace(1.5, 4.8, 50)
     ax.hist(e[y == 0], bins, color=BLUE, alpha=0.7, label=f"legitimate (average {e[y == 0].mean():.2f})")
     ax.hist(e[y == 1], bins, color=ORANGE, alpha=0.7, label=f"phishing (average {e[y == 1].mean():.2f})")
-    ax.set_xlabel("Shannon entropy of the whole URL")
+    ax.set_xlabel("Shannon entropy of the host (Liraz's char_entropy)")
     ax.set_ylabel("URLs")
     ax.set_title("Real PhishGuard URLs: phishing is a little more random on average - a weak clue, big overlap")
     ax.legend()
     L.save(fig, "entropy_real")
 
-# ---------------------------------------------------------------- 8. one URL becomes 20 numbers
+# ---------------------------------------------------------------- 8. one URL becomes 18 numbers
 if L.wanted("feature_card"):
     url = "http://paypal.com.secure-login.xyz/verify/account"
-    vals = uf.extract(url)
+    vals = FeatureExtractor().extract(url)[1]
     fig, ax = plt.subplots(figsize=(13, 6.4))
     blank(ax)
     ax.text(0.5, 0.95, url, ha="center", fontsize=15, family="monospace", weight="bold", color=RED)
-    ax.text(0.5, 0.88, "↓  URLFeatureExtractor.extract  ↓", ha="center", fontsize=12, color=INK2)
-    for i, (n, v) in enumerate(zip(uf.FEATURE_NAMES, vals)):
-        col, row = divmod(i, 10)
+    ax.text(0.5, 0.88, "↓  FeatureExtractor.extract  ↓", ha="center", fontsize=12, color=INK2)
+    for i, (n, v) in enumerate(zip(FEATURE_NAMES, vals)):
+        col, row = divmod(i, 9)
         x, y_ = 0.05 + col * 0.48, 0.78 - row * 0.075
-        hot = n in ("has_https", "suspicious_word_count", "suspicious_tld", "brand_in_subdomain", "num_subdomains")
+        hot = n in ("uses_https", "has_suspicious_word", "tld_is_rare", "brand_in_path_not_host", "char_entropy")
         ax.text(x, y_, n, fontsize=12, family="monospace", color=INK2)
-        ax.text(x + 0.33, y_, f"{v:.3g}" if isinstance(v, (int, float)) else str(v), fontsize=13, family="monospace",
+        ax.text(x + 0.33, y_, f"{float(v):.3g}", fontsize=13, family="monospace",
                 weight="bold", color=ORANGE if hot else INK)
-    ax.text(0.5, 0.02, "This row of 20 numbers is all the model ever sees. Orange = the strongest clues for this URL.",
+    ax.text(0.5, 0.02, "This row of 18 numbers is all the model ever sees. Orange = the strongest clues for this URL.",
             ha="center", fontsize=12, style="italic", color=INK2)
     L.save(fig, "feature_card")

@@ -51,7 +51,7 @@ if L.wanted("logloss"):
 
 # ---------------------------------------------------------------- 3. gradient descent learning a boundary (real URLs)
 X, y, names = phish_features()
-f1, f2 = names.index("digit_ratio"), names.index("url_length")
+f1, f2 = names.index("num_digits_ratio"), names.index("url_length")
 idx = rng.choice(len(y), 500, replace=False)
 P2 = np.c_[X[idx, f1], np.log(X[idx, f2])]
 mu, sd = P2.mean(0), P2.std(0)
@@ -122,7 +122,7 @@ if L.wanted("gd_1d"):
 
 # ---------------------------------------------------------------- 5. the weights ARE the explanation (guide's toy model)
 if L.wanted("contributions"):
-    feats = ["has_at_symbol", "brand_in_subdomain", "has_https", "num_dots", "bias"]
+    feats = ["has_at_sign", "brand_in_path_not_host", "uses_https", "num_dots", "bias"]
     wts = np.array([0.8, 1.2, -1.5, 0.05, -1.0])
     urls = {"A'  http://paypal.com@secure-login.xyz/verify": np.array([1, 1, 0, 3, 1]),
             "B   https://www.google.com/": np.array([0, 0, 1, 2, 1])}
@@ -145,7 +145,7 @@ if L.wanted("contributions"):
 if L.wanted("regularisation"):
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
-    keep = [i for i, n in enumerate(names) if n not in ("has_port", "is_shortener")]
+    keep = [i for i, n in enumerate(names) if n not in ("has_port", "is_punycode")]
     Xs = StandardScaler().fit_transform(X[:, keep])
     Cs = np.logspace(-3, 1, 14)
     W = np.array([LogisticRegression(C=c, max_iter=3000).fit(Xs, y).coef_[0] for c in Cs])

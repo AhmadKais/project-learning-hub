@@ -1,11 +1,9 @@
 # Lesson 19 — How a computer sees a picture: pixels, normalisation, equalisation
 
 > **For:** Ryan (FaceID stage 1) &nbsp;·&nbsp; **Time:** 45 – 60 min
-> **Before:** Lesson 00 §1–3; Lesson 02 &nbsp;·&nbsp; **After this:** Lessons 20–22
-> **This year:** for Ryan. A few example numbers (0.5013 and 0.2916) come from last year's emotion project; the end of
-> §3 says what FaceID does instead.
+> **Before:** Lesson 00 §1–3; Lesson 02 &nbsp;·&nbsp; **After this:** Lessons 34, 20
 
-**In one sentence:** for a computer a picture is a table of brightness numbers — and before the network sees it, we
+**In one sentence:** for a computer a picture is a table of brightness numbers — and before the model sees it, we
 stretch the brightness (equalisation) and shrink the numbers around 0 (normalisation), in exactly the same way every time.
 
 ## 🗺️ The map of this lesson
@@ -15,8 +13,8 @@ flowchart LR
     C["camera frame<br/>640×480×3 (BGR)"] --> G["2 · grey<br/>one table"]
     G --> F["crop & resize<br/>64×64"]
     F --> E["4 · equalise<br/>(stretch brightness)"]
-    E --> N["3 · normalise<br/>(x/255 − 0.5013) / 0.2916"]
-    N --> M["the network<br/>(Lesson 20)"]
+    E --> N["3 · normalise<br/>÷ 255, minus the average"]
+    N --> M["PCA and the model<br/>(Lessons 34, 20)"]
 ```
 
 ## The story
@@ -56,10 +54,9 @@ Start smaller — a smiley of 8 × 8 = 64 numbers:
 
 ![a smiley as numbers](figs/pixel_art.png)
 
-Now a real-sized face. *(The lessons draw their own faces.)* A 48 × 48 grey face is **2,304 numbers**; Ryan's 64 × 64
-faces are **4,096**. The
-dark pupil of the eye is a cluster of small numbers (6, 7, 11, 20); the white around it is near 200. The network never
-"sees a face" — it sees this table.
+Now a real face — the first of Ryan's Olivetti faces (AT&T Laboratories Cambridge). 64 × 64 grey pixels are **4,096
+numbers**. The dark of the eye is a cluster of smaller numbers (77, 86, 94, 96); the skin around it is about 150. The
+model never "sees a face" — it sees this table.
 
 ## 2. Colour = three tables — and the BGR trap
 
@@ -72,28 +69,28 @@ who it is, and one table is 3× less work.
 
 ## 3. Normalisation — small numbers around 0
 
-Networks learn much better with small numbers around 0 than with 0 … 255 (the same reason as Lesson 02 §4). Two steps:
+Models learn much better with small numbers around 0 than with 0 … 255 (the same reason as Lesson 02 §4). Two steps:
 
 ```
 step 1:  pixel / 255                      → between 0 and 1
-step 2:  (x − 0.5013) / 0.2916            → a z-score: mean ≈ 0, spread ≈ 1
+step 2:  (x − 0.5042) / 0.2894            → a z-score: mean ≈ 0, spread ≈ 1
 ```
 
 **By hand, pixel 200:**
 
 ```
 200 / 255 = 0.784
-(0.784 − 0.5013) / 0.2916 = 0.283 / 0.2916 = 0.97      → "about one step brighter than an average pixel"
+(0.784 − 0.5042) / 0.2894 = 0.280 / 0.2894 = 0.97      → "about one step brighter than an average pixel"
 ```
 
-**Pixel 30:** 30 / 255 = 0.118 → (0.118 − 0.5013) / 0.2916 = −0.383 / 0.2916 = **−1.31** ("1.3 steps darker").
+**Pixel 30:** 30 / 255 = 0.118 → (0.118 − 0.5042) / 0.2894 = −0.387 / 0.2894 = **−1.34** ("1.3 steps darker").
 
 ![normalisation](figs/normalise.png)
 
-**Where do 0.5013 and 0.2916 come from?** They are the average and the standard deviation (Lesson 00 §2–3) of **all
-pixels of all training faces** (after equalisation, §4) of last year's emotion project. Whatever the numbers are, they are
-learned on the training faces, saved, and used **everywhere** — with other numbers the camera faces become numbers the model
-never saw, and accuracy collapses with no error message (the same bug as Lesson 18 §5).
+**Where do 0.5042 and 0.2894 come from?** They are the average and the standard deviation (Lesson 00 §2–3) of **all
+pixels of Ryan's 240 training faces** (after equalisation, §4). Whatever the numbers are, they are learned on the training
+faces, saved, and used **everywhere** — with other numbers the camera faces become numbers the model never saw, and
+accuracy collapses with no error message (the same bug as Lesson 18 §5).
 
 **Ryan's FaceID** does step 1 (`normalise()`: equalise, then ÷ 255). Step 2 is done by PCA: it subtracts the **average
 face** — one average per pixel, learned on the training faces and saved in the bundle (`PCA.mean`). The z-score comes
@@ -105,22 +102,25 @@ sees numbers with std 1 — the same idea, on 50 numbers instead of 4,096 pixels
 ### The problem, moving
 
 Watch the same face as the room gets darker and brighter. On the left the camera picture, in the middle its numbers
-(grey = before, blue = after equalisation), on the right what the network gets after equalisation:
+(grey = before, blue = after equalisation), on the right what the model gets after equalisation:
 
 ![the light changes](figs/light_change.gif)
 
-When the light drops to 25 %, **every one of the 2,304 numbers of this drawn face changes** — the average pixel falls from about 120 to 22. A
-network trained on normal faces has never seen a face made of such small numbers. After equalisation the face looks almost
-the same in every light. (Notice one cost: in very dark pictures equalisation also stretches the camera's **noise** — the
-grainy background.)
+When the light drops to 25 %, **every one of the 4,096 numbers of this face changes** — the average pixel falls from 162 to
+40. A model trained on normal faces has never seen a face made of such small numbers. After equalisation the face looks
+almost the same in every light. (Notice one cost: in very dark pictures equalisation also stretches the **noise** — small
+differences become big ones.)
 
-And the training faces themselves come in every kind of light:
+And the training photos themselves differ in brightness — because of the light, the camera **and** the skin tone:
 
-![training faces' brightness](figs/fer_brightness.png)
+![training faces' brightness](figs/face_brightness.png)
+
+That last reason matters: a model that only works well on bright photos works worse for people with darker skin. Equalising
+every face is one guard; checking the accuracy **per group** is the other (Lesson 37, and Ryan's `evaluate.py`).
 
 ### The fix
 
-A face in dim light has all its pixels squeezed into a narrow, dark range (here 20 … 81). Equalisation **stretches** the
+A face in dim light has all its pixels squeezed into a narrow, dark range (here 25 … 81). Equalisation **stretches** the
 brightness so the picture uses the whole range 0 … 255.
 
 ![equalisation](figs/equalize.png)
@@ -147,7 +147,7 @@ empty ranges are skipped. The middle chart in the picture shows this mapping.
 ⚠️ Equalisation is part of the preparation, so it must happen in **training and with the camera**. In Ryan's FaceID
 there is only **one** function for it, `normalise()` in `ml/cropper.py`, and both paths call it: the training photos
 (`ml/dataset.py`) and the camera photos (`FaceCropper.from_jpeg`, `Identifier.identify_gray`). One function cannot
-disagree with itself. (Last year's emotion project had two copies of this step — and a real bug when one was missing.)
+disagree with itself. (Two copies of the same step is a classic bug: one day someone changes one and not the other.)
 
 ## 🧪 Worked example: the whole preparation in a few lines
 
@@ -164,9 +164,9 @@ def equalize(img):                                   # what cv2.equalizeHist doe
 tiny = np.array([20, 20, 20, 20, 30, 30, 30, 40, 40, 50], dtype=np.uint8)
 print(equalize(tiny))                                # [  0   0   0   0 128 128 128 212 212 255]
 
-MEAN, STD = 0.5013, 0.2916                           # from config.py - never recompute them on the camera
+MEAN, STD = 0.5042, 0.2894                           # learned on the training faces - never recompute on the camera
 pixels = np.array([0, 30, 128, 200, 255])
-print(((pixels / 255 - MEAN) / STD).round(2))        # [-1.72 -1.32  0.    0.97  1.71]
+print(((pixels / 255 - MEAN) / STD).round(2))        # [-1.74 -1.34 -0.01  0.97  1.71]
 ```
 
 ## 5. Common mistakes
@@ -182,7 +182,8 @@ print(((pixels / 255 - MEAN) / STD).round(2))        # [-1.72 -1.32  0.    0.97 
 
 > * A grey picture = a table of numbers 0 (black) … 255 (white); 64 × 64 = 4,096 numbers. Colour = 3 tables (OpenCV: **BGR**).
 > * **Equalisation** stretches the brightness using the cumulative histogram, so dark and bright faces look alike.
-> * **Normalisation**: x / 255, then (x − 0.5013) / 0.2916 — the training average and std, saved in `config.py`.
+> * **Normalisation**: x / 255, then subtract the training average (Ryan: the average face, saved in the bundle) — the
+>   same saved numbers in training and with the camera.
 > * Both steps are part of the model: the **same** preparation in training and with the camera, or silent wrong answers.
 
 ## 6. Activities
@@ -195,7 +196,7 @@ print(((pixels / 255 - MEAN) / STD).round(2))        # [-1.72 -1.32  0.    0.97 
 
 <details><summary>1. Normalise pixels 0, 128 and 255.</summary>
 
-0 → (0 − 0.5013)/0.2916 = **−1.72** · 128 → 0.502 → **0.00** · 255 → 1.0 → (1 − 0.5013)/0.2916 = **1.71**.
+0 → (0 − 0.5042)/0.2894 = **−1.74** · 128 → 0.502 → **−0.01** · 255 → 1.0 → (1 − 0.5042)/0.2894 = **1.71**.
 </details>
 
 <details><summary>2. Equalise: 10, 10, 60, 60, 60, 60 (6 pixels).</summary>
@@ -216,7 +217,7 @@ Pure **red** — the order is B, G, R, so the 255 is the red channel.
 
 <details><summary>5. 🟡 After normalisation a pixel is −1.0. What was the original pixel (0–255)?</summary>
 
-x = −1.0 × 0.2916 + 0.5013 = 0.2097 → × 255 = **53**.
+x = −1.0 × 0.2894 + 0.5042 = 0.2148 → × 255 = **55**.
 </details>
 
 <details><summary>6. 🔴 Ryan computes a new average face from today's camera photos and subtracts that one. Why can that ruin the answers?</summary>
@@ -243,5 +244,5 @@ must still be able to explain it. To see it working, follow your project's `07_g
 | <a href="https://www.youtube.com/watch?v=15aqFQQVBWU"><img src="https://img.youtube.com/vi/15aqFQQVBWU/mqdefault.jpg" width="240" alt="video"></a> | **Images, Pixels and RGB**. A short beginner explanation. |
 
 **Play with it:**
-* Setosa — [Image Kernels explained visually](https://setosa.io/ev/image-kernels/) (also for Lesson 22)
+* Setosa — [Image Kernels explained visually](https://setosa.io/ev/image-kernels/) (also for the extra Lesson 22)
 * OpenCV docs — [Histogram equalization](https://docs.opencv.org/4.x/d5/daf/tutorial_py_histogram_equalization.html)

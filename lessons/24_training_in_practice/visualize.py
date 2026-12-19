@@ -9,12 +9,13 @@ from PIL import Image
 
 L = Lesson(__file__)
 rng = np.random.default_rng(0)
-EMOTIONS = ["angry", "disgust", "fear", "happy", "sad", "surprise", "neutral"]
-COUNTS = np.array([3995, 436, 4097, 7215, 4830, 3171, 4965])          # FER-2013 training split, 28,709 faces
+GRADES = ["low", "medium", "high"]
+COUNTS = np.array([1988, 2323, 1009])          # Seif's 5,320 wines without the copies (Lesson 05)
+FACE = np.load(data("14_FaceID", "olivetti/faces.npz"))["images"][0]   # Olivetti, AT&T Laboratories Cambridge
 
 # ---------------------------------------------------------------- 1. augmentation
 if L.wanted("augmentation"):
-    face = cartoon_face(48, "smile", seed=1)
+    face = FACE
     big = Image.fromarray(face)
 
     def augment(seed):
@@ -23,12 +24,12 @@ if L.wanted("augmentation"):
         if r.random() < 0.5:
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         im = im.rotate(r.uniform(-10, 10), resample=Image.BILINEAR, fillcolor=40)
-        dx, dy = r.integers(0, 5, 2)
-        im = im.crop((dx, dy, dx + 44, dy + 44)).resize((48, 48))
+        dx, dy = r.integers(0, 7, 2)
+        im = im.crop((dx, dy, dx + 58, dy + 58)).resize((64, 64))
         a = np.asarray(im).copy()
         if r.random() < 0.5:                                   # random erasing: a hand, glasses ...
-            h, w = r.integers(6, 14, 2)
-            y0, x0 = r.integers(0, 48 - h), r.integers(0, 48 - w)
+            h, w = r.integers(8, 18, 2)
+            y0, x0 = r.integers(0, 64 - h), r.integers(0, 64 - w)
             a[y0:y0 + h, x0:x0 + w] = r.integers(0, 255)
         return a
 
@@ -40,55 +41,52 @@ if L.wanted("augmentation"):
         ax.set_title(f"epoch {k}", fontsize=11)
     for ax in axes.ravel():
         ax.axis("off")
-    caption(fig, "Flip · rotate ≤ 10° · small crop · random erase.  The network never sees the same picture twice - "
-                 "training set ONLY, never validation / test / camera.")
+    caption(fig, "An Olivetti face (AT&T). Flip · rotate ≤ 10° · small crop · random erase - training set ONLY, "
+                 "never validation / test / camera.")
     L.save(fig, "augmentation")
 
-# ---------------------------------------------------------------- 2. imbalance and class weights
+# ---------------------------------------------------------------- 2. imbalance and class weights (Seif's wines)
 if L.wanted("class_weights"):
-    w = COUNTS.sum() / (7 * COUNTS)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(15, 4.8))
-    a1.bar(range(7), COUNTS, color=[RED if c < 1000 else BLUE for c in COUNTS])
+    w = COUNTS.sum() / (3 * COUNTS)
+    cols = [ORANGE, YELLOW, BLUE]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.8))
+    a1.bar(GRADES, COUNTS, color=cols)
     for i, c in enumerate(COUNTS):
-        a1.text(i, c + 100, f"{c:,}", ha="center", fontsize=11)
-    a1.set_xticks(range(7), EMOTIONS, rotation=25)
-    a1.set_title("FER-2013 training faces per emotion")
-    a2.bar(range(7), w, color=[RED if c < 1000 else ORANGE for c in COUNTS])
+        a1.text(i, c + 30, f"{c:,}", ha="center", fontsize=12)
+    a1.set_title("Seif's wines per grade (without the copies)")
+    a2.bar(GRADES, w, color=cols)
     for i, v in enumerate(w):
-        a2.text(i, v + 0.15, f"{v:.2f}", ha="center", fontsize=11)
-    a2.set_xticks(range(7), EMOTIONS, rotation=25)
-    a2.set_title("weight in the loss = total / (7 × count)")
-    caption(fig, "A mistake on a 'disgust' face costs 9.41; on a 'happy' face 0.57.  "
-                 "Without this the network learns to never say 'disgust'.")
+        a2.text(i, v + 0.03, f"{v:.2f}", ha="center", fontsize=12)
+    a2.set_title("weight in the loss = total / (3 × count)")
+    caption(fig, "A mistake on a 'high' wine costs 1.76; on a 'medium' wine 0.76.  "
+                 "Without this the network rarely says 'high'.")
     L.save(fig, "class_weights")
 
-# ---------------------------------------------------------------- 3. label smoothing
+# ---------------------------------------------------------------- 3. label smoothing (3 grades, truth = high)
 if L.wanted("label_smoothing"):
-    eps, K = 0.1, 7
-    onehot = np.eye(7)[3]
+    eps, K = 0.1, 3
+    onehot = np.eye(K)[2]
     smooth = (1 - eps) * onehot + eps / K
     fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(16, 4.4))
-    a1.bar(range(7), onehot, color=MUTED)
-    a1.set_title("normal target: 100 % happy")
-    a2.bar(range(7), smooth, color=ORANGE)
+    a1.bar(GRADES, onehot, color=MUTED)
+    a1.set_title("normal target: 100 % high")
+    a2.bar(GRADES, smooth, color=ORANGE)
     for i, v in enumerate(smooth):
-        a2.text(i, v + 0.02, f"{v:.3f}", ha="center", fontsize=10)
-    a2.set_title("smoothed target (ε = 0.1): 0.914 / 0.014")
+        a2.text(i, v + 0.02, f"{v:.3f}", ha="center", fontsize=11)
+    a2.set_title("smoothed target (ε = 0.1): 0.933 / 0.033")
     for ax in (a1, a2):
-        ax.set_xticks(range(7), EMOTIONS, rotation=30)
         ax.set_ylim(0, 1.1)
     p = np.linspace(0.15, 0.995, 200)
 
-    def ce(target, p_happy):
-        rest = (1 - p_happy) / 6
-        probs = np.array([rest] * 3 + [p_happy] + [rest] * 3)
-        return -(target * np.log(probs)).sum()
+    def ce(target, p_high):
+        rest = (1 - p_high) / 2
+        return -(target * np.log(np.array([rest, rest, p_high]))).sum()
 
     a3.plot(p, [ce(onehot, q) for q in p], color=MUTED, label="normal: best at p = 1")
     lsc = [ce(smooth, q) for q in p]
-    a3.plot(p, lsc, color=ORANGE, label="smoothed: best at p ≈ 0.91")
+    a3.plot(p, lsc, color=ORANGE, label=f"smoothed: best at p ≈ {p[np.argmin(lsc)]:.2f}")
     a3.plot(p[np.argmin(lsc)], min(lsc), "o", color=ORANGE, ms=10)
-    a3.set_xlabel("the network's probability for 'happy'")
+    a3.set_xlabel("the network's probability for 'high'")
     a3.set_ylabel("loss")
     a3.set_title("the loss stops rewarding over-confidence")
     a3.legend()
@@ -144,7 +142,7 @@ if L.wanted("early_stopping"):
 # ---------------------------------------------------------------- 5. never the same picture twice: random augmentation, animated
 if L.wanted("augment_live"):
     from PIL import Image as _Im
-    base = cartoon_face(96, "smile")
+    base = np.asarray(Image.fromarray(FACE).resize((96, 96), Image.BILINEAR))
     r = np.random.default_rng(4)
     fig, axes = plt.subplots(1, 2, figsize=(10, 5.2))
 
@@ -173,53 +171,46 @@ if L.wanted("augment_live"):
                           fontsize=11)
     L.animate(fig, upd, 16, "augment_live", fps=2)
 
-# ---------------------------------------------------------------- 6. the project's small network on the 7,178 FER test faces, per class
+# ---------------------------------------------------------------- 6. Seif's network with and without class weights
 if L.wanted("per_class_real"):
-    import torch
-    from torch import nn
-    from PIL import Image as _Im
-    root = HUB / "lessons" / "_data" / "fer2013" / "test"
-    EMO = ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"]
-
-    def conv_bn(c_in, c_out, stride):
-        return nn.Sequential(nn.Conv2d(c_in, c_out, 3, stride, 1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU())
-
-    class SmallNet(nn.Module):
-        def __init__(self):
-            super().__init__()
-            self.features = nn.Sequential(conv_bn(1, 32, 2), conv_bn(32, 64, 1), conv_bn(64, 128, 2), conv_bn(128, 256, 2))
-            self.head = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Dropout(0.3), nn.Linear(256, 7))
-
-        def forward(self, x):
-            return self.head(self.features(x))
-    net = SmallNet()
-    net.load_state_dict(torch.load(HUB / "lessons" / "_data" / "_smallnet.pt", map_location="cpu", weights_only=False))
-    net.eval()
-    import cv2
-    xs, ys = [], []
-    for c, e in enumerate(EMO):
-        for f in sorted((root / e).iterdir()):
-            g = cv2.equalizeHist(np.asarray(_Im.open(f).convert("L")))
-            xs.append((g / 255 - 0.5013) / 0.2916)
-            ys.append(c)
-    X = torch.tensor(np.array(xs), dtype=torch.float32)[:, None]
-    y = np.array(ys)
-    with torch.no_grad():
-        pred = torch.cat([net(X[i:i + 512]).argmax(1) for i in range(0, len(X), 512)]).numpy()
-    P = np.array([((pred == c) & (y == c)).sum() / max((pred == c).sum(), 1) for c in range(7)])
-    R = np.array([((pred == c) & (y == c)).sum() / (y == c).sum() for c in range(7)])
-    F = 2 * P * R / np.maximum(P + R, 1e-9)
-    fig, ax = plt.subplots(figsize=(13, 5))
-    xx = np.arange(7)
-    ax.bar(xx - 0.25, P, 0.25, color=BLUE, label="precision")
-    ax.bar(xx, R, 0.25, color=AQUA, label="recall")
-    ax.bar(xx + 0.25, F, 0.25, color=ORANGE, label="F1")
-    ax.set_xticks(xx, [f"{e}\n({(y == c).sum():,} faces)" for c, e in enumerate(EMO)])
-    ax.set_ylim(0, 1)
-    ax.axhline(F.mean(), color=INK, ls="--", lw=1.2)
-    ax.text(6.5, F.mean() + 0.02, f"macro-F1 {F.mean():.2f}", ha="right", fontsize=12)
-    ax.set_title(f"The notebook's small network (8 CPU epochs, class weights + label smoothing) on all {len(y):,} FER-2013 "
-                 f"test faces - accuracy {(pred == y).mean():.1%}", fontsize=12)
-    ax.legend(loc="upper left", ncols=3)
-    print("  per class P/R:", [(e, round(p, 2), round(r_, 2)) for e, p, r_ in zip(EMO, P, R)], "acc", (pred == y).mean())
+    wine = HUB / "13_WineGrader" / "solution"
+    sys.path.insert(0, str(wine))
+    import config
+    import ml.netfit as netfit
+    from ml.folds import stratified_holdout
+    from ml.loader import find_duplicates, load_both, to_grade
+    from ml.mlp import NeuralNetClassifier
+    from ml.scaler import make_scaler
+    X, q, _ = load_both(config)
+    keep = find_duplicates(X, q) == -1
+    X, y = X[keep], np.array([to_grade(v) for v in q[keep]])
+    tr, te = stratified_holdout(y, 0.2, 42)
+    sc = make_scaler("zscore").fit(X[tr])
+    A, B = sc.transform(X[tr]), sc.transform(X[te])
+    weighted = netfit.class_weights
+    res = {}
+    for name, cw in [("with class weights", weighted), ("without", lambda yy, classes=3: np.ones(classes))]:
+        netfit.class_weights = cw
+        runs = []
+        for seed in range(3):
+            pred = NeuralNetClassifier(config, 32, 0.05, 0.2, seed).fit(A, y[tr]).predict(B)
+            P = [((pred == c) & (y[te] == c)).sum() / max((pred == c).sum(), 1) for c in range(3)]
+            R = [((pred == c) & (y[te] == c)).sum() / (y[te] == c).sum() for c in range(3)]
+            runs.append(P + R + [(pred == y[te]).mean()])
+        res[name] = np.mean(runs, 0)
+    netfit.class_weights = weighted
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=True)
+    xx = np.arange(3)
+    for ax, (name, r) in zip(axes, res.items()):
+        ax.bar(xx - 0.2, r[:3], 0.4, color=BLUE, label="precision")
+        ax.bar(xx + 0.2, r[3:6], 0.4, color=AQUA, label="recall")
+        for x, v in zip(np.r_[xx - 0.2, xx + 0.2], r[:6]):
+            ax.text(x, v + 0.01, f"{v:.2f}", ha="center", fontsize=11)
+        ax.set_xticks(xx, [f"{g}\n({(y[te] == c).sum()} test wines)" for c, g in enumerate(GRADES)])
+        ax.set_ylim(0, 1)
+        ax.set_title(f"{name} - accuracy {r[6]:.2f}", fontsize=13)
+    axes[0].legend(loc="upper left")
+    caption(fig, f"Seif's NeuralNetClassifier (32 hidden, dropout 0.2), {len(tr):,} training and {len(te):,} test wines, "
+                 "the average of 3 runs.")
+    print("  ", {k: v.round(3).tolist() for k, v in res.items()})
     L.save(fig, "per_class_real")

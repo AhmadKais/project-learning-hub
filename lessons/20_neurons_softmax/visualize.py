@@ -7,7 +7,7 @@ import numpy as np
 from common import *  # noqa: F401,F403
 
 L = Lesson(__file__)
-EMOTIONS = ["angry", "disgust", "fear", "happy", "sad", "surprise", "neutral"]
+GRADES = ["low", "medium", "high"]
 
 
 def softmax(z):
@@ -40,7 +40,7 @@ if L.wanted("neuron"):
 if L.wanted("activations"):
     t = np.linspace(-5, 5, 300)
     fig, axes = plt.subplots(1, 3, figsize=(15, 4))
-    for ax, f, name, col in [(axes[0], np.maximum(0, t), "ReLU = max(0, z)   (EmotionNet)", ORANGE),
+    for ax, f, name, col in [(axes[0], np.maximum(0, t), "ReLU = max(0, z)   (Seif, Kosai, Eran)", ORANGE),
                              (axes[1], 1 / (1 + np.exp(-t)), "sigmoid (Lesson 12)", BLUE),
                              (axes[2], np.tanh(t), "tanh", AQUA)]:
         ax.plot(t, f, color=col, lw=3)
@@ -118,29 +118,26 @@ if L.wanted("forward_pass"):
                 fontsize=11, color=INK2)
     L.animate(fig, upd, 7, "forward_pass", fps=1)
 
-# ---------------------------------------------------------------- 5. softmax and cross-entropy on 7 emotions
+# ---------------------------------------------------------------- 5. softmax and cross-entropy on Seif's 3 grades
 if L.wanted("softmax"):
-    rng = np.random.default_rng(1)
-    start = np.array([0.2, -1.0, 0.3, 0.4, 0.1, -0.2, 0.5])
-    target = 3                                                   # truth: happy
+    start = np.array([0.4, 0.6, 0.1])
+    target = 2                                                   # truth: high
     frames = 24
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(15, 5))
 
     def upd(f):
         t = min(f / (frames - 6), 1.0)
-        z = start + t * np.array([-0.5, -0.8, -0.6, 3.4, -0.6, 0.3, 0.4])   # training pushes "happy" up
+        z = start + t * np.array([-1.2, -0.6, 2.6])               # training pushes "high" up
         p = softmax(z)
         a1.clear()
-        a1.bar(range(7), z, color=[ORANGE if i == target else MUTED for i in range(7)])
+        a1.bar(GRADES, z, color=[ORANGE if i == target else MUTED for i in range(3)])
         a1.axhline(0, color=INK, lw=1)
-        a1.set_ylim(-2.5, 4.5)
-        a1.set_xticks(range(7), EMOTIONS, rotation=30)
+        a1.set_ylim(-1.5, 3.2)
         a1.set_title("logits z  (the network's raw scores, any numbers)")
         a2.clear()
-        a2.bar(range(7), p, color=[ORANGE if i == target else BLUE for i in range(7)])
+        a2.bar(GRADES, p, color=[ORANGE if i == target else BLUE for i in range(3)])
         a2.set_ylim(0, 1)
-        a2.set_xticks(range(7), EMOTIONS, rotation=30)
-        a2.set_title(f"softmax → probabilities.   truth = happy:  loss = −ln({p[target]:.3f}) = {-np.log(p[target]):.2f}")
+        a2.set_title(f"softmax → probabilities.   truth = high:  loss = −ln({p[target]:.3f}) = {-np.log(p[target]):.2f}")
     L.animate(fig, upd, frames, "softmax", fps=4)
 
 # ---------------------------------------------------------------- 6. the guide's softmax example
@@ -163,24 +160,24 @@ if L.wanted("softmax_example"):
 if L.wanted("factory"):
     fig, ax = plt.subplots(figsize=(15, 6.4))
     blank(ax)
-    rooms = [("ROOM 1 (input)\n2,304 workers", "each reads ONE pixel", ["0.12", "0.80", "0.75", "…"], MUTED),
-             ("ROOM 2 (layer 1)", "'a dark edge here'", ["edge ↗", "edge —", "dark blob", "…"], BLUE),
-             ("ROOM 3 (layer 2)", "'parts of a face'", ["eye", "mouth corner ↑", "raised brow", "…"], AQUA),
-             ("ROOM 4 (output)\n7 workers", "one per emotion, shouts a score", ["happy 3.1", "sad −0.4", "surprise 0.9", "…"],
-              ORANGE)]
+    rooms = [("ROOM 1 (input)\n12 workers", "each reads ONE measurement",
+              ["alcohol 1.2", "volatile acid −0.4", "sulphates 0.6", "…"], MUTED),
+             ("ROOM 2 (hidden layer)\n32 workers", "each combines a few notes",
+              ["strong and fresh", "too acidic", "sweet white", "…"], BLUE),
+             ("ROOM 3 (output)\n3 workers", "one per grade, shouts a score", ["low −0.8", "medium 0.4", "high 1.6"], ORANGE)]
     for r_, (title, job, notes, col) in enumerate(rooms):
-        x0 = 0.02 + r_ * 0.245
-        ax.add_patch(FancyBboxPatch((x0, 0.1), 0.21, 0.72, boxstyle="round,pad=0,rounding_size=0.02", ec=col, fc=PAPER,
+        x0 = 0.04 + r_ * 0.33
+        ax.add_patch(FancyBboxPatch((x0, 0.1), 0.25, 0.72, boxstyle="round,pad=0,rounding_size=0.02", ec=col, fc=PAPER,
                                     lw=2.5))
-        ax.text(x0 + 0.105, 0.9, title, ha="center", fontsize=12.5, weight="bold", color=col)
-        ax.text(x0 + 0.105, 0.75, job, ha="center", fontsize=11, style="italic", color=INK2)
+        ax.text(x0 + 0.125, 0.86, title, ha="center", fontsize=12.5, weight="bold", color=col)
+        ax.text(x0 + 0.125, 0.74, job, ha="center", fontsize=11, style="italic", color=INK2)
         for j, n_ in enumerate(notes):
-            box(ax, x0 + 0.025, 0.56 - j * 0.12, 0.16, 0.085, n_, color=col, fontsize=11, radius=0.01)
-        if r_ < 3:
-            arrow(ax, (x0 + 0.215, 0.45), (x0 + 0.24, 0.45), lw=3)
-    ax.text(0.5, 0.02, "Nobody tells the workers what to look for - they learn it from 28,709 labelled faces "
+            box(ax, x0 + 0.03, 0.56 - j * 0.12, 0.19, 0.085, n_, color=col, fontsize=11, radius=0.01)
+        if r_ < 2:
+            arrow(ax, (x0 + 0.255, 0.45), (x0 + 0.325, 0.45), lw=3)
+    ax.text(0.5, 0.02, "Nobody tells the workers what to look for - they learn it from about 5,000 graded wines "
                        "(Lesson 21).", ha="center", fontsize=12, color=INK2)
-    ax.set_title("A neural network as a factory: each room combines the notes of the room before", fontsize=14)
+    ax.set_title("Seif's network as a factory: each room combines the notes of the room before", fontsize=14)
     L.save(fig, "factory")
 
 # ---------------------------------------------------------------- 8. a small network learning a curved border

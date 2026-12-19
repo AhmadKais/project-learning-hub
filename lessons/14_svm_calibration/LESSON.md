@@ -114,7 +114,7 @@ a message at distance −0.5   → σ(−2.05) = 0.11
 a message at distance +0.5   → σ(4.65) = 0.99
 ```
 
-In scikit-learn (last year's spam filter did exactly this):
+In scikit-learn, the usual way to do it (no project uses an SVM this year):
 
 ```python
 base = make_pipeline(MaxAbsScaler(), LinearSVC(C=self.c, random_state=config.RANDOM_SEED))

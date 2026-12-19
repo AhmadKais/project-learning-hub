@@ -37,7 +37,7 @@ flowchart LR
 
 | word | meaning |
 |---|---|
-| **node** | one question in the flow chart: "is num_digits ≤ 9.5?" |
+| **node** | one question in the flow chart: "is num_hyphens ≤ 3.5?" |
 | **split** | dividing a group of URLs into two by one question |
 | **leaf** | an end of the flow chart: the answer for everyone who reaches it |
 | **depth** | how many questions in a row, from the top to the deepest leaf |
@@ -54,13 +54,13 @@ flowchart LR
 
 ![a real depth-3 tree](figs/tree_diagram.png)
 
-This tree was learned from the 20 PhishGuard features of real URLs (orange = mostly phishing, blue = mostly legitimate).
+This tree was learned from Liraz's 18 features of the real URLs (orange = mostly phishing, blue = mostly legitimate).
 **Follow one URL from the top:**
 
-1. "digit_ratio ≤ 0.013?" — a URL with many digits → **False** → go right.
-2. "num_digits ≤ 9.5?" → it has 14 digits → **False** → right.
-3. "num_hyphens ≤ 2.5?" → 1 hyphen → **True** → left.
-4. Leaf: 1,036 training URLs ended here, **986 of them phishing** → answer: phishing (986 / 1,036 = 95 %).
+1. "num_digits_ratio ≤ 0.013?" — 29 % of this URL is digits → **False** → go right.
+2. "longest_token_length ≤ 13.5?" → its longest word has 32 characters → **False** → right.
+3. "num_hyphens ≤ 3.5?" → no hyphens → **True** → left.
+4. Leaf: 1,437 training URLs ended here, **1,352 of them phishing** → answer: phishing (1,352 / 1,437 = 94 %).
 
 Watch the same journey, one question at a time:
 
@@ -70,11 +70,11 @@ The same tree as a flow chart:
 
 ```mermaid
 flowchart TD
-    Q1{"digit_ratio ≤ 0.013?"} -- yes --> Q2{"num_subdomains ≤ 0.5?"}
-    Q1 -- no --> Q3{"num_digits ≤ 9.5?"}
-    Q3 -- no --> Q4{"num_hyphens ≤ 2.5?"}
-    Q4 -- yes --> L1["🟧 PHISHING<br/>986 phish / 50 legit"]
-    Q4 -- no --> L2["🟧 PHISHING<br/>136 / 57"]
+    Q1{"num_digits_ratio ≤ 0.013?"} -- yes --> Q2{"num_subdomains ≤ 0.5?"}
+    Q1 -- no --> Q3{"longest_token_length ≤ 13.5?"}
+    Q3 -- no --> Q4{"num_hyphens ≤ 3.5?"}
+    Q4 -- yes --> L1["🟧 PHISHING<br/>1,352 phish / 85 legit"]
+    Q4 -- no --> L2["🟧 PHISHING<br/>96 / 60"]
     Q3 -- yes --> Q5["… more questions …"]
     Q2 -- "…" --> Q6["… more questions …"]
 ```
@@ -172,7 +172,8 @@ crowd of trees; the two random ingredients are what keep the trees independent.
 ![importance](figs/importance.png)
 
 For each feature: add up how much Gini it removed, over all the splits of all 300 trees. On the real URLs (test accuracy
-≈ 0.85 with default settings), `entropy`, `host_length`, `path_length` and `url_length` help most. (The single tree in §1 started with digits — a forest spreads the work over many features.)
+≈ 0.88 with default settings), `char_entropy`, `num_digits_ratio`, `url_length` and `longest_token_length` help most.
+(The single tree in §1 started with digits — a forest spreads the work over many features.)
 
 ⚠️ What importance does **not** tell you: the **direction** (do many digits mean phishing, or legitimate?) and the reason
 for **one** URL. That's why PhishGuard's explanation for the forest is only an approximation, while for logistic
@@ -184,9 +185,9 @@ All models trained on the same 70 % of the real URLs, graded on the other 30 %:
 
 ![model comparison](figs/model_compare.png)
 
-* **Logistic regression (Lesson 12):** 0.77 — a straight-line boundary is not enough here.
-* **One tree, no limit:** 0.99 on training, 0.81 on new URLs — the overfitting of Part 3, on real data.
-* **Random forest:** also 0.99 on training (each tree is deep), but **0.85** on new URLs — the vote cancels the trees'
+* **Logistic regression (Lesson 12):** 0.78 — a straight-line boundary is not enough here.
+* **One tree, no limit:** 1.00 on training, 0.83 on new URLs — the overfitting of Part 3, on real data.
+* **Random forest:** also 1.00 on training (each tree is deep), but **0.88** on new URLs — the vote cancels the trees'
   individual mistakes. That's why the forest is PhishGuard's strongest model.
 
 ## 🧪 Worked example: Gini gain in Python
@@ -251,9 +252,10 @@ parent 0.5 · left: 0.8/0.2 → 0.32 · right: pure → 0 · weighted: 5/8 × 0.
 So they make different mistakes. Identical trees would vote identically and averaging would change nothing.
 </details>
 
-<details><summary>4. 🟢 Follow the tree in Part 1 for a URL with digit_ratio 0.05, num_digits 4. Which question comes next?</summary>
+<details><summary>4. 🟢 Follow the tree in Part 1 for a URL with num_digits_ratio 0.05 and longest_token_length 9. Which question comes next?</summary>
 
-digit_ratio ≤ 0.013? No → right. num_digits ≤ 9.5? **Yes** → left → the next question is "num_hyphens ≤ 3.5?".
+num_digits_ratio ≤ 0.013? No → right. longest_token_length ≤ 13.5? **Yes** → left → the next question is
+"num_hyphens ≤ 3.5?".
 </details>
 
 <details><summary>5. 🟡 5 trees vote: phishing, legit, phishing, phishing, legit. The forest's answer? Its probability?</summary>

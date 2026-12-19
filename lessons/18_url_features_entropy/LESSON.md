@@ -11,7 +11,7 @@ address, strange endings, suspicious words, random-looking characters — into a
 ```mermaid
 flowchart LR
     U["a URL"] --> A["1 · Take it apart:<br/>read from the right"]
-    A --> F["2 · Clues → numbers<br/>(20 features)"]
+    A --> F["2 · Clues → numbers<br/>(18 features)"]
     F --> D["3 · Look at the data"]
     D --> E["4 · Entropy:<br/>how random?"]
     E --> S["5 · The same code<br/>in training and in the app"]
@@ -60,8 +60,8 @@ Practise on four hosts — watch each one being read from the right:
 
 **The trick attackers use:** whoever owns `secure-login.xyz` can create **any** subdomain: `paypal.com.secure-login.xyz`,
 `bank.secure-login.xyz`, anything. People read from the left and see "paypal"; the real owner is just before the TLD —
-read the host **from the right**. That's the feature `brand_in_subdomain`: a brand name appears in the subdomain but not in
-the real domain.
+read the host **from the right**. That's Liraz's feature `brand_in_path_not_host`: a brand name appears in the address but
+not in the real site.
 
 ## 2. Liraz's 18 features, for two real-looking links
 
@@ -85,10 +85,10 @@ Computed by Liraz's `FeatureExtractor` (`12_PhishGuard/solution/phishguard/ml/`)
 | longest_token_length | 6 | 7 |
 | vowel_ratio | 0.33 | 0.35 |
 
-The pictures in this lesson use a similar set of 20 features (`_viz/url_features.py`, from last year's PhishGuard). Here
-is that row of 20 numbers for the fake PayPal link:
+The pictures in this lesson are drawn with these same 18 features, by Liraz's own `FeatureExtractor`. Here is the row of
+18 numbers for the fake PayPal link:
 
-![one URL becomes 20 numbers](figs/feature_card.png)
+![one URL becomes 18 numbers](figs/feature_card.png)
 
 **Why hand-made features and not a neural network on the raw text?** Each number has a meaning a person can read — so the
 model's decision can be **explained**: "flagged because a brand name is in the subdomain".
@@ -97,8 +97,9 @@ model's decision can be **explained**: "flagged because a brand name is in the s
 
 ![feature distributions](figs/distributions.png)
 
-11,430 real URLs, blue = legitimate, orange = phishing. Phishing URLs tend to be longer, with more digits, slashes and
-query parameters — but **every** distribution overlaps. No single feature decides; each one moves the odds a little, and
+Liraz's 11,429 real URLs, blue = legitimate, orange = phishing. Phishing URLs tend to be longer and deeper, with more
+digits and lure words (`has_suspicious_word` is 0.35 on average for phishing, 0.01 for legitimate) — but **every**
+distribution overlaps. No single feature decides; each one moves the odds a little, and
 the model combines them (Lessons 12, 13).
 
 ## 4. Shannon entropy — how unpredictable is a string?
@@ -137,11 +138,12 @@ result positive.)
 | `/signin` | 2.24 | a human word |
 | `/8fa9q2z7x` | 3.32 | machine-made: every character different |
 
-Normal URLs land around 3.8–4.3; random tokens push it up. On all the real URLs:
+Liraz measures it on the **host** (`char_entropy`): normal site names land around 3 – 3.5; random-looking names push it
+up. On all the real URLs:
 
 ![entropy on the real URLs](figs/entropy_real.png)
 
-A weak clue alone (the piles overlap a lot), useful together with the others.
+Phishing averages 3.54, legitimate 3.38 — a weak clue alone (the piles overlap a lot), useful together with the others.
 
 ## 5. Train/serve skew — the bug with no error message
 
@@ -219,7 +221,7 @@ a 3, n 2, b 1 of 6 → p = 0.5, 0.333, 0.167 → logs −1, −1.585, −2.585 �
 
 <details><summary>3. In `http://amazon.com@203.0.113.55/prize`, where does the browser really go?</summary>
 
-To `203.0.113.55` — everything before `@` is treated as a user name. Features: `has_at_symbol = 1`, `has_ip_host = 1`.
+To `203.0.113.55` — everything before `@` is treated as a user name. Features: `has_at_sign = 1`, `has_ip_host = 1`.
 </details>
 
 <details><summary>4. 🟢 Who owns `accounts.google.com.verify-user.top`?</summary>
@@ -237,9 +239,9 @@ Read from the right: TLD `top`, owner **verify-user.top**. "accounts.google.com"
 Length: 34 characters. Dots: 2. Hyphens: 3.
 </details>
 
-<details><summary>7. 🔴 Training counted `num_digits` on the whole URL; the app counts it on the host only. A URL `http://shop.com/item/123456` — what goes wrong?</summary>
+<details><summary>7. 🔴 Training counted `num_dots` on the whole URL; the app counts it on the host only. A URL `http://shop.com/v1.2/page.html` — what goes wrong?</summary>
 
-Training would see 6 digits; the app sees 0. The model gets a number from a different "world" and may call a phishing URL
+Training would see 3 dots; the app sees 1. The model gets a number from a different "world" and may call a phishing URL
 safe (or the reverse) — confidently and silently. That's train/serve skew.
 </details>
 

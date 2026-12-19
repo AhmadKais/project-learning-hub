@@ -1,4 +1,4 @@
-"""Lesson 06 - text preprocessing: the two pipelines (the CV search and Laith's SpamClassifier) shown step by step."""
+"""Lesson 06 - text preprocessing: Laith's SMS pipeline and Liraz's URL, shown step by step."""
 import csv
 import re
 import sys
@@ -22,7 +22,17 @@ except LookupError:                       # first run: python -c "import nltk; n
 from nltk.stem.snowball import SnowballStemmer
 
 STEM = SnowballStemmer("english").stem
-TOKEN_PATTERN = r"\.?[A-Za-z֐-׿][A-Za-z0-9֐-׿+#.]*(?<!\.)"     # the CV search of lessons 06-10
+SOLUTION = Path(__file__).resolve().parents[2] / "10_SpamClassifier" / "solution"
+sys.path.insert(0, str(SOLUTION))
+from model.email_parser import parse  # noqa: E402
+from model.tokenizer import REPEAT, WORD, Tokenizer, load_stopwords  # noqa: E402
+
+TOK = Tokenizer(load_stopwords(SOLUTION / "data" / "stopwords.txt"))
+
+
+def laith(text):
+    """What Laith's parse + Tokenizer.words make of a text."""
+    return TOK.words(parse(text).text)
 WORD_RE = re.compile(r"[a-z']+")
 
 
@@ -43,42 +53,13 @@ def chips(ax, tokens, y0=0.78, x0=0.02, width=0.96, status=None, fontsize=13):
         x += w + 0.012
 
 
-# ---------------------------------------------------------------- 1. ResumeMatch pipeline animation
-cv_text = "Noa Saleh, noa96@mail.com. Developed REST APIs in C++ and Node.js; used Machine Learning with Docker."
-
-
-def resume_steps():
-    steps = []
-    scrubbed = re.sub(r"\S+@\S+", "", cv_text).replace("Noa Saleh,", "")
-    steps.append(("0. the raw CV text", [cv_text], ["keep"]))
-    steps.append(("1. scrub personal data (name, e-mail)", [scrubbed.strip()], ["changed"]))
-    toks = re.findall(TOKEN_PATTERN, scrubbed)
-    steps.append(("2. tokenize with TOKEN_PATTERN — C++, Node.js, Docker (no dot) survive", toks, ["keep"] * len(toks)))
-    low = [t.lower() for t in toks]
-    steps.append(("3. lower-case", low, ["changed" if a != b else "keep" for a, b in zip(toks, low)]))
-    st = ["drop" if t in STOP else "keep" for t in low]
-    steps.append(("4. drop stop-words (NLTK list)", low, st))
-    kept = [t for t in low if t not in STOP]
-    stemmed = [STEM(t) if re.fullmatch(r"[a-z]+", t) else t for t in kept]
-    steps.append(("5. stem (Snowball): developed → develop, learning → learn",
-                  stemmed, ["changed" if a != b else "keep" for a, b in zip(kept, stemmed)]))
-    bigrams = [f"{a} {b}" for a, b in zip(stemmed, stemmed[1:])]
-    steps.append(("6. add bigrams — 'machin learn' is now ONE term", stemmed + bigrams,
-                  ["keep"] * len(stemmed) + ["new"] * len(bigrams)))
-    return steps
-
-
 # ---------------------------------------------------------------- 2. Spam pipeline animation
 sms = "WINNER!! You have won a FREE prize. Click http://win-now.com to claim it now"
 
 
 def spam_steps():
     """The steps of Laith's real code (10_SpamClassifier/solution): parse() and Tokenizer."""
-    solution = Path(__file__).resolve().parents[2] / "10_SpamClassifier" / "solution"
-    sys.path.insert(0, str(solution))
-    from model.email_parser import parse
-    from model.tokenizer import REPEAT, WORD, Tokenizer, load_stopwords
-    tok = Tokenizer(load_stopwords(solution / "data" / "stopwords.txt"))
+    tok = TOK
     m = parse(sms)
     steps = [("0. the raw message", [sms], ["keep"])]
     steps.append((f"1. MEASURE first: caps_ratio = {m.caps_ratio:.2f}, links = {m.urls}", [sms], ["keep"]))
@@ -117,25 +98,26 @@ def play(steps, name, title):
     L.animate(fig, upd, len(frames), name, fps=2)
 
 
-if L.wanted("resume_pipeline"):
-    play(resume_steps(), "resume_pipeline", "ResumeMatch: a CV becomes a list of terms")
 if L.wanted("spam_pipeline"):
     play(spam_steps(), "spam_pipeline", "SpamClassifier: an SMS becomes a list of tokens")
 
-# ---------------------------------------------------------------- 3. the bad tokenizer
+# ---------------------------------------------------------------- 3. three ways to cut SMS words
 if L.wanted("tokenizers"):
-    words = ["C++", "C#", ".NET", "Node.js", "ASP.NET", "Docker.", "3.5", "scikit-learn"]
-    fig, ax = plt.subplots(figsize=(13, 5.4))
+    words = ["FREE!!", "don't", "£500", "Txt:", "freeeee", "www.win.com", "08712300220", "U.K."]
+    fig, ax = plt.subplots(figsize=(14, 5.4))
     blank(ax)
-    ax.text(0.02, 0.94, "input", weight="bold", fontsize=13)
-    ax.text(0.32, 0.94, r"re.findall(r'\w+')", weight="bold", fontsize=13, color=RED, family="monospace")
-    ax.text(0.65, 0.94, "TOKEN_PATTERN", weight="bold", fontsize=13, color=GREEN, family="monospace")
+    cols = [(0.02, "input", INK), (0.2, "text.split()", RED), (0.43, r"re.findall(r'\w+')", RED),
+            (0.72, "Laith: parse + Tokenizer.words", GREEN)]
+    for x, name, col in cols:
+        ax.text(x, 0.94, name, weight="bold", fontsize=13, color=col, family="monospace")
     for i, w in enumerate(words):
         y = 0.83 - i * 0.105
         ax.text(0.02, y, w, fontsize=14, family="monospace")
-        ax.text(0.32, y, str(re.findall(r"\w+", w)), fontsize=13, family="monospace", color=RED)
-        ax.text(0.65, y, str(re.findall(TOKEN_PATTERN, w)), fontsize=13, family="monospace", color=GREEN)
-    caption(fig, "One regular expression decides whether a C++ developer can ever be found.")
+        ax.text(0.2, y, str(w.split()), fontsize=13, family="monospace", color=RED)
+        ax.text(0.43, y, str(re.findall(r"\w+", w)), fontsize=13, family="monospace", color=RED)
+        ax.text(0.72, y, str(laith(w)), fontsize=13, family="monospace", color=GREEN)
+    caption(fig, "[] = nothing kept: a stop-word (don't) or too short (u, k).  Prices, links and long numbers become "
+                 "one shared token.")
     L.save(fig, "tokenizers")
 
 # ---------------------------------------------------------------- 4. Zipf: a few words are everywhere
@@ -167,8 +149,8 @@ if L.wanted("zipf"):
 # ================================================================ expanded lesson: more pictures
 # ---------------------------------------------------------------- 5. the regex scanning a sentence, token by token
 if L.wanted("regex_scan"):
-    sentence = "Used C++, .NET and Node.js with Docker."
-    rows = [(r"\w+", RED, "re.findall(r'\\w+')"), (TOKEN_PATTERN, GREEN, "TOKEN_PATTERN")]
+    sentence = "don't miss it: free entry at www.win.com"
+    rows = [(r"\w+", RED, "re.findall(r'\\w+')"), (r"[a-z0-9']+", GREEN, "Laith's [a-z0-9']+")]
     found = [[(m.start(), m.end()) for m in re.finditer(p, sentence)] for p, _, _ in rows]
     n_steps = max(len(f) for f in found)
     fig, ax = plt.subplots(figsize=(14, 5))
@@ -193,10 +175,10 @@ if L.wanted("regex_scan"):
 
 # ---------------------------------------------------------------- 6. stemming: word families collapse to one key
 if L.wanted("stem_families"):
-    families = [["develop", "developed", "developing", "development", "developer"],
-                ["connect", "connected", "connecting", "connection", "connections"],
-                ["learn", "learned", "learning", "learns", "learner"],
-                ["manage", "managed", "managing", "management", "manager"]]
+    families = [["win", "wins", "winning", "winner", "won"],
+                ["claim", "claims", "claimed", "claiming", "claimant"],
+                ["call", "calls", "called", "calling", "caller"],
+                ["text", "texts", "texting", "texted", "txt"]]
     fig, ax = plt.subplots(figsize=(14, 5.6))
     blank(ax)
     for f_i, fam in enumerate(families):
@@ -211,8 +193,8 @@ if L.wanted("stem_families"):
             same = st == main
             box(ax, x0 + 0.15, y, 0.08, 0.1, st, color=SERIES[f_i] if same else MUTED,
                 fill=LIGHT_BLUE if same else PAPER, fontsize=12, weight="bold", radius=0.01)
-    caption(fig, "Real Snowball stems. Most forms collapse to one key; a few stay apart (learner). "
-                 "Stems need not be real words.")
+    caption(fig, "Real Snowball stems of SMS words. Most forms collapse; won, winner and the slang txt stay apart - "
+                 "one reason Laith does not stem.")
     L.save(fig, "stem_families")
 
 # ---------------------------------------------------------------- 7. top words before and after removing stop-words (real SMS)
@@ -232,21 +214,54 @@ if L.wanted("stopwords_before_after"):
     caption(fig, "Left: 'to, you, a, the' say nothing. Right: 'call, free, txt, claim, prize' - now the spam signal is loud.")
     L.save(fig, "stopwords_before_after")
 
-# ---------------------------------------------------------------- 8. why bigrams: same words, different meaning
+# ---------------------------------------------------------------- 8. why bigrams: a pair says more than its words
+def in_messages(tokens):
+    """How many spam and ham SMS contain each token (Laith's real tokens)."""
+    with open(data("sms_spam.csv"), encoding="utf-8") as f:
+        rows = [(r["label"], set(TOK.tokens(parse(r["text"]).text))) for r in csv.DictReader(f)]
+    return [(sum(t in s for lab, s in rows if lab == "spam"), sum(t in s for lab, s in rows if lab == "ham"))
+            for t in tokens]
+
+
 if L.wanted("bigrams"):
-    pairs = [("Built machine learning models in Python", True),
-             ("Learning to repair a sewing machine", False)]
-    fig, ax = plt.subplots(figsize=(14, 4.8))
-    blank(ax)
-    for i, (txt, ml) in enumerate(pairs):
-        y = 0.72 - i * 0.45
-        toks = [STEM(w) for w in re.findall(r"[a-z]+", txt.lower()) if w not in STOP]
-        grams = [f"{a} {b}" for a, b in zip(toks, toks[1:])]
-        ax.text(0.02, y + 0.12, f"CV {i + 1}: \"{txt}\"", fontsize=13, weight="bold")
-        chips(ax, toks, y0=y - 0.03, x0=0.02, width=0.42,
-              status=["changed" if t in ("machin", "learn") else "keep" for t in toks])
-        chips(ax, grams, y0=y - 0.03, x0=0.47, width=0.52,
-              status=["new" if g == "machin learn" else "keep" for g in grams])
-    ax.text(0.02, 0.95, "single words (both CVs have 'machin' and 'learn')", fontsize=12, color=INK2)
-    ax.text(0.47, 0.95, "+ bigrams (only CV 1 has 'machin learn')", fontsize=12, color=INK2)
+    tokens = ["call", "call_later", "please_call", "free", "free_entry"]
+    counts = in_messages(tokens)
+    fig, ax = plt.subplots(figsize=(13, 5))
+    y = np.arange(len(tokens))[::-1]
+    ax.barh(y + 0.2, [c[0] for c in counts], 0.4, color=ORANGE, label="spam SMS (747)")
+    ax.barh(y - 0.2, [c[1] for c in counts], 0.4, color=BLUE, label="ham SMS (4,827)")
+    for yy, (sp, hm) in zip(y, counts):
+        ax.text(sp + 4, yy + 0.2, str(sp), va="center", fontsize=12)
+        ax.text(hm + 4, yy - 0.2, str(hm), va="center", fontsize=12)
+    ax.set_yticks(y, tokens, family="monospace", fontsize=13)
+    ax.set_xlabel("number of messages that contain the token")
+    ax.set_title("One word is a weak hint; the pair next to it often decides", fontsize=14)
+    ax.legend(loc="lower right")
+    caption(fig, "Counted on all 5,574 SMS with Laith's parse + Tokenizer.tokens (pairs joined with _).")
     L.save(fig, "bigrams")
+
+# ---------------------------------------------------------------- 9. Liraz: a URL becomes parts, then words
+if L.wanted("url_pipeline"):
+    sys.path.insert(0, str(SOLUTION.parents[1] / "12_PhishGuard" / "solution"))
+    from phishguard.ml.features import LURE_WORDS
+    from phishguard.ml.parser import UrlParser, registrable_domain
+    url = "http://paypal.com.secure-login.xyz/verify?id=88213"
+    p = UrlParser().parse(url)
+    fig, ax = plt.subplots(figsize=(14, 5.6))
+    blank(ax)
+    ax.text(0.02, 0.93, url, fontsize=16, family="monospace", weight="bold")
+    parts = [("scheme", p.scheme), ("host", p.host), ("path", p.path), ("query", p.query)]
+    for i, (name, val) in enumerate(parts):
+        x = 0.02 + i * 0.245
+        ax.text(x, 0.78, name, fontsize=12, color=INK2)
+        box(ax, x, 0.62, 0.23, 0.12, val, color=BLUE, fill=LIGHT_BLUE, fontsize=12, radius=0.01)
+    site = registrable_domain(p.host)
+    ax.text(0.02, 0.5, f"1. UrlParser.parse (plain split):  the site is  {site}  - not paypal.com", fontsize=13,
+            color=RED, weight="bold")
+    words = re.findall(r"[a-z0-9]+", url.lower())
+    ax.text(0.02, 0.36, "2. words  [a-z0-9]+  of the lower-cased address:", fontsize=13)
+    chips(ax, words, y0=0.2, status=["new" if w in LURE_WORDS else "keep" for w in words])
+    ax.text(0.02, 0.06, f"green = lure words (has_suspicious_word = {sum(w in url.lower() for w in LURE_WORDS)});  "
+                        f"longest word = {max(len(w) for w in words)} letters (longest_token_length)",
+            fontsize=12, color=INK2)
+    L.save(fig, "url_pipeline")

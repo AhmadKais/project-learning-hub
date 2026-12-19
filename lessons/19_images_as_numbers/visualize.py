@@ -7,8 +7,9 @@ import numpy as np
 from common import *  # noqa: F401,F403
 
 L = Lesson(__file__)
-MEAN, STD = 0.5013, 0.2916                    # FaceEmotion config.py (equalised FER-2013 training pixels)
-face = cartoon_face(48, "smile")
+MEAN, STD = 0.5042, 0.2894                    # all equalised pixels of Ryan's 240 Olivetti training faces
+FACES = np.load(data("14_FaceID", "olivetti/faces.npz"))["images"]    # 400 x 64 x 64, AT&T Laboratories Cambridge
+face = FACES[0]
 
 
 def equalize(img):
@@ -23,17 +24,17 @@ def equalize(img):
 # ---------------------------------------------------------------- 1. zoom into the pixels
 if L.wanted("zoom"):
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 6.6), gridspec_kw={"width_ratios": [1, 1.25]})
-    sizes = [48, 40, 32, 24, 18, 14, 10, 8]
-    cy, cx = 19, 18                                        # around the left eye
+    sizes = [64, 48, 36, 26, 18, 14, 10, 8]
+    cy, cx = 18, 18                                        # around the left eye
 
     def upd(f):
         n = sizes[min(f, len(sizes) - 1)]
         y0, x0 = max(0, cy - n // 2), max(0, cx - n // 2)
-        y0, x0 = min(y0, 48 - n), min(x0, 48 - n)
+        y0, x0 = min(y0, 64 - n), min(x0, 64 - n)
         a1.clear()
         a1.imshow(face, cmap="gray", vmin=0, vmax=255)
         a1.add_patch(plt.Rectangle((x0 - 0.5, y0 - 0.5), n, n, fill=False, ec=ORANGE, lw=3))
-        a1.set_title("48 × 48 face = 2,304 numbers")
+        a1.set_title("64 × 64 face = 4,096 numbers")
         a1.axis("off")
         a2.clear()
         crop = face[y0:y0 + n, x0:x0 + n]
@@ -66,7 +67,7 @@ if L.wanted("channels"):
     for ax in axes:
         ax.axis("off")
     caption(fig, "OpenCV stores colour as B, G, R.  Forget cv2.cvtColor(frame, cv2.COLOR_BGR2RGB) and the colours swap.  "
-                 "FaceEmotion converts to ONE grey channel anyway.")
+                 "FaceID converts to ONE grey channel anyway.")
     L.save(fig, "channels")
 
 # ---------------------------------------------------------------- 3. histogram equalisation
@@ -105,12 +106,12 @@ if L.wanted("normalise"):
     x2 = (x1 - MEAN) / STD
     fig, axes = plt.subplots(1, 3, figsize=(15, 4))
     for ax, v, title, col in [(axes[0], x0, "raw pixels: 0 … 255", MUTED), (axes[1], x1, "÷ 255 → 0 … 1", AQUA),
-                              (axes[2], x2, "(x − 0.5013) / 0.2916 → around 0, spread ≈ 1", ORANGE)]:
+                              (axes[2], x2, "(x − 0.5042) / 0.2894 → around 0, spread ≈ 1", ORANGE)]:
         ax.hist(v, bins=40, color=col)
         ax.axvline(0, color=INK, lw=1)
         ax.set_title(title, fontsize=12.5)
         ax.set_yticks([])
-    caption(fig, "0.5013 and 0.2916 are the mean and std of the EQUALISED FER-2013 training pixels.  "
+    caption(fig, "0.5042 and 0.2894 are the mean and std of the EQUALISED pixels of Ryan's 240 training faces.  "
                  "The same two numbers in training and with the camera - always.")
     L.save(fig, "normalise")
 
@@ -131,9 +132,9 @@ if L.wanted("light_change"):
         axes[0].axis("off")
         axes[1].hist(raw.ravel(), bins=48, range=(0, 255), color=MUTED, alpha=0.8, label="before")
         axes[1].hist(eq.ravel(), bins=48, range=(0, 255), color=BLUE, alpha=0.6, label="after equalisation")
-        axes[1].set_ylim(0, 420)
+        axes[1].set_ylim(0, 900)
         axes[1].set_xlabel("brightness")
-        axes[1].set_title("the numbers the network gets")
+        axes[1].set_title("the numbers the model gets")
         axes[1].legend(loc="upper right", fontsize=10)
         axes[2].imshow(eq, cmap="gray", vmin=0, vmax=255)
         axes[2].set_title(f"after equalisation\naverage pixel {eq.mean():.0f}")
@@ -164,20 +165,16 @@ if L.wanted("pixel_art"):
     a2.set_yticks([])
     a2.grid(False)
     a2.set_title("what we see when each number is shaded")
-    caption(fig, "0 = black, 255 = white. Ryan's faces are the same idea, 48 × 48 = 2,304 numbers each.")
+    caption(fig, "0 = black, 255 = white. Ryan's faces are the same idea, 64 × 64 = 4,096 numbers each.")
     L.save(fig, "pixel_art")
 
-# ---------------------------------------------------------------- 7. the training faces come in every light (statistics only)
-if L.wanted("fer_brightness"):
-    from PIL import Image
-    root = HUB / "lessons" / "_data" / "fer2013" / "train"
-    files = sorted(root.glob("*/*"))[::7]
-    means = np.array([np.asarray(Image.open(f), float).mean() for f in files])
-    fig, ax = plt.subplots(figsize=(11, 4.6))
-    ax.hist(means, bins=50, color=VIOLET)
-    ax.set_xlabel("average brightness of one training face (0 = black, 255 = white)")
-    ax.set_ylabel("faces")
-    ax.set_title(f"{len(files):,} FER-2013 training faces: very dark to very bright "
-                 f"(from {means.min():.0f} to {means.max():.0f})")
-    caption(fig, "Only the numbers are shown - the FER-2013 pictures themselves may not be shared.")
-    L.save(fig, "fer_brightness")
+# ---------------------------------------------------------------- 7. the training faces come in different light
+if L.wanted("face_brightness"):
+    means = FACES.reshape(len(FACES), -1).mean(1)
+    fig, a1 = plt.subplots(figsize=(11, 4.6))
+    a1.hist(means, bins=40, color=VIOLET)
+    a1.set_xlabel("average brightness of one face photo (0 = black, 255 = white)")
+    a1.set_ylabel("photos")
+    a1.set_title(f"the {len(FACES)} Olivetti photos: from {means.min():.0f} to {means.max():.0f}")
+    caption(fig, "Olivetti faces, AT&T Laboratories Cambridge. A phone camera in a dim classroom is much darker still.")
+    L.save(fig, "face_brightness")
