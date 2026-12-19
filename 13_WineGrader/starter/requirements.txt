@@ -1,0 +1,4 @@
+numpy
+matplotlib
+scikit-learn    # only to check our own k-NN in evaluate.py
+pytest

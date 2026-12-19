@@ -1,0 +1,84 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | The data: read, check, find the copies, the wines table | tests/test_loader.py tests/test_wine_db.py
+ml/loader.py::to_grade | Quality 3-5 -> 0 (low), 6 -> 1 (medium), 7-9 -> 2 (high).
+ml/loader.py::check_row | Go over the 12 values with their names; the first value outside its range in cfg.RANGES -> return a message "name = value is outside low..high". All good -> None.
+ml/loader.py::read_csv | Refuse a file bigger than cfg.MAX_FILE and a header that is not the 12 UCI columns (DataError). For every other line: 12 columns, all numbers, the 11 values + is_red pass check_row, quality 0..10. A good line -> (12 values, quality); a bad one -> a message "line N: why". Return (rows, errors).
+ml/loader.py::find_duplicates | Walk over the rows. Remember the first row of every (values + quality). dup_of[i] = the row number of the first copy, or -1 if row i is the first.
+data_access/db.py::Database.write_many | Run the same SQL for many rows inside ONE transaction (with the lock and `with self.conn`). Return the list of lastrowid.
+data_access/wine_repository.py::WineRepository.add_many | Insert every wine (12 values, quality, grade name, source, approved 1, flagged 0) with write_many and get their ids. Then set dup_of: for every row i with dup_of[i] >= 0, UPDATE dup_of = ids[dup_of[i]] for ids[i]. Return the ids.
+data_access/wine_repository.py::WineRepository.training_set | Only wines with dup_of IS NULL and approved = 1, ordered by id. Return ids (array), X (n x 12 in FEATURE_COLUMNS order) and y (0/1/2 from the quality).
+
+## 2 | Data analysis and reliability | tests/test_analysis.py
+ml/loader.py::outliers | z = |X - column mean| / column std (+1e-12). Every cell with z > cfg.OUTLIER_STD -> (row, feature name, value). They are reported, never deleted.
+ml/analysis.py::correlations | For every column of X: the correlation with quality (np.corrcoef). Return an array.
+data_access/wine_repository.py::WineRepository.duplicates | One SQL query: how many wines have dup_of, and their percent of all the wines (rounded to 1 place). Return {"duplicates": n, "pct": p}.
+
+## 3 | Scaling, distance and the linear search | tests/test_scaling_distance.py
+ml/scaler.py::StandardScaler.fit | a = the mean of every column, b = the std of every column; a std of 0 becomes 1. Return self.
+ml/scaler.py::StandardScaler.transform | (X - a) / b.
+ml/scaler.py::StandardScaler.inverse | X * b + a - back to lab units, to show the neighbours.
+ml/scaler.py::MinMaxScaler.fit | a = the column minimum, b = max - min (0 becomes 1). transform is the same as the parent's.
+ml/metrics.py::weighted_minkowski | (sum of w * |a - b| ** p) ** (1 / p).
+ml/metrics.py::powered | The p-th power of the distance from one wine a to every row of B: sum over columns of w * |B - a| ** p. No root.
+ml/metrics.py::powered_matrix | D[i, j] for every row of A and every row of B, built one feature at a time (skip a weight of 0).
+ml/index.py::LinearIndex.query | powered distance to every wine; count them in calcs and the query in queries; the k smallest with a STABLE sort (equal distances: the smaller row first). Return [(distance, row)].
+
+## 4 | k-NN, the baselines, the scores, the folds | tests/test_knn.py
+ml/knn.py::vote | Every neighbour adds 1 / (d + 1e-9) / prior[label] ** alpha to its grade. The best score wins; a tie goes to the grade of the nearest neighbour if it is in the tie. Return (grade, best score / all scores).
+ml/knn.py::KNNClassifier.fit | Keep y; prior = the share of every grade; weights = ones if None; build the index (make_index) on X with the weights and p.
+ml/knn.py::KNNClassifier.explain | query the k nearest; distance = powered ** (1 / p); labels; vote. Return Prediction(grade, confidence, ((row, label, distance), ...)).
+ml/baselines.py::CentroidClassifier.fit | The mean wine of every grade.
+ml/baselines.py::CentroidClassifier.predict | For every wine: the grade whose mean is nearest (squared Euclidean).
+ml/scores.py::confusion | A 3 x 3 matrix: row = the true grade, column = the predicted one (np.add.at).
+ml/scores.py::per_class | From the matrix: precision = diagonal / column sums, recall = diagonal / row sums, F1 = 2PR / (P + R); 0 where a sum is 0.
+ml/folds.py::stratified_kfold | For every grade: shuffle its rows with the seed and deal them to the folds one by one (0, 1, 2, 3, 4, 0, ...). Return [(train rows, test rows)] for every fold.
+ml/folds.py::stratified_holdout | For every grade: shuffle with the seed; the first round(n * part) rows go to validation. Return (train rows, validation rows), both sorted.
+
+## 5 | The k-d tree | tests/test_kdtree.py
+ml/kdtree.py::KDTreeIndex.split | Few rows (<= leaf) -> ("leaf", rows). Otherwise the axis with the widest spread (max - min, times its weight); all the same -> a leaf. Sort the rows by that axis (stable), cut at the middle POSITION; median = the value at the middle. Return ("node", axis, median, left, right).
+ml/kdtree.py::KDTreeIndex.push | The heap keeps the k best as (-distance, -row). Not full -> push. Full -> replace the worst (heap[0]) if the new item is bigger (closer, or as close with a smaller row).
+ml/kdtree.py::KDTreeIndex.search | A leaf: the powered distance to its rows, count them, push each. A node: search the near side first, then the far side ONLY if the heap is not full or w[axis] * |v[axis] - median| ** p <= the worst distance so far.
+
+## 6 | Tuning, callbacks and learned weights | tests/test_folds_distances.py tests/test_callbacks_weights.py
+ml/fold_distances.py::FoldDistances.changed | A new matrix where feature i has weight new_w: D + (new_w - w[i]) * column(i). Do not change self.
+ml/fold_distances.py::FoldDistances.nearest | argpartition for the kmax smallest of every row, then order them by (distance, row) with np.lexsort. Return (rows, distances), both n x kmax.
+ml/fold_distances.py::FoldDistances.predict | The same vote as k-NN, for all the validation wines at once: the first k neighbours, root the distances, votes, a score per grade, the tie rule (the nearest wins a tie).
+ml/callbacks.py::Checkpoint.on_end | A better value of `watch` (bigger for max, smaller for min) -> keep it, a deep copy of logs["state"] and the step.
+ml/callbacks.py::EarlyStopping.on_end | Better by more than min_delta -> remember it, wait = 0. Otherwise wait + 1; stop = True when wait reaches patience.
+ml/tuning.py::sweep_k | For every k in cfg.KS: the mean (macro-F1, recall of high) over the folds; a row per k; stop when EarlyStopping (patience cfg.K_PATIENCE) says so.
+ml/tuning.py::choose | Find the best macro-F1. Among the rows within near_best of it, return the one with the best recall of high wines (then the best F1).
+ml/weights.py::learn_weights | Start with all weights 1 and the score of the inner folds. In every round, for every feature and every factor: try w[i] * factor on all the folds (changed + nearest); better by more than MIN_GAIN -> commit it. Call the callbacks at the end of every round (round 0 too); stop when one says stop. Return (w, best score).
+
+## 6b | Softmax, the network and the nested comparison | tests/test_nets.py tests/test_evaluation.py
+ml/netfit.py::softmax | Subtract the biggest score of each row, exp, divide by the row sum.
+ml/netfit.py::class_weights | n / (3 * count of each grade): a mistake on a rare grade costs more.
+ml/netfit.py::weighted_ce | The mean of cw[y] * -log(the probability of the right grade + 1e-12).
+ml/netfit.py::output_grad | P - Y (subtract 1 at the right grade), times cw[y] for each row, divided by n.
+ml/netfit.py::sgd_step | For each parameter: v = momentum * v - lr * g; p += v (in place).
+ml/softmax.py::SoftmaxClassifier.backward | G = output_grad; dW = X.T @ G; db = the column sums of G.
+ml/mlp.py::NeuralNetClassifier.forward | A1 = X W1 + b1; H = ReLU(A1); in training with dropout: a random mask (keep with 1 - dropout, divided by 1 - dropout); softmax(H W2 + b2).
+ml/mlp.py::NeuralNetClassifier.backward | d2 = output_grad; dW2 = H.T d2; db2; dH = d2 W2.T (times the mask); dA1 = dH * (A1 > 0); dW1 = X.T dA1; db1. Return [dW1, db1, dW2, db2].
+ml/evaluation.py::run_fold | On the training rows only: tune k-NN, fit the chosen scaler, learn the weights, a z-score scaler for the others. Fit the 6 models, predict the test rows, time it; the best network from best_net. Return (out, extra).
+
+## 7a | The bundle, the grading service, the database | tests/test_bundle_grading.py tests/test_repositories.py
+ml/bundle.py::Bundle.load | All 4 files are there; the sha256 of every file equals meta; the feature names equal ours, in order; sizes, p, k, labels and weights make sense. Any problem -> BundleError.
+ml/grading.py::check_wine | A list of 12 real numbers (not bool, not NaN), each inside its range, is_red 0 or 1 -> a numpy array. Otherwise WineGraderError naming the value.
+ml/grading.py::GradingService.grade | Explain the wine; the 5 nearest as [wine id, grade name, distance, the 12 values back in lab units]; return grade, confidence, neighbours, model_version.
+ml/grading.py::GradingService.audit | True when at least 3 of the 5 nearest wines have another grade than this wine's quality.
+data_access/eval_repository.py::EvaluationRepository.add | Insert one evaluation row (settings may be missing -> NULL), then the non-zero cells of its confusion matrix. Return its id.
+data_access/server_repository.py::ServerRepository.take_pending | Read all the waiting wines, delete them (one DELETE with ? marks), parse the JSON wine. Return them.
+
+## 7b | The server, the client and the lab windows | tests/test_server.py tests/test_controllers_layers.py
+server/controller.py::ServerController.handle | A known cmd; a known key (by its hash); admin commands need the admin role; deploy only from cfg.DEPLOY_FROM; no model -> no_model. Call the command; WineGraderError -> bad_input.
+server/controller.py::ServerController.deploy | Exactly the 4 files. Write them to a NEW folder, load and check them (GradingService). A problem -> delete the folder, the old model stays. Good -> swap the folder and the service under the lock.
+server/grade_server.py::GradeServer.serve_client | Read lines with a limit; too long -> too_large and stop. More than MAX_PER_SECOND in one second -> slow_down. Not JSON -> bad_request and stop. Otherwise send controller.handle(msg, peer).
+controllers/grade_client.py::GradeClient.send | Connect with TLS once (check the certificate), send {"cmd", "key", ...} as one line, read one line. No line or OSError -> close and WineGraderError; status not ok -> WineGraderError(message).
+controllers/app_controller.py::AppController.parse | 12 text boxes -> 12 floats ("0,7" is fine). A bad box -> WineGraderError naming the feature.
+views/classify_view.py::ClassifyView.show | The grade in its colour with the confidence, "N of the 5 most similar wines are ...", and the table: wine #, grade, distance, then every feature for this wine and the 5 neighbours.
+
+## 8 | Measure the k-d tree and finish | tests/test_prune.py
+ml/prune.py::compare | Build both indexes; query every wine with both, time each; count the queries with the same answer. Return same, queries, the mean distance count of each and the median ms of each.
+ml/prune.py::curve | For m = 2, 4 ... 12: a tree on only the m strongest features; query; the share of the wines it had to look at.

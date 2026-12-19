@@ -27,6 +27,7 @@ repo is where you **learn** what goes into it.
 | 06 | [HotelCancel](06_HotelCancel/START_HERE.md) | Eran Nijm | leak check, split by time, logistic regression and a small network from scratch, threshold by cost |
 | 10 | [SpamClassifier](10_SpamClassifier/START_HERE.md) | Laith Halabi | TF-IDF with word pairs, Naive Bayes and logistic regression from scratch, precision-floor threshold, 5-fold CV |
 | 12 | [PhishGuard](12_PhishGuard/START_HERE.md) | Liraz Dakseh | URL parser (RFC 3986), 18 features, logistic regression from scratch, random forest to compare, split by domain, precision-policy threshold |
+| 13 | [WineGrader](13_WineGrader/START_HERE.md) | Seif Ferro | k-NN from scratch: scaling, a vote that lifts the rare grade, a k-d tree (and when it does not pay), learned feature weights, nested cross-validation; softmax and a small network with backprop |
 | 14 | [FaceID](14_FaceID/START_HERE.md) | Ryan Raed | eigenfaces: PCA with the Gram trick and power iteration, softmax from scratch, rejecting strangers and non-faces, consent and privacy |
 
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your

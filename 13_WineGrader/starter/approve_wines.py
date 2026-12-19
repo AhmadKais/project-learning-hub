@@ -1,0 +1,34 @@
+"""Machine A: wines added in the lab enter the training data only after you approve them.
+python approve_wines.py fetch ADMIN_KEY [server-ip]   take the waiting wines from the server
+python approve_wines.py list                          show what waits here
+python approve_wines.py approve ID [ID ...]           approve; train.py uses them next time"""
+import sys
+
+import config
+from controllers.grade_client import GradeClient
+from data_access.db import Database
+from data_access.wine_repository import WineRepository
+from ml.errors import WineGraderError
+
+repo = WineRepository(Database.get(config.TRAIN_DB))
+cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+if cmd == "fetch" and len(sys.argv) > 2:
+    client = GradeClient(sys.argv[3] if len(sys.argv) > 3 else config.HOST, config.PORT, config.CERT, sys.argv[2])
+    try:
+        rows = client.pending()
+    except WineGraderError as e:
+        sys.exit(str(e))
+    for r in rows:
+        repo.add_manual(r["wine"], r["quality"], r["flagged"])
+    print(f"{len(rows)} wines fetched, waiting for approval")
+elif cmd == "list":
+    for r in repo.waiting():
+        mark = "  <- most similar wines disagree, check it" if r["flagged"] else ""
+        print(f"#{r['id']}: alcohol {r['alcohol']}, volatile acidity {r['volatile_acidity']}, "
+              f"red {r['is_red']}, quality {r['quality']}{mark}")
+elif cmd == "approve" and len(sys.argv) > 2:
+    for wine_id in sys.argv[2:]:
+        repo.approve(int(wine_id))
+    print("approved:", ", ".join(sys.argv[2:]))
+else:
+    sys.exit(__doc__)
