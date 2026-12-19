@@ -1,6 +1,6 @@
 # Lesson 22 — Convolution: a small stencil that slides over the picture
 
-> **For:** Ryan (FaceEmotion — EmotionNet) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 19, 20 &nbsp;·&nbsp; **After this:** Lesson 23
 
 **In one sentence:** instead of one giant layer looking at all pixels at once, a CNN slides small stencils (filters) over
@@ -234,9 +234,7 @@ Stride 1: 3 → 5 → **7**. With stride 2 in layer 2, each later step adds 2 ×
 
 ## 9. In your project
 
-| Project | Where |
-|---|---|
-| FaceEmotion | `app/ml/network.py` → the stem `Conv3x3 → BN → ReLU`, `ResidualBlock` (stride 2 to shrink), global average pooling · theory `13_FaceEmotion/01_theory/05_cnn.md` §5.1–5.3, 5.7 · notebook `02_neurons_to_resnet.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

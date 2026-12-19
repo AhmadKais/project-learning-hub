@@ -129,9 +129,9 @@ if L.wanted("inverted_index"):
 STOP = {"and", "the", "of", "in", "to", "a", "with", "for", "on", "as", "an", "at", "by", "is", "it", "i", "we",
         "you", "our", "are", "be", "will", "my", "that", "this", "from", "have", "has", "was"}
 if L.wanted("b_experiment"):
-    with open(data("31_ResumeMatch", "resumes.csv"), encoding="utf-8") as f:
+    with open(data("resumes.csv"), encoding="utf-8") as f:
         res = list(csv.DictReader(f))
-    with open(data("31_ResumeMatch", "jobs.csv"), encoding="utf-8") as f:
+    with open(data("jobs.csv"), encoding="utf-8") as f:
         jobs = list(csv.DictReader(f))
     tok = lambda s: [w for w in re.findall(r"[a-z][a-z+#.]*[a-z+#]|[a-z]", s.lower()) if w not in STOP]
     D = [Counter(tok(r["text"])) for r in res]
@@ -173,9 +173,9 @@ if L.wanted("b_experiment"):
 
 
 # ================================================================ expanded lesson: more pictures
-with open(data("31_ResumeMatch", "resumes.csv"), encoding="utf-8") as f:
+with open(data("resumes.csv"), encoding="utf-8") as f:
     RES = list(csv.DictReader(f))
-with open(data("31_ResumeMatch", "jobs.csv"), encoding="utf-8") as f:
+with open(data("jobs.csv"), encoding="utf-8") as f:
     JOBS = list(csv.DictReader(f))
 TOK = lambda s: [w for w in re.findall(r"[a-z][a-z+#.]*[a-z+#]|[a-z]", s.lower()) if w not in STOP]
 

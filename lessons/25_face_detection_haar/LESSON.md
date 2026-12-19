@@ -1,6 +1,6 @@
 # Lesson 25 — Finding the face: Haar features, the integral image and the cascade
 
-> **For:** Ryan (FaceEmotion stage 2) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Ryan (FaceID stage 5) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §5; Lesson 19 &nbsp;·&nbsp; **After this:** Lesson 26
 
 **In one sentence:** to find a face fast, check simple light/dark patterns (computed in 4 reads each thanks to the
@@ -217,7 +217,7 @@ No — it *is* a frontal face pattern. Mention it as a limitation.
 
 | Project | Where |
 |---|---|
-| FaceEmotion | `app/vision/haar_detector.py` → `HaarCascadeDetector.__init__/detect` (`detectMultiScale`) · `app/vision/face_detector.py` → `detect_largest`, `create_detector` · `app/models/detection.py` → `with_margin`, `crop` · `app/vision/dnn_detector.py` (the alternative) · theory `13_FaceEmotion/01_theory/07_detection_realtime.md` §7 · notebook `04_detection_and_realtime.ipynb` |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `FaceCropper.find_face`, `FaceCropper.is_small_face` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
 
 ## 🎬 Watch & explore
 

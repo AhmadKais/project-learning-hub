@@ -1,17 +1,14 @@
 # Everything the notebooks and exercises need (Python 3.10+).
-# FaceEmotion also needs PyTorch - install it FIRST, matching your graphics card:
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121     (NVIDIA GPU)
-#   pip install torch torchvision                                                       (CPU only)
+# Only to redraw lessons 22-24 (the teacher): pip install torch torchvision
 numpy>=1.26
 pandas>=2.0
 scipy>=1.11
 matplotlib>=3.8
 scikit-learn>=1.4
-joblib>=1.3
 nltk>=3.8
-opencv-python>=4.8,<5        # OpenCV 5 removed the Haar CascadeClassifier that FaceEmotion uses
+opencv-python>=4.8,<5        # FaceID: camera and the Haar face detector (removed in OpenCV 5)
 pytest>=8.0
-bcrypt>=4.0                  # HotelCancel and the other new projects: passwords
+bcrypt>=4.0                  # passwords
 pyyaml>=6.0                  # SpamClassifier: config.yaml
 jupyter>=1.0
 ipykernel>=6.0

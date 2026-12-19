@@ -1,6 +1,6 @@
 # Lesson 15 — k-nearest neighbours: "tell me who your neighbours are, and I'll tell you who you are"
 
-> **For:** Seif (WineGrader stage 4 — the heart of the project) &nbsp;·&nbsp; **Time:** 3 × 45 min
+> **For:** Seif (WineGrader stage 4) · Ryan (FaceID stage 4) &nbsp;·&nbsp; **Time:** 3 × 45 min
 > **Before:** Lesson 00 §6, §10; Lessons 02, 03, 05 &nbsp;·&nbsp; **After this:** Lessons 16, 17
 
 **In one sentence:** to grade a new wine, find the k most similar wines whose grades you already know, and let them vote —
@@ -262,7 +262,8 @@ The root keeps the order (if a < b then √a < √b), and k-NN only needs the or
 
 | Project | Where |
 |---|---|
-| WineGrader | `winegrader/ml/metrics.py` → `minkowski_power`, `minkowski`, `power_to_many`, `power_matrix` · `ml/index.py` → `LinearIndex` · `ml/classifiers.py` → `class_priors`, `vote`, `KNNClassifier`, `MajorityClassifier`, `CentroidClassifier` · theory `32_WineGrader/01_theory/04_knn.md` · notebook `02_knn_from_scratch.ipynb` |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/knn.py` → `vote`, `KNNClassifier.predict`, `KNNClassifier.explain` · `ml/metrics.py` → `powered` · theory [`03_knn_vote_and_imbalance`](../../13_WineGrader/01_theory/03_knn_vote_and_imbalance.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/nearest.py` → `NearestNeighbour.predict_proba` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
 
 ## 🎬 Watch & explore
 

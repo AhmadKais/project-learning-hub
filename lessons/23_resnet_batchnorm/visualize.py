@@ -150,7 +150,7 @@ def _smallnet():
     def conv_bn(c_in, c_out, stride):
         return nn.Sequential(nn.Conv2d(c_in, c_out, 3, stride, 1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU())
 
-    class SmallNet(nn.Module):                      # the network of 13_FaceEmotion/02_examples/03_training_loop.ipynb
+    class SmallNet(nn.Module):                      # the small network trained on FER-2013 (lessons/_data/_smallnet.pt)
         def __init__(self):
             super().__init__()
             self.features = nn.Sequential(conv_bn(1, 32, 2), conv_bn(32, 64, 1), conv_bn(64, 128, 2), conv_bn(128, 256, 2))
@@ -159,7 +159,7 @@ def _smallnet():
         def forward(self, x):
             return self.head(self.features(x))
     net = SmallNet()
-    net.load_state_dict(torch.load(HUB / "13_FaceEmotion" / "data" / "_smallnet.pt", map_location="cpu",
+    net.load_state_dict(torch.load(HUB / "lessons" / "_data" / "_smallnet.pt", map_location="cpu",
                                    weights_only=False))
     return net
 

@@ -9,7 +9,7 @@ from common import *  # noqa: F401,F403
 
 L = Lesson(__file__)
 
-with open(data("18_HotelManager", "sample_rooms.csv"), encoding="utf-8") as f:
+with open(data("sample_rooms.csv"), encoding="utf-8") as f:
     ROOMS = [dict(number=int(r["number"]), type=r["room_type"], cap=int(r["capacity"]), floor=int(r["floor"]),
                   view=r["view"], rate=int(r["base_rate"])) for r in csv.DictReader(f)]
 

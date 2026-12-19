@@ -1,6 +1,6 @@
 # Lesson 19 — How a computer sees a picture: pixels, normalisation, equalisation
 
-> **For:** Ryan (FaceEmotion stages 2–3) &nbsp;·&nbsp; **Time:** 45 – 60 min
+> **For:** Ryan (FaceID stage 1) &nbsp;·&nbsp; **Time:** 45 – 60 min
 > **Before:** Lesson 00 §1–3; Lesson 02 &nbsp;·&nbsp; **After this:** Lessons 20–22
 
 **In one sentence:** for a computer a picture is a table of brightness numbers — and before the network sees it, we
@@ -181,7 +181,7 @@ print(((pixels / 255 - MEAN) / STD).round(2))        # [-1.72 -1.32  0.    0.97 
 
 1. **Pixel art (10 min).** 8 × 8 squared paper: students write numbers 0–255 to draw a smiley; a neighbour shades it.
 2. **By hand (5 min).** Normalise pixels 0, 128, 255 with the project's numbers.
-3. **Live:** in `13_FaceEmotion/02_examples/01_images_and_data.ipynb`, darken a face and run `cv2.equalizeHist`.
+3. **Live:** in `14_FaceID/02_examples/01_faces_and_preparation.ipynb`, darken a face and run `cv2.equalizeHist`.
 
 ## 7. Do it yourself
 
@@ -221,7 +221,7 @@ face becomes numbers the network never saw. It's train/serve skew (Lesson 18).
 
 | Project | Where |
 |---|---|
-| FaceEmotion | `app/vision/preprocessor.py` → `FacePreprocessor.crop_face`, `to_model_input`, `process` · `app/ml/dataset.py` → `EqualizeHist`, `build_train_transform`, `build_eval_transform` · `config.py` → `NORMALIZE_MEAN/STD` · theory `13_FaceEmotion/01_theory/03_images_nn.md` §3 · notebook `01_images_and_data.ipynb` |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `FaceCropper.cut`, `normalise` · `ml/dataset.py` → `load_olivetti` · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
 
 ## 🎬 Watch & explore
 

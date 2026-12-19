@@ -1,6 +1,6 @@
 # Lesson 03 — Is the model good? Counting its right and wrong answers
 
-> **For:** Laith · Dani · Seif · Ryan &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Laith (SpamClassifier stage 5) · Liraz (PhishGuard stage 5) · Eran (HotelCancel stage 3) · Kosai (CreditDefault stage 4) · Seif (WineGrader stage 4) · Ryan (FaceID stage 4) · Dani (MatchPredict stage 4) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §1 (percentages), §4 (probability); Lesson 01
 
 **In one sentence:** sort every answer into four boxes (caught, false alarm, missed, correct "no"), and from those four
@@ -344,10 +344,13 @@ A model that never predicts "disgust" loses only 111 faces (1.5 %) of accuracy. 
 
 | Project | Where |
 |---|---|
-| Spam | `spamclassifier/ml/threshold.py` → `confusion_at` · `ModelComparator.confusion_matrix` |
-| PhishGuard | `phishguard/ml/evaluator.py` → `ModelEvaluator.metrics` |
-| WineGrader | `winegrader/ml/scoring.py` → `confusion_matrix`, `precision_recall_f1`, `macro_f1`, `accuracy` |
-| FaceEmotion | `app/ml/evaluator.py` → `evaluate`, `plot_confusion_matrix` |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/metrics.py` → `confusion`, `precision_recall`, `f1` · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/evaluator.py` → `confusion`, `metrics` · theory [`06_threshold_metrics`](../../12_PhishGuard/01_theory/06_threshold_metrics.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/evaluator.py` → `confusion`, `metrics` · theory [`06_metrics_threshold`](../../06_HotelCancel/01_theory/06_metrics_threshold.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/metrics.py` → `confusion`, `precision_recall` · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/scores.py` → `confusion`, `per_class`, `macro_f1` · theory [`05_honest_evaluation`](../../13_WineGrader/01_theory/05_honest_evaluation.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/evaluator.py` → `accuracy`, `per_person` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/evaluator.py` → `accuracy`, `report`, `by_group` · theory [`04_scoring_probabilities`](../../09_MatchPredict/01_theory/04_scoring_probabilities.md) |
 
 ## 🎬 Watch & explore
 

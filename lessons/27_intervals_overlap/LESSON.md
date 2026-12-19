@@ -1,6 +1,6 @@
 # Lesson 27 — Do two stays collide? Half-open intervals and a two-comparison rule
 
-> **For:** Eran (HotelManager stage 1 — "the heart") &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Python `date`, `and` / `or` / `not` &nbsp;·&nbsp; **After this:** Lessons 28, 30, 33
 
 **In one sentence:** write a stay as [check-in, check-out) — nights, not days — and two stays collide exactly when
@@ -235,9 +235,7 @@ Need 10 < c + 2 and c < 15 → c > 8 and c < 15 → **c = 9, 10, 11, 12, 13, 14*
 
 ## 10. In your project
 
-| Project | Where |
-|---|---|
-| HotelManager | `hotelmanager/models/date_range.py` → `DateRange.__post_init__`, `nights`, `overlaps`, `contains`, `nights_list` · `models/entities.py` → `Booking.occupies` · `booking/availability.py` → `is_room_free`, `free_rooms` · `BookingRepository.in_period` · exercises ex01–ex04 · theory `18_HotelManager/01_theory/03_intervals.md` · notebook `01_intervals.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

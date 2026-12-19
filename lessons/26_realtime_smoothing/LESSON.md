@@ -1,6 +1,6 @@
 # Lesson 26 — Real time: the frame budget, the camera thread, and a label that doesn't flicker
 
-> **For:** Ryan (FaceEmotion stage 5) · the thread part also for Liraz (Lesson 32) &nbsp;·&nbsp; **Time:** 45 – 60 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 45 – 60 min
 > **Before:** Lesson 00 §2; Lessons 23, 25 &nbsp;·&nbsp; **After this:** the real-time chapter of the book
 
 **In one sentence:** read the camera in its own thread and always show the newest frame, and average the last few
@@ -201,9 +201,7 @@ print("average:", frames.mean(0).argmax(), frames.mean(0))    # 1 = sad, [0.4 0.
 
 ## 9. In your project
 
-| Project | Where |
-|---|---|
-| FaceEmotion | `app/vision/camera.py` → `CameraService.start`, `_reader_loop`, `read`, `stop` · `app/ml/smoothing.py` → `TemporalSmoother.update/reset/current` · `app/controllers/app_controller.py` → `start_capture`, `_on_frame` · `app/utils/fps.py` · config `SMOOTHING_WINDOW = 5` · theory `13_FaceEmotion/01_theory/07_detection_realtime.md` §8 · notebook `04_detection_and_realtime.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

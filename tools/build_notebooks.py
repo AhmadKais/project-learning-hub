@@ -16,7 +16,7 @@ the outputs, so the notebooks show their results on GitHub and every
 example is known to run.
 
     python tools/build_notebooks.py                  # all projects
-    python tools/build_notebooks.py 32_WineGrader    # one project
+    python tools/build_notebooks.py 13_WineGrader    # one project
     python tools/build_notebooks.py --no-run         # convert only
 
 Needs: pip install nbformat nbclient ipykernel

@@ -222,7 +222,7 @@ print(best, best_d, "measured:", measured)         # D 2.5 measured: ['B', 'D', 
 
 1. **Paper tree (15 min).** The 8 wines of §1 on squared paper; build the tree with coloured pencils, one colour per level.
 2. **Search by hand (10 min).** Find the nearest wine to (2, 8). How many did you measure? (Should be few.)
-3. **Measure (10 min).** In `32_WineGrader/02_examples/03_kdtree.ipynb`, change the number of features and time both
+3. **Measure (10 min).** In `13_WineGrader/02_examples/03_kdtree_tuning_weights.ipynb`, change the number of features and time both
    methods.
 
 ## 8. Do it yourself
@@ -259,7 +259,7 @@ x spread 3, y spread 7 → cut on **y**. Sorted by y: 1, 3, 6, 8 → middle posi
 
 | Project | Where |
 |---|---|
-| WineGrader | `winegrader/ml/index.py` → `KDTreeIndex.build`, `_build`, `query` (and `LinearIndex`) · `ml/evaluation.py` → `kdtree_dimension_curve` · theory `32_WineGrader/01_theory/05_kdtree.md` · notebook `03_kdtree.ipynb` |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/kdtree.py` → `KDTreeIndex.make`, `KDTreeIndex.search` · `ml/index.py` → `LinearIndex.query` · `ml/prune.py` → `curve` · theory [`04_kdtree`](../../13_WineGrader/01_theory/04_kdtree.md) |
 
 ## 🎬 Watch & explore
 

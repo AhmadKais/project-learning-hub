@@ -65,8 +65,8 @@ def search(P, node, q, k, events=None, p=2):
 
 
 # ---------------------------------------------------------------- data: 2-D wine sample (alcohol, volatile acidity)
-red = np.genfromtxt(data("32_WineGrader", "winequality-red.csv"), delimiter=";", skip_header=1)
-wht = np.genfromtxt(data("32_WineGrader", "winequality-white.csv"), delimiter=";", skip_header=1)
+red = np.genfromtxt(data("winequality-red.csv"), delimiter=";", skip_header=1)
+wht = np.genfromtxt(data("winequality-white.csv"), delimiter=";", skip_header=1)
 W = np.vstack([red, wht])
 Xall = W[:, :-1]
 Zall = (Xall - Xall.mean(0)) / Xall.std(0)

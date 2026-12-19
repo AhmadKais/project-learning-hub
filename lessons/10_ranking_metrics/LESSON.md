@@ -1,6 +1,6 @@
 # Lesson 10 — Is the ranking good? Precision@k and MRR
 
-> **For:** Kosai (ResumeMatch stage 6) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 03, 08, 09 &nbsp;·&nbsp; **After this:** the experiments chapter of the book
 
 **In one sentence:** a ranking is judged at the top — **P@k** asks "how many of the first k are good?" and **MRR** asks
@@ -249,9 +249,7 @@ program agrees with itself", not with the truth.
 
 ## In your project
 
-| Project | Where |
-|---|---|
-| ResumeMatch | `resumematch/eval/metrics.py` → `precision_at_k`, `reciprocal_rank`, `mean_reciprocal_rank`, `evaluate` · `evaluate.py` · `LabelRepository` · theory `31_ResumeMatch/01_theory/06_evaluate.md` · notebook `04_evaluate.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

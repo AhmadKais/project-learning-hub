@@ -14,8 +14,8 @@ rng = np.random.default_rng(2)
 GRADES = ["low", "medium", "high"]
 GCOL = [BLUE, YELLOW, ORANGE]
 
-red = np.genfromtxt(data("32_WineGrader", "winequality-red.csv"), delimiter=";", skip_header=1)
-wht = np.genfromtxt(data("32_WineGrader", "winequality-white.csv"), delimiter=";", skip_header=1)
+red = np.genfromtxt(data("winequality-red.csv"), delimiter=";", skip_header=1)
+wht = np.genfromtxt(data("winequality-white.csv"), delimiter=";", skip_header=1)
 W = np.vstack([red, wht])
 colour = np.r_[np.zeros(len(red)), np.ones(len(wht))]
 _, first = np.unique(np.c_[W, colour], axis=0, return_index=True)

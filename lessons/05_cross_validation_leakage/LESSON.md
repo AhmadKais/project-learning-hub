@@ -1,6 +1,6 @@
 # Lesson 05 — Honest testing: cross-validation, nested CV and leakage
 
-> **For:** Seif (nested CV is the heart of his evaluation) · Laith · Dani · everyone (leakage) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Seif (WineGrader stage 4) · Laith (SpamClassifier stage 1) · Liraz (PhishGuard stage 2) · Eran (HotelCancel stage 1-2) · Dani (MatchPredict stage 1) · Kosai (CreditDefault stage 1) · Ryan (FaceID stage 1) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §2–3 (average, std); Lessons 01, 03 &nbsp;·&nbsp; **After this:** the tuning stages of the ML projects
 
 **In one sentence:** test many times on different slices so that luck averages out, and make sure the test data never
@@ -348,9 +348,13 @@ Per outer fold: 20 settings × 3 inner folds = 60, plus 1 final = 61. Times 5 ou
 
 | Project | Where |
 |---|---|
-| WineGrader | `winegrader/ml/folds.py` → `stratified_kfold` · `data/loader.py` → `drop_exact_duplicates` · `ml/evaluation.py` → `cross_validate`, `nested_cv` · `ml/tuning.py` → `prepare_folds`, `grid_search` · theory `32_WineGrader/01_theory/07_evaluation.md` |
-| Spam | `ModelComparator.cross_validate`, `assert_no_leakage` |
-| PhishGuard | `ModelTrainer.fit_with_search` (grid search with CV on train only) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/folds.py` → `stratified_kfold` · `ml/evaluation.py` → `nested_cv`, `optimistic` · `ml/loader.py` → `find_duplicates` · theory [`05_honest_evaluation`](../../13_WineGrader/01_theory/05_honest_evaluation.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/comparator.py` → `stratified_folds`, `ModelComparator.cross_validate` · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/tuning.py` → `domain_folds`, `cross_validate` · `phishguard/data/repositories.py` → `DatasetRepository.leaking_domains` · theory [`02_data_and_domain_split`](../../12_PhishGuard/01_theory/02_data_and_domain_split.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/leak_check.py` → `LeakCheck.scan`, `drop_leaks` · `ml/compare.py` → `random_vs_time` · theory [`01_leakage`](../../06_HotelCancel/01_theory/01_leakage.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/tuning.py` → `grid_elo`, `grid_lr` · theory [`05_tuning`](../../09_MatchPredict/01_theory/05_tuning.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `Preprocessor.fit` · `ml/tuning.py` → `grid_logistic` · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/dataset.py` → `split_per_person`, `choose_strangers` · theory [`05_training_callbacks_tuning`](../../14_FaceID/01_theory/05_training_callbacks_tuning.md) |
 
 ## 🎬 Watch & explore
 

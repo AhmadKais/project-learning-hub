@@ -1,6 +1,6 @@
 # Lesson 08 — How similar are two texts? Arrows, the dot product and cosine similarity
 
-> **For:** Kosai (ResumeMatch stage 4) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Ryan (FaceID) · Seif (WineGrader stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §5 (Σ), §6 (roots), §10 (distance); Lesson 07 &nbsp;·&nbsp; **After this:** Lessons 09, 10
 
 **In one sentence:** draw every text as an arrow; two texts are similar when their arrows **point the same way** — and the
@@ -284,7 +284,8 @@ The projects use the first idea for a few known skills.
 
 | Project | Where |
 |---|---|
-| ResumeMatch | `resumematch/rank/tfidf.py` → `TfidfRanker._l2_normalise_rows`, `_vectorise_job`, `rank`, `explain` · `rank/base.py` → `Ranker._normalise` · `rank/explainer.py` → `RankExplainer.warning_for` · theory `31_ResumeMatch/01_theory/02_cosine.md` · notebook `02_tfidf_cosine.ipynb` |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/nearest.py` → `NearestNeighbour.distances` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/metrics.py` → `weighted_minkowski` · theory [`02_scaling_and_distance`](../../13_WineGrader/01_theory/02_scaling_and_distance.md) |
 
 ## 🎬 Watch & explore
 

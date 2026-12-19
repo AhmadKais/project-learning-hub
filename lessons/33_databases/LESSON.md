@@ -1,6 +1,6 @@
 # Lesson 33 — The database: constraints, transactions, indexes, parameters
 
-> **For:** Eran (HotelManager) · Liraz (LanGame) · every project with SQLite &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Kosai (CreditDefault stage 6a) · Eran (HotelCancel stage 6a, 6b) · Dani (MatchPredict stage 6a) · Laith (SpamClassifier stage 7a, 7b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 1, 2) · Ryan (FaceID stage 6a, 6b) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** basic SQL (SELECT, INSERT, WHERE) &nbsp;·&nbsp; **After this:** the database chapter of the book
 
 **In one sentence:** let the database itself refuse bad rows (constraints), group changes so they happen all-or-nothing
@@ -281,9 +281,13 @@ SQLite reads every row. Add an index on the `WHERE` columns and check that the p
 
 | Project | Where |
 |---|---|
-| HotelManager | `hotelmanager/database/db.py` → `get_connection` (PRAGMA), `connection` (transaction), `initialize_schema` · `database/repositories.py` → `BookingRepository.in_period`, `InvoiceRepository.add` · theory `18_HotelManager/01_theory/07_database.md` |
-| LanGame | `langame/database/db.py`, `repositories.py` → `GameRepository.save_game` (one transaction) · theory `05_LanGame/01_theory/06_database.md` |
-| all the others | `database/db.py` + `repositories.py` in every skeleton — the same ideas |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `data_access/repositories.py` → `ScoreRepository.save_many`, `UserRepository.fails_since` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `data_access/repositories.py` → `BookingRepository.forecast`, `UserRepository.set_fails` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `data_access/repositories.py` → `RatingRepository.replace_all`, `PredictionRepository.mine` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `data_access/feedback_repo.py` → `FeedbackRepository.error_rate_last_week` · `data_access/key_repo.py` → `KeyRepository.role_of` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/data/repositories.py` → `ScanRepository.daily_stats`, `KeyRepository.role_of` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `data_access/wine_repository.py` → `WineRepository.duplicates`, `WineRepository.approve` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `data_access/repositories.py` → `RequestRepository.results_by_day` · `data_access/people_store.py` → `PeopleStore.delete` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
 
 ## 🎬 Watch & explore
 

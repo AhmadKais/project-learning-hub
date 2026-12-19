@@ -1,6 +1,6 @@
 # Lesson 01 — What is "machine learning"?
 
-> **For:** Laith (Spam) · Ryan (FaceEmotion) · Dani (PhishGuard) · Seif (WineGrader) &nbsp;·&nbsp; **Time:** 3 × 45 min
+> **For:** Laith (SpamClassifier) · Eran (HotelCancel) · Dani (MatchPredict stage 1) · Liraz (PhishGuard) · Kosai (CreditDefault stage 1) · Seif (WineGrader stage 1, 2) · Ryan (FaceID) &nbsp;·&nbsp; **Time:** 3 × 45 min
 > **Before:** Lesson 00 §1 (percentages), §2 (average) &nbsp;·&nbsp; **You need:** nothing else, no maths beyond percentages
 
 **In one sentence:** instead of writing the rules yourself, you show the computer many examples **with the right answers**,
@@ -397,7 +397,7 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 
 # 1. Collect examples with labels (Part 2)
-rows = list(csv.DictReader(open("08_SpamClassifier/data/sms_spam.csv", encoding="utf-8")))
+rows = list(csv.DictReader(open("lessons/_data/sms_spam.csv", encoding="utf-8")))
 texts  = [r["text"] for r in rows]
 labels = [r["label"] for r in rows]                # "spam" or "ham"
 
@@ -499,7 +499,7 @@ the exam. Lesson 05 is all about this (leakage).
 
 ## Class activities
 
-1. **Write the rules (10 min).** Read 15 real SMS aloud from `08_SpamClassifier/data/sms_spam.csv`. Groups write rules on
+1. **Write the rules (10 min).** Read 15 real SMS aloud from `lessons/_data/sms_spam.csv`. Groups write rules on
    paper. Then read 10 new SMS — how many rules broke? (This is Part 1, felt for real.)
 2. **Human learning (10 min).** Show 8 made-up "glorps" and "blicks" (shapes with two features: size, colour) with names. Then
    show 4 new shapes: the class must name them and say which rule they used. They just trained a model in their heads.
@@ -513,10 +513,13 @@ the exam. Lesson 05 is all about this (leakage).
 
 | Project | Where |
 |---|---|
-| Spam | `spamclassifier/ml/dataset.py` → `stratified_split` (70 / 15 / 15), `assert_no_leakage` |
-| FaceEmotion | `app/ml/dataset.py` → `build_dataloaders` |
-| PhishGuard | `phishguard/ml/dataset.py` → `DatasetLoader` |
-| WineGrader | `winegrader/ml/folds.py` → `stratified_kfold` (Lesson 05) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/data.py` → `stratified_split`, `overlap` · theory [`01_data_and_split`](../../10_SpamClassifier/01_theory/01_data_and_split.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/time_split.py` → `TimeSplit.split`, `random_indexes` · theory [`02_time_split`](../../06_HotelCancel/01_theory/02_time_split.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/matches.py` → `split_years` · theory [`01_data_and_time`](../../09_MatchPredict/01_theory/01_data_and_time.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/dataset.py` → `domain_split`, `shared_domains` · theory [`02_data_and_domain_split`](../../12_PhishGuard/01_theory/02_data_and_domain_split.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `split` · theory [`01_data`](../../03_CreditDefault/01_theory/01_data.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/folds.py` → `stratified_holdout` · theory [`01_data_and_honesty`](../../13_WineGrader/01_theory/01_data_and_honesty.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/dataset.py` → `split_per_person` · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
 
 ## 🎬 Watch & explore
 

@@ -178,7 +178,7 @@ if L.wanted("per_class_real"):
     import torch
     from torch import nn
     from PIL import Image as _Im
-    root = HUB / "13_FaceEmotion" / "data" / "fer2013" / "test"
+    root = HUB / "lessons" / "_data" / "fer2013" / "test"
     EMO = ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"]
 
     def conv_bn(c_in, c_out, stride):
@@ -193,7 +193,7 @@ if L.wanted("per_class_real"):
         def forward(self, x):
             return self.head(self.features(x))
     net = SmallNet()
-    net.load_state_dict(torch.load(HUB / "13_FaceEmotion" / "data" / "_smallnet.pt", map_location="cpu", weights_only=False))
+    net.load_state_dict(torch.load(HUB / "lessons" / "_data" / "_smallnet.pt", map_location="cpu", weights_only=False))
     net.eval()
     import cv2
     xs, ys = [], []

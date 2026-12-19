@@ -1,6 +1,6 @@
 # Lesson 24 — Training in practice: augmentation, class weights, label smoothing, early stopping
 
-> **For:** Ryan (FaceEmotion stage 4 — training on the GPU) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Eran (HotelCancel stage 4) · Kosai (CreditDefault stage 4) · Liraz (PhishGuard stage 5) · Seif (WineGrader stage 6b) · Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) · Laith (SpamClassifier stage 5) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 01, 21, 23 &nbsp;·&nbsp; **After this:** the evaluation chapter (Lesson 03 for 7 classes)
 
 **In one sentence:** four standard tricks — change the training pictures a little every time, make mistakes on rare
@@ -224,7 +224,13 @@ Epoch 4 (0.63) is saved; training stops after epoch 12.
 
 | Project | Where |
 |---|---|
-| FaceEmotion | `app/ml/dataset.py` → `build_train_transform`, `build_eval_transform`, `compute_class_weights`, `FER2013Dataset.class_counts` · `app/ml/trainer.py` → `fit`, `save_checkpoint`, `plot_history` · `config.py` → `LABEL_SMOOTHING = 0.1`, `EARLY_STOPPING_PATIENCE = 8`, `EPOCHS = 50` · theory `13_FaceEmotion/01_theory/06_data_training.md` · notebook `03_training_loop.ipynb` |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.on_epoch_end`, `EarlyStopping.restore` · `ml/trainer.py` → `Trainer.fit` · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.restore` · `ml/tuning.py` → `grid_network` · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/callbacks.py` → `ReduceLR`, `Checkpoint` · theory [`05_callbacks_tuning_forest`](../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/netfit.py` → `class_weights`, `train_net` · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/trainer.py` → `Trainer.fit` · `ml/tuning.py` → `grid_search` · theory [`05_training_callbacks_tuning`](../../14_FaceID/01_theory/05_training_callbacks_tuning.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.restore` · `ml/tuning.py` → `grid_lr` · theory [`05_tuning`](../../09_MatchPredict/01_theory/05_tuning.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/callbacks.py` → `EarlyStopping`, `Checkpoint` · theory [`05_logistic`](../../10_SpamClassifier/01_theory/05_logistic.md) |
 
 ## 🎬 Watch & explore
 

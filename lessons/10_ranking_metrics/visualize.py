@@ -151,9 +151,9 @@ if L.wanted("mrr_jobs"):
     L.animate(fig, lambda i: upd(frames[i]), len(frames), "mrr_jobs", fps=2)
 
 if L.wanted("compare"):
-    with open(data("31_ResumeMatch", "resumes.csv"), encoding="utf-8") as f:
+    with open(data("resumes.csv"), encoding="utf-8") as f:
         res = list(csv.DictReader(f))
-    with open(data("31_ResumeMatch", "jobs.csv"), encoding="utf-8") as f:
+    with open(data("jobs.csv"), encoding="utf-8") as f:
         jobs = list(csv.DictReader(f))
     tok = lambda s: [w for w in re.findall(r"[a-z][a-z+#.]*[a-z+#]|[a-z]", s.lower()) if w not in STOP]
     D = [Counter(tok(r["text"])) for r in res]

@@ -1,6 +1,6 @@
 # Lesson 32 — Threads, race conditions and locks
 
-> **For:** Liraz (LanGame — server and client) · Ryan (the camera thread, Lesson 26) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Laith (SpamClassifier stage 7a, 7b) · Eran (HotelCancel stage 6a, 6b) · Kosai (CreditDefault stage 6b) · Dani (MatchPredict stage 6b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 7b) · Ryan (FaceID stage 6a, 6b) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 31 &nbsp;·&nbsp; **After this:** Lesson 33
 
 **In one sentence:** when several threads change the same data, their read–change–write steps can interleave and lose
@@ -242,8 +242,13 @@ Both change the state under the same lock, so one finishes before the other star
 
 | Project | Where |
 |---|---|
-| LanGame | `langame/server/game_engine.py` (one `self._lock`) · `server/client_handler.py` (one thread per player) · `server/game_server.py` → `serve_forever`, `broadcast` · `client/network_client.py` → `_reader_loop` · `client/controllers/client_controller.py` → `_poll_inbox` · `database/db.py` → `get_connection` · theory `05_LanGame/01_theory/04_threads.md` · notebook `02_threads_and_locks.ipynb` |
-| FaceEmotion | `app/vision/camera.py` (Lock + copy) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/protocol.py` → `ModelHolder.get`, `ModelHolder.swap` · `server/socket_server.py` → `SocketServer.client_thread` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/server.py` → `BookingServer.welcome` · `controllers/train_controller.py` → `TrainController.start` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `data_access/db.py` → `Database.write` · `server/credit_server.py` → `CreditServer.client_thread` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/controller.py` → `MatchController.deploy` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/data/database.py` → `Database.get` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/grade_server.py` → `GradeServer.client_thread` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `controllers/train_controller.py` → `TrainController.start_training` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
 
 ## 🎬 Watch & explore
 

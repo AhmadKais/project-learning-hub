@@ -1,6 +1,6 @@
 # Lesson 14 — The SVM: the widest street between two classes (and how to get a probability out of it)
 
-> **For:** Laith (SpamClassifier stage 5) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Dani (MatchPredict stage 4) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 02, 04, 05, 11, 12 &nbsp;·&nbsp; **After this:** the comparison chapter of Laith's book
 
 **In one sentence:** the SVM draws the fence between two classes that stays as far as possible from both — and because
@@ -230,7 +230,7 @@ learn "distance 1 = 100 % sure" and be over-confident on new messages. Held-out 
 
 | Project | Where |
 |---|---|
-| Spam | `spamclassifier/ml/svm_classifier.py` → `fit`, `predict_proba`, `predict`, `explain` · `ml/comparator.py` → `cross_validate`, `compare` · `views/compare_view.py` → `draw_curves` · theory `08_SpamClassifier/01_theory/05_svm_comparison.md` · notebook `03_compare_and_threshold.ipynb` |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/evaluator.py` → `calibration`, `brier` · theory [`04_scoring_probabilities`](../../09_MatchPredict/01_theory/04_scoring_probabilities.md) |
 
 ## 🎬 Watch & explore
 

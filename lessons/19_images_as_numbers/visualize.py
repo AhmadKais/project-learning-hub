@@ -170,7 +170,7 @@ if L.wanted("pixel_art"):
 # ---------------------------------------------------------------- 7. the training faces come in every light (statistics only)
 if L.wanted("fer_brightness"):
     from PIL import Image
-    root = HUB / "13_FaceEmotion" / "data" / "fer2013" / "train"
+    root = HUB / "lessons" / "_data" / "fer2013" / "train"
     files = sorted(root.glob("*/*"))[::7]
     means = np.array([np.asarray(Image.open(f), float).mean() for f in files])
     fig, ax = plt.subplots(figsize=(11, 4.6))

@@ -1,6 +1,6 @@
 # Lesson 02 — Feature scaling: putting all numbers on the same ruler
 
-> **For:** Seif (WineGrader) · Dani (PhishGuard) · Laith (SVM) · Ryan (pixels) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Seif (WineGrader stage 3) · Liraz (PhishGuard stage 3) · Kosai (CreditDefault stage 2) · Eran (HotelCancel stage 2) · Ryan (FaceID) · Laith (SpamClassifier stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §2 (average), §3 (std), §10 (distance); Lesson 01
 
 **In one sentence:** before comparing examples, change every feature so that "1 step" means the same thing for all of
@@ -264,7 +264,7 @@ is the alcohol, and do the two wines have the **same quality grade**?
 
 ```python
 import numpy as np
-w = np.genfromtxt("32_WineGrader/data/winequality-white.csv", delimiter=";", skip_header=1)
+w = np.genfromtxt("lessons/_data/winequality-white.csv", delimiter=";", skip_header=1)
 X, quality = w[:, :11], w[:, 11]                  # 11 measurements, and the grade 3 … 9
 Z = (X - X.mean(axis=0)) / X.std(axis=0)          # z-scores
 
@@ -370,10 +370,12 @@ training. The projects scale **inside** each fold: fit on that fold's training p
 
 | Project | Where |
 |---|---|
-| WineGrader | `winegrader/ml/scaler.py` → `StandardScaler`, `MinMaxScaler` · scaled inside each fold in `tuning.prepare_folds` |
-| PhishGuard | `ModelTrainer.build_logistic` — `StandardScaler` inside the `Pipeline` |
-| Spam | `SVMClassifier.fit` — `MaxAbsScaler` before the SVM (keeps the TF-IDF zeros as zeros) |
-| FaceEmotion | pixels: `/255`, then `(x − 0.5013) / 0.2916` (Lesson 19) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/scaler.py` → `StandardScaler`, `MinMaxScaler`, `make_scaler` · `ml/tuning.py` → `scaled_folds` · theory [`02_scaling_and_distance`](../../13_WineGrader/01_theory/02_scaling_and_distance.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/scaler.py` → `Scaler.fit`, `Scaler.transform` · theory [`03_features`](../../12_PhishGuard/01_theory/03_features.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `signed_log`, `Preprocessor.fit`, `Preprocessor.transform` · theory [`02_features`](../../03_CreditDefault/01_theory/02_features.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/encoder.py` → `Encoder.fit`, `Encoder.transform` · theory [`03_features`](../../06_HotelCancel/01_theory/03_features.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `normalise` · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/features.py` → `FeatureEngineer.tfidf_row` · theory [`03_tfidf`](../../10_SpamClassifier/01_theory/03_tfidf.md) |
 
 ## 🎬 Watch & explore
 

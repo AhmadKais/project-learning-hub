@@ -1,6 +1,6 @@
 # Lesson 23 — EmotionNet: residual blocks, BatchNorm, Dropout, and `train()` vs `eval()`
 
-> **For:** Ryan (FaceEmotion stage 3 — `network.py`) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 20–22 &nbsp;·&nbsp; **After this:** Lessons 24, 26
 
 **In one sentence:** EmotionNet stacks residual blocks — layers that only learn a *correction* and pass their input
@@ -246,9 +246,7 @@ print(sum(p.numel() for p in block2.parameters()))      # 230144 - the count of 
 
 ## 10. In your project
 
-| Project | Where |
-|---|---|
-| FaceEmotion | `app/ml/network.py` → `ResidualBlock.__init__/forward`, `EmotionNet.__init__/forward` · `app/ml/predictor.py` → `load_model` (calls `eval()`) · theory `13_FaceEmotion/01_theory/05_cnn.md` §5.4–5.8, `03_images_nn.md` §4.6, 4.12 · notebook `02_neurons_to_resnet.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

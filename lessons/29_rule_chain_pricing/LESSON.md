@@ -1,6 +1,6 @@
 # Lesson 29 — What does the stay cost, and why? A chain of pricing rules
 
-> **For:** Eran (HotelManager stage 4) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §1 (percentages); Lesson 27 (nights); Python classes &nbsp;·&nbsp; **After this:** Lesson 30
 
 **In one sentence:** build the price as a chain of small rules — base, weekend, long stay, extras, VAT — each adding
@@ -223,9 +223,7 @@ VAT is 18 % of everything the guest pays. Any line added after it would not be t
 
 ## 8. In your project
 
-| Project | Where |
-|---|---|
-| HotelManager | `hotelmanager/pricing/rules.py` → `Season.contains`, `PricingContext.season_for`, `BaseRateRule`, `WeekendSurchargeRule`, `LongStayDiscountRule`, `ExtrasRule`, `VatRule` (each `.lines`) · `pricing/engine.py` → `PricingEngine.quote`, `cancellation_fee` · `models/entities.py` → `Quote.subtotal/total` · exercises ex08–ex10 · theory `18_HotelManager/01_theory/05_pricing.md` · notebook `03_pricing.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

@@ -1,6 +1,6 @@
 # Lesson 06 — Cleaning text: from a message to a list of words the computer can count
 
-> **For:** Laith (SpamClassifier stage 2) · Kosai (ResumeMatch stage 2 — "the gatekeeper") &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Laith (SpamClassifier stage 2) · Liraz (PhishGuard) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 01; Python strings and lists &nbsp;·&nbsp; **After this:** Lesson 07 (TF-IDF)
 
 **In one sentence:** before a computer can compare texts it must cut them into words and make "the same word" really look
@@ -343,8 +343,8 @@ hundreds of spam SMS. One shared token turns 300 useless rare words into one str
 
 | Project | Where |
 |---|---|
-| Spam | `spamclassifier/preprocessing/email_parser.py` → `EmailParser.parse` · `tokenizer.py` → `Tokenizer.tokenize`, `ngrams` · theory `08_SpamClassifier/01_theory/03_features.md` §3.6–3.9 · notebook `01_text_to_numbers.ipynb` |
-| ResumeMatch | `resumematch/nlp/preprocessor.py` → `TextPreprocessor.process`, `_stem`, `_stem_hebrew`, `_bigrams`, `fingerprint` · `nlp/pii.py` → `PiiScrubber` · theory `31_ResumeMatch/01_theory/04_pipeline.md` · notebook `01_preprocessing.ipynb` |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/email_parser.py` → `parse` · `model/tokenizer.py` → `load_stopwords`, `Tokenizer.words`, `Tokenizer.tokens` · theory [`02_text_to_tokens`](../../10_SpamClassifier/01_theory/02_text_to_tokens.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/parser.py` → `UrlParser.parse` · theory [`01_url_parsing`](../../12_PhishGuard/01_theory/01_url_parsing.md) |
 
 ## 🎬 Watch & explore
 

@@ -102,9 +102,9 @@ if L.wanted("length_trap"):
 # ---------------------------------------------------------------- 4. a real ranking
 if L.wanted("real_ranking"):
     from sklearn.feature_extraction.text import TfidfVectorizer
-    with open(data("31_ResumeMatch", "resumes.csv"), encoding="utf-8") as f:
+    with open(data("resumes.csv"), encoding="utf-8") as f:
         res = list(csv.DictReader(f))
-    with open(data("31_ResumeMatch", "jobs.csv"), encoding="utf-8") as f:
+    with open(data("jobs.csv"), encoding="utf-8") as f:
         jobs = list(csv.DictReader(f))
     vec = TfidfVectorizer(stop_words="english", token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z+#.]*[a-zA-Z+#]\b")
     M = vec.fit_transform([r["text"] for r in res])
@@ -175,7 +175,7 @@ if L.wanted("cv_matrix"):
     import math
     import re
     from collections import Counter
-    with open(data("31_ResumeMatch", "resumes.csv"), encoding="utf-8") as f:
+    with open(data("resumes.csv"), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     roles = ["python_backend", "data_science", "frontend", "devops", "qa"]
     pick = [r for role in roles for r in [x for x in rows if x["role"] == role][:6]]

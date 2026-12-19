@@ -1,4 +1,4 @@
-# Lessons — every algorithm of the seven projects, taught with pictures
+# Lessons — the algorithms of the seven projects, taught with pictures
 
 Thirty-four lessons: a maths toolkit (Lesson 00) and one lesson per algorithm or idea the projects need. They assume the
 students **know no machine learning and are weak in maths**: every lesson starts from a **story** (a person with a real
@@ -54,63 +54,66 @@ Most pictures use the **projects' real data** (the SMS corpus, the PhishGuard UR
 
 ## The lessons
 
+The lessons were first written for last year's projects. Most are used again this year; the ones marked
+*background* are kept because they are good to know and good defence questions ("why didn't you use ...?").
+
 | # | Lesson | For | The pictures that carry it |
 |---|---|---|---|
 | 00 | [The maths toolkit](00_math_toolkit/LESSON.md) | everyone, first | percentages, average, spread, probability, logs, slope, distance |
 | | **Unit 1 — machine-learning foundations** | | |
-| 01 | [What "learning" means: data, splits, overfitting](01_what_is_learning/LESSON.md) | Laith · Ryan · Dani · Seif | overfitting animation, bias/variance dartboards |
-| 02 | [Feature scaling](02_feature_scaling/LESSON.md) | Seif · Dani · Laith · Ryan | neighbours before/after, z-score animation, zig-zag gradient descent |
-| 03 | [Confusion matrix, precision, recall, F1](03_confusion_matrix_metrics/LESSON.md) | Laith · Dani · Seif · Ryan | the fishing net, threshold sweep, accuracy trap, macro-F1 |
-| 04 | [The threshold, ROC and AUC](04_threshold_roc/LESSON.md) | Laith · Dani | ROC drawn point by point, AUC as pairs, the two threshold rules |
-| 05 | [Cross-validation, nested CV, leakage](05_cross_validation_leakage/LESSON.md) | Seif · Laith · Dani | k-fold animation, 89 % on pure noise, the duplicate trap |
+| 01 | [What "learning" means: data, splits, overfitting](01_what_is_learning/LESSON.md) | everyone | overfitting animation, bias/variance dartboards |
+| 02 | [Feature scaling](02_feature_scaling/LESSON.md) | Seif · Liraz · Kosai · Eran · Ryan · Laith | neighbours before/after, z-score animation, zig-zag gradient descent |
+| 03 | [Confusion matrix, precision, recall, F1](03_confusion_matrix_metrics/LESSON.md) | everyone | the fishing net, threshold sweep, accuracy trap, macro-F1 |
+| 04 | [The threshold, ROC and AUC](04_threshold_roc/LESSON.md) | Laith · Liraz · Eran · Kosai · Ryan | ROC drawn point by point, AUC as pairs, the two threshold rules |
+| 05 | [Cross-validation, nested CV, leakage](05_cross_validation_leakage/LESSON.md) | everyone | k-fold animation, 89 % on pure noise, the duplicate trap |
 | | **Unit 2 — text and search** | | |
-| 06 | [Cleaning text](06_text_preprocessing/LESSON.md) | Laith · Kosai | both pipelines step by step, `\w+` vs TOKEN_PATTERN, Zipf |
-| 07 | [TF-IDF](07_tfidf/LESSON.md) | Kosai · Laith | the matrix built step by step, the IDF curve, a real CV |
-| 08 | [Vectors and cosine similarity](08_vectors_cosine/LESSON.md) | Kosai | arrows, rotating angle, the length trap, a real ranking |
-| 09 | [BM25 and the inverted index](09_bm25_inverted_index/LESSON.md) | Kosai | saturation (k1 sweep), the b knob, the index walk, the b = 0 experiment |
-| 10 | [P@k and MRR](10_ranking_metrics/LESSON.md) | Kosai | walking down a ranking, TF-IDF vs BM25 on the real data |
+| 06 | [Cleaning text](06_text_preprocessing/LESSON.md) | Laith · Liraz | both pipelines step by step, `\w+` vs TOKEN_PATTERN, Zipf |
+| 07 | [TF-IDF](07_tfidf/LESSON.md) | Laith | the matrix built step by step, the IDF curve, a real CV |
+| 08 | [Vectors and cosine similarity](08_vectors_cosine/LESSON.md) | Ryan · Seif | arrows, rotating angle, the length trap, a real ranking |
+| 09 | [BM25 and the inverted index](09_bm25_inverted_index/LESSON.md) | background - no project this year | saturation (k1 sweep), the b knob, the index walk, the b = 0 experiment |
+| 10 | [P@k and MRR](10_ranking_metrics/LESSON.md) | background - no project this year | walking down a ranking, TF-IDF vs BM25 on the real data |
 | | **Unit 3 — classic models** | | |
 | 11 | [Naive Bayes from scratch](11_naive_bayes/LESSON.md) | Laith | Bayes as areas, a message classified word by word, log-odds |
-| 12 | [Logistic regression and gradient descent](12_logistic_regression/LESSON.md) | Dani (· Ryan) | sigmoid, log-loss, a boundary learning on real URLs |
-| 13 | [Decision trees and random forests](13_trees_forests/LESSON.md) | Dani | Gini, a tree overfitting, a forest voting, importance |
-| 14 | [SVM and calibration](14_svm_calibration/LESSON.md) | Laith | the widest street, the C sweep, Platt scaling |
-| 15 | [k-nearest neighbours](15_knn/LESSON.md) | Seif | the neighbourhood growing on real wines, k regions, alpha |
+| 12 | [Logistic regression and gradient descent](12_logistic_regression/LESSON.md) | Liraz · Laith · Eran · Kosai · Dani | sigmoid, log-loss, a boundary learning on real URLs |
+| 13 | [Decision trees and random forests](13_trees_forests/LESSON.md) | Liraz | Gini, a tree overfitting, a forest voting, importance |
+| 14 | [SVM and calibration](14_svm_calibration/LESSON.md) | Dani | the widest street, the C sweep, Platt scaling |
+| 15 | [k-nearest neighbours](15_knn/LESSON.md) | Seif · Ryan | the neighbourhood growing on real wines, k regions, alpha |
 | 16 | [The kd-tree and the curse of dimensionality](16_kdtree/LESSON.md) | Seif | building cut by cut, search with pruning, 2 % → 59 % |
-| 17 | [Learning feature weights](17_feature_weights/LESSON.md) | Seif | the staircase score, coordinate search live, the incremental update |
-| 18 | [URL features and entropy](18_url_features_entropy/LESSON.md) | Dani | URL anatomy, entropy string by string, train/serve skew |
+| 17 | [Learning feature weights](17_feature_weights/LESSON.md) | Seif · Kosai · Eran · Laith · Liraz | the staircase score, coordinate search live, the incremental update |
+| 18 | [URL features and entropy](18_url_features_entropy/LESSON.md) | Liraz | URL anatomy, entropy string by string, train/serve skew |
 | | **Unit 4 — deep learning and vision** | | |
 | 19 | [Images as numbers](19_images_as_numbers/LESSON.md) | Ryan | zoom into pixels, BGR, equalisation, normalisation |
-| 20 | [Neurons, layers, softmax](20_neurons_softmax/LESSON.md) | Ryan | a neuron with numbers, a forward pass, softmax training |
-| 21 | [Backprop, optimisers, the schedule](21_backprop_optimizers/LESSON.md) | Ryan | backprop step by step, learning rates, SGD vs Adam |
-| 22 | [Convolution and pooling](22_convolution_pooling/LESSON.md) | Ryan | a filter sliding with numbers, real filters, receptive field |
-| 23 | [ResNet, BatchNorm, Dropout](23_resnet_batchnorm/LESSON.md) | Ryan | EmotionNet's shapes, the residual block, vanishing gradients |
-| 24 | [Training in practice](24_training_in_practice/LESSON.md) | Ryan | augmentation, class weights, label smoothing, early stopping |
+| 20 | [Neurons, layers, softmax](20_neurons_softmax/LESSON.md) | Ryan · Dani · Seif · Eran · Kosai | a neuron with numbers, a forward pass, softmax training |
+| 21 | [Backprop, optimisers, the schedule](21_backprop_optimizers/LESSON.md) | Kosai · Eran · Seif · Ryan · Dani | backprop step by step, learning rates, SGD vs Adam |
+| 22 | [Convolution and pooling](22_convolution_pooling/LESSON.md) | background - no project this year | a filter sliding with numbers, real filters, receptive field |
+| 23 | [ResNet, BatchNorm, Dropout](23_resnet_batchnorm/LESSON.md) | background - no project this year | EmotionNet's shapes, the residual block, vanishing gradients |
+| 24 | [Training in practice](24_training_in_practice/LESSON.md) | everyone | augmentation, class weights, label smoothing, early stopping |
 | 25 | [Face detection: Haar and the cascade](25_face_detection_haar/LESSON.md) | Ryan | Haar features, the integral image, sliding windows |
-| 26 | [Real time and smoothing](26_realtime_smoothing/LESSON.md) | Ryan | the frame budget, flicker vs smoothed, the delay |
+| 26 | [Real time and smoothing](26_realtime_smoothing/LESSON.md) | background - no project this year | the frame budget, flicker vs smoothed, the delay |
 | | **Unit 5 — systems and business algorithms** | | |
-| 27 | [Interval overlap](27_intervals_overlap/LESSON.md) | Eran | nights not days, all eight cases, the De Morgan proof |
-| 28 | [Room allocation strategies](28_allocation_strategies/LESSON.md) | Eran | a month filling up, the 200-month experiment |
-| 29 | [The pricing rule chain](29_rule_chain_pricing/LESSON.md) | Eran | the invoice waterfall, the chain, the wrong order |
-| 30 | [State machines (+ LanGame scoring)](30_state_machines/LESSON.md) | Eran · Liraz | both FSMs animated, the transition table, scoring |
-| 31 | [TCP streams and framing](31_tcp_framing/LESSON.md) | Liraz | glued and cut messages, a live socket demo |
-| 32 | [Threads, races, locks](32_threads_locks/LESSON.md) | Liraz (· Ryan) | the race step by step, a measured race, deadlock |
-| 33 | [Databases: constraints, transactions, indexes](33_databases/LESSON.md) | Eran · Liraz · all | real IntegrityErrors, rollback, the index measured |
+| 27 | [Interval overlap](27_intervals_overlap/LESSON.md) | background - no project this year | nights not days, all eight cases, the De Morgan proof |
+| 28 | [Room allocation strategies](28_allocation_strategies/LESSON.md) | background - no project this year | a month filling up, the 200-month experiment |
+| 29 | [The pricing rule chain](29_rule_chain_pricing/LESSON.md) | background - no project this year | the invoice waterfall, the chain, the wrong order |
+| 30 | [State machines (+ LanGame scoring)](30_state_machines/LESSON.md) | background - no project this year | both FSMs animated, the transition table, scoring |
+| 31 | [TCP streams and framing](31_tcp_framing/LESSON.md) | everyone | glued and cut messages, a live socket demo |
+| 32 | [Threads, races, locks](32_threads_locks/LESSON.md) | everyone | the race step by step, a measured race, deadlock |
+| 33 | [Databases: constraints, transactions, indexes](33_databases/LESSON.md) | everyone | real IntegrityErrors, rollback, the index measured |
 
 ## The order for each student
 
-Teach the lesson **before** the student starts that stage of the skeleton (`TASKS.md`).
+Teach the lesson **before** the student starts that stage (`NN_Project/04_build/`). The same list is in each `START_HERE.md`.
 
-| Student | Project | Lessons, in order (→ skeleton stage) |
+| Student | Project | Lessons, in order (→ stage of the build guide) |
 |---|---|---|
-| Laith | SpamClassifier | 01 → 06 (st. 2) → 07 (st. 3) → 11 (st. 4) → 02, 05, 14 (st. 5) → 03, 04 (st. 6) → 33 (st. 7) |
-| Ryan | FaceEmotion | 01 → 19, 25 (st. 2) → 20, 22, 23 (st. 3) → 21, 24, 03 (st. 4) → 26, 32 (st. 5) → 33 (st. 6) |
-| Eran | HotelManager | 27 (st. 1) → 33 (st. 2) → 28 (st. 3) → 29 (st. 4) → 30 (st. 5) |
-| Dani | PhishGuard | 01 → 18 (st. 1–2) → 02, 12 (st. 3) → 13, 05, 03, 04 (st. 4) → 33 (st. 6) |
-| Kosai | ResumeMatch | 06 (st. 2) → 07 (st. 3) → 08 (st. 4) → 09 (st. 5) → 10 (st. 6) → 33 (st. 8) |
-| Seif | WineGrader | 01 → 02 (st. 3) → 03, 15 (st. 4) → 16 (st. 5) → 05, 17 (st. 6) → 33 (st. 7) |
-| Liraz | LanGame | 31 (st. 1–2) → 32 (st. 2) → 33 (st. 3) → 30 (st. 4) |
+| Kosai | [CreditDefault](../03_CreditDefault/START_HERE.md) | 01, 05 (st. 1) → 02 (st. 2) → 12, 21 (st. 3) → 03, 04, 24 (st. 4) → 20, 17 (st. 5) → 33 (st. 6a) → 31, 32 (st. 6b) |
+| Eran | [HotelCancel](../06_HotelCancel/START_HERE.md) | 00 (st. 1) → 05 (st. 1-2) → 02 (st. 2) → 12 (st. 3) → 03 (st. 3) → 20, 21, 24 (st. 4) → 04, 17 (st. 5) → 31, 32, 33 (st. 6a, 6b) |
+| Dani | [MatchPredict](../09_MatchPredict/START_HERE.md) | 01, 05 (st. 1) → 12 (st. 2) → 20, 21, 24 (st. 3) → 03, 14 (st. 4) → 33 (st. 6a) → 31, 32 (st. 6b) |
+| Laith | [SpamClassifier](../10_SpamClassifier/START_HERE.md) | 00 (st. 1) → 05 (st. 1) → 06 (st. 2) → 07, 02 (st. 3) → 11, 17 (st. 4) → 12, 03, 24 (st. 5) → 04 (st. 6) → 33, 31, 32 (st. 7a, 7b) |
+| Liraz | [PhishGuard](../12_PhishGuard/START_HERE.md) | 18 (st. 1) → 05 (st. 2) → 02 (st. 3) → 00, 12 (st. 4) → 24, 13, 03 (st. 5) → 04, 17 (st. 6) → 33, 31, 32 (st. 7a, 7b) |
+| Seif | [WineGrader](../13_WineGrader/START_HERE.md) | 33, 01 (st. 1, 2) → 02, 08 (st. 3) → 15, 03, 05 (st. 4) → 16 (st. 5) → 17 (st. 6) → 20, 21, 24 (st. 6b) → 31, 32 (st. 7b) |
+| Ryan | [FaceID](../14_FaceID/START_HERE.md) | 19, 05 (st. 1) → 00 (st. 2) → 20, 21, 24 (st. 3) → 04, 03, 15 (st. 4) → 25 (st. 5) → 33, 31, 32 (st. 6a, 6b) |
 
-Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 05 and 33 are shared by four or more students — teach them to the whole group together.
+Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 04, 05, 12, 17, 20, 21, 24, 31, 32 and 33 are shared by four or more students — teach them to the whole group together.
 
 ## How to teach a lesson (a 45-minute plan that works for all of them)
 

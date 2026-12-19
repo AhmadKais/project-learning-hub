@@ -196,7 +196,7 @@ if L.wanted("ml_everywhere"):
 
 # ---------------------------------------------------------------- 7. real SMS as two numbers
 import csv
-with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+with open(data("sms_spam.csv"), encoding="utf-8") as f:
     sms = list(csv.DictReader(f))
 sms_len = np.array([len(r["text"]) for r in sms])
 sms_dig = np.array([sum(ch.isdigit() for ch in r["text"]) for r in sms])

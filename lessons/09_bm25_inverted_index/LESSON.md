@@ -1,6 +1,6 @@
 # Lesson 09 — BM25 and the inverted index: how real search engines rank
 
-> **For:** Kosai (ResumeMatch stage 5 — the comparison that *is* his project) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §7 (logarithms); Lessons 07, 08 &nbsp;·&nbsp; **After this:** Lesson 10
 
 **In one sentence:** BM25 fixes two weaknesses of TF-IDF — repeating a word counts too much, and long documents match
@@ -335,9 +335,7 @@ bonus — that's why b is usually below 1.
 
 ## In your project
 
-| Project | Where |
-|---|---|
-| ResumeMatch | `resumematch/nlp/vocabulary.py` → `compute_idf_bm25` · `resumematch/rank/bm25.py` → `Bm25Ranker.fit` (inverted index, `doc_len`, `avgdl`), `rank`, `_term_score` · config `BM25_K1 = 1.5`, `BM25_B = 0.75` · theory `31_ResumeMatch/01_theory/03_bm25.md` · notebook `03_bm25.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

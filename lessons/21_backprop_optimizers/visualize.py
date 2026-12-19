@@ -159,8 +159,8 @@ if L.wanted("gears"):
 if L.wanted("real_training"):
     import torch
     from torch import nn
-    red = np.genfromtxt(data("32_WineGrader", "winequality-red.csv"), delimiter=";", skip_header=1)
-    wht = np.genfromtxt(data("32_WineGrader", "winequality-white.csv"), delimiter=";", skip_header=1)
+    red = np.genfromtxt(data("winequality-red.csv"), delimiter=";", skip_header=1)
+    wht = np.genfromtxt(data("winequality-white.csv"), delimiter=";", skip_header=1)
     Wd = np.vstack([red, wht])
     Xw = (Wd[:, :-1] - Wd[:, :-1].mean(0)) / Wd[:, :-1].std(0)
     yw = np.digitize(Wd[:, -1], [6, 7])

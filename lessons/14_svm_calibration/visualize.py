@@ -87,7 +87,7 @@ if L.wanted("calibration") or L.wanted("pr_compare"):
     from sklearn.model_selection import train_test_split
     from sklearn.naive_bayes import MultinomialNB
     from sklearn.svm import LinearSVC
-    with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+    with open(data("sms_spam.csv"), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     texts = [r["text"] for r in rows]
     y = np.array([r["label"] == "spam" for r in rows], int)

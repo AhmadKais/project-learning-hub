@@ -133,12 +133,13 @@ def caption(fig, text):
     fig.text(0.5, 0.005, text, ha="center", va="bottom", fontsize=12, color=INK2, style="italic")
 
 
-def data(project: str, name: str) -> Path:
-    """Path of a data file of a project, e.g. data('32_WineGrader', 'winequality-red.csv')."""
-    path = HUB / project / "data" / name
-    if not path.exists():
-        path = HUB / project / "solution" / "data" / name
-    return path
+def data(*where) -> Path:
+    """Path of a data file: data('winequality-red.csv') is in lessons/_data/;
+    data('12_PhishGuard', 'phishing_urls.csv') is in that project's solution/data/."""
+    if len(where) == 1:
+        return HUB / "lessons" / "_data" / where[0]
+    project, name = where
+    return HUB / project / "solution" / "data" / name
 
 
 def phish_features():

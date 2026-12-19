@@ -1,6 +1,6 @@
 # Lesson 07 — TF-IDF: turning text into numbers that mean something
 
-> **For:** Kosai (ResumeMatch stages 3–4) · Laith (SpamClassifier stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Laith (SpamClassifier stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §7 (logarithms), §10 (distance); Lesson 06 &nbsp;·&nbsp; **After this:** Lessons 08, 09, 11
 
 **In one sentence:** a word is important for a document if it is **frequent in it** and **rare in the others** — TF-IDF is
@@ -324,8 +324,7 @@ meaning needs much bigger models (word embeddings), which the projects don't use
 
 | Project | Where |
 |---|---|
-| ResumeMatch | `resumematch/nlp/vocabulary.py` → `VocabularyBuilder.build`, `compute_idf` · `rank/tfidf.py` → `TfidfRanker.fit`, `_l2_normalise_rows` · theory `31_ResumeMatch/01_theory/01_vectors.md` · notebook `02_tfidf_cosine.ipynb` |
-| Spam | `spamclassifier/features/feature_engineer.py` → `fit`, `transform`, `idf_value`, `l2_normalise` · theory `08_SpamClassifier/01_theory/03_features.md` §3.3–3.5 |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/features.py` → `FeatureEngineer.fit`, `FeatureEngineer.tfidf_row`, `FeatureEngineer.transform` · theory [`03_tfidf`](../../10_SpamClassifier/01_theory/03_tfidf.md) |
 
 ## 🎬 Watch & explore
 

@@ -116,7 +116,7 @@ for s in strings:
     print(f"  H({s!r}) = {entropy(s):.3f}")
 
 # ================================================================ expanded lesson: more pictures
-sys.path.insert(0, str(HUB / "12_PhishGuard" / "02_examples"))
+sys.path.insert(0, str(HUB / "lessons" / "_viz"))
 import url_features as uf  # noqa: E402
 
 # ---------------------------------------------------------------- 5. read the host from the RIGHT (animated)

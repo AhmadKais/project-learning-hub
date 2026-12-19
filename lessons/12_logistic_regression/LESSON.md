@@ -1,6 +1,6 @@
 # Lesson 12 — Logistic regression: a points system that learns its own points
 
-> **For:** Dani (PhishGuard — first model, explanations) · the gradient-descent part also for Ryan (Lesson 21)
+> **For:** Liraz (PhishGuard stage 4) · Laith (SpamClassifier stage 5) · Eran (HotelCancel stage 3) · Kosai (CreditDefault stage 3) · Dani (MatchPredict stage 2)
 > **Time:** 3 × 45 min &nbsp;·&nbsp; **Before:** Lesson 00 §5, §7, §8, §9; Lessons 02, 03, 18 &nbsp;·&nbsp; **After this:** Lessons 13, 21
 
 **In one sentence:** give every warning sign some points, add them up, squash the total into a probability with the
@@ -300,7 +300,11 @@ big value contributed a lot, so it changes more. That is exactly what the slope 
 
 | Project | Where |
 |---|---|
-| PhishGuard | exercises `ex05_sigmoid`, `ex06_log_loss`, `ex07_gradient`, `ex08_fit_logistic` · `phishguard/ml/trainer.py` → `ModelTrainer.build_logistic` · `ml/explainer.py` → `Explainer.contributions`, `explain` · theory `12_PhishGuard/01_theory/04_logistic.md` · notebook `03_logistic_from_scratch.ipynb` |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/logistic.py` → `LogisticRegression.gradients`, `LogisticRegression.update`, `LogisticRegression.fit` · theory [`04_logistic`](../../12_PhishGuard/01_theory/04_logistic.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/logreg.py` → `LogRegClassifier.forward`, `LogRegClassifier.backward`, `LogRegClassifier.step` · theory [`05_logistic`](../../10_SpamClassifier/01_theory/05_logistic.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `LogisticGD.forward`, `LogisticGD.backward` · theory [`04_logistic`](../../06_HotelCancel/01_theory/04_logistic.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `sigmoid`, `LogisticGD.forward`, `LogisticGD.backward` · theory [`03_logistic_gd`](../../03_CreditDefault/01_theory/03_logistic_gd.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/elo.py` → `expected`, `EloRater.update`, `logistic_loss` · theory [`02_elo`](../../09_MatchPredict/01_theory/02_elo.md) |
 
 ## 🎬 Watch & explore
 

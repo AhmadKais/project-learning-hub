@@ -1,6 +1,6 @@
 # Lesson 20 — A neural network from zero: neurons, layers, softmax, cross-entropy
 
-> **For:** Ryan (FaceEmotion stage 3) · background for everyone &nbsp;·&nbsp; **Time:** 3 × 45 min
+> **For:** Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) · Seif (WineGrader stage 6b) · Eran (HotelCancel stage 4) · Kosai (CreditDefault stage 5) &nbsp;·&nbsp; **Time:** 3 × 45 min
 > **Before:** Lesson 00 §5, §8; Lessons 12 (logistic regression), 19 &nbsp;·&nbsp; **After this:** Lessons 21, 22
 
 **In one sentence:** a neural network is many tiny "multiply, add, bend" units arranged in layers, each layer building
@@ -236,7 +236,11 @@ W₂(W₁x) = (W₂W₁)x — multiplying two matrices gives one matrix, so it's
 
 | Project | Where |
 |---|---|
-| FaceEmotion | `app/ml/network.py` → `EmotionNet.forward` (returns logits) · `app/ml/predictor.py` → `predict` (softmax for display) · `trainer.py` → `nn.CrossEntropyLoss` · theory `13_FaceEmotion/01_theory/03_images_nn.md` §4.1–4.4, 4.9 · notebook `02_neurons_to_resnet.ipynb` |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/softmax.py` → `softmax`, `SoftmaxClassifier.forward` · theory [`04_softmax`](../../14_FaceID/01_theory/04_softmax.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/softmax.py` → `softmax`, `SoftmaxGD.forward` · theory [`03_softmax_gd`](../../09_MatchPredict/01_theory/03_softmax_gd.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/softmax.py` → `SoftmaxClassifier.forward` · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `MLP.forward` · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `SmallMLP.forward` · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
 
 ## 🎬 Watch & explore
 

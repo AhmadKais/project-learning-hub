@@ -30,7 +30,7 @@ def tokens(text):
     return out
 
 
-with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+with open(data("sms_spam.csv"), encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 docs = [tokens(r["text"]) for r in rows]
 labels = [r["label"] for r in rows]

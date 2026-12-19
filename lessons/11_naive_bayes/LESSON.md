@@ -1,6 +1,6 @@
 # Lesson 11 — Naive Bayes from scratch: counting your way to a spam filter
 
-> **For:** Laith (SpamClassifier stage 4 — the heart of the project) &nbsp;·&nbsp; **Time:** 3 × 45 min
+> **For:** Laith (SpamClassifier stage 4) &nbsp;·&nbsp; **Time:** 3 × 45 min
 > **Before:** Lesson 00 §1, §4, §7 (fractions, probability, logs); Lessons 03, 06 &nbsp;·&nbsp; **After this:** Lessons 04, 14
 
 **In one sentence:** every word in a message is a clue; Naive Bayes counts how often each clue appeared in spam and in
@@ -374,7 +374,7 @@ It never measures distances or walks downhill — it only counts words and compa
 
 | Project | Where |
 |---|---|
-| Spam | `spamclassifier/ml/naive_bayes.py` → `fit`, `predict_log_scores`, `predict_proba`, `predict`, `log_odds`, `explain`, `most_discriminative`, `to_dict/from_dict` · `ml/explainer.py` · config `laplace_alpha: 1.0` · theory `08_SpamClassifier/01_theory/04_naive_bayes.md` · notebook `02_naive_bayes_from_scratch.ipynb` |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/naive_bayes.py` → `NBClassifier.fit`, `NBClassifier.scores`, `NBClassifier.predict_proba`, `NBClassifier.weights` · theory [`04_naive_bayes`](../../10_SpamClassifier/01_theory/04_naive_bayes.md) |
 
 ## 🎬 Watch & explore
 

@@ -93,7 +93,7 @@
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
-<li><a href="#lessons--every-algorithm-of-the-seven-projects-taught-with-pictures" id="toc-lessons--every-algorithm-of-the-seven-projects-taught-with-pictures">Lessons — every algorithm of the seven projects, taught with pictures</a></li>
+<li><a href="#lessons--the-algorithms-of-the-seven-projects-taught-with-pictures" id="toc-lessons--the-algorithms-of-the-seven-projects-taught-with-pictures">Lessons — the algorithms of the seven projects, taught with pictures</a></li>
 <li><a href="#lesson-00--the-maths-toolkit-all-the-maths-you-need-from-zero" id="toc-lesson-00--the-maths-toolkit-all-the-maths-you-need-from-zero">Lesson 00 — The maths toolkit: all the maths you need, from zero</a></li>
 <li><a href="#lesson-01--what-is-machine-learning" id="toc-lesson-01--what-is-machine-learning">Lesson 01 — What is "machine learning"?</a></li>
 <li><a href="#lesson-02--feature-scaling-putting-all-numbers-on-the-same-ruler" id="toc-lesson-02--feature-scaling-putting-all-numbers-on-the-same-ruler">Lesson 02 — Feature scaling: putting all numbers on the same ruler</a></li>
@@ -131,7 +131,7 @@
 <li><a href="#glossary--every-word-in-the-lessons-in-plain-language" id="toc-glossary--every-word-in-the-lessons-in-plain-language">Glossary — every word in the lessons, in plain language</a></li>
 </ul>
 </nav>
-<h1 id="lessons--every-algorithm-of-the-seven-projects-taught-with-pictures">Lessons — every algorithm of the seven projects, taught with pictures</h1>
+<h1 id="lessons--the-algorithms-of-the-seven-projects-taught-with-pictures">Lessons — the algorithms of the seven projects, taught with pictures</h1>
 <p>Thirty-four lessons: a maths toolkit (Lesson 00) and one lesson per algorithm or idea the projects need. They assume the students <strong>know no machine learning and are weak in maths</strong>: every lesson starts from a <strong>story</strong> (a person with a real problem), defines every word before using it, and does every calculation step by step, saying <em>why</em> each step is done. Each lesson is built <strong>around pictures and animations</strong>: the text only explains what you are looking at. Every lesson is also written so a student can <strong>learn it alone</strong>: real-world examples, a runnable worked example, checked videos and graded exercises with answers. Use them to teach in class (projector), and give the students the same pages to revise from.</p>
 <p><strong>Two helpers for every lesson:</strong> <a href="#00_math_toolkit">Lesson 00 — the maths toolkit</a> (percentages, averages, probability, Σ, powers, logarithms, eˣ, slope, distance — with pictures) and the <a href="GLOSSARY.md">glossary</a> (every term in plain words).</p>
 <p><strong>The quickest way in:</strong> open <a href="LESSONS.html"><code>LESSONS.html</code></a> in a browser (all 34 lessons in one page, the animations play) and press F11. Or open any lesson's <code>LESSON.md</code> on GitHub / in VS Code.</p>
@@ -235,6 +235,7 @@
 </ol>
 <p>Most pictures use the <strong>projects' real data</strong> (the SMS corpus, the PhishGuard URLs, the 200 CVs, the wines, the hotel's 24 rooms). FER-2013 faces may not be redistributed, so the face lessons draw their own faces.</p>
 <h2 id="the-lessons">The lessons</h2>
+<p>The lessons were first written for last year's projects. Most are used again this year; the ones marked <em>background</em> are kept because they are good to know and good defence questions ("why didn't you use ...?").</p>
 <table>
 <thead>
 <tr class="header">
@@ -260,31 +261,31 @@
 <tr class="odd">
 <td>01</td>
 <td><a href="#01_what_is_learning">What "learning" means: data, splits, overfitting</a></td>
-<td>Laith · Ryan · Dani · Seif</td>
+<td>everyone</td>
 <td>overfitting animation, bias/variance dartboards</td>
 </tr>
 <tr class="even">
 <td>02</td>
 <td><a href="#02_feature_scaling">Feature scaling</a></td>
-<td>Seif · Dani · Laith · Ryan</td>
+<td>Seif · Liraz · Kosai · Eran · Ryan · Laith</td>
 <td>neighbours before/after, z-score animation, zig-zag gradient descent</td>
 </tr>
 <tr class="odd">
 <td>03</td>
 <td><a href="#03_confusion_matrix_metrics">Confusion matrix, precision, recall, F1</a></td>
-<td>Laith · Dani · Seif · Ryan</td>
+<td>everyone</td>
 <td>the fishing net, threshold sweep, accuracy trap, macro-F1</td>
 </tr>
 <tr class="even">
 <td>04</td>
 <td><a href="#04_threshold_roc">The threshold, ROC and AUC</a></td>
-<td>Laith · Dani</td>
+<td>Laith · Liraz · Eran · Kosai · Ryan</td>
 <td>ROC drawn point by point, AUC as pairs, the two threshold rules</td>
 </tr>
 <tr class="odd">
 <td>05</td>
 <td><a href="#05_cross_validation_leakage">Cross-validation, nested CV, leakage</a></td>
-<td>Seif · Laith · Dani</td>
+<td>everyone</td>
 <td>k-fold animation, 89 % on pure noise, the duplicate trap</td>
 </tr>
 <tr class="even">
@@ -296,31 +297,31 @@
 <tr class="odd">
 <td>06</td>
 <td><a href="#06_text_preprocessing">Cleaning text</a></td>
-<td>Laith · Kosai</td>
+<td>Laith · Liraz</td>
 <td>both pipelines step by step, <code>\w+</code> vs TOKEN_PATTERN, Zipf</td>
 </tr>
 <tr class="even">
 <td>07</td>
 <td><a href="#07_tfidf">TF-IDF</a></td>
-<td>Kosai · Laith</td>
+<td>Laith</td>
 <td>the matrix built step by step, the IDF curve, a real CV</td>
 </tr>
 <tr class="odd">
 <td>08</td>
 <td><a href="#08_vectors_cosine">Vectors and cosine similarity</a></td>
-<td>Kosai</td>
+<td>Ryan · Seif</td>
 <td>arrows, rotating angle, the length trap, a real ranking</td>
 </tr>
 <tr class="even">
 <td>09</td>
 <td><a href="#09_bm25_inverted_index">BM25 and the inverted index</a></td>
-<td>Kosai</td>
+<td>background - no project this year</td>
 <td>saturation (k1 sweep), the b knob, the index walk, the b = 0 experiment</td>
 </tr>
 <tr class="odd">
 <td>10</td>
 <td><a href="#10_ranking_metrics">P@k and MRR</a></td>
-<td>Kosai</td>
+<td>background - no project this year</td>
 <td>walking down a ranking, TF-IDF vs BM25 on the real data</td>
 </tr>
 <tr class="even">
@@ -338,25 +339,25 @@
 <tr class="even">
 <td>12</td>
 <td><a href="#12_logistic_regression">Logistic regression and gradient descent</a></td>
-<td>Dani (· Ryan)</td>
+<td>Liraz · Laith · Eran · Kosai · Dani</td>
 <td>sigmoid, log-loss, a boundary learning on real URLs</td>
 </tr>
 <tr class="odd">
 <td>13</td>
 <td><a href="#13_trees_forests">Decision trees and random forests</a></td>
-<td>Dani</td>
+<td>Liraz</td>
 <td>Gini, a tree overfitting, a forest voting, importance</td>
 </tr>
 <tr class="even">
 <td>14</td>
 <td><a href="#14_svm_calibration">SVM and calibration</a></td>
-<td>Laith</td>
+<td>Dani</td>
 <td>the widest street, the C sweep, Platt scaling</td>
 </tr>
 <tr class="odd">
 <td>15</td>
 <td><a href="#15_knn">k-nearest neighbours</a></td>
-<td>Seif</td>
+<td>Seif · Ryan</td>
 <td>the neighbourhood growing on real wines, k regions, alpha</td>
 </tr>
 <tr class="even">
@@ -368,13 +369,13 @@
 <tr class="odd">
 <td>17</td>
 <td><a href="#17_feature_weights">Learning feature weights</a></td>
-<td>Seif</td>
+<td>Seif · Kosai · Eran · Laith · Liraz</td>
 <td>the staircase score, coordinate search live, the incremental update</td>
 </tr>
 <tr class="even">
 <td>18</td>
 <td><a href="#18_url_features_entropy">URL features and entropy</a></td>
-<td>Dani</td>
+<td>Liraz</td>
 <td>URL anatomy, entropy string by string, train/serve skew</td>
 </tr>
 <tr class="odd">
@@ -392,31 +393,31 @@
 <tr class="odd">
 <td>20</td>
 <td><a href="#20_neurons_softmax">Neurons, layers, softmax</a></td>
-<td>Ryan</td>
+<td>Ryan · Dani · Seif · Eran · Kosai</td>
 <td>a neuron with numbers, a forward pass, softmax training</td>
 </tr>
 <tr class="even">
 <td>21</td>
 <td><a href="#21_backprop_optimizers">Backprop, optimisers, the schedule</a></td>
-<td>Ryan</td>
+<td>Kosai · Eran · Seif · Ryan · Dani</td>
 <td>backprop step by step, learning rates, SGD vs Adam</td>
 </tr>
 <tr class="odd">
 <td>22</td>
 <td><a href="#22_convolution_pooling">Convolution and pooling</a></td>
-<td>Ryan</td>
+<td>background - no project this year</td>
 <td>a filter sliding with numbers, real filters, receptive field</td>
 </tr>
 <tr class="even">
 <td>23</td>
 <td><a href="#23_resnet_batchnorm">ResNet, BatchNorm, Dropout</a></td>
-<td>Ryan</td>
+<td>background - no project this year</td>
 <td>EmotionNet's shapes, the residual block, vanishing gradients</td>
 </tr>
 <tr class="odd">
 <td>24</td>
 <td><a href="#24_training_in_practice">Training in practice</a></td>
-<td>Ryan</td>
+<td>everyone</td>
 <td>augmentation, class weights, label smoothing, early stopping</td>
 </tr>
 <tr class="even">
@@ -428,7 +429,7 @@
 <tr class="odd">
 <td>26</td>
 <td><a href="#26_realtime_smoothing">Real time and smoothing</a></td>
-<td>Ryan</td>
+<td>background - no project this year</td>
 <td>the frame budget, flicker vs smoothed, the delay</td>
 </tr>
 <tr class="even">
@@ -440,96 +441,96 @@
 <tr class="odd">
 <td>27</td>
 <td><a href="#27_intervals_overlap">Interval overlap</a></td>
-<td>Eran</td>
+<td>background - no project this year</td>
 <td>nights not days, all eight cases, the De Morgan proof</td>
 </tr>
 <tr class="even">
 <td>28</td>
 <td><a href="#28_allocation_strategies">Room allocation strategies</a></td>
-<td>Eran</td>
+<td>background - no project this year</td>
 <td>a month filling up, the 200-month experiment</td>
 </tr>
 <tr class="odd">
 <td>29</td>
 <td><a href="#29_rule_chain_pricing">The pricing rule chain</a></td>
-<td>Eran</td>
+<td>background - no project this year</td>
 <td>the invoice waterfall, the chain, the wrong order</td>
 </tr>
 <tr class="even">
 <td>30</td>
 <td><a href="#30_state_machines">State machines (+ LanGame scoring)</a></td>
-<td>Eran · Liraz</td>
+<td>background - no project this year</td>
 <td>both FSMs animated, the transition table, scoring</td>
 </tr>
 <tr class="odd">
 <td>31</td>
 <td><a href="#31_tcp_framing">TCP streams and framing</a></td>
-<td>Liraz</td>
+<td>everyone</td>
 <td>glued and cut messages, a live socket demo</td>
 </tr>
 <tr class="even">
 <td>32</td>
 <td><a href="#32_threads_locks">Threads, races, locks</a></td>
-<td>Liraz (· Ryan)</td>
+<td>everyone</td>
 <td>the race step by step, a measured race, deadlock</td>
 </tr>
 <tr class="odd">
 <td>33</td>
 <td><a href="#33_databases">Databases: constraints, transactions, indexes</a></td>
-<td>Eran · Liraz · all</td>
+<td>everyone</td>
 <td>real IntegrityErrors, rollback, the index measured</td>
 </tr>
 </tbody>
 </table>
 <h2 id="the-order-for-each-student">The order for each student</h2>
-<p>Teach the lesson <strong>before</strong> the student starts that stage of the skeleton (<code>TASKS.md</code>).</p>
+<p>Teach the lesson <strong>before</strong> the student starts that stage (<code>NN_Project/04_build/</code>). The same list is in each <code>START_HERE.md</code>.</p>
 <table>
 <thead>
 <tr class="header">
 <th>Student</th>
 <th>Project</th>
-<th>Lessons, in order (→ skeleton stage)</th>
+<th>Lessons, in order (→ stage of the build guide)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Laith</td>
-<td>SpamClassifier</td>
-<td>01 → 06 (st. 2) → 07 (st. 3) → 11 (st. 4) → 02, 05, 14 (st. 5) → 03, 04 (st. 6) → 33 (st. 7)</td>
-</tr>
-<tr class="even">
-<td>Ryan</td>
-<td>FaceEmotion</td>
-<td>01 → 19, 25 (st. 2) → 20, 22, 23 (st. 3) → 21, 24, 03 (st. 4) → 26, 32 (st. 5) → 33 (st. 6)</td>
-</tr>
-<tr class="odd">
-<td>Eran</td>
-<td>HotelManager</td>
-<td>27 (st. 1) → 33 (st. 2) → 28 (st. 3) → 29 (st. 4) → 30 (st. 5)</td>
-</tr>
-<tr class="even">
-<td>Dani</td>
-<td>PhishGuard</td>
-<td>01 → 18 (st. 1–2) → 02, 12 (st. 3) → 13, 05, 03, 04 (st. 4) → 33 (st. 6)</td>
-</tr>
-<tr class="odd">
 <td>Kosai</td>
-<td>ResumeMatch</td>
-<td>06 (st. 2) → 07 (st. 3) → 08 (st. 4) → 09 (st. 5) → 10 (st. 6) → 33 (st. 8)</td>
+<td><a href="../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td>01, 05 (st. 1) → 02 (st. 2) → 12, 21 (st. 3) → 03, 04, 24 (st. 4) → 20, 17 (st. 5) → 33 (st. 6a) → 31, 32 (st. 6b)</td>
 </tr>
 <tr class="even">
-<td>Seif</td>
-<td>WineGrader</td>
-<td>01 → 02 (st. 3) → 03, 15 (st. 4) → 16 (st. 5) → 05, 17 (st. 6) → 33 (st. 7)</td>
+<td>Eran</td>
+<td><a href="../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td>00 (st. 1) → 05 (st. 1-2) → 02 (st. 2) → 12 (st. 3) → 03 (st. 3) → 20, 21, 24 (st. 4) → 04, 17 (st. 5) → 31, 32, 33 (st. 6a, 6b)</td>
+</tr>
+<tr class="odd">
+<td>Dani</td>
+<td><a href="../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td>01, 05 (st. 1) → 12 (st. 2) → 20, 21, 24 (st. 3) → 03, 14 (st. 4) → 33 (st. 6a) → 31, 32 (st. 6b)</td>
+</tr>
+<tr class="even">
+<td>Laith</td>
+<td><a href="../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td>00 (st. 1) → 05 (st. 1) → 06 (st. 2) → 07, 02 (st. 3) → 11, 17 (st. 4) → 12, 03, 24 (st. 5) → 04 (st. 6) → 33, 31, 32 (st. 7a, 7b)</td>
 </tr>
 <tr class="odd">
 <td>Liraz</td>
-<td>LanGame</td>
-<td>31 (st. 1–2) → 32 (st. 2) → 33 (st. 3) → 30 (st. 4)</td>
+<td><a href="../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td>18 (st. 1) → 05 (st. 2) → 02 (st. 3) → 00, 12 (st. 4) → 24, 13, 03 (st. 5) → 04, 17 (st. 6) → 33, 31, 32 (st. 7a, 7b)</td>
+</tr>
+<tr class="even">
+<td>Seif</td>
+<td><a href="../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td>33, 01 (st. 1, 2) → 02, 08 (st. 3) → 15, 03, 05 (st. 4) → 16 (st. 5) → 17 (st. 6) → 20, 21, 24 (st. 6b) → 31, 32 (st. 7b)</td>
+</tr>
+<tr class="odd">
+<td>Ryan</td>
+<td><a href="../14_FaceID/START_HERE.md">FaceID</a></td>
+<td>19, 05 (st. 1) → 00 (st. 2) → 20, 21, 24 (st. 3) → 04, 03, 15 (st. 4) → 25 (st. 5) → 33, 31, 32 (st. 6a, 6b)</td>
 </tr>
 </tbody>
 </table>
-<p>Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 05 and 33 are shared by four or more students — teach them to the whole group together.</p>
+<p>Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 04, 05, 12, 17, 20, 21, 24, 31, 32 and 33 are shared by four or more students — teach them to the whole group together.</p>
 <h2 id="how-to-teach-a-lesson-a-45-minute-plan-that-works-for-all-of-them">How to teach a lesson (a 45-minute plan that works for all of them)</h2>
 <ol type="1">
 <li><strong>Story (3 min)</strong> — tell the lesson's story; ask the class how <em>they</em> would solve it before any algorithm.</li>
@@ -1044,7 +1045,7 @@ square root:    √1.04 = 1.02      ← the distance between the two wines</code
 </ul>
 <a id="01_what_is_learning"></a><h1 id="lesson-01--what-is-machine-learning">Lesson 01 — What is "machine learning"?</h1>
 <blockquote>
-<p><strong>For:</strong> Laith (Spam) · Ryan (FaceEmotion) · Dani (PhishGuard) · Seif (WineGrader)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §1 (percentages), §2 (average)  ·  <strong>You need:</strong> nothing else, no maths beyond percentages</p>
+<p><strong>For:</strong> Laith (SpamClassifier) · Eran (HotelCancel) · Dani (MatchPredict stage 1) · Liraz (PhishGuard) · Kosai (CreditDefault stage 1) · Seif (WineGrader stage 1, 2) · Ryan (FaceID)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §1 (percentages), §2 (average)  ·  <strong>You need:</strong> nothing else, no maths beyond percentages</p>
 </blockquote>
 <p><strong>In one sentence:</strong> instead of writing the rules yourself, you show the computer many examples <strong>with the right answers</strong>, and it finds the rules by itself.</p>
 <h2 id="️-the-map-of-this-lesson">🗺️ The map of this lesson</h2>
@@ -1565,7 +1566,7 @@ check:       3,901 + 836 + 837 = 5,574  ✔</code></pre>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.naive_bayes <span class="im">import</span> MultinomialNB</span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Collect examples with labels (Part 2)</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(<span class="bu">open</span>(<span class="st">&quot;08_SpamClassifier/data/sms_spam.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>)))</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(<span class="bu">open</span>(<span class="st">&quot;lessons/_data/sms_spam.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>)))</span>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>texts  <span class="op">=</span> [r[<span class="st">&quot;text&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rows]</span>
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [r[<span class="st">&quot;label&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rows]                <span class="co"># &quot;spam&quot; or &quot;ham&quot;</span></span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
@@ -1682,7 +1683,7 @@ check:       3,901 + 836 + 837 = 5,574  ✔</code></pre>
 </blockquote>
 <h2 id="class-activities-1">Class activities</h2>
 <ol type="1">
-<li><strong>Write the rules (10 min).</strong> Read 15 real SMS aloud from <code>08_SpamClassifier/data/sms_spam.csv</code>. Groups write rules on paper. Then read 10 new SMS — how many rules broke? (This is Part 1, felt for real.)</li>
+<li><strong>Write the rules (10 min).</strong> Read 15 real SMS aloud from <code>lessons/_data/sms_spam.csv</code>. Groups write rules on paper. Then read 10 new SMS — how many rules broke? (This is Part 1, felt for real.)</li>
 <li><strong>Human learning (10 min).</strong> Show 8 made-up "glorps" and "blicks" (shapes with two features: size, colour) with names. Then show 4 new shapes: the class must name them and say which rule they used. They just trained a model in their heads.</li>
 <li><strong>Be the computer (10 min).</strong> Give each group the digit counts and labels of 12 SMS on cards. Each group tries cut-offs 1–10 and finds the best one. Compare with the real best (5).</li>
 <li><strong>Guess first (5 min).</strong> Before the overfitting animation: "draw what the most bendy curve will look like".</li>
@@ -1698,20 +1699,32 @@ check:       3,901 + 836 + 837 = 5,574  ✔</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Spam</td>
-<td><code>spamclassifier/ml/dataset.py</code> → <code>stratified_split</code> (70 / 15 / 15), <code>assert_no_leakage</code></td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/data.py</code> → <code>stratified_split</code>, <code>overlap</code> · theory <a href="../../10_SpamClassifier/01_theory/01_data_and_split.md"><code>01_data_and_split</code></a></td>
 </tr>
 <tr class="even">
-<td>FaceEmotion</td>
-<td><code>app/ml/dataset.py</code> → <code>build_dataloaders</code></td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/time_split.py</code> → <code>TimeSplit.split</code>, <code>random_indexes</code> · theory <a href="../../06_HotelCancel/01_theory/02_time_split.md"><code>02_time_split</code></a></td>
 </tr>
 <tr class="odd">
-<td>PhishGuard</td>
-<td><code>phishguard/ml/dataset.py</code> → <code>DatasetLoader</code></td>
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/matches.py</code> → <code>split_years</code> · theory <a href="../../09_MatchPredict/01_theory/01_data_and_time.md"><code>01_data_and_time</code></a></td>
 </tr>
 <tr class="even">
-<td>WineGrader</td>
-<td><code>winegrader/ml/folds.py</code> → <code>stratified_kfold</code> (Lesson 05)</td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/dataset.py</code> → <code>domain_split</code>, <code>shared_domains</code> · theory <a href="../../12_PhishGuard/01_theory/02_data_and_domain_split.md"><code>02_data_and_domain_split</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/preprocess.py</code> → <code>split</code> · theory <a href="../../03_CreditDefault/01_theory/01_data.md"><code>01_data</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/folds.py</code> → <code>stratified_holdout</code> · theory <a href="../../13_WineGrader/01_theory/01_data_and_honesty.md"><code>01_data_and_honesty</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/dataset.py</code> → <code>split_per_person</code> · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1759,7 +1772,7 @@ check:       3,901 + 836 + 837 = 5,574  ✔</code></pre>
 
 <a id="02_feature_scaling"></a><h1 id="lesson-02--feature-scaling-putting-all-numbers-on-the-same-ruler">Lesson 02 — Feature scaling: putting all numbers on the same ruler</h1>
 <blockquote>
-<p><strong>For:</strong> Seif (WineGrader) · Dani (PhishGuard) · Laith (SVM) · Ryan (pixels)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §2 (average), §3 (std), §10 (distance); Lesson 01</p>
+<p><strong>For:</strong> Seif (WineGrader stage 3) · Liraz (PhishGuard stage 3) · Kosai (CreditDefault stage 2) · Eran (HotelCancel stage 2) · Ryan (FaceID) · Laith (SpamClassifier stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §2 (average), §3 (std), §10 (distance); Lesson 01</p>
 </blockquote>
 <p><strong>In one sentence:</strong> before comparing examples, change every feature so that "1 step" means the same thing for all of them — otherwise the feature with the biggest numbers wins every comparison.</p>
 <h2 id="️-the-map-of-this-lesson-1">🗺️ The map of this lesson</h2>
@@ -2009,7 +2022,7 @@ distance to B = √(2.11² + 0.05²) = 2.11     → A is now much closer ✔</co
 <h2 id="-worked-example-does-scaling-find-better-similar-wines">🧪 Worked example: does scaling find better "similar wines"?</h2>
 <p>Sami runs a fair test on his real wines, with <strong>all 11 measurements</strong>. He takes every 10th wine, pretends it's a customer's wine, finds the most similar <strong>other</strong> wine (once with raw numbers, once with z-scores) and checks two things: how different is the alcohol, and do the two wines have the <strong>same quality grade</strong>?</p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.genfromtxt(<span class="st">&quot;32_WineGrader/data/winequality-white.csv&quot;</span>, delimiter<span class="op">=</span><span class="st">&quot;;&quot;</span>, skip_header<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.genfromtxt(<span class="st">&quot;lessons/_data/winequality-white.csv&quot;</span>, delimiter<span class="op">=</span><span class="st">&quot;;&quot;</span>, skip_header<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>X, quality <span class="op">=</span> w[:, :<span class="dv">11</span>], w[:, <span class="dv">11</span>]                  <span class="co"># 11 measurements, and the grade 3 … 9</span></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> (X <span class="op">-</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)) <span class="op">/</span> X.std(axis<span class="op">=</span><span class="dv">0</span>)          <span class="co"># z-scores</span></span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
@@ -2127,20 +2140,28 @@ scaled  alcohol differs by 0.16 %   same grade: 66%</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>WineGrader</td>
-<td><code>winegrader/ml/scaler.py</code> → <code>StandardScaler</code>, <code>MinMaxScaler</code> · scaled inside each fold in <code>tuning.prepare_folds</code></td>
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/scaler.py</code> → <code>StandardScaler</code>, <code>MinMaxScaler</code>, <code>make_scaler</code> · <code>ml/tuning.py</code> → <code>scaled_folds</code> · theory <a href="../../13_WineGrader/01_theory/02_scaling_and_distance.md"><code>02_scaling_and_distance</code></a></td>
 </tr>
 <tr class="even">
-<td>PhishGuard</td>
-<td><code>ModelTrainer.build_logistic</code> — <code>StandardScaler</code> inside the <code>Pipeline</code></td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/scaler.py</code> → <code>Scaler.fit</code>, <code>Scaler.transform</code> · theory <a href="../../12_PhishGuard/01_theory/03_features.md"><code>03_features</code></a></td>
 </tr>
 <tr class="odd">
-<td>Spam</td>
-<td><code>SVMClassifier.fit</code> — <code>MaxAbsScaler</code> before the SVM (keeps the TF-IDF zeros as zeros)</td>
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/preprocess.py</code> → <code>signed_log</code>, <code>Preprocessor.fit</code>, <code>Preprocessor.transform</code> · theory <a href="../../03_CreditDefault/01_theory/02_features.md"><code>02_features</code></a></td>
 </tr>
 <tr class="even">
-<td>FaceEmotion</td>
-<td>pixels: <code>/255</code>, then <code>(x − 0.5013) / 0.2916</code> (Lesson 19)</td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/encoder.py</code> → <code>Encoder.fit</code>, <code>Encoder.transform</code> · theory <a href="../../06_HotelCancel/01_theory/03_features.md"><code>03_features</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/cropper.py</code> → <code>normalise</code> · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/features.py</code> → <code>FeatureEngineer.tfidf_row</code> · theory <a href="../../10_SpamClassifier/01_theory/03_tfidf.md"><code>03_tfidf</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -2176,7 +2197,7 @@ scaled  alcohol differs by 0.16 %   same grade: 66%</code></pre>
 
 <a id="03_confusion_matrix_metrics"></a><h1 id="lesson-03--is-the-model-good-counting-its-right-and-wrong-answers">Lesson 03 — Is the model good? Counting its right and wrong answers</h1>
 <blockquote>
-<p><strong>For:</strong> Laith · Dani · Seif · Ryan  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1 (percentages), §4 (probability); Lesson 01</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 5) · Liraz (PhishGuard stage 5) · Eran (HotelCancel stage 3) · Kosai (CreditDefault stage 4) · Seif (WineGrader stage 4) · Ryan (FaceID stage 4) · Dani (MatchPredict stage 4)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1 (percentages), §4 (probability); Lesson 01</p>
 </blockquote>
 <p><strong>In one sentence:</strong> sort every answer into four boxes (caught, false alarm, missed, correct "no"), and from those four counts compute numbers that answer different questions: <em>can I trust it when it says yes?</em> and <em>does it catch everything?</em></p>
 <h2 id="️-the-map-of-this-lesson-2">🗺️ The map of this lesson</h2>
@@ -2497,20 +2518,32 @@ it catches 0 spam                              → recall 0 ÷ 224 = 0</code></p
 </thead>
 <tbody>
 <tr class="odd">
-<td>Spam</td>
-<td><code>spamclassifier/ml/threshold.py</code> → <code>confusion_at</code> · <code>ModelComparator.confusion_matrix</code></td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/metrics.py</code> → <code>confusion</code>, <code>precision_recall</code>, <code>f1</code> · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
 </tr>
 <tr class="even">
-<td>PhishGuard</td>
-<td><code>phishguard/ml/evaluator.py</code> → <code>ModelEvaluator.metrics</code></td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/evaluator.py</code> → <code>confusion</code>, <code>metrics</code> · theory <a href="../../12_PhishGuard/01_theory/06_threshold_metrics.md"><code>06_threshold_metrics</code></a></td>
 </tr>
 <tr class="odd">
-<td>WineGrader</td>
-<td><code>winegrader/ml/scoring.py</code> → <code>confusion_matrix</code>, <code>precision_recall_f1</code>, <code>macro_f1</code>, <code>accuracy</code></td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/evaluator.py</code> → <code>confusion</code>, <code>metrics</code> · theory <a href="../../06_HotelCancel/01_theory/06_metrics_threshold.md"><code>06_metrics_threshold</code></a></td>
 </tr>
 <tr class="even">
-<td>FaceEmotion</td>
-<td><code>app/ml/evaluator.py</code> → <code>evaluate</code>, <code>plot_confusion_matrix</code></td>
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/metrics.py</code> → <code>confusion</code>, <code>precision_recall</code> · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/scores.py</code> → <code>confusion</code>, <code>per_class</code>, <code>macro_f1</code> · theory <a href="../../13_WineGrader/01_theory/05_honest_evaluation.md"><code>05_honest_evaluation</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/evaluator.py</code> → <code>accuracy</code>, <code>per_person</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/evaluator.py</code> → <code>accuracy</code>, <code>report</code>, <code>by_group</code> · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -2545,7 +2578,7 @@ it catches 0 spam                              → recall 0 ÷ 224 = 0</code></p
 
 <a id="04_threshold_roc"></a><h1 id="lesson-04--where-do-we-draw-the-line-thresholds-and-the-roc-curve">Lesson 04 — Where do we draw the line? Thresholds and the ROC curve</h1>
 <blockquote>
-<p><strong>For:</strong> Laith (spam threshold) · Dani (PhishGuard threshold, ROC)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 03 (TP, FP, precision, recall)</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 6) · Liraz (PhishGuard stage 6) · Eran (HotelCancel stage 5) · Kosai (CreditDefault stage 4) · Ryan (FaceID stage 4)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 03 (TP, FP, precision, recall)</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a model gives each example a <strong>score</strong> from 0 to 1; <strong>people</strong> choose the line (threshold) above which we say "yes" — and the right line depends on which mistake costs more.</p>
 <h2 id="️-the-map-of-this-lesson-3">🗺️ The map of this lesson</h2>
@@ -2904,12 +2937,24 @@ best: 0.55 — the highest line that still catches 80 %</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Spam</td>
-<td><code>spamclassifier/ml/threshold.py</code> → <code>choose_threshold</code> (precision ≥ 0.98)</td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/threshold.py</code> → <code>ThresholdSelector.choose</code> · <code>model/metrics.py</code> → <code>roc_curve</code>, <code>auc</code> · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
 </tr>
 <tr class="even">
-<td>PhishGuard</td>
-<td><code>phishguard/ml/evaluator.py</code> → <code>ModelEvaluator.choose_threshold</code> (recall ≥ 0.95), <code>compare</code> · exercises ex10–ex12</td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/evaluator.py</code> → <code>choose_threshold</code>, <code>auc</code> · theory <a href="../../12_PhishGuard/01_theory/06_threshold_metrics.md"><code>06_threshold_metrics</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/evaluator.py</code> → <code>cost</code>, <code>best_threshold</code>, <code>auc</code> · theory <a href="../../06_HotelCancel/01_theory/06_metrics_threshold.md"><code>06_metrics_threshold</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/threshold.py</code> → <code>ThresholdPicker.pick</code> · <code>ml/metrics.py</code> → <code>roc_curve</code>, <code>auc</code> · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/reject.py</code> → <code>choose_t_prob</code>, <code>choose_t_face</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -2945,7 +2990,7 @@ best: 0.55 — the highest line that still catches 80 %</code></pre>
 
 <a id="05_cross_validation_leakage"></a><h1 id="lesson-05--honest-testing-cross-validation-nested-cv-and-leakage">Lesson 05 — Honest testing: cross-validation, nested CV and leakage</h1>
 <blockquote>
-<p><strong>For:</strong> Seif (nested CV is the heart of his evaluation) · Laith · Dani · everyone (leakage)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §2–3 (average, std); Lessons 01, 03  ·  <strong>After this:</strong> the tuning stages of the ML projects</p>
+<p><strong>For:</strong> Seif (WineGrader stage 4) · Laith (SpamClassifier stage 1) · Liraz (PhishGuard stage 2) · Eran (HotelCancel stage 1-2) · Dani (MatchPredict stage 1) · Kosai (CreditDefault stage 1) · Ryan (FaceID stage 1)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §2–3 (average, std); Lessons 01, 03  ·  <strong>After this:</strong> the tuning stages of the ML projects</p>
 </blockquote>
 <p><strong>In one sentence:</strong> test many times on different slices so that luck averages out, and make sure the test data never — not even a little — helps build the model.</p>
 <h2 id="️-the-map-of-this-lesson-4">🗺️ The map of this lesson</h2>
@@ -3287,16 +3332,32 @@ report:  0.582 ± 0.015</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>WineGrader</td>
-<td><code>winegrader/ml/folds.py</code> → <code>stratified_kfold</code> · <code>data/loader.py</code> → <code>drop_exact_duplicates</code> · <code>ml/evaluation.py</code> → <code>cross_validate</code>, <code>nested_cv</code> · <code>ml/tuning.py</code> → <code>prepare_folds</code>, <code>grid_search</code> · theory <code>32_WineGrader/01_theory/07_evaluation.md</code></td>
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/folds.py</code> → <code>stratified_kfold</code> · <code>ml/evaluation.py</code> → <code>nested_cv</code>, <code>optimistic</code> · <code>ml/loader.py</code> → <code>find_duplicates</code> · theory <a href="../../13_WineGrader/01_theory/05_honest_evaluation.md"><code>05_honest_evaluation</code></a></td>
 </tr>
 <tr class="even">
-<td>Spam</td>
-<td><code>ModelComparator.cross_validate</code>, <code>assert_no_leakage</code></td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/comparator.py</code> → <code>stratified_folds</code>, <code>ModelComparator.cross_validate</code> · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
 </tr>
 <tr class="odd">
-<td>PhishGuard</td>
-<td><code>ModelTrainer.fit_with_search</code> (grid search with CV on train only)</td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/tuning.py</code> → <code>domain_folds</code>, <code>cross_validate</code> · <code>phishguard/data/repositories.py</code> → <code>DatasetRepository.leaking_domains</code> · theory <a href="../../12_PhishGuard/01_theory/02_data_and_domain_split.md"><code>02_data_and_domain_split</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/leak_check.py</code> → <code>LeakCheck.scan</code>, <code>drop_leaks</code> · <code>ml/compare.py</code> → <code>random_vs_time</code> · theory <a href="../../06_HotelCancel/01_theory/01_leakage.md"><code>01_leakage</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/tuning.py</code> → <code>grid_elo</code>, <code>grid_lr</code> · theory <a href="../../09_MatchPredict/01_theory/05_tuning.md"><code>05_tuning</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/preprocess.py</code> → <code>Preprocessor.fit</code> · <code>ml/tuning.py</code> → <code>grid_logistic</code> · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/dataset.py</code> → <code>split_per_person</code>, <code>choose_strangers</code> · theory <a href="../../14_FaceID/01_theory/05_training_callbacks_tuning.md"><code>05_training_callbacks_tuning</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -3328,7 +3389,7 @@ report:  0.582 ± 0.015</code></pre>
 
 <a id="06_text_preprocessing"></a><h1 id="lesson-06--cleaning-text-from-a-message-to-a-list-of-words-the-computer-can-count">Lesson 06 — Cleaning text: from a message to a list of words the computer can count</h1>
 <blockquote>
-<p><strong>For:</strong> Laith (SpamClassifier stage 2) · Kosai (ResumeMatch stage 2 — "the gatekeeper")  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 01; Python strings and lists  ·  <strong>After this:</strong> Lesson 07 (TF-IDF)</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 2) · Liraz (PhishGuard)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 01; Python strings and lists  ·  <strong>After this:</strong> Lesson 07 (TF-IDF)</p>
 </blockquote>
 <p><strong>In one sentence:</strong> before a computer can compare texts it must cut them into words and make "the same word" really look the same — and every small choice in that cleaning decides what the computer is allowed to see.</p>
 <h2 id="️-the-map-of-this-lesson-5">🗺️ The map of this lesson</h2>
@@ -3803,12 +3864,12 @@ report:  0.582 ± 0.015</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Spam</td>
-<td><code>spamclassifier/preprocessing/email_parser.py</code> → <code>EmailParser.parse</code> · <code>tokenizer.py</code> → <code>Tokenizer.tokenize</code>, <code>ngrams</code> · theory <code>08_SpamClassifier/01_theory/03_features.md</code> §3.6–3.9 · notebook <code>01_text_to_numbers.ipynb</code></td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/email_parser.py</code> → <code>parse</code> · <code>model/tokenizer.py</code> → <code>load_stopwords</code>, <code>Tokenizer.words</code>, <code>Tokenizer.tokens</code> · theory <a href="../../10_SpamClassifier/01_theory/02_text_to_tokens.md"><code>02_text_to_tokens</code></a></td>
 </tr>
 <tr class="even">
-<td>ResumeMatch</td>
-<td><code>resumematch/nlp/preprocessor.py</code> → <code>TextPreprocessor.process</code>, <code>_stem</code>, <code>_stem_hebrew</code>, <code>_bigrams</code>, <code>fingerprint</code> · <code>nlp/pii.py</code> → <code>PiiScrubber</code> · theory <code>31_ResumeMatch/01_theory/04_pipeline.md</code> · notebook <code>01_preprocessing.ipynb</code></td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/parser.py</code> → <code>UrlParser.parse</code> · theory <a href="../../12_PhishGuard/01_theory/01_url_parsing.md"><code>01_url_parsing</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -3836,7 +3897,7 @@ report:  0.582 ± 0.015</code></pre>
 </ul>
 <a id="07_tfidf"></a><h1 id="lesson-07--tf-idf-turning-text-into-numbers-that-mean-something">Lesson 07 — TF-IDF: turning text into numbers that mean something</h1>
 <blockquote>
-<p><strong>For:</strong> Kosai (ResumeMatch stages 3–4) · Laith (SpamClassifier stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms), §10 (distance); Lesson 06  ·  <strong>After this:</strong> Lessons 08, 09, 11</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms), §10 (distance); Lesson 06  ·  <strong>After this:</strong> Lessons 08, 09, 11</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a word is important for a document if it is <strong>frequent in it</strong> and <strong>rare in the others</strong> — TF-IDF is that sentence turned into arithmetic.</p>
 <h2 id="️-the-map-of-this-lesson-6">🗺️ The map of this lesson</h2>
@@ -4151,12 +4212,8 @@ check: √(0.79² + 0.31² + 0.52²) = √(0.62 + 0.10 + 0.27) = √0.99 ≈ 1 �
 </thead>
 <tbody>
 <tr class="odd">
-<td>ResumeMatch</td>
-<td><code>resumematch/nlp/vocabulary.py</code> → <code>VocabularyBuilder.build</code>, <code>compute_idf</code> · <code>rank/tfidf.py</code> → <code>TfidfRanker.fit</code>, <code>_l2_normalise_rows</code> · theory <code>31_ResumeMatch/01_theory/01_vectors.md</code> · notebook <code>02_tfidf_cosine.ipynb</code></td>
-</tr>
-<tr class="even">
-<td>Spam</td>
-<td><code>spamclassifier/features/feature_engineer.py</code> → <code>fit</code>, <code>transform</code>, <code>idf_value</code>, <code>l2_normalise</code> · theory <code>08_SpamClassifier/01_theory/03_features.md</code> §3.3–3.5</td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/features.py</code> → <code>FeatureEngineer.fit</code>, <code>FeatureEngineer.tfidf_row</code>, <code>FeatureEngineer.transform</code> · theory <a href="../../10_SpamClassifier/01_theory/03_tfidf.md"><code>03_tfidf</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -4180,7 +4237,7 @@ check: √(0.79² + 0.31² + 0.52²) = √(0.62 + 0.10 + 0.27) = √0.99 ≈ 1 �
 </ul>
 <a id="08_vectors_cosine"></a><h1 id="lesson-08--how-similar-are-two-texts-arrows-the-dot-product-and-cosine-similarity">Lesson 08 — How similar are two texts? Arrows, the dot product and cosine similarity</h1>
 <blockquote>
-<p><strong>For:</strong> Kosai (ResumeMatch stage 4)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §5 (Σ), §6 (roots), §10 (distance); Lesson 07  ·  <strong>After this:</strong> Lessons 09, 10</p>
+<p><strong>For:</strong> Ryan (FaceID) · Seif (WineGrader stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §5 (Σ), §6 (roots), §10 (distance); Lesson 07  ·  <strong>After this:</strong> Lessons 09, 10</p>
 </blockquote>
 <p><strong>In one sentence:</strong> draw every text as an arrow; two texts are similar when their arrows <strong>point the same way</strong> — and the cosine of the angle between them is that similarity, as one number from 0 to 1.</p>
 <h2 id="️-the-map-of-this-lesson-7">🗺️ The map of this lesson</h2>
@@ -4462,8 +4519,12 @@ J · C = 1·0 + 1·3 = 3        |C| = √(0 + 9) = 3                cos = 3 ÷ (
 </thead>
 <tbody>
 <tr class="odd">
-<td>ResumeMatch</td>
-<td><code>resumematch/rank/tfidf.py</code> → <code>TfidfRanker._l2_normalise_rows</code>, <code>_vectorise_job</code>, <code>rank</code>, <code>explain</code> · <code>rank/base.py</code> → <code>Ranker._normalise</code> · <code>rank/explainer.py</code> → <code>RankExplainer.warning_for</code> · theory <code>31_ResumeMatch/01_theory/02_cosine.md</code> · notebook <code>02_tfidf_cosine.ipynb</code></td>
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/nearest.py</code> → <code>NearestNeighbour.distances</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/metrics.py</code> → <code>weighted_minkowski</code> · theory <a href="../../13_WineGrader/01_theory/02_scaling_and_distance.md"><code>02_scaling_and_distance</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -4487,7 +4548,7 @@ J · C = 1·0 + 1·3 = 3        |C| = √(0 + 9) = 3                cos = 3 ÷ (
 </ul>
 <a id="09_bm25_inverted_index"></a><h1 id="lesson-09--bm25-and-the-inverted-index-how-real-search-engines-rank">Lesson 09 — BM25 and the inverted index: how real search engines rank</h1>
 <blockquote>
-<p><strong>For:</strong> Kosai (ResumeMatch stage 5 — the comparison that <em>is</em> his project)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms); Lessons 07, 08  ·  <strong>After this:</strong> Lesson 10</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms); Lessons 07, 08  ·  <strong>After this:</strong> Lesson 10</p>
 </blockquote>
 <p><strong>In one sentence:</strong> BM25 fixes two weaknesses of TF-IDF — repeating a word counts too much, and long documents match everything — and the inverted index lets a search engine skip every document that doesn't contain the query's words.</p>
 <h2 id="️-the-map-of-this-lesson-8">🗺️ The map of this lesson</h2>
@@ -4762,20 +4823,7 @@ half as long   (= 0.5):            1 − 0.75 + 0.75 × 0.5 = 0.625   → the bo
 <li><strong>Slider:</strong> <code>python visualize.py --live</code> — move k1, watch the ceiling.</li>
 </ol>
 <h2 id="in-your-project-8">In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>ResumeMatch</td>
-<td><code>resumematch/nlp/vocabulary.py</code> → <code>compute_idf_bm25</code> · <code>resumematch/rank/bm25.py</code> → <code>Bm25Ranker.fit</code> (inverted index, <code>doc_len</code>, <code>avgdl</code>), <code>rank</code>, <code>_term_score</code> · config <code>BM25_K1 = 1.5</code>, <code>BM25_B = 0.75</code> · theory <code>31_ResumeMatch/01_theory/03_bm25.md</code> · notebook <code>03_bm25.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-9">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -4799,7 +4847,7 @@ half as long   (= 0.5):            1 − 0.75 + 0.75 × 0.5 = 0.625   → the bo
 </ul>
 <a id="10_ranking_metrics"></a><h1 id="lesson-10--is-the-ranking-good-precisionk-and-mrr">Lesson 10 — Is the ranking good? Precision@k and MRR</h1>
 <blockquote>
-<p><strong>For:</strong> Kosai (ResumeMatch stage 6)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 03, 08, 09  ·  <strong>After this:</strong> the experiments chapter of the book</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 03, 08, 09  ·  <strong>After this:</strong> the experiments chapter of the book</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a ranking is judged at the top — <strong>P@k</strong> asks "how many of the first k are good?" and <strong>MRR</strong> asks "how high is the first good one?".</p>
 <h2 id="️-the-map-of-this-lesson-9">🗺️ The map of this lesson</h2>
@@ -5077,20 +5125,7 @@ MRR = (1.00 + 0.50 + 0.25) ÷ 3 = 1.75 ÷ 3 = 0.58</code></pre>
 <li><strong>Search yourself (5 min).</strong> Everyone searches the same question on their phone; write down the position of the first useful result. Compute the class MRR.</li>
 </ol>
 <h2 id="in-your-project-9">In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>ResumeMatch</td>
-<td><code>resumematch/eval/metrics.py</code> → <code>precision_at_k</code>, <code>reciprocal_rank</code>, <code>mean_reciprocal_rank</code>, <code>evaluate</code> · <code>evaluate.py</code> · <code>LabelRepository</code> · theory <code>31_ResumeMatch/01_theory/06_evaluate.md</code> · notebook <code>04_evaluate.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-10">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -5107,7 +5142,7 @@ MRR = (1.00 + 0.50 + 0.25) ÷ 3 = 1.75 ÷ 3 = 0.58</code></pre>
 </ul>
 <a id="11_naive_bayes"></a><h1 id="lesson-11--naive-bayes-from-scratch-counting-your-way-to-a-spam-filter">Lesson 11 — Naive Bayes from scratch: counting your way to a spam filter</h1>
 <blockquote>
-<p><strong>For:</strong> Laith (SpamClassifier stage 4 — the heart of the project)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §1, §4, §7 (fractions, probability, logs); Lessons 03, 06  ·  <strong>After this:</strong> Lessons 04, 14</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 4)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §1, §4, §7 (fractions, probability, logs); Lessons 03, 06  ·  <strong>After this:</strong> Lessons 04, 14</p>
 </blockquote>
 <p><strong>In one sentence:</strong> every word in a message is a clue; Naive Bayes counts how often each clue appeared in spam and in normal messages, and combines the clues into one verdict — and can tell you which clues convinced it.</p>
 <h2 id="️-the-map-of-this-lesson-10">🗺️ The map of this lesson</h2>
@@ -5423,8 +5458,8 @@ P(spam) = 1 / (1 + 0.166) = 1 / 1.166 = 0.857      → 86 %</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Spam</td>
-<td><code>spamclassifier/ml/naive_bayes.py</code> → <code>fit</code>, <code>predict_log_scores</code>, <code>predict_proba</code>, <code>predict</code>, <code>log_odds</code>, <code>explain</code>, <code>most_discriminative</code>, <code>to_dict/from_dict</code> · <code>ml/explainer.py</code> · config <code>laplace_alpha: 1.0</code> · theory <code>08_SpamClassifier/01_theory/04_naive_bayes.md</code> · notebook <code>02_naive_bayes_from_scratch.ipynb</code></td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/naive_bayes.py</code> → <code>NBClassifier.fit</code>, <code>NBClassifier.scores</code>, <code>NBClassifier.predict_proba</code>, <code>NBClassifier.weights</code> · theory <a href="../../10_SpamClassifier/01_theory/04_naive_bayes.md"><code>04_naive_bayes</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -5448,7 +5483,7 @@ P(spam) = 1 / (1 + 0.166) = 1 / 1.166 = 0.857      → 86 %</code></pre>
 </ul>
 <a id="12_logistic_regression"></a><h1 id="lesson-12--logistic-regression-a-points-system-that-learns-its-own-points">Lesson 12 — Logistic regression: a points system that learns its own points</h1>
 <blockquote>
-<p><strong>For:</strong> Dani (PhishGuard — first model, explanations) · the gradient-descent part also for Ryan (Lesson 21) <strong>Time:</strong> 3 × 45 min  ·  <strong>Before:</strong> Lesson 00 §5, §7, §8, §9; Lessons 02, 03, 18  ·  <strong>After this:</strong> Lessons 13, 21</p>
+<p><strong>For:</strong> Liraz (PhishGuard stage 4) · Laith (SpamClassifier stage 5) · Eran (HotelCancel stage 3) · Kosai (CreditDefault stage 3) · Dani (MatchPredict stage 2) <strong>Time:</strong> 3 × 45 min  ·  <strong>Before:</strong> Lesson 00 §5, §7, §8, §9; Lessons 02, 03, 18  ·  <strong>After this:</strong> Lessons 13, 21</p>
 </blockquote>
 <p><strong>In one sentence:</strong> give every warning sign some points, add them up, squash the total into a probability with the sigmoid — and let the computer find the best points by walking downhill on its mistakes.</p>
 <h2 id="️-the-map-of-this-lesson-11">🗺️ The map of this lesson</h2>
@@ -5745,8 +5780,24 @@ legitimate, model said p = 0.08: −ln(0.92) = 0.08     (right)</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>PhishGuard</td>
-<td>exercises <code>ex05_sigmoid</code>, <code>ex06_log_loss</code>, <code>ex07_gradient</code>, <code>ex08_fit_logistic</code> · <code>phishguard/ml/trainer.py</code> → <code>ModelTrainer.build_logistic</code> · <code>ml/explainer.py</code> → <code>Explainer.contributions</code>, <code>explain</code> · theory <code>12_PhishGuard/01_theory/04_logistic.md</code> · notebook <code>03_logistic_from_scratch.ipynb</code></td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/logistic.py</code> → <code>LogisticRegression.gradients</code>, <code>LogisticRegression.update</code>, <code>LogisticRegression.fit</code> · theory <a href="../../12_PhishGuard/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/logreg.py</code> → <code>LogRegClassifier.forward</code>, <code>LogRegClassifier.backward</code>, <code>LogRegClassifier.step</code> · theory <a href="../../10_SpamClassifier/01_theory/05_logistic.md"><code>05_logistic</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/models.py</code> → <code>LogisticGD.forward</code>, <code>LogisticGD.backward</code> · theory <a href="../../06_HotelCancel/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/models.py</code> → <code>sigmoid</code>, <code>LogisticGD.forward</code>, <code>LogisticGD.backward</code> · theory <a href="../../03_CreditDefault/01_theory/03_logistic_gd.md"><code>03_logistic_gd</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/elo.py</code> → <code>expected</code>, <code>EloRater.update</code>, <code>logistic_loss</code> · theory <a href="../../09_MatchPredict/01_theory/02_elo.md"><code>02_elo</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -5774,7 +5825,7 @@ legitimate, model said p = 0.08: −ln(0.92) = 0.08     (right)</code></pre>
 </ul>
 <a id="13_trees_forests"></a><h1 id="lesson-13--decision-trees-and-random-forests-a-flow-chart-that-writes-itself">Lesson 13 — Decision trees and random forests: a flow chart that writes itself</h1>
 <blockquote>
-<p><strong>For:</strong> Dani (PhishGuard — second model, feature importance)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1, §4; Lessons 01, 03, 12  ·  <strong>After this:</strong> comparing the two models (Lesson 04)</p>
+<p><strong>For:</strong> Liraz (PhishGuard stage 5)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1, §4; Lessons 01, 03, 12  ·  <strong>After this:</strong> comparing the two models (Lesson 04)</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a decision tree is a flow chart of yes/no questions that the computer builds by always asking the question that separates the classes best; a random forest asks a hundred slightly different trees and lets them vote.</p>
 <h2 id="️-the-map-of-this-lesson-12">🗺️ The map of this lesson</h2>
@@ -6031,8 +6082,8 @@ weighted: 0.6 × 0.5 + 0.4 × 0.5 = 0.5        gain = 0.5 − 0.5 = 0</code></pr
 </thead>
 <tbody>
 <tr class="odd">
-<td>PhishGuard</td>
-<td>exercise <code>ex09_gini_gain</code> · <code>phishguard/ml/trainer.py</code> → <code>ModelTrainer.build_forest</code>, <code>fit_with_search</code> · <code>ml/evaluator.py</code> → <code>importances</code>, <code>compare</code> · theory <code>12_PhishGuard/01_theory/05_callbacks_tuning_forest.md</code> · notebook <code>04_forest_and_threshold.ipynb</code></td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/forest.py</code> → <code>RandomForestModel.fit</code>, <code>RandomForestModel.importances</code> · theory <a href="../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md"><code>05_callbacks_tuning_forest</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6056,7 +6107,7 @@ weighted: 0.6 × 0.5 + 0.4 × 0.5 = 0.5        gain = 0.5 − 0.5 = 0</code></pr
 </ul>
 <a id="14_svm_calibration"></a><h1 id="lesson-14--the-svm-the-widest-street-between-two-classes-and-how-to-get-a-probability-out-of-it">Lesson 14 — The SVM: the widest street between two classes (and how to get a probability out of it)</h1>
 <blockquote>
-<p><strong>For:</strong> Laith (SpamClassifier stage 5)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 02, 04, 05, 11, 12  ·  <strong>After this:</strong> the comparison chapter of Laith's book</p>
+<p><strong>For:</strong> Dani (MatchPredict stage 4)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 02, 04, 05, 11, 12  ·  <strong>After this:</strong> the comparison chapter of Laith's book</p>
 </blockquote>
 <p><strong>In one sentence:</strong> the SVM draws the fence between two classes that stays as far as possible from both — and because its answer is a distance, not a probability, we "calibrate" it into an honest percentage.</p>
 <h2 id="️-the-map-of-this-lesson-13">🗺️ The map of this lesson</h2>
@@ -6310,8 +6361,8 @@ a message at distance +0.5   → σ(4.65) = 0.99</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Spam</td>
-<td><code>spamclassifier/ml/svm_classifier.py</code> → <code>fit</code>, <code>predict_proba</code>, <code>predict</code>, <code>explain</code> · <code>ml/comparator.py</code> → <code>cross_validate</code>, <code>compare</code> · <code>views/compare_view.py</code> → <code>draw_curves</code> · theory <code>08_SpamClassifier/01_theory/05_svm_comparison.md</code> · notebook <code>03_compare_and_threshold.ipynb</code></td>
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/evaluator.py</code> → <code>calibration</code>, <code>brier</code> · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6334,7 +6385,7 @@ a message at distance +0.5   → σ(4.65) = 0.99</code></pre>
 </ul>
 <a id="15_knn"></a><h1 id="lesson-15--k-nearest-neighbours-tell-me-who-your-neighbours-are-and-ill-tell-you-who-you-are">Lesson 15 — k-nearest neighbours: "tell me who your neighbours are, and I'll tell you who you are"</h1>
 <blockquote>
-<p><strong>For:</strong> Seif (WineGrader stage 4 — the heart of the project)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §6, §10; Lessons 02, 03, 05  ·  <strong>After this:</strong> Lessons 16, 17</p>
+<p><strong>For:</strong> Seif (WineGrader stage 4) · Ryan (FaceID stage 4)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §6, §10; Lessons 02, 03, 05  ·  <strong>After this:</strong> Lessons 16, 17</p>
 </blockquote>
 <p><strong>In one sentence:</strong> to grade a new wine, find the k most similar wines whose grades you already know, and let them vote — closer wines louder, and with a small correction so the common grade doesn't win just by being common.</p>
 <h2 id="️-the-map-of-this-lesson-14">🗺️ The map of this lesson</h2>
@@ -6570,8 +6621,12 @@ alpha = 0.5:  √0.44 = 0.66 → medium 2 × 1/0.66 = 3.0;   √0.19 = 0.44 → 
 </thead>
 <tbody>
 <tr class="odd">
-<td>WineGrader</td>
-<td><code>winegrader/ml/metrics.py</code> → <code>minkowski_power</code>, <code>minkowski</code>, <code>power_to_many</code>, <code>power_matrix</code> · <code>ml/index.py</code> → <code>LinearIndex</code> · <code>ml/classifiers.py</code> → <code>class_priors</code>, <code>vote</code>, <code>KNNClassifier</code>, <code>MajorityClassifier</code>, <code>CentroidClassifier</code> · theory <code>32_WineGrader/01_theory/04_knn.md</code> · notebook <code>02_knn_from_scratch.ipynb</code></td>
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/knn.py</code> → <code>vote</code>, <code>KNNClassifier.predict</code>, <code>KNNClassifier.explain</code> · <code>ml/metrics.py</code> → <code>powered</code> · theory <a href="../../13_WineGrader/01_theory/03_knn_vote_and_imbalance.md"><code>03_knn_vote_and_imbalance</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/nearest.py</code> → <code>NearestNeighbour.predict_proba</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6784,7 +6839,7 @@ share of wines measured: 2 %    9 %   21 %   36 %   59 %</code></pre>
 <ol type="1">
 <li><strong>Paper tree (15 min).</strong> The 8 wines of §1 on squared paper; build the tree with coloured pencils, one colour per level.</li>
 <li><strong>Search by hand (10 min).</strong> Find the nearest wine to (2, 8). How many did you measure? (Should be few.)</li>
-<li><strong>Measure (10 min).</strong> In <code>32_WineGrader/02_examples/03_kdtree.ipynb</code>, change the number of features and time both methods.</li>
+<li><strong>Measure (10 min).</strong> In <code>13_WineGrader/02_examples/03_kdtree_tuning_weights.ipynb</code>, change the number of features and time both methods.</li>
 </ol>
 <h2 id="8-do-it-yourself-1">8. Do it yourself</h2>
 <details><summary>1. The new wine is at x = 3.0, the cut at x = 2.0, the current k-th best squared distance is 0.8. Look at the far side?</summary>
@@ -6822,8 +6877,8 @@ share of wines measured: 2 %    9 %   21 %   36 %   59 %</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>WineGrader</td>
-<td><code>winegrader/ml/index.py</code> → <code>KDTreeIndex.build</code>, <code>_build</code>, <code>query</code> (and <code>LinearIndex</code>) · <code>ml/evaluation.py</code> → <code>kdtree_dimension_curve</code> · theory <code>32_WineGrader/01_theory/05_kdtree.md</code> · notebook <code>03_kdtree.ipynb</code></td>
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/kdtree.py</code> → <code>KDTreeIndex.make</code>, <code>KDTreeIndex.search</code> · <code>ml/index.py</code> → <code>LinearIndex.query</code> · <code>ml/prune.py</code> → <code>curve</code> · theory <a href="../../13_WineGrader/01_theory/04_kdtree.md"><code>04_kdtree</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -6851,7 +6906,7 @@ share of wines measured: 2 %    9 %   21 %   36 %   59 %</code></pre>
 </ul>
 <a id="17_feature_weights"></a><h1 id="lesson-17--learning-how-much-each-feature-matters-coordinate-search">Lesson 17 — Learning how much each feature matters: coordinate search</h1>
 <blockquote>
-<p><strong>For:</strong> Seif (WineGrader stage 6)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 02, 05, 15  ·  <strong>After this:</strong> the tuning / results chapter of the book</p>
+<p><strong>For:</strong> Seif (WineGrader stage 6) · Kosai (CreditDefault stage 5) · Eran (HotelCancel stage 5) · Laith (SpamClassifier stage 4) · Liraz (PhishGuard stage 6)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 02, 05, 15  ·  <strong>After this:</strong> the tuning / results chapter of the book</p>
 </blockquote>
 <p><strong>In one sentence:</strong> give each feature a "volume knob" in the distance, and let the computer turn one knob at a time, keeping a change only when the cross-validated score really improves.</p>
 <h2 id="️-the-map-of-this-lesson-16">🗺️ The map of this lesson</h2>
@@ -7075,8 +7130,24 @@ change weight 2 from 1 to 3:
 </thead>
 <tbody>
 <tr class="odd">
-<td>WineGrader</td>
-<td><code>winegrader/ml/weights.py</code> → <code>cv_score</code>, <code>neighbours_from_matrix</code>, <code>FoldDistances</code> (<code>term</code>, <code>score</code>), <code>learn_weights</code> · <code>ml/callbacks.py</code> → <code>EarlyStopping</code>, <code>HistoryLogger</code>, <code>Checkpoint</code> · <code>ml/evaluation.py</code> → <code>nested_cv</code> · theory <code>32_WineGrader/01_theory/06_tuning_weights.md</code> · notebook <code>05_feature_weights.ipynb</code></td>
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/weights.py</code> → <code>learn_weights</code> · <code>ml/fold_distances.py</code> → <code>FoldDistances.changed</code>, <code>FoldDistances.score</code> · theory <a href="../../13_WineGrader/01_theory/06_tuning_weights_callbacks.md"><code>06_tuning_weights_callbacks</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/explainer.py</code> → <code>Explainer.reasons</code> · theory <a href="../../03_CreditDefault/01_theory/06_fairness_and_reasons.md"><code>06_fairness_and_reasons</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/explainer.py</code> → <code>Explainer.contributions</code>, <code>Explainer.reasons</code> · theory <a href="../../06_HotelCancel/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/explainer.py</code> → <code>Explainer.top_reasons</code> · theory <a href="../../10_SpamClassifier/01_theory/04_naive_bayes.md"><code>04_naive_bayes</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/logistic.py</code> → <code>LogisticRegression.contributions</code> · <code>phishguard/ml/explainer.py</code> → <code>Explainer.explain</code> · theory <a href="../../12_PhishGuard/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -7088,7 +7159,7 @@ change weight 2 from 1 to 3:
 </ul>
 <a id="18_url_features_entropy"></a><h1 id="lesson-18--a-url-as-numbers-feature-engineering-and-shannon-entropy">Lesson 18 — A URL as numbers: feature engineering and Shannon entropy</h1>
 <blockquote>
-<p><strong>For:</strong> Dani (PhishGuard stage 1 — the heart of the project)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1, §4, §7; Lesson 01; Python strings  ·  <strong>After this:</strong> Lessons 12, 13</p>
+<p><strong>For:</strong> Liraz (PhishGuard stage 1)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1, §4, §7; Lesson 01; Python strings  ·  <strong>After this:</strong> Lessons 12, 13</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a model can't "look" at a link, so we turn each clue a person would notice — who really owns the address, strange endings, suspicious words, random-looking characters — into a number.</p>
 <h2 id="️-the-map-of-this-lesson-17">🗺️ The map of this lesson</h2>
@@ -7423,8 +7494,8 @@ change weight 2 from 1 to 3:
 </thead>
 <tbody>
 <tr class="odd">
-<td>PhishGuard</td>
-<td><code>phishguard/features/url_parser.py</code> → <code>URLParser.parse</code> · <code>features/extractor.py</code> → <code>shannon_entropy</code>, <code>URLFeatureExtractor.extract</code>, <code>extract_many</code> · <code>models/entities.py</code> → <code>FeatureVector.as_list</code> · exercises ex01–ex04 · theory <code>12_PhishGuard/01_theory/03_features.md</code> · notebook <code>01_parse_and_features.ipynb</code></td>
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/parser.py</code> → <code>UrlParser.parse</code>, <code>registrable_domain</code> · <code>phishguard/ml/features.py</code> → <code>entropy</code> · <code>phishguard/ml/features_text.py</code> → <code>CharEntropy</code> · <code>phishguard/ml/extractor.py</code> → <code>FeatureExtractor.extract</code> · theory <a href="../../12_PhishGuard/01_theory/03_features.md"><code>03_features</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -7451,7 +7522,7 @@ change weight 2 from 1 to 3:
 </ul>
 <a id="19_images_as_numbers"></a><h1 id="lesson-19--how-a-computer-sees-a-picture-pixels-normalisation-equalisation">Lesson 19 — How a computer sees a picture: pixels, normalisation, equalisation</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stages 2–3)  ·  <strong>Time:</strong> 45 – 60 min <strong>Before:</strong> Lesson 00 §1–3; Lesson 02  ·  <strong>After this:</strong> Lessons 20–22</p>
+<p><strong>For:</strong> Ryan (FaceID stage 1)  ·  <strong>Time:</strong> 45 – 60 min <strong>Before:</strong> Lesson 00 §1–3; Lesson 02  ·  <strong>After this:</strong> Lessons 20–22</p>
 </blockquote>
 <p><strong>In one sentence:</strong> for a computer a picture is a table of brightness numbers — and before the network sees it, we stretch the brightness (equalisation) and shrink the numbers around 0 (normalisation), in exactly the same way every time.</p>
 <h2 id="️-the-map-of-this-lesson-18">🗺️ The map of this lesson</h2>
@@ -7610,7 +7681,7 @@ new pixels: 0 0 0 0 128 128 128 212 212 255     (the same picture, but using the
 <ol type="1">
 <li><strong>Pixel art (10 min).</strong> 8 × 8 squared paper: students write numbers 0–255 to draw a smiley; a neighbour shades it.</li>
 <li><strong>By hand (5 min).</strong> Normalise pixels 0, 128, 255 with the project's numbers.</li>
-<li><strong>Live:</strong> in <code>13_FaceEmotion/02_examples/01_images_and_data.ipynb</code>, darken a face and run <code>cv2.equalizeHist</code>.</li>
+<li><strong>Live:</strong> in <code>14_FaceID/02_examples/01_faces_and_preparation.ipynb</code>, darken a face and run <code>cv2.equalizeHist</code>.</li>
 </ol>
 <h2 id="7-do-it-yourself">7. Do it yourself</h2>
 <details><summary>1. Normalise pixels 0, 128 and 255.</summary>
@@ -7653,8 +7724,8 @@ new pixels: 0 0 0 0 128 128 128 212 212 255     (the same picture, but using the
 </thead>
 <tbody>
 <tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/vision/preprocessor.py</code> → <code>FacePreprocessor.crop_face</code>, <code>to_model_input</code>, <code>process</code> · <code>app/ml/dataset.py</code> → <code>EqualizeHist</code>, <code>build_train_transform</code>, <code>build_eval_transform</code> · <code>config.py</code> → <code>NORMALIZE_MEAN/STD</code> · theory <code>13_FaceEmotion/01_theory/03_images_nn.md</code> §3 · notebook <code>01_images_and_data.ipynb</code></td>
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/cropper.py</code> → <code>FaceCropper.cut</code>, <code>normalise</code> · <code>ml/dataset.py</code> → <code>load_olivetti</code> · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -7678,7 +7749,7 @@ new pixels: 0 0 0 0 128 128 128 212 212 255     (the same picture, but using the
 </ul>
 <a id="20_neurons_softmax"></a><h1 id="lesson-20--a-neural-network-from-zero-neurons-layers-softmax-cross-entropy">Lesson 20 — A neural network from zero: neurons, layers, softmax, cross-entropy</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stage 3) · background for everyone  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §5, §8; Lessons 12 (logistic regression), 19  ·  <strong>After this:</strong> Lessons 21, 22</p>
+<p><strong>For:</strong> Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) · Seif (WineGrader stage 6b) · Eran (HotelCancel stage 4) · Kosai (CreditDefault stage 5)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §5, §8; Lessons 12 (logistic regression), 19  ·  <strong>After this:</strong> Lessons 21, 22</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a neural network is many tiny "multiply, add, bend" units arranged in layers, each layer building more complex clues from the one before, ending in one score per class that softmax turns into probabilities.</p>
 <h2 id="️-the-map-of-this-lesson-19">🗺️ The map of this lesson</h2>
@@ -7903,8 +7974,24 @@ p − y = (0.785, −0.825, 0.039)
 </thead>
 <tbody>
 <tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/ml/network.py</code> → <code>EmotionNet.forward</code> (returns logits) · <code>app/ml/predictor.py</code> → <code>predict</code> (softmax for display) · <code>trainer.py</code> → <code>nn.CrossEntropyLoss</code> · theory <code>13_FaceEmotion/01_theory/03_images_nn.md</code> §4.1–4.4, 4.9 · notebook <code>02_neurons_to_resnet.ipynb</code></td>
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/softmax.py</code> → <code>softmax</code>, <code>SoftmaxClassifier.forward</code> · theory <a href="../../14_FaceID/01_theory/04_softmax.md"><code>04_softmax</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/softmax.py</code> → <code>softmax</code>, <code>SoftmaxGD.forward</code> · theory <a href="../../09_MatchPredict/01_theory/03_softmax_gd.md"><code>03_softmax_gd</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/softmax.py</code> → <code>SoftmaxClassifier.forward</code> · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/models.py</code> → <code>MLP.forward</code> · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/models.py</code> → <code>SmallMLP.forward</code> · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -7932,7 +8019,7 @@ p − y = (0.785, −0.825, 0.039)
 </ul>
 <a id="21_backprop_optimizers"></a><h1 id="lesson-21--how-a-network-learns-backpropagation-optimisers-and-the-learning-rate-schedule">Lesson 21 — How a network learns: backpropagation, optimisers and the learning-rate schedule</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stage 4 — the training loop)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §9 (slope); Lessons 12 (gradient descent), 20  ·  <strong>After this:</strong> Lesson 24</p>
+<p><strong>For:</strong> Kosai (CreditDefault stage 3) · Eran (HotelCancel stage 4) · Seif (WineGrader stage 6b) · Ryan (FaceID stage 3) · Dani (MatchPredict stage 3)  ·  <strong>Time:</strong> 3 × 45 min <strong>Before:</strong> Lesson 00 §9 (slope); Lessons 12 (gradient descent), 20  ·  <strong>After this:</strong> Lesson 24</p>
 </blockquote>
 <p><strong>In one sentence:</strong> after each wrong answer, backpropagation passes the blame backwards through the network to find how every weight should change, and the optimiser moves every weight a small step in that direction — a million times.</p>
 <h2 id="️-the-map-of-this-lesson-20">🗺️ The map of this lesson</h2>
@@ -8200,12 +8287,24 @@ epochs 4–50 (cosine):     lr = 0.5 × lr_max × (1 + cos(π × t / 47))  falls
 </thead>
 <tbody>
 <tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/ml/trainer.py</code> → <code>ModelTrainer.__init__</code> (AdamW, scheduler), <code>train_one_epoch</code> (the 3 lines), <code>validate</code>, <code>fit</code>, <code>plot_history</code> · theory <code>13_FaceEmotion/01_theory/03_images_nn.md</code> §4.5, 4.7–4.11 · notebook <code>03_training_loop.ipynb</code></td>
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/models.py</code> → <code>SmallMLP.backward</code>, <code>Classifier.step</code> · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 <tr class="even">
-<td>PhishGuard</td>
-<td>the same step by hand: exercises <code>ex07_gradient</code>, <code>ex08_fit_logistic</code> (Lesson 12)</td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/models.py</code> → <code>MLP.backward</code>, <code>Model.step</code> · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/mlp.py</code> → <code>NeuralNetClassifier.backward</code> · <code>ml/netfit.py</code> → <code>sgd_step</code> · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/softmax.py</code> → <code>SoftmaxClassifier.backward</code>, <code>SoftmaxClassifier.step</code> · theory <a href="../../14_FaceID/01_theory/04_softmax.md"><code>04_softmax</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/softmax.py</code> → <code>SoftmaxGD.backward</code>, <code>SoftmaxGD.step</code> · theory <a href="../../09_MatchPredict/01_theory/03_softmax_gd.md"><code>03_softmax_gd</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -8236,7 +8335,7 @@ epochs 4–50 (cosine):     lr = 0.5 × lr_max × (1 + cos(π × t / 47))  falls
 </ul>
 <a id="22_convolution_pooling"></a><h1 id="lesson-22--convolution-a-small-stencil-that-slides-over-the-picture">Lesson 22 — Convolution: a small stencil that slides over the picture</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion — EmotionNet)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 19, 20  ·  <strong>After this:</strong> Lesson 23</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 19, 20  ·  <strong>After this:</strong> Lesson 23</p>
 </blockquote>
 <p><strong>In one sentence:</strong> instead of one giant layer looking at all pixels at once, a CNN slides small stencils (filters) over the picture, making maps of where each pattern appears — and stacks of such layers see edges, then face parts, then expressions.</p>
 <h2 id="️-the-map-of-this-lesson-21">🗺️ The map of this lesson</h2>
@@ -8467,20 +8566,7 @@ block [3 1 / 0 2] → 3      block [1 2 / 7 4] → 7</code></pre>
 </details>
 
 <h2 id="9-in-your-project-3">9. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/ml/network.py</code> → the stem <code>Conv3x3 → BN → ReLU</code>, <code>ResidualBlock</code> (stride 2 to shrink), global average pooling · theory <code>13_FaceEmotion/01_theory/05_cnn.md</code> §5.1–5.3, 5.7 · notebook <code>02_neurons_to_resnet.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-22">🎬 Watch &amp; explore</h2>
 <ul>
 <li><p>CNN Explainer — <a href="https://poloclub.github.io/cnn-explainer/">interactive CNN</a> | | | |---|---| | <a href="https://www.youtube.com/watch?v=KuXjwB4LzSA"><img src="https://img.youtube.com/vi/KuXjwB4LzSA/mqdefault.jpg" width="240" alt="video"></a> | <strong>3Blue1Brown — But what is a convolution?</strong> (23 min). Sliding and multiplying, including blur and edge filters on images. | | <a href="https://www.youtube.com/watch?v=uihBwtPIBxM"><img src="https://img.youtube.com/vi/uihBwtPIBxM/mqdefault.jpg" width="240" alt="video"></a> | <strong>Computerphile — Finding the Edges (Sobel Operator)</strong>. The edge filter of Part 2 on real photos. |</p></li>
@@ -8488,7 +8574,7 @@ block [3 1 / 0 2] → 3      block [1 2 / 7 4] → 7</code></pre>
 </ul>
 <a id="23_resnet_batchnorm"></a><h1 id="lesson-23--emotionnet-residual-blocks-batchnorm-dropout-and-train-vs-eval">Lesson 23 — EmotionNet: residual blocks, BatchNorm, Dropout, and <code>train()</code> vs <code>eval()</code></h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stage 3 — <code>network.py</code>)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 20–22  ·  <strong>After this:</strong> Lessons 24, 26</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 20–22  ·  <strong>After this:</strong> Lessons 24, 26</p>
 </blockquote>
 <p><strong>In one sentence:</strong> EmotionNet stacks residual blocks — layers that only learn a <em>correction</em> and pass their input around them on a shortcut — plus BatchNorm (a z-score inside the network) and Dropout (random switch-offs), and the switch <code>eval()</code> tells the last two to behave when the model is used.</p>
 <h2 id="️-the-map-of-this-lesson-22">🗺️ The map of this lesson</h2>
@@ -8715,20 +8801,7 @@ total                                           230,144</code></pre>
 </details>
 
 <h2 id="10-in-your-project-4">10. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/ml/network.py</code> → <code>ResidualBlock.__init__/forward</code>, <code>EmotionNet.__init__/forward</code> · <code>app/ml/predictor.py</code> → <code>load_model</code> (calls <code>eval()</code>) · theory <code>13_FaceEmotion/01_theory/05_cnn.md</code> §5.4–5.8, <code>03_images_nn.md</code> §4.6, 4.12 · notebook <code>02_neurons_to_resnet.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-23">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -8756,7 +8829,7 @@ total                                           230,144</code></pre>
 </ul>
 <a id="24_training_in_practice"></a><h1 id="lesson-24--training-in-practice-augmentation-class-weights-label-smoothing-early-stopping">Lesson 24 — Training in practice: augmentation, class weights, label smoothing, early stopping</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stage 4 — training on the GPU)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 01, 21, 23  ·  <strong>After this:</strong> the evaluation chapter (Lesson 03 for 7 classes)</p>
+<p><strong>For:</strong> Eran (HotelCancel stage 4) · Kosai (CreditDefault stage 4) · Liraz (PhishGuard stage 5) · Seif (WineGrader stage 6b) · Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) · Laith (SpamClassifier stage 5)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 01, 21, 23  ·  <strong>After this:</strong> the evaluation chapter (Lesson 03 for 7 classes)</p>
 </blockquote>
 <p><strong>In one sentence:</strong> four standard tricks — change the training pictures a little every time, make mistakes on rare emotions cost more, don't demand 100 % certainty, and keep the best epoch — turn a network that memorises into one that generalises.</p>
 <h2 id="️-the-map-of-this-lesson-23">🗺️ The map of this lesson</h2>
@@ -9016,8 +9089,32 @@ counter reaches 8 (patience) → stop</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/ml/dataset.py</code> → <code>build_train_transform</code>, <code>build_eval_transform</code>, <code>compute_class_weights</code>, <code>FER2013Dataset.class_counts</code> · <code>app/ml/trainer.py</code> → <code>fit</code>, <code>save_checkpoint</code>, <code>plot_history</code> · <code>config.py</code> → <code>LABEL_SMOOTHING = 0.1</code>, <code>EARLY_STOPPING_PATIENCE = 8</code>, <code>EPOCHS = 50</code> · theory <code>13_FaceEmotion/01_theory/06_data_training.md</code> · notebook <code>03_training_loop.ipynb</code></td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>ml/callbacks.py</code> → <code>EarlyStopping.on_epoch_end</code>, <code>EarlyStopping.restore</code> · <code>ml/trainer.py</code> → <code>Trainer.fit</code> · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/callbacks.py</code> → <code>EarlyStopping.restore</code> · <code>ml/tuning.py</code> → <code>grid_network</code> · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/ml/callbacks.py</code> → <code>ReduceLR</code>, <code>Checkpoint</code> · theory <a href="../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md"><code>05_callbacks_tuning_forest</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>ml/netfit.py</code> → <code>class_weights</code>, <code>train_net</code> · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/trainer.py</code> → <code>Trainer.fit</code> · <code>ml/tuning.py</code> → <code>grid_search</code> · theory <a href="../../14_FaceID/01_theory/05_training_callbacks_tuning.md"><code>05_training_callbacks_tuning</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/callbacks.py</code> → <code>EarlyStopping.restore</code> · <code>ml/tuning.py</code> → <code>grid_lr</code> · theory <a href="../../09_MatchPredict/01_theory/05_tuning.md"><code>05_tuning</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>model/callbacks.py</code> → <code>EarlyStopping</code>, <code>Checkpoint</code> · theory <a href="../../10_SpamClassifier/01_theory/05_logistic.md"><code>05_logistic</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -9040,7 +9137,7 @@ counter reaches 8 (patience) → stop</code></pre>
 </ul>
 <a id="25_face_detection_haar"></a><h1 id="lesson-25--finding-the-face-haar-features-the-integral-image-and-the-cascade">Lesson 25 — Finding the face: Haar features, the integral image and the cascade</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stage 2)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §5; Lesson 19  ·  <strong>After this:</strong> Lesson 26</p>
+<p><strong>For:</strong> Ryan (FaceID stage 5)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §5; Lesson 19  ·  <strong>After this:</strong> Lesson 26</p>
 </blockquote>
 <p><strong>In one sentence:</strong> to find a face fast, check simple light/dark patterns (computed in 4 reads each thanks to the integral image) in a chain of quick tests that throws away almost every non-face window at the first steps.</p>
 <h2 id="️-the-map-of-this-lesson-24">🗺️ The map of this lesson</h2>
@@ -9262,8 +9359,8 @@ of 100,000 windows:                   100,000 × 0.00000024 ≈ 0.02 false detec
 </thead>
 <tbody>
 <tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/vision/haar_detector.py</code> → <code>HaarCascadeDetector.__init__/detect</code> (<code>detectMultiScale</code>) · <code>app/vision/face_detector.py</code> → <code>detect_largest</code>, <code>create_detector</code> · <code>app/models/detection.py</code> → <code>with_margin</code>, <code>crop</code> · <code>app/vision/dnn_detector.py</code> (the alternative) · theory <code>13_FaceEmotion/01_theory/07_detection_realtime.md</code> §7 · notebook <code>04_detection_and_realtime.ipynb</code></td>
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/cropper.py</code> → <code>FaceCropper.find_face</code>, <code>FaceCropper.is_small_face</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -9290,7 +9387,7 @@ of 100,000 windows:                   100,000 × 0.00000024 ≈ 0.02 false detec
 </ul>
 <a id="26_realtime_smoothing"></a><h1 id="lesson-26--real-time-the-frame-budget-the-camera-thread-and-a-label-that-doesnt-flicker">Lesson 26 — Real time: the frame budget, the camera thread, and a label that doesn't flicker</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceEmotion stage 5) · the thread part also for Liraz (Lesson 32)  ·  <strong>Time:</strong> 45 – 60 min <strong>Before:</strong> Lesson 00 §2; Lessons 23, 25  ·  <strong>After this:</strong> the real-time chapter of the book</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 45 – 60 min <strong>Before:</strong> Lesson 00 §2; Lessons 23, 25  ·  <strong>After this:</strong> the real-time chapter of the book</p>
 </blockquote>
 <p><strong>In one sentence:</strong> read the camera in its own thread and always show the newest frame, and average the last few frames' probabilities so the label stays calm — accepting a tiny delay.</p>
 <h2 id="️-the-map-of-this-lesson-25">🗺️ The map of this lesson</h2>
@@ -9481,20 +9578,7 @@ averaging:              happy (0.6 + 0.6 + 0.0) / 3 = 0.4      sad (0.4 + 0.4 + 
 </details>
 
 <h2 id="9-in-your-project-5">9. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>FaceEmotion</td>
-<td><code>app/vision/camera.py</code> → <code>CameraService.start</code>, <code>_reader_loop</code>, <code>read</code>, <code>stop</code> · <code>app/ml/smoothing.py</code> → <code>TemporalSmoother.update/reset/current</code> · <code>app/controllers/app_controller.py</code> → <code>start_capture</code>, <code>_on_frame</code> · <code>app/utils/fps.py</code> · config <code>SMOOTHING_WINDOW = 5</code> · theory <code>13_FaceEmotion/01_theory/07_detection_realtime.md</code> §8 · notebook <code>04_detection_and_realtime.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-26">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>Moving average explained</em> — <a href="https://www.youtube.com/results?search_query=moving+average+filter+smoothing+explained">search on YouTube</a></li>
@@ -9503,7 +9587,7 @@ averaging:              happy (0.6 + 0.6 + 0.0) / 3 = 0.4      sad (0.4 + 0.4 + 
 </ul>
 <a id="27_intervals_overlap"></a><h1 id="lesson-27--do-two-stays-collide-half-open-intervals-and-a-two-comparison-rule">Lesson 27 — Do two stays collide? Half-open intervals and a two-comparison rule</h1>
 <blockquote>
-<p><strong>For:</strong> Eran (HotelManager stage 1 — "the heart")  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Python <code>date</code>, <code>and</code> / <code>or</code> / <code>not</code>  ·  <strong>After this:</strong> Lessons 28, 30, 33</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Python <code>date</code>, <code>and</code> / <code>or</code> / <code>not</code>  ·  <strong>After this:</strong> Lessons 28, 30, 33</p>
 </blockquote>
 <p><strong>In one sentence:</strong> write a stay as [check-in, check-out) — nights, not days — and two stays collide exactly when <code>a &lt; d and c &lt; b</code>: two comparisons that cover every possible case.</p>
 <h2 id="️-the-map-of-this-lesson-26">🗺️ The map of this lesson</h2>
@@ -9708,20 +9792,7 @@ free  =  (d ≤ a)  OR  (b ≤ c)</code></pre>
 </details>
 
 <h2 id="10-in-your-project-5">10. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HotelManager</td>
-<td><code>hotelmanager/models/date_range.py</code> → <code>DateRange.__post_init__</code>, <code>nights</code>, <code>overlaps</code>, <code>contains</code>, <code>nights_list</code> · <code>models/entities.py</code> → <code>Booking.occupies</code> · <code>booking/availability.py</code> → <code>is_room_free</code>, <code>free_rooms</code> · <code>BookingRepository.in_period</code> · exercises ex01–ex04 · theory <code>18_HotelManager/01_theory/03_intervals.md</code> · notebook <code>01_intervals.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-27">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>Check if two intervals overlap</em> — <a href="https://www.youtube.com/results?search_query=check+if+two+intervals+overlap">search on YouTube</a></li>
@@ -9731,7 +9802,7 @@ free  =  (d ≤ a)  OR  (b ≤ c)</code></pre>
 </ul>
 <a id="28_allocation_strategies"></a><h1 id="lesson-28--which-free-room-to-give-first-fit-best-fit-preference--and-the-strategy-pattern">Lesson 28 — Which free room to give? First-Fit, Best-Fit, Preference — and the Strategy pattern</h1>
 <blockquote>
-<p><strong>For:</strong> Eran (HotelManager stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 27; Python <code>min</code>/<code>max</code> with <code>key</code>  ·  <strong>After this:</strong> the experiment chapter of the book; Lesson 29</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 27; Python <code>min</code>/<code>max</code> with <code>key</code>  ·  <strong>After this:</strong> the experiment chapter of the book; Lesson 29</p>
 </blockquote>
 <p><strong>In one sentence:</strong> when several rooms are free, the rule for choosing one decides who gets turned away later — so we write three rules, measure them on 200 simulated months, and program them so the hotel can swap the rule with one line.</p>
 <h2 id="️-the-map-of-this-lesson-27">🗺️ The map of this lesson</h2>
@@ -9971,20 +10042,7 @@ compare third values: 102 &lt; 201  → 102 wins</code></pre>
 </details>
 
 <h2 id="8-in-your-project-2">8. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HotelManager</td>
-<td><code>hotelmanager/booking/allocation.py</code> → <code>FirstFreeStrategy</code>, <code>BestFitStrategy</code>, <code>PreferenceStrategy.score/choose</code>, <code>create</code> · <code>booking/availability.py</code> → <code>free_rooms</code> · <code>HotelService.create_booking</code> · exercises ex05–ex07 · theory <code>18_HotelManager/01_theory/04_allocation.md</code> · notebook <code>02_allocation.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-28">🎬 Watch &amp; explore</h2>
 <ul>
 <li>Refactoring Guru — <a href="https://refactoring.guru/design-patterns/strategy">The Strategy pattern</a></li>
@@ -9992,7 +10050,7 @@ compare third values: 102 &lt; 201  → 102 wins</code></pre>
 </ul>
 <a id="29_rule_chain_pricing"></a><h1 id="lesson-29--what-does-the-stay-cost-and-why-a-chain-of-pricing-rules">Lesson 29 — What does the stay cost, and why? A chain of pricing rules</h1>
 <blockquote>
-<p><strong>For:</strong> Eran (HotelManager stage 4)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1 (percentages); Lesson 27 (nights); Python classes  ·  <strong>After this:</strong> Lesson 30</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §1 (percentages); Lesson 27 (nights); Python classes  ·  <strong>After this:</strong> Lesson 30</p>
 </blockquote>
 <p><strong>In one sentence:</strong> build the price as a chain of small rules — base, weekend, long stay, extras, VAT — each adding visible invoice lines, and remember that the order of the rules changes the total.</p>
 <h2 id="️-the-map-of-this-lesson-28">🗺️ The map of this lesson</h2>
@@ -10205,20 +10263,7 @@ TOTAL          4,466.30                         ≠ 4,445.06</code></pre>
 </details>
 
 <h2 id="8-in-your-project-3">8. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HotelManager</td>
-<td><code>hotelmanager/pricing/rules.py</code> → <code>Season.contains</code>, <code>PricingContext.season_for</code>, <code>BaseRateRule</code>, <code>WeekendSurchargeRule</code>, <code>LongStayDiscountRule</code>, <code>ExtrasRule</code>, <code>VatRule</code> (each <code>.lines</code>) · <code>pricing/engine.py</code> → <code>PricingEngine.quote</code>, <code>cancellation_fee</code> · <code>models/entities.py</code> → <code>Quote.subtotal/total</code> · exercises ex08–ex10 · theory <code>18_HotelManager/01_theory/05_pricing.md</code> · notebook <code>03_pricing.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-29">🎬 Watch &amp; explore</h2>
 <ul>
 <li>Refactoring Guru — <a href="https://refactoring.guru/design-patterns/chain-of-responsibility">Chain of Responsibility</a></li>
@@ -10227,7 +10272,7 @@ TOTAL          4,466.30                         ≠ 4,445.06</code></pre>
 </ul>
 <a id="30_state_machines"></a><h1 id="lesson-30--finite-state-machines-making-illegal-moves-impossible">Lesson 30 — Finite state machines: making illegal moves impossible</h1>
 <blockquote>
-<p><strong>For:</strong> Eran (the booking life cycle) · Liraz (the game server + scoring)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Python <code>Enum</code>, classes  ·  <strong>After this:</strong> Lessons 32, 33</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Python <code>Enum</code>, classes  ·  <strong>After this:</strong> Lessons 32, 33</p>
 </blockquote>
 <p><strong>In one sentence:</strong> keep the program in exactly one named state at a time and allow only the arrows you drew — then illegal actions (cancel after check-in, a late answer) are not "forgotten checks" but simply impossible.</p>
 <h2 id="the-story-30">The story</h2>
@@ -10483,24 +10528,7 @@ t = 14.9 s:  0.1 / 15      = 0.0067  × 1000 =    7  → raised to the minimum 1
 </details>
 
 <h2 id="9-in-your-project-6">9. In your project</h2>
-<table>
-<thead>
-<tr class="header">
-<th>Project</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>HotelManager</td>
-<td><code>hotelmanager/models/entities.py</code> → <code>BookingStatus.blocks_room</code>, <code>Booking.occupies</code> · <code>booking/hotel_service.py</code> → <code>create_booking</code>, <code>check_in</code>, <code>check_out</code>, <code>cancel</code> · <code>PricingEngine.cancellation_fee</code> · exercises ex11–ex13 · theory <code>18_HotelManager/01_theory/06_fsm.md</code> · notebook <code>04_state_machine.ipynb</code></td>
-</tr>
-<tr class="even">
-<td>LanGame</td>
-<td><code>langame/server/game_engine.py</code> → <code>start_game</code>, <code>next_question</code>, <code>record_answer</code>, <code>close_question</code>, <code>end_game</code> · <code>server/score_engine.py</code> → <code>points_for</code>, <code>score_round</code> · <code>common/models.py</code> → <code>build_leaderboard</code> · theory <code>05_LanGame/01_theory/05_state_machine_scoring.md</code> · notebook <code>03_game_engine.ipynb</code></td>
-</tr>
-</tbody>
-</table>
+<p>No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").</p>
 <h2 id="-watch--explore-30">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -10517,7 +10545,7 @@ t = 14.9 s:  0.1 / 15      = 0.0067  × 1000 =    7  → raised to the minimum 1
 </ul>
 <a id="31_tcp_framing"></a><h1 id="lesson-31--tcp-is-a-stream-sockets-the-protocol-and-message-framing">Lesson 31 — TCP is a stream: sockets, the protocol and message framing</h1>
 <blockquote>
-<p><strong>For:</strong> Liraz (LanGame stages 1–2)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Python bytes/strings, JSON  ·  <strong>After this:</strong> Lessons 32, 30</p>
+<p><strong>For:</strong> Eran (HotelCancel stage 6a, 6b) · Kosai (CreditDefault stage 6b) · Dani (MatchPredict stage 6b) · Laith (SpamClassifier stage 7a, 7b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 7b) · Ryan (FaceID stage 6a, 6b)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Python bytes/strings, JSON  ·  <strong>After this:</strong> Lessons 32, 30</p>
 </blockquote>
 <p><strong>In one sentence:</strong> TCP delivers a reliable stream of bytes with no message boundaries, so every message must end with a marker (a newline) and the receiver must collect bytes in a buffer until a full message has arrived.</p>
 <h2 id="️-the-map-of-this-lesson-29">🗺️ The map of this lesson</h2>
@@ -10771,8 +10799,32 @@ after #4:  buffer = {&quot;type&quot;:&quot;JOIN&quot;,…}}⏎{&quot;type&quot;
 </thead>
 <tbody>
 <tr class="odd">
-<td>LanGame</td>
-<td><code>langame/common/protocol.py</code> → <code>Message.to_wire</code>, <code>Message.from_wire</code>, <code>MessageBuffer.feed</code> · <code>server/client_handler.py</code> → <code>run</code>, <code>send</code> · <code>server/game_server.py</code> → <code>serve_forever</code>, <code>broadcast</code> · <code>client/network_client.py</code> → <code>_reader_loop</code>, <code>send</code> · config <code>SERVER_PORT = 5050</code>, <code>MAX_MESSAGE_BYTES</code> · theory <code>05_LanGame/01_theory/02_networks.md</code>, <code>03_sockets_protocol.md</code> · notebooks <code>01_tcp_stream_and_framing.ipynb</code>, <code>04_mini_server.ipynb</code></td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>server/server.py</code> → <code>BookingServer.read_line</code>, <code>BookingServer.client</code> · <code>controllers/reservations_controller.py</code> → <code>ReservationsController.send</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>server/credit_server.py</code> → <code>CreditServer.serve_client</code> · <code>controllers/credit_client.py</code> → <code>CreditClient.exchange</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>server/match_server.py</code> → <code>MatchServer.serve_client</code> · <code>controllers/match_client.py</code> → <code>MatchClient.exchange</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>server/socket_server.py</code> → <code>SocketServer.serve_client</code> · <code>presenter/scan_client.py</code> → <code>ScanClient.send</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/server/socket_server.py</code> → <code>SocketServer.serve_client</code> · <code>phishguard/controllers/scan_client.py</code> → <code>ScanClient.send</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>server/grade_server.py</code> → <code>GradeServer.serve_client</code> · <code>controllers/grade_client.py</code> → <code>GradeClient.send</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>server/id_server.py</code> → <code>IdServer.serve_client</code> · <code>controllers/id_client.py</code> → <code>IdClient.send</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -10792,7 +10844,7 @@ after #4:  buffer = {&quot;type&quot;:&quot;JOIN&quot;,…}}⏎{&quot;type&quot;
 </ul>
 <a id="32_threads_locks"></a><h1 id="lesson-32--threads-race-conditions-and-locks">Lesson 32 — Threads, race conditions and locks</h1>
 <blockquote>
-<p><strong>For:</strong> Liraz (LanGame — server and client) · Ryan (the camera thread, Lesson 26)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 31  ·  <strong>After this:</strong> Lesson 33</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 7a, 7b) · Eran (HotelCancel stage 6a, 6b) · Kosai (CreditDefault stage 6b) · Dani (MatchPredict stage 6b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 7b) · Ryan (FaceID stage 6a, 6b)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 31  ·  <strong>After this:</strong> Lesson 33</p>
 </blockquote>
 <p><strong>In one sentence:</strong> when several threads change the same data, their read–change–write steps can interleave and lose work; a lock lets only one thread at a time into that critical section — use one lock, with <code>with</code>, and hold it briefly.</p>
 <h2 id="️-the-map-of-this-lesson-30">🗺️ The map of this lesson</h2>
@@ -11015,12 +11067,32 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 </thead>
 <tbody>
 <tr class="odd">
-<td>LanGame</td>
-<td><code>langame/server/game_engine.py</code> (one <code>self._lock</code>) · <code>server/client_handler.py</code> (one thread per player) · <code>server/game_server.py</code> → <code>serve_forever</code>, <code>broadcast</code> · <code>client/network_client.py</code> → <code>_reader_loop</code> · <code>client/controllers/client_controller.py</code> → <code>_poll_inbox</code> · <code>database/db.py</code> → <code>get_connection</code> · theory <code>05_LanGame/01_theory/04_threads.md</code> · notebook <code>02_threads_and_locks.ipynb</code></td>
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>server/protocol.py</code> → <code>ModelHolder.get</code>, <code>ModelHolder.swap</code> · <code>server/socket_server.py</code> → <code>SocketServer.client_thread</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
 </tr>
 <tr class="even">
-<td>FaceEmotion</td>
-<td><code>app/vision/camera.py</code> (Lock + copy)</td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>server/server.py</code> → <code>BookingServer.welcome</code> · <code>controllers/train_controller.py</code> → <code>TrainController.start</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>data_access/db.py</code> → <code>Database.write</code> · <code>server/credit_server.py</code> → <code>CreditServer.client_thread</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>server/controller.py</code> → <code>MatchController.deploy</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/data/database.py</code> → <code>Database.get</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>server/grade_server.py</code> → <code>GradeServer.client_thread</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>controllers/train_controller.py</code> → <code>TrainController.start_training</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -11033,7 +11105,7 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 </ul>
 <a id="33_databases"></a><h1 id="lesson-33--the-database-constraints-transactions-indexes-parameters">Lesson 33 — The database: constraints, transactions, indexes, parameters</h1>
 <blockquote>
-<p><strong>For:</strong> Eran (HotelManager) · Liraz (LanGame) · every project with SQLite  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> basic SQL (SELECT, INSERT, WHERE)  ·  <strong>After this:</strong> the database chapter of the book</p>
+<p><strong>For:</strong> Kosai (CreditDefault stage 6a) · Eran (HotelCancel stage 6a, 6b) · Dani (MatchPredict stage 6a) · Laith (SpamClassifier stage 7a, 7b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 1, 2) · Ryan (FaceID stage 6a, 6b)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> basic SQL (SELECT, INSERT, WHERE)  ·  <strong>After this:</strong> the database chapter of the book</p>
 </blockquote>
 <p><strong>In one sentence:</strong> let the database itself refuse bad rows (constraints), group changes so they happen all-or-nothing (transactions), find rows without reading them all (indexes), and never paste user text into SQL (parameters).</p>
 <h2 id="️-the-map-of-this-lesson-31">🗺️ The map of this lesson</h2>
@@ -11336,16 +11408,32 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 </thead>
 <tbody>
 <tr class="odd">
-<td>HotelManager</td>
-<td><code>hotelmanager/database/db.py</code> → <code>get_connection</code> (PRAGMA), <code>connection</code> (transaction), <code>initialize_schema</code> · <code>database/repositories.py</code> → <code>BookingRepository.in_period</code>, <code>InvoiceRepository.add</code> · theory <code>18_HotelManager/01_theory/07_database.md</code></td>
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>data_access/repositories.py</code> → <code>ScoreRepository.save_many</code>, <code>UserRepository.fails_since</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
 </tr>
 <tr class="even">
-<td>LanGame</td>
-<td><code>langame/database/db.py</code>, <code>repositories.py</code> → <code>GameRepository.save_game</code> (one transaction) · theory <code>05_LanGame/01_theory/06_database.md</code></td>
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>data_access/repositories.py</code> → <code>BookingRepository.forecast</code>, <code>UserRepository.set_fails</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
 </tr>
 <tr class="odd">
-<td>all the others</td>
-<td><code>database/db.py</code> + <code>repositories.py</code> in every skeleton — the same ideas</td>
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>data_access/repositories.py</code> → <code>RatingRepository.replace_all</code>, <code>PredictionRepository.mine</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>data_access/feedback_repo.py</code> → <code>FeedbackRepository.error_rate_last_week</code> · <code>data_access/key_repo.py</code> → <code>KeyRepository.role_of</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/data/repositories.py</code> → <code>ScanRepository.daily_stats</code>, <code>KeyRepository.role_of</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>data_access/wine_repository.py</code> → <code>WineRepository.duplicates</code>, <code>WineRepository.approve</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>data_access/repositories.py</code> → <code>RequestRepository.results_by_day</code> · <code>data_access/people_store.py</code> → <code>PeopleStore.delete</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
 </tr>
 </tbody>
 </table>

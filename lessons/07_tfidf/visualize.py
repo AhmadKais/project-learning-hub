@@ -111,7 +111,7 @@ STOP = set(stopwords.words("english")) | {"and", "the", "of", "in", "to", "a", "
         "involving", "built", "completed", "applied", "personal", "project", "online", "course", "members",
         "trained", "documentation", "migration", "legacy", "component", "code", "reviews", "email", "phone"}
 if L.wanted("real_cv"):
-    with open(data("31_ResumeMatch", "resumes.csv"), encoding="utf-8") as f:
+    with open(data("resumes.csv"), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     tok = [[w for w in re.findall(r"[a-z][a-z+#.]*[a-z+#]|[a-z]", r["text"].lower()) if w not in STOP]
            for r in rows]
@@ -204,7 +204,7 @@ if L.wanted("df_bug"):
 
 # ---------------------------------------------------------------- 8. real SMS: the words with the highest TF-IDF in spam vs ham
 if L.wanted("spam_ham_words"):
-    with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+    with open(data("sms_spam.csv"), encoding="utf-8") as f:
         sms = list(csv.DictReader(f))
     toks = [[w for w in re.findall(r"[a-z']+", r["text"].lower()) if len(w) >= 3 and w not in STOP] for r in sms]
     lab = np.array([r["label"] == "spam" for r in sms])

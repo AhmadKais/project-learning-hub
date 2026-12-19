@@ -1,9 +1,9 @@
-"""Generate the synthetic CV collection for 31_ResumeMatch.
+"""Generate the synthetic CV collection the text lessons (06-10) draw from.
 
 Real CVs are personal data, so the examples use invented ones. Everything here
 is random but reproducible (fixed seed): run it again and you get the same files.
 
-Writes into 31_ResumeMatch/data/:
+Writes into lessons/_data/:
     resumes.csv   id, role, text                          (200 CVs)
     jobs.csv      job_id, title, text, relevant_ids        (5 job adverts + the "right answers")
 
@@ -21,7 +21,7 @@ import csv
 import random
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "31_ResumeMatch" / "data"
+ROOT = Path(__file__).resolve().parent.parent / "lessons" / "_data"
 rng = random.Random(2026)
 
 ROLES = {

@@ -1,6 +1,6 @@
 # Lesson 31 — TCP is a stream: sockets, the protocol and message framing
 
-> **For:** Liraz (LanGame stages 1–2) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Eran (HotelCancel stage 6a, 6b) · Kosai (CreditDefault stage 6b) · Dani (MatchPredict stage 6b) · Laith (SpamClassifier stage 7a, 7b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 7b) · Ryan (FaceID stage 6a, 6b) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Python bytes/strings, JSON &nbsp;·&nbsp; **After this:** Lessons 32, 30
 
 **In one sentence:** TCP delivers a reliable stream of bytes with no message boundaries, so every message must end with
@@ -243,7 +243,13 @@ A client that never sends a newline would make the buffer grow forever and fill 
 
 | Project | Where |
 |---|---|
-| LanGame | `langame/common/protocol.py` → `Message.to_wire`, `Message.from_wire`, `MessageBuffer.feed` · `server/client_handler.py` → `run`, `send` · `server/game_server.py` → `serve_forever`, `broadcast` · `client/network_client.py` → `_reader_loop`, `send` · config `SERVER_PORT = 5050`, `MAX_MESSAGE_BYTES` · theory `05_LanGame/01_theory/02_networks.md`, `03_sockets_protocol.md` · notebooks `01_tcp_stream_and_framing.ipynb`, `04_mini_server.ipynb` |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/server.py` → `BookingServer.read_line`, `BookingServer.client` · `controllers/reservations_controller.py` → `ReservationsController.send` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `server/credit_server.py` → `CreditServer.serve_client` · `controllers/credit_client.py` → `CreditClient.exchange` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/match_server.py` → `MatchServer.serve_client` · `controllers/match_client.py` → `MatchClient.exchange` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/socket_server.py` → `SocketServer.serve_client` · `presenter/scan_client.py` → `ScanClient.send` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/server/socket_server.py` → `SocketServer.serve_client` · `phishguard/controllers/scan_client.py` → `ScanClient.send` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/grade_server.py` → `GradeServer.serve_client` · `controllers/grade_client.py` → `GradeClient.send` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `server/id_server.py` → `IdServer.serve_client` · `controllers/id_client.py` → `IdClient.send` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
 
 ## 🎬 Watch & explore
 

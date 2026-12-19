@@ -1,6 +1,6 @@
 # Lesson 21 — How a network learns: backpropagation, optimisers and the learning-rate schedule
 
-> **For:** Ryan (FaceEmotion stage 4 — the training loop) &nbsp;·&nbsp; **Time:** 3 × 45 min
+> **For:** Kosai (CreditDefault stage 3) · Eran (HotelCancel stage 4) · Seif (WineGrader stage 6b) · Ryan (FaceID stage 3) · Dani (MatchPredict stage 3) &nbsp;·&nbsp; **Time:** 3 × 45 min
 > **Before:** Lesson 00 §9 (slope); Lessons 12 (gradient descent), 20 &nbsp;·&nbsp; **After this:** Lesson 24
 
 **In one sentence:** after each wrong answer, backpropagation passes the blame backwards through the network to find how
@@ -251,8 +251,11 @@ No — overfitting (Lessons 01, 24). It's doing its job on the training data too
 
 | Project | Where |
 |---|---|
-| FaceEmotion | `app/ml/trainer.py` → `ModelTrainer.__init__` (AdamW, scheduler), `train_one_epoch` (the 3 lines), `validate`, `fit`, `plot_history` · theory `13_FaceEmotion/01_theory/03_images_nn.md` §4.5, 4.7–4.11 · notebook `03_training_loop.ipynb` |
-| PhishGuard | the same step by hand: exercises `ex07_gradient`, `ex08_fit_logistic` (Lesson 12) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `SmallMLP.backward`, `Classifier.step` · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `MLP.backward`, `Model.step` · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/mlp.py` → `NeuralNetClassifier.backward` · `ml/netfit.py` → `sgd_step` · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/softmax.py` → `SoftmaxClassifier.backward`, `SoftmaxClassifier.step` · theory [`04_softmax`](../../14_FaceID/01_theory/04_softmax.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/softmax.py` → `SoftmaxGD.backward`, `SoftmaxGD.step` · theory [`03_softmax_gd`](../../09_MatchPredict/01_theory/03_softmax_gd.md) |
 
 ## 🎬 Watch & explore
 

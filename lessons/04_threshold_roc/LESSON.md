@@ -1,6 +1,6 @@
 # Lesson 04 — Where do we draw the line? Thresholds and the ROC curve
 
-> **For:** Laith (spam threshold) · Dani (PhishGuard threshold, ROC) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Laith (SpamClassifier stage 6) · Liraz (PhishGuard stage 6) · Eran (HotelCancel stage 5) · Kosai (CreditDefault stage 4) · Ryan (FaceID stage 4) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 03 (TP, FP, precision, recall)
 
 **In one sentence:** a model gives each example a **score** from 0 to 1; **people** choose the line (threshold) above which
@@ -316,8 +316,11 @@ It's actually very good but **upside down** — almost always the good links sco
 
 | Project | Where |
 |---|---|
-| Spam | `spamclassifier/ml/threshold.py` → `choose_threshold` (precision ≥ 0.98) |
-| PhishGuard | `phishguard/ml/evaluator.py` → `ModelEvaluator.choose_threshold` (recall ≥ 0.95), `compare` · exercises ex10–ex12 |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/threshold.py` → `ThresholdSelector.choose` · `model/metrics.py` → `roc_curve`, `auc` · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/evaluator.py` → `choose_threshold`, `auc` · theory [`06_threshold_metrics`](../../12_PhishGuard/01_theory/06_threshold_metrics.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/evaluator.py` → `cost`, `best_threshold`, `auc` · theory [`06_metrics_threshold`](../../06_HotelCancel/01_theory/06_metrics_threshold.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/threshold.py` → `ThresholdPicker.pick` · `ml/metrics.py` → `roc_curve`, `auc` · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/reject.py` → `choose_t_prob`, `choose_t_face` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
 
 ## 🎬 Watch & explore
 

@@ -8,7 +8,7 @@ from common import *  # noqa: F401,F403
 
 L = Lesson(__file__)
 
-white = np.genfromtxt(data("32_WineGrader", "winequality-white.csv"), delimiter=";", skip_header=1)
+white = np.genfromtxt(data("winequality-white.csv"), delimiter=";", skip_header=1)
 cols = ["fixed acidity", "volatile acidity", "citric acid", "residual sugar", "chlorides",
         "free sulfur dioxide", "total sulfur dioxide", "density", "pH", "sulphates", "alcohol", "quality"]
 ALC, SO2 = cols.index("alcohol"), cols.index("total sulfur dioxide")

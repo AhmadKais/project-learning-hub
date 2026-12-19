@@ -1,6 +1,6 @@
 # Lesson 13 — Decision trees and random forests: a flow chart that writes itself
 
-> **For:** Dani (PhishGuard — second model, feature importance) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Liraz (PhishGuard stage 5) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §1, §4; Lessons 01, 03, 12 &nbsp;·&nbsp; **After this:** comparing the two models (Lesson 04)
 
 **In one sentence:** a decision tree is a flow chart of yes/no questions that the computer builds by always asking the
@@ -277,7 +277,7 @@ are. A tree asks about digits first and then asks about hyphens **only in one br
 
 | Project | Where |
 |---|---|
-| PhishGuard | exercise `ex09_gini_gain` · `phishguard/ml/trainer.py` → `ModelTrainer.build_forest`, `fit_with_search` · `ml/evaluator.py` → `importances`, `compare` · theory `12_PhishGuard/01_theory/05_callbacks_tuning_forest.md` · notebook `04_forest_and_threshold.ipynb` |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/forest.py` → `RandomForestModel.fit`, `RandomForestModel.importances` · theory [`05_callbacks_tuning_forest`](../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md) |
 
 ## 🎬 Watch & explore
 

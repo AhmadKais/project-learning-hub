@@ -1,6 +1,6 @@
 # Lesson 28 — Which free room to give? First-Fit, Best-Fit, Preference — and the Strategy pattern
 
-> **For:** Eran (HotelManager stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 27; Python `min`/`max` with `key` &nbsp;·&nbsp; **After this:** the experiment chapter of the book; Lesson 29
 
 **In one sentence:** when several rooms are free, the rule for choosing one decides who gets turned away later — so we
@@ -237,9 +237,7 @@ short-term income matters most. Say which, and show the numbers.
 
 ## 8. In your project
 
-| Project | Where |
-|---|---|
-| HotelManager | `hotelmanager/booking/allocation.py` → `FirstFreeStrategy`, `BestFitStrategy`, `PreferenceStrategy.score/choose`, `create` · `booking/availability.py` → `free_rooms` · `HotelService.create_booking` · exercises ex05–ex07 · theory `18_HotelManager/01_theory/04_allocation.md` · notebook `02_allocation.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 

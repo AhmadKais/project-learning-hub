@@ -4,8 +4,9 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# FER-2013 is not ours to redistribute - each student downloads it (see 13_FaceEmotion/data/README.md)
-13_FaceEmotion/data/fer2013/
+# FER-2013 is not ours to redistribute - each student downloads it (see lessons/_data/README.md)
+lessons/_data/fer2013/
+lessons/_data/_smallnet.pt
 
 # files the notebooks write while running
 */data/_*

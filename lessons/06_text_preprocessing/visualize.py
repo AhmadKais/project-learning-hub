@@ -138,7 +138,7 @@ if L.wanted("tokenizers"):
 
 # ---------------------------------------------------------------- 4. Zipf: a few words are everywhere
 if L.wanted("zipf"):
-    with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+    with open(data("sms_spam.csv"), encoding="utf-8") as f:
         texts = [r["text"].lower() for r in csv.DictReader(f)]
     cnt = Counter(w for t in texts for w in WORD_RE.findall(t))
     ranked = cnt.most_common()
@@ -215,7 +215,7 @@ if L.wanted("stem_families"):
 
 # ---------------------------------------------------------------- 7. top words before and after removing stop-words (real SMS)
 if L.wanted("stopwords_before_after"):
-    with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+    with open(data("sms_spam.csv"), encoding="utf-8") as f:
         sms = list(csv.DictReader(f))
     fig, axes = plt.subplots(1, 2, figsize=(14, 6))
     for ax, drop in [(axes[0], False), (axes[1], True)]:

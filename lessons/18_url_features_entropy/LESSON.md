@@ -1,6 +1,6 @@
 # Lesson 18 — A URL as numbers: feature engineering and Shannon entropy
 
-> **For:** Dani (PhishGuard stage 1 — the heart of the project) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Liraz (PhishGuard stage 1) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §1, §4, §7; Lesson 01; Python strings &nbsp;·&nbsp; **After this:** Lessons 12, 13
 
 **In one sentence:** a model can't "look" at a link, so we turn each clue a person would notice — who really owns the
@@ -239,7 +239,7 @@ safe (or the reverse) — confidently and silently. That's train/serve skew.
 
 | Project | Where |
 |---|---|
-| PhishGuard | `phishguard/features/url_parser.py` → `URLParser.parse` · `features/extractor.py` → `shannon_entropy`, `URLFeatureExtractor.extract`, `extract_many` · `models/entities.py` → `FeatureVector.as_list` · exercises ex01–ex04 · theory `12_PhishGuard/01_theory/03_features.md` · notebook `01_parse_and_features.ipynb` |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/parser.py` → `UrlParser.parse`, `registrable_domain` · `phishguard/ml/features.py` → `entropy` · `phishguard/ml/features_text.py` → `CharEntropy` · `phishguard/ml/extractor.py` → `FeatureExtractor.extract` · theory [`03_features`](../../12_PhishGuard/01_theory/03_features.md) |
 
 ## 🎬 Watch & explore
 

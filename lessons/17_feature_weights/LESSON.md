@@ -1,6 +1,6 @@
 # Lesson 17 — Learning how much each feature matters: coordinate search
 
-> **For:** Seif (WineGrader stage 6) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** Seif (WineGrader stage 6) · Kosai (CreditDefault stage 5) · Eran (HotelCancel stage 5) · Laith (SpamClassifier stage 4) · Liraz (PhishGuard stage 6) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 02, 05, 15 &nbsp;·&nbsp; **After this:** the tuning / results chapter of the book
 
 **In one sentence:** give each feature a "volume knob" in the distance, and let the computer turn one knob at a time,
@@ -240,7 +240,11 @@ doesn't help on this data", and why.
 
 | Project | Where |
 |---|---|
-| WineGrader | `winegrader/ml/weights.py` → `cv_score`, `neighbours_from_matrix`, `FoldDistances` (`term`, `score`), `learn_weights` · `ml/callbacks.py` → `EarlyStopping`, `HistoryLogger`, `Checkpoint` · `ml/evaluation.py` → `nested_cv` · theory `32_WineGrader/01_theory/06_tuning_weights.md` · notebook `05_feature_weights.ipynb` |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/weights.py` → `learn_weights` · `ml/fold_distances.py` → `FoldDistances.changed`, `FoldDistances.score` · theory [`06_tuning_weights_callbacks`](../../13_WineGrader/01_theory/06_tuning_weights_callbacks.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/explainer.py` → `Explainer.reasons` · theory [`06_fairness_and_reasons`](../../03_CreditDefault/01_theory/06_fairness_and_reasons.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/explainer.py` → `Explainer.contributions`, `Explainer.reasons` · theory [`04_logistic`](../../06_HotelCancel/01_theory/04_logistic.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/explainer.py` → `Explainer.top_reasons` · theory [`04_naive_bayes`](../../10_SpamClassifier/01_theory/04_naive_bayes.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/logistic.py` → `LogisticRegression.contributions` · `phishguard/ml/explainer.py` → `Explainer.explain` · theory [`04_logistic`](../../12_PhishGuard/01_theory/04_logistic.md) |
 
 ## 🎬 Watch & explore
 

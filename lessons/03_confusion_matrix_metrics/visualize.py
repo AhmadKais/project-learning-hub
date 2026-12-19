@@ -13,7 +13,7 @@ from sklearn.model_selection import train_test_split
 L = Lesson(__file__)
 
 # ---- a simple model on the real SMS data, to get real probabilities ---------------
-with open(data("08_SpamClassifier", "sms_spam.csv"), encoding="utf-8") as f:
+with open(data("sms_spam.csv"), encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 texts = [r["text"] for r in rows]
 y = np.array([r["label"] == "spam" for r in rows], dtype=int)
@@ -171,8 +171,8 @@ if L.wanted("macro_f1"):
     from sklearn.neighbors import KNeighborsClassifier
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
-    red = np.genfromtxt(data("32_WineGrader", "winequality-red.csv"), delimiter=";", skip_header=1)
-    wht = np.genfromtxt(data("32_WineGrader", "winequality-white.csv"), delimiter=";", skip_header=1)
+    red = np.genfromtxt(data("winequality-red.csv"), delimiter=";", skip_header=1)
+    wht = np.genfromtxt(data("winequality-white.csv"), delimiter=";", skip_header=1)
     W = np.vstack([red, wht])
     grade = np.digitize(W[:, -1], [6, 7])          # <=5 low, 6 medium, >=7 high
     pred = cross_val_predict(make_pipeline(StandardScaler(), KNeighborsClassifier(15, weights="distance")),

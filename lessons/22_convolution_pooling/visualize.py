@@ -169,7 +169,7 @@ def _equalize(img):
 
 def _smallnet_conv1():
     import torch
-    sd = torch.load(HUB / "13_FaceEmotion" / "data" / "_smallnet.pt", map_location="cpu", weights_only=False)
+    sd = torch.load(HUB / "lessons" / "_data" / "_smallnet.pt", map_location="cpu", weights_only=False)
     return sd["features.0.0.weight"][:, 0].numpy()          # (32, 3, 3)
 
 

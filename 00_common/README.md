@@ -41,7 +41,7 @@ pip install -r requirements.txt
 
 You will see `(.venv)` at the start of the prompt. Every time you open a new terminal, run the `activate` line again.
 
-**FaceEmotion only:** also install PyTorch for your graphics card — see `13_FaceEmotion/START_HERE.md`.
+No project needs PyTorch: every model is written with numpy. (Only the teacher needs it, to redraw lessons 22-24.)
 
 ## 4. Run a notebook
 

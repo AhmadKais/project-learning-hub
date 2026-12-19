@@ -1,6 +1,6 @@
 # Lesson 30 — Finite state machines: making illegal moves impossible
 
-> **For:** Eran (the booking life cycle) · Liraz (the game server + scoring) &nbsp;·&nbsp; **Time:** 2 × 45 min
+> **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Python `Enum`, classes &nbsp;·&nbsp; **After this:** Lessons 32, 33
 
 **In one sentence:** keep the program in exactly one named state at a time and allow only the arrows you drew — then
@@ -234,10 +234,7 @@ Error — no arrow leaves CHECKED_OUT. The message says the stay already ended. 
 
 ## 9. In your project
 
-| Project | Where |
-|---|---|
-| HotelManager | `hotelmanager/models/entities.py` → `BookingStatus.blocks_room`, `Booking.occupies` · `booking/hotel_service.py` → `create_booking`, `check_in`, `check_out`, `cancel` · `PricingEngine.cancellation_fee` · exercises ex11–ex13 · theory `18_HotelManager/01_theory/06_fsm.md` · notebook `04_state_machine.ipynb` |
-| LanGame | `langame/server/game_engine.py` → `start_game`, `next_question`, `record_answer`, `close_question`, `end_game` · `server/score_engine.py` → `points_for`, `score_round` · `common/models.py` → `build_leaderboard` · theory `05_LanGame/01_theory/05_state_machine_scoring.md` · notebook `03_game_engine.ipynb` |
+No project of this year uses this. It stays here as background: it is useful to know, and a good question to be ready for in the defence ("why didn't you use ...?").
 
 ## 🎬 Watch & explore
 
