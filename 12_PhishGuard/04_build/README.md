@@ -14,7 +14,7 @@ goes into the book.
 | [5](stage_5.md) | 2 weeks | callbacks, monitoring, 5-fold tuning, the forest | the tuning table |
 | [6](stage_6.md) | 2 weeks | threshold, explanation, model bundle | PR curve, a bad bundle refused |
 | [7a](stage_7a.md) | 1 week | the database | repository tests green |
-| [7b](stage_7b.md) | 2 weeks | the TLS server, the client, the three screens | two machines working |
+| [7b](stage_7b.md) | 2 weeks | the TLS server, the client, the three screens | the app works through the server |
 | [8](stage_8.md) | 2 weeks | the final test, security checks, the book | submission |
 
 ## Getting started (once)

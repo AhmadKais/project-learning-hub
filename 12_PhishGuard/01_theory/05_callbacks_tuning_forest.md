@@ -25,13 +25,15 @@ Every epoch is saved in `run_metrics` (with the lr), so the book can show exactl
 
 ## Tuning: 5-fold CV grouped by domain
 
-The grid of the proposal - 12 logistic settings and 9 forest settings, 41 seconds in all:
+The grid of the proposal - 12 logistic settings and 9 forest settings, 45 seconds in all.
+Inside a fold the logistic regression trains a fixed 60 epochs: early stopping would watch the
+fold's test part, and then that part would help to choose - it would not be a test any more.
 
 | lr \ reg | 0 | 0.001 | 0.01 | 0.1 |
 |---|---|---|---|---|
-| 0.001 | 0.719 | 0.719 | 0.719 | 0.716 |
-| 0.01 | 0.751 | 0.751 | 0.747 | 0.730 |
-| **0.1** | 0.750 | **0.753** | 0.748 | 0.731 |
+| 0.001 | 0.720 | 0.720 | 0.720 | 0.717 |
+| 0.01 | 0.749 | 0.749 | 0.746 | 0.732 |
+| **0.1** | 0.751 | **0.752** | 0.748 | 0.735 |
 
 (mean F1 at 0.5; the std is about 0.04). Strong L2 (0.1) pulls the weights to 0 and hurts -
 on both train and validation.
@@ -66,4 +68,4 @@ so it is the comparison, not the model in the server.
 
 - Normal KFold on the rows - the same domain in train and test of a fold.
 - Tuning on the test part.
-- Saying "the forest wins" without the std: 0.845 ± 0.034 vs 0.753 ± 0.042 - here the gap is real.
+- Saying "the forest wins" without the std: 0.845 ± 0.034 vs 0.752 ± 0.042 - here the gap is real.

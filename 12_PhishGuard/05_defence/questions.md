@@ -55,3 +55,18 @@ Answer aloud, then check [`answers.md`](answers.md).
 28. How do you protect the database from a URL like ';DROP TABLE scans;--?
 29. What does the server do with a 70 KB request or a wrong key?
 30. How does the wrong-features query help improve the model?
+
+## The window, the threads and the databases
+
+31. Follow one click on 'Scan' all the way to the server and back. Which classes take part?
+32. Why does the app show the real site as plain text and never as a link?
+33. Inside the 5-fold CV the logistic regression trains a fixed 60 epochs. Why not early stopping?
+34. After an error the server closes the connection, and after 30 quiet seconds too. What does the app do?
+35. Why is deploy accepted only from DEPLOY_FROM, even with the admin key?
+36. Why does the database class use the Singleton pattern?
+37. run_server.py builds the repositories, the Predictor and Commands and passes them in. What is this, and why?
+38. What do check_same_thread=False, the lock and PRAGMA foreign_keys do?
+39. 'Delete history' deletes the scans of everyone. Is that right?
+40. Where is the look of the window decided? How would you make the project yours?
+41. What is the difference between tune.py, train.py and evaluate.py?
+42. What does the Statistics screen show, and where does each number come from?

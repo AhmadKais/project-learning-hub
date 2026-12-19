@@ -46,7 +46,7 @@ def is_ip(host):
 
 ## 1.3 `UrlParser.parse` in `phishguard/ml/parser.py`
 
-Refuse an empty or too long address (PhishGuardError). Split: scheme before "://", fragment after "#", query after "?", path after the first "/". Decode %xx in the authority, then the host is AFTER THE LAST "@" (before it is userinfo). A ":" in the host separates the port. Lowercase the host; no host -> PhishGuardError.
+Refuse an empty or too long address (PhishGuardError). Split: scheme before "://", fragment after "#", query after "?", path after the first "/". Decode %xx in the authority, then the host is AFTER THE LAST "@" (before it is userinfo). A ":" in the host separates the port. Lowercase the host; no host, or a space in the host -> PhishGuardError.
 
 <details><summary>Solution</summary>
 
@@ -69,6 +69,8 @@ def parse(self, url):
     host = host.lower().strip(".")
     if not host:
         raise PhishGuardError("the address has no host")
+    if any(c.isspace() for c in host):
+        raise PhishGuardError("this is not a web address: the site name has a space")
     return UrlParts(scheme.lower(), userinfo, host, port, "/" + path if path else "", query,
                     fragment, host.split("."))
 ```

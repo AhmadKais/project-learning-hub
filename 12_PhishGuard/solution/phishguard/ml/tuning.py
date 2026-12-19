@@ -3,11 +3,9 @@ import time
 
 import numpy as np
 
-from phishguard.ml.callbacks import EarlyStopping
 from phishguard.ml.evaluator import metrics
 from phishguard.ml.forest import create_model
 from phishguard.ml.scaler import Scaler
-from phishguard.ml.trainer import Trainer
 
 GRID = ([("logistic_regression", {"lr": lr, "reg": reg})
          for lr in [0.001, 0.01, 0.1] for reg in [0, 0.001, 0.01, 0.1]]
@@ -28,7 +26,7 @@ def run_fold(name, params, X, y, train, test, epochs=60):
     Xtr, Xte = scaler.transform(X[train]), scaler.transform(X[test])
     model = create_model(name, **params)
     if name == "logistic_regression":
-        Trainer(model, [EarlyStopping(10)], epochs).fit(Xtr, y[train], Xte, y[test])
+        model.fit(Xtr, y[train], epochs)   # a fixed number of epochs: the test fold must not decide when to stop
     else:
         model.fit(Xtr, y[train])
     return metrics(y[test], model.predict_proba(Xte))

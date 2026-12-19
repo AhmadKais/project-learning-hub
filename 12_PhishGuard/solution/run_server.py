@@ -11,6 +11,8 @@ from phishguard.server.socket_server import SocketServer
 
 if len(sys.argv) > 1:
     config.HOST = sys.argv[1]
+if not config.CERT.exists():
+    sys.exit("no certificate - run make_cert.py first")
 predictor = None
 try:
     predictor = Predictor(Bundle.load(config.BUNDLE_DIR, config.CODE_VERSION))

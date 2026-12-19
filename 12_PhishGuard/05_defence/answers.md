@@ -86,7 +86,7 @@ Checkpoint keeps the weights of the best validation F1; EarlyStopping stops afte
 
 **19. How did you tune, and what did you choose?**
 
-5-fold cross-validation grouped by domain, on train + validation only. Logistic: lr 0.1, reg 0.001 (F1 0.753 ± 0.042). Forest: 100 trees, no depth limit (F1 0.845 ± 0.034).
+5-fold cross-validation grouped by domain, on train + validation only. Logistic: lr 0.1, reg 0.001 (F1 0.752 ± 0.042). Forest: 100 trees, no depth limit (F1 0.845 ± 0.034).
 
 **20. Compute the Gini gain of a split by hand.**
 
@@ -135,3 +135,51 @@ readline is limited to 64 KB + 1 - too_large; a wrong key - bad_key (its sha256 
 **30. How does the wrong-features query help improve the model?**
 
 features_log stores the contribution of all 18 features of every scan. For scans marked wrong it shows which feature pushed them - for the Google false alarm it is has_suspicious_word (+3.19).
+
+**31. Follow one click on 'Scan' all the way to the server and back. Which classes take part?**
+
+ScanView's button -> AppController.scan (refuses an empty box, clears the old verdict) -> ScanClient.send adds the key and writes one JSON line over TLS -> SocketServer.serve_client reads it (64 KB) -> Commands.handle checks cmd and check_key -> scan: Predictor.scan (UrlParser, the 18 features, the scaler, the logistic regression, the threshold, the Explainer) -> ScanRepository.add saves the scan and its 18 feature rows -> one line back -> AppController -> App.show_result -> ScanView shows the verdict, the real site and the 3 reasons.
+
+**32. Why does the app show the real site as plain text and never as a link?**
+
+A link can be clicked by mistake - and clicking is exactly what a phishing page wants. The server never opens the address either (test_never_visits_the_scanned_url): everything is decided from the text of the address.
+
+**33. Inside the 5-fold CV the logistic regression trains a fixed 60 epochs. Why not early stopping?**
+
+Early stopping watches a validation part. In run_fold the only other part is the fold's test part - if it decided when to stop, it would help choose the model and its score would be too good. A fixed number of epochs keeps the test fold a real test.
+
+**34. After an error the server closes the connection, and after 30 quiet seconds too. What does the app do?**
+
+ScanClient.send closes its side after an error answer. Before the next message, or when the server closed a quiet connection (an empty answer or an OSError), it opens a new TLS connection and tries once more - the user notices nothing.
+
+**35. Why is deploy accepted only from DEPLOY_FROM, even with the admin key?**
+
+Two locks are better than one: a stolen admin key alone cannot replace the model, because the request must also come from the training station's address. On one computer that address is 127.0.0.1; on two computers the training computer's IP goes into DEPLOY_FROM.
+
+**36. Why does the database class use the Singleton pattern?**
+
+Database.get gives one connection per file for the whole program, so every repository shares it and its lock - two connections to one file could write at the same moment. Only ':memory:' gets a new one every time, so every test starts with an empty database.
+
+**37. run_server.py builds the repositories, the Predictor and Commands and passes them in. What is this, and why?**
+
+Dependency injection: an object gets its parts instead of making them. The tests give Commands an in-memory database and a small bundle and start the server on port 0 - the same classes, no real files.
+
+**38. What do check_same_thread=False, the lock and PRAGMA foreign_keys do?**
+
+The server's threads share one SQLite connection; Python's check is turned off, so the lock makes the writers take turns. foreign_keys=ON makes SQLite enforce REFERENCES - without it ON DELETE CASCADE does nothing and Delete history would leave the feature rows behind.
+
+**39. 'Delete history' deletes the scans of everyone. Is that right?**
+
+The server keeps one shared history (scans have no user), and the button asks first. It is the privacy promise: a user can remove every address from the server. With many users the next step would be a user column in scans, so each one deletes only their own - a good personal extension.
+
+**40. Where is the look of the window decided? How would you make the project yours?**
+
+views/style.py: the colour lines at the top (dark slate, red for suspicious, green for legitimate), the named fonts, the ttk theme (Accent.TButton for the main button of each screen, tables with coloured headings) and the chart colours. The window calls style.apply once.
+
+**41. What is the difference between tune.py, train.py and evaluate.py?**
+
+tune.py searches the settings with 5-fold CV by domain on the training and validation parts. train.py trains with the chosen settings, picks both thresholds on validation and writes the bundle. evaluate.py opens the test part ONCE at the end, against the targets. Tuning after seeing the test part would make the test number a lie.
+
+**42. What does the Statistics screen show, and where does each number come from?**
+
+One stats request gives three things. The model: its version, date and validation results come from the bundle's meta.json, the threshold from model.json. Per day: daily_stats groups the scans by the date part of scanned_at and counts all and the suspicious ones, with the average time - the bar chart shows the last 14 days. And wrong_features joins features_log with the scans the users marked wrong, so it shows which features misled the model most.

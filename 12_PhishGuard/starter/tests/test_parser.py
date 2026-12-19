@@ -47,6 +47,8 @@ def test_bad_input():
         P.parse("http://a.com/" + "a" * 3000)
     with pytest.raises(PhishGuardError):
         P.parse("http:///path-only")
+    with pytest.raises(PhishGuardError, match="space"):
+        P.parse("not a url at all")
 
 
 def test_same_host_as_urllib_on_real_urls():

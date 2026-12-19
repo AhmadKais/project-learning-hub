@@ -38,7 +38,10 @@ class HistoryView(ttk.Frame):
             return
         path = filedialog.asksaveasfilename(defaultextension=".csv")
         if path:
-            n = self.c.export_csv(path, self.rows)
+            try:
+                n = self.c.export_csv(path, self.rows)
+            except OSError as e:
+                return messagebox.showerror("Export", f"cannot write the file: {e}")
             messagebox.showinfo("Export", f"{n} scans written")
 
     def delete(self):

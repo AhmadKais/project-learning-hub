@@ -47,6 +47,8 @@ class UrlParser:
         host = host.lower().strip(".")
         if not host:
             raise PhishGuardError("the address has no host")
+        if any(c.isspace() for c in host):
+            raise PhishGuardError("this is not a web address: the site name has a space")
         return UrlParts(scheme.lower(), userinfo, host, port, "/" + path if path else "", query,
                         fragment, host.split("."))
 

@@ -32,6 +32,9 @@ works on a URL nobody has seen before. It **never visits the URL**: no HTTP, no 
    -> threshold, bundle/  --deploy-->
 ```
 
+The three columns are three programs. One computer is enough: run each in its own terminal
+(the steps: [`07_guide/run_it.md`](../07_guide/run_it.md)); a second computer is optional.
+
 ## The pipeline for one URL
 
 `http://www.paypal.com@192.168.4.7/verify-account/login.php`

@@ -37,7 +37,9 @@ python run_server.py            # terminal 1 (machine B)
 python run_app.py               # terminal 2 - type the key
 ```
 
-Two machines: on machine B `python make_cert.py <its-ip>` and `python run_server.py <its-ip>`;
+Every step on one computer, with the real output: [`07_guide/run_it.md`](../07_guide/run_it.md).
+
+Two computers (optional - one is enough): on machine B `python make_cert.py <its-ip>` and `python run_server.py <its-ip>`;
 copy `cert.pem` (never key.pem) to machine A and run `python run_app.py <server-ip>`. Open
 port 5070 in the firewall of machine B. Put machine A's address in `DEPLOY_FROM` in `config.py` on
 machine B: a deploy from any other address is refused, as the proposal says. The keys are made
@@ -53,4 +55,4 @@ with `add_key.py` - no key is in the code, so the public repository never holds 
 ## Done when
 
 - [ ] 60 tests green
-- [ ] the app on one computer talks to the server on another
+- [ ] the app works through the server ([`07_guide/run_it.md`](../07_guide/run_it.md) - one computer is enough)

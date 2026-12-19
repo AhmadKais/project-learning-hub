@@ -31,6 +31,8 @@ class StatsView(ttk.Frame):
         self.model.config(text=f"Model {m['version']}  (trained {m['trained_at']})   threshold "
                                f"{m['threshold']}\nValidation: precision {val.get('precision', 0):.3f}"
                                f"   recall {val.get('recall', 0):.3f}   F1 {val.get('f1', 0):.3f}")
+        if m["version"] is None:
+            self.model.config(text="No model on the server yet - deploy one")
         days = list(reversed(stats["daily"]))[-14:]
         self.ax.clear()
         x = range(len(days))

@@ -43,6 +43,8 @@ class App(tk.Tk):
 
     def show_connected(self, model):
         text = f"connected (TLS) · model {model['version']} · threshold {model['threshold']}"
+        if model["version"] is None:
+            text = "connected (TLS) · no model on the server yet - deploy one"
         self.status.config(text=text)
 
     def show_result(self, reply):

@@ -5,7 +5,7 @@
 ## 1 | The URL parser (RFC 3986) | tests/test_parser.py
 phishguard/ml/parser.py::split_once | Split text at the first (or, with from_right, the last) sep. No sep -> ("", text).
 phishguard/ml/parser.py::is_ip | True when the host is four numbers 0..255 with dots between them.
-phishguard/ml/parser.py::UrlParser.parse | Refuse an empty or too long address (PhishGuardError). Split: scheme before "://", fragment after "#", query after "?", path after the first "/". Decode %xx in the authority, then the host is AFTER THE LAST "@" (before it is userinfo). A ":" in the host separates the port. Lowercase the host; no host -> PhishGuardError.
+phishguard/ml/parser.py::UrlParser.parse | Refuse an empty or too long address (PhishGuardError). Split: scheme before "://", fragment after "#", query after "?", path after the first "/". Decode %xx in the authority, then the host is AFTER THE LAST "@" (before it is userinfo). A ":" in the host separates the port. Lowercase the host; no host, or a space in the host -> PhishGuardError.
 phishguard/ml/parser.py::registrable_domain | The name someone bought: the last two labels (evil.ru), or the last three when the last two are in TWO_PART (bbc.co.uk). An IP stays as it is.
 
 ## 2 | The URLs and a split by domain | tests/test_dataset.py
