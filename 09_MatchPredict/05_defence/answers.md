@@ -137,3 +137,51 @@ Strategy: OutcomeModel with three models behind one predict_proba. Observer: the
 **31. How do you know ml/ does not depend on the interface?**
 
 A test reads every import in ml/ with the ast module and fails if it finds tkinter, socket, ssl, sqlite3, views, server or controllers. Another test checks that the views never import socket or SQL, and one checks that every file is at most 120 lines.
+
+**32. Follow one click on 'Predict' all the way to the server and back. Which classes take part?**
+
+PredictTab.predict reads the two teams and the ground -> ClientController.predict refuses a team that is not in the list -> MatchClient.send adds the token and writes one JSON line over TLS -> MatchServer.serve_client reads it (8 KB, 20 a second) -> MatchController.handle checks the token and the role -> predict: field checks the types, a team cannot play itself, Predictor.predict takes both ratings, the gap with H, the softmax -> PredictionRepository.add saves it in the history -> one line back -> PredictTab draws the three bars.
+
+**33. Why does training run in a thread, and how do the epochs reach the chart without the thread touching the window?**
+
+Elo over 50,000 matches and the softmax take seconds; in the window's thread the window would freeze. Tkinter is not thread safe, so only its own thread may change widgets. The LiveChart callback puts ('epoch', epoch, train_loss, val_loss) in a queue.Queue; TrainTab.poll runs every 200 ms with after(), empties the queue and redraws. The Train button is disabled until 'done' or 'error' arrives.
+
+**34. What is a token, why does the client send it with every message, and what happens after 60 minutes?**
+
+After a good login the server makes a random token (secrets) and keeps (name, role, expiry) in memory. The client sends the token instead of the password, so a new connection after a quiet minute still works and the password is kept nowhere. After 60 minutes Auth.who removes the token: the client gets 'unauthorized', ClientController forgets the client and the window shows the login form again.
+
+**35. The server closes a connection after 10 quiet seconds. Why, and what does the client do?**
+
+A client that connects and says nothing would hold a thread forever (an easy attack). MatchClient.send sees an empty answer or an OSError, closes, and tries once more on a new connection - with the token, so the journalist notices nothing.
+
+**36. An admin sends a new result. What changes, what does not, and what happens when the server restarts?**
+
+One Elo update moves the two teams' ratings at once; W and b do not change (only training changes them). save_ratings writes the new ratings into the server's bundle with a new sha256, so a restart keeps them. The predictions waiting for that match get their result. A new deploy brings the trained ratings back, so the match must be added to data/results.csv before the next training.
+
+**37. Why is the sha256 in meta.json, if the server itself rewrites model.json after a result?**
+
+The hash protects against a file that was changed by someone else or broken on the way - load_bundle refuses it. The server writes its own bundle and computes a new hash right away, in the same lock, so its own change is allowed and any other change is still caught.
+
+**38. run_server.py builds Database, the repositories, Auth and MatchController and passes them in. What is this, and why?**
+
+Dependency injection: an object gets its parts instead of making them. The tests give the controller an in-memory database, a fake clock for the lock and the tokens, and port 0 for the server - the same classes, no real files and no waiting 15 minutes.
+
+**39. Why are there two folders, bundles/current and bundles/server?**
+
+Machine A writes bundles/current after every training; machine B loads only bundles/server. A deploy sends the files over TLS; unpack writes them to a NEW folder, checks the sha256 and every key, and only then swaps it in under a lock. So the server never reads a half-written or broken bundle, and on one computer the two programs never touch each other's files.
+
+**40. After every training the station writes about 66,000 ratings rows. How, and why so fast?**
+
+RatingRepository.replace_all deletes the old rows and calls write_many: executemany inside ONE transaction, one commit to the disk instead of 66,000. Either all rows are saved or none. The index on (team, date) makes the chart of one team fast.
+
+**41. What do check_same_thread=False, the lock in Database and PRAGMA foreign_keys do?**
+
+The server's threads share one SQLite connection; Python's check is turned off, so a Lock makes every read and write take turns. foreign_keys=ON makes SQLite enforce REFERENCES - without it ON DELETE CASCADE (runs -> epochs) does nothing.
+
+**42. Where is the look of the windows decided? How would you make the project yours?**
+
+views/style.py: the colour lines at the top (pitch green, the two team colours), the named fonts, the ttk theme (Accent.TButton for the main button of each screen, tables with coloured headings) and the chart colours. Every window calls style.apply once.
+
+**43. What is the difference between analyse.py, evaluate.py and the station window?**
+
+analyse.py looks at the data before any model (the chapter about the data). evaluate.py is the experiment: the grids on the validation years, the baselines, the test years opened once, calibration, the World Cup 2022 - its tables go into the book. The station trains one setting interactively, shows the curves live and deploys. All three use the same ml/ code.

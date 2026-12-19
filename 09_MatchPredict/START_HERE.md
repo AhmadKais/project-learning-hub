@@ -13,7 +13,8 @@ softmax model that you train with gradient descent. The same probabilities let y
 World Cup 10,000 times and give every team its chance to win. The hard parts are honesty in time
 (a match is predicted only from matches before it), scoring probabilities (log loss and
 calibration, not only accuracy), and explaining why 60% is a good result in a sport this random.
-The system runs on two machines: a training station, and a TLS server for the journalists.
+The system has two parts - a training station, and a TLS server for the journalists - which run
+as separate programs (one computer is enough).
 
 ## What is in this folder
 
@@ -23,8 +24,9 @@ The system runs on two machines: a training station, and a TLS server for the jo
 | [`02_examples/`](02_examples) | 4 notebooks on the real matches | Run All, then change numbers and run again |
 | [`03_exercises/`](03_exercises/exercises.py) | 14 small functions + tests + `solutions.py` | `pytest test_exercises.py -k ex01 -v` |
 | [`04_build/`](04_build/README.md) | the 7 stages of your proposal, one page each | your plan for the year |
-| [`05_defence/`](05_defence/questions.md) | 31 questions and answers | test yourself every few weeks |
+| [`05_defence/`](05_defence/questions.md) | 43 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 49 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
+| [`07_guide/`](07_guide/README.md) | how to run everything, every feature, every file and the ready-made code explained | when you run, demo or defend the project |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 

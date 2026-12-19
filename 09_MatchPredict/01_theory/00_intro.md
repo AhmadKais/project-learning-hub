@@ -56,6 +56,9 @@ useless ([chapter 01](01_data_and_time.md)).
                                       └────────────────────────┘
 ```
 
+The three boxes are three programs. One computer is enough: run each in its own terminal (the
+steps: [`07_guide/run_it.md`](../07_guide/run_it.md)); a second computer is optional.
+
 [Chapter 07](07_system_security.md) explains the bundle, the protocol, the login and the
 security.
 

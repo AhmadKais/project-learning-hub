@@ -4,7 +4,7 @@ import threading
 import time
 from pathlib import Path
 
-from ml.bundle import BundleError, load_bundle, unpack
+from ml.bundle import BundleError, load_bundle, save_ratings, unpack
 from ml.predictor import Predictor, UnknownTeam
 from ml.simulator import TournamentSimulator, check_groups
 
@@ -102,6 +102,7 @@ class MatchController:
             raise BadField("goals must be 0..50")
         with self.lock:
             new = self.predictor.add_result(home, away, hg, ag, field(msg, "neutral", bool))
+            save_ratings(self.bundle_dir, self.predictor.model, self.predictor.rater.ratings)
         self.predictions.set_result(home, away, "home" if hg > ag else "draw" if hg == ag else "away")
         return {"ratings": new}
 

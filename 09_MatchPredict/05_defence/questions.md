@@ -53,3 +53,18 @@ Answer aloud, then check [`answers.md`](answers.md).
 29. What stops a user from overloading the server?
 30. Which design patterns did you use, and where?
 31. How do you know ml/ does not depend on the interface?
+
+## The windows, the threads and the databases
+
+32. Follow one click on 'Predict' all the way to the server and back. Which classes take part?
+33. Why does training run in a thread, and how do the epochs reach the chart without the thread touching the window?
+34. What is a token, why does the client send it with every message, and what happens after 60 minutes?
+35. The server closes a connection after 10 quiet seconds. Why, and what does the client do?
+36. An admin sends a new result. What changes, what does not, and what happens when the server restarts?
+37. Why is the sha256 in meta.json, if the server itself rewrites model.json after a result?
+38. run_server.py builds Database, the repositories, Auth and MatchController and passes them in. What is this, and why?
+39. Why are there two folders, bundles/current and bundles/server?
+40. After every training the station writes about 66,000 ratings rows. How, and why so fast?
+41. What do check_same_thread=False, the lock in Database and PRAGMA foreign_keys do?
+42. Where is the look of the windows decided? How would you make the project yours?
+43. What is the difference between analyse.py, evaluate.py and the station window?

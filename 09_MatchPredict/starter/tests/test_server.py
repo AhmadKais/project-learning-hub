@@ -8,6 +8,7 @@ import pytest
 from controllers.match_client import MatchClient, ServerError
 from data_access.db import Database
 from data_access.repositories import PredictionRepository, UserRepository
+from ml.bundle import load_bundle
 from server.auth import Auth, hash_password
 from server.controller import MatchController
 from server.match_server import MatchServer
@@ -66,9 +67,8 @@ def test_bad_requests(server):
 def test_login_and_roles(server, bundle_dir):
     with pytest.raises(ServerError, match="wrong"):
         login(server, password="nope")
-    c = MatchClient("127.0.0.1", server.port, server.cfg.CERT)
     with pytest.raises(ServerError, match="log in"):
-        c.ratings()
+        MatchClient("127.0.0.1", server.port, server.cfg.CERT).ratings()
     with pytest.raises(ServerError, match="admins"):
         login(server).deploy(bundle_dir)
 
@@ -79,8 +79,9 @@ def test_end_to_end(server, bundle_dir):
     assert admin.deploy(bundle_dir)["model_version"].startswith("mp-1.0-")
     c = login(server)
     before = c.predict("Pink", "Red", False)["elo"]["Pink"]
-    assert admin.result("Pink", "Red", 2, 0, False)["ratings"]["Pink"] > before
-    assert c.history()[0]["result"] == "home"
+    new = admin.result("Pink", "Red", 2, 0, False)["ratings"]["Pink"]
+    saved = load_bundle(server.cfg.SERVER_BUNDLE)[0]["ratings"]["Pink"]        # a restart keeps the new rating
+    assert new > before and round(saved) == new and c.history()[0]["result"] == "home"
     chances = c.simulate(GROUPS, 2000)["chances"]
     assert chances[0][0] == "Red" and abs(sum(x for _, x in chances) - 1) < 1e-3
 

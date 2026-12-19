@@ -22,6 +22,16 @@ def load_bundle(folder):
     raise NotImplementedError("stage 6a")
 
 
+def save_ratings(folder, model, ratings):
+    """New results moved the ratings: write them into the server's bundle, so a restart keeps them."""
+    folder = Path(folder)
+    model["ratings"] = {t: round(r, 2) for t, r in sorted(ratings.items())}
+    (folder / "model.json").write_text(json.dumps(model), encoding="utf-8")
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    meta["sha256"] = sha(folder / "model.json")
+    (folder / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+
+
 def unpack(folder, model_text, meta_text):
     """Write a bundle that came over the network to a NEW folder and check it there."""
     folder = Path(folder)

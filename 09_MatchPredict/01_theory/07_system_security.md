@@ -26,9 +26,11 @@ swaps it in under a lock. A bad bundle is refused and the old model keeps workin
 ## New results without retraining
 
 After a real match, an admin sends `result` (`add_result.py`). The server runs one Elo update -
-the ratings learn at once. W and b change only when machine A retrains. The predictions waiting
-for that match get their `result` filled, so later you can measure the real log loss of the
-server.
+the ratings learn at once, and the server writes them into its bundle (with a new sha256), so a
+restart keeps them. W and b change only when machine A retrains - and a new deploy brings the
+trained ratings back, so add the result to `data/results.csv` too before you train again. The
+predictions waiting for that match get their `result` filled, so later you can measure the real
+log loss of the server.
 
 ## The protocol
 

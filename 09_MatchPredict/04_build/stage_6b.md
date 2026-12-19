@@ -38,8 +38,9 @@ connect again **once** - that is why `send` has a loop of 2.
 - The protocol: the commands, one example of each, the error codes.
 - The threats table and how each limit answers one threat.
 - A sequence diagram of `predict`: client → server → controller → predictor → database → back.
-- Two machines: run the server on one computer and the client on another (use its IP in
-  `make_cert.py` and in the login screen).
+- How you ran it: every step on one computer is in [`07_guide/run_it.md`](../07_guide/run_it.md).
+  One computer is enough; on two (optional), use the server's IP in `make_cert.py`, in
+  `python run_server.py IP` and in the login screen.
 
 ## Done when
 
