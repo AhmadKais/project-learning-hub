@@ -7,7 +7,7 @@
 | TLS | encryption of the connection; the server proves who it is with a certificate |
 | JSON line | one JSON object and "\n" - the end of the line is the end of the message |
 | access key | a long random secret the app sends with every request; the admin key can also deploy. The server keeps only its sha256 |
-| hmac.compare_digest | compares secrets in constant time (no timing attack) |
+| sha256 lookup | the server hashes the key it gets and asks SQLite for that hash - it never compares two keys with `==` |
 | rate limit | at most 120 requests a minute from one connection |
 | MVP | Model-View-Presenter: the view only shows, the presenter decides |
 

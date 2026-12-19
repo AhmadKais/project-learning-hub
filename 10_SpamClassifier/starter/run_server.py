@@ -12,6 +12,8 @@ from server.protocol import Commands, ModelHolder
 from server.socket_server import SocketServer
 
 cfg = config.CFG
+if not cfg["server"]["cert"].exists():
+    sys.exit("no certificate - run: python server/make_cert.py")
 tokenizer = Tokenizer(load_stopwords(cfg["data"]["stopwords"]))
 con = connect(cfg["paths"]["db_server"])
 holder = ModelHolder()

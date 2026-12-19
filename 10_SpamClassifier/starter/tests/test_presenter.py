@@ -54,4 +54,5 @@ def test_feedback_sends_the_other_label():
     p = Presenter(FakeView(), client, {})
     p.on_check("win now")
     p.on_feedback()
+    p.on_feedback()             # a second press must not count the same message twice
     assert client.sent == [(7, "ham")]

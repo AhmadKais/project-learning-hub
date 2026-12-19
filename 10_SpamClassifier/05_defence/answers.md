@@ -126,10 +126,58 @@ checksum.txt is a sha256 over all 7 files. If one byte changes, from_files raise
 
 A thread per client, up to 20 (a semaphore). The bundle is swapped under a lock after the new filter is fully built, so a request never sees half a bundle. Writes to SQLite are under a lock too.
 
-**29. Why hmac.compare_digest and not ==?**
+**29. How does the server check a key without ever comparing two keys with ==?**
 
-== stops at the first different character, so the time leaks how much of the key is right. compare_digest takes the same time always.
+check_key hashes the key it got with sha256 and asks SQLite for the row with that hash (role_of; key_hash is UNIQUE, so it has an index). A == between two keys stops at the first different character, so the time could tell an attacker how much of a guess is right. Here only hashes are looked up: a slightly faster or slower answer could at most tell how much of the HASH matches, and a hash gives no way back to a key. And the database holds no key at all - stealing it gives no working key.
 
 **30. What is MVP and how did you test the presenter?**
 
 The view only shows and calls the presenter; the presenter has all the logic and talks to the client. test_presenter uses a fake view that records the calls - no window is needed.
+
+**31. Follow one click on 'Check' all the way to the server and back. Which classes take part?**
+
+CheckTab's button -> Presenter.on_check (refuses an empty box) -> ScanClient.classify -> send adds the key and writes one JSON line over TLS -> SocketServer.serve_client reads it (1 MB, 120 a minute) -> Commands.handle checks cmd and check_key -> classify: SpamFilter.check (parse, features, the main model, the threshold, Explainer.top_reasons) -> ScanRepository.add saves the scan -> one line back -> Presenter -> MainWindow.show_verdict -> CheckTab draws the verdict, the bar and the words.
+
+**32. Why does Retrain run in a thread, and how do the epochs reach the curve without the thread touching the window?**
+
+Training takes seconds; in the window's thread the window would freeze. Tkinter is not thread safe. The FunctionCallback puts ('epoch', e, logs) in a queue.Queue; TrainTab.wait calls Presenter.poll every 200 ms with after(), which empties the queue and calls the view. The button is disabled until done or error.
+
+**33. After an error the server closes the connection, and after 30 quiet seconds too. What does the app do?**
+
+ScanClient.send closes its side after an error answer. Before the next message, or when the server closed a quiet connection (an empty answer or an OSError), it opens a new TLS connection and tries once more - the user notices nothing.
+
+**34. Why is the Retrain tab in the user's app and not on the server?**
+
+Training is machine A's job: the server only answers requests and must stay fast. The admin's app downloads the feedback (feedback_export), trains on its own computer, shows the new numbers next to the model now on the server, and only a deploy changes the server - after a person looked at the numbers.
+
+**35. A user presses 'The verdict is wrong' twice. What happens?**
+
+The first press sends the other label and the presenter forgets that verdict (self.last = None). The second press shows 'check a message first - each verdict can be marked once', so one message is never counted twice - in the training data or in the 5% alert.
+
+**36. How does the feedback get into training without ever touching the test part?**
+
+train_bundle builds held_out from the validation and test texts and drops every feedback message that is in it. Only training messages and new feedback are learned from; the validation and test parts stay exactly the same, so the numbers can be compared.
+
+**37. run_server.py builds the database, the repositories, ModelHolder and Commands and passes them in. What is this, and why?**
+
+Dependency injection: an object gets its parts instead of making them. The tests give Commands an in-memory database and a test bundle and start the server on port 0 - the same classes, no real files.
+
+**38. What do check_same_thread=False, LOCK and PRAGMA foreign_keys do?**
+
+The server's threads share one SQLite connection; Python's check is turned off, so LOCK makes the writers take turns. foreign_keys=ON makes SQLite enforce REFERENCES: a feedback row cannot point to a scan that does not exist.
+
+**39. Why does the scans table keep only 500 characters of a message?**
+
+Privacy: the history and the feedback need enough text to recognise the message and retrain on it, not the whole private message. Less data kept = less data to lose.
+
+**40. Where is the look of the window decided? How would you make the project yours?**
+
+view/style.py: the colour lines at the top (indigo, red for spam, green for a real message), the named fonts, the ttk theme (Accent.TButton for the main button of each screen, tables with coloured headings) and the chart colours. The window calls style.apply once.
+
+**41. What is the difference between tune.py, train.py and evaluate.py?**
+
+tune.py searches the settings with 5-fold CV on the training and validation parts. train.py trains with the chosen settings and writes the bundle. evaluate.py opens the locked test part ONCE at the end, against the targets. Tuning after seeing the test part would make the test number a lie.
+
+**42. What happens on the server when a deploy arrives with one changed byte?**
+
+ModelBundle.from_files computes the checksum over all the files and compares it with checksum.txt; they differ, so it raises BundleError -> 'bad_bundle'. Nothing was saved and the ModelHolder still holds the old filter, so every user keeps working.

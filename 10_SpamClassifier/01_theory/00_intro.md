@@ -34,6 +34,9 @@ messages we call spam, at least 98% really are spam.
    -> threshold, CV, bundle/  --deploy-->       feedback
 ```
 
+The three columns are three programs. One computer is enough: run each in its own terminal
+(the steps: [`07_guide/run_it.md`](../07_guide/run_it.md)); a second computer is optional.
+
 1. **Training (machine A)** reads 5,171 labelled SMS, learns two models from scratch, chooses a
    threshold and writes a bundle of JSON files signed with sha256.
 2. **The server (machine B)** loads the bundle and answers `classify` requests over TLS. It saves

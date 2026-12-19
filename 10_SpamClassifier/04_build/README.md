@@ -13,7 +13,7 @@ what goes into your project book.
 | [5](stage_5.md) | 2 weeks | logistic regression, callbacks, metrics | gradient check passes |
 | [6](stage_6.md) | 1 week | the threshold, 5-fold CV, the bundle | threshold.json, a bad bundle is refused |
 | [7a](stage_7a.md) | 1 week | the database and the presenter | repository and presenter tests green |
-| [7b](stage_7b.md) | 2 weeks | the TLS server, the app on two machines | two machines working |
+| [7b](stage_7b.md) | 2 weeks | the TLS server, the app talking to it | the app works through the server |
 | [8](stage_8.md) | 2 weeks | the final test, the book and the defence | submission |
 
 ## Getting started (once)

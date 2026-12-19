@@ -1,4 +1,4 @@
-# Stage 7b - The TLS server and two machines (2 weeks)
+# Stage 7b - The TLS server and the app (2 weeks)
 
 ## Before you start
 
@@ -33,7 +33,11 @@ python run_server.py            # terminal 1
 python run_app.py               # terminal 2 - type the key
 ```
 
-## Run it on two machines
+Every step on one computer, with the real output: [`07_guide/run_it.md`](../07_guide/run_it.md).
+
+## Two computers (optional)
+
+One computer is enough. To show it on two:
 
 On machine B (the server), with its IP, for example 192.168.1.20:
 
@@ -57,4 +61,4 @@ code, so the public repository never holds a working key.
 ## Done when
 
 - [ ] 57 tests green
-- [ ] the app on one computer talks to the server on another
+- [ ] the app works through the server ([`07_guide/run_it.md`](../07_guide/run_it.md) - one computer is enough)

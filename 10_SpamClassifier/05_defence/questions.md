@@ -50,5 +50,20 @@ Answer aloud, then check [`answers.md`](answers.md).
 26. How does the server know where one message ends?
 27. What happens if someone changes the bundle?
 28. How do many clients use the model at the same time?
-29. Why hmac.compare_digest and not ==?
+29. How does the server check a key without ever comparing two keys with ==?
 30. What is MVP and how did you test the presenter?
+
+## The window, the threads and the databases
+
+31. Follow one click on 'Check' all the way to the server and back. Which classes take part?
+32. Why does Retrain run in a thread, and how do the epochs reach the curve without the thread touching the window?
+33. After an error the server closes the connection, and after 30 quiet seconds too. What does the app do?
+34. Why is the Retrain tab in the user's app and not on the server?
+35. A user presses 'The verdict is wrong' twice. What happens?
+36. How does the feedback get into training without ever touching the test part?
+37. run_server.py builds the database, the repositories, ModelHolder and Commands and passes them in. What is this, and why?
+38. What do check_same_thread=False, LOCK and PRAGMA foreign_keys do?
+39. Why does the scans table keep only 500 characters of a message?
+40. Where is the look of the window decided? How would you make the project yours?
+41. What is the difference between tune.py, train.py and evaluate.py?
+42. What happens on the server when a deploy arrives with one changed byte?

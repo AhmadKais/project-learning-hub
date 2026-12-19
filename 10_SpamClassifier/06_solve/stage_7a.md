@@ -119,9 +119,11 @@ The user says the last verdict is wrong: send the OTHER label for its scan_id an
 ```python
 def on_feedback(self):
     if self.last is None:
+        self.view.show_error("check a message first - each verdict can be marked once")
         return
     label = "ham" if self.last["verdict"] == "spam" else "spam"
     if self.call(self.client.feedback, self.last["scan_id"], label):
+        self.last = None
         self.view.show_message(f"Thank you - saved as {label}. It will be used next training.")
 ```
 

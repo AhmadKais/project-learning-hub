@@ -9,9 +9,9 @@ precision floor, 5-fold cross-validation
 SpamClassifier reads an SMS or an e-mail and says **spam or ham, how sure it is, and why**
 ("mainly because of: claim, prize, call"). The two mistakes do not cost the same: hiding a
 real message is much worse than letting one spam through, so the system promises
-precision >= 0.98. The data is real: 5,574 labelled SMS (UCI, CC BY 4.0). The system runs on
-two machines: training on one, a TLS classification server on the other, and a Tkinter app
-with three tabs. The users' "this verdict is wrong" clicks become training data for the next
+precision >= 0.98. The data is real: 5,574 labelled SMS (UCI, CC BY 4.0). The system has three
+programs - the training, a TLS classification server and a Tkinter app with three tabs - and
+one computer is enough to run them all. The users' "this verdict is wrong" clicks become training data for the next
 model.
 
 ## What is in this folder
@@ -22,8 +22,9 @@ model.
 | [`02_examples/`](02_examples) | 4 notebooks on the real messages | Run All, then change numbers and run again |
 | [`03_exercises/`](03_exercises/exercises.py) | 14 small functions + tests + `solutions.py` | `pytest test_exercises.py -k ex01 -v` |
 | [`04_build/`](04_build/README.md) | the 8 stages of your proposal, one page each | your plan for the year |
-| [`05_defence/`](05_defence/questions.md) | 30 questions and answers | test yourself every few weeks |
+| [`05_defence/`](05_defence/questions.md) | 42 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 47 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
+| [`07_guide/`](07_guide/README.md) | how to run everything, every feature, every file and the ready-made code explained | when you run, demo or defend the project |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 
@@ -40,7 +41,7 @@ Do the rows in order. Each row ends with something to show your teacher.
 | 5 | 05 | 04 (first half) | ex11-ex12 | logistic regression, callbacks, metrics |
 | 6 | 06 | 04 (second half) | ex13-ex14 | threshold, 5-fold CV, bundle |
 | 7a | 07 | - | - | database, presenter |
-| 7b | 07 | - | - | server, the app on two machines |
+| 7b | 07 | - | - | server, the app talking to it |
 | 8 | all | all again | - | final test, the book, the defence |
 
 ## Your lessons (general, with pictures and videos)
