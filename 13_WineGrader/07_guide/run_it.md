@@ -173,7 +173,8 @@ A lab key for `fetch`: `this needs the admin key`; an id that is not waiting: `#
 
 ## 9. Stop
 
-Close the window; Ctrl+C in the server's terminal.
+Close the window; Ctrl+C in the server's terminal. On Windows, if Ctrl+C does nothing (the server
+is waiting for a client), close that terminal window - or press Ctrl+Break.
 
 ## A 5-minute demo for the examiner
 
@@ -198,5 +199,8 @@ Close the window; Ctrl+C in the server's terminal.
 | `this needs the admin key` | deploy or fetch with a lab key | use the admin key |
 | `deploy only from the training station` | a deploy from a computer not in `DEPLOY_FROM` (two computers) | add its IP to `DEPLOY_FROM` in the server's `config.py` |
 | `no model on the server - deploy one` | nothing deployed | step 6 |
+| `running scripts is disabled on this system` (Windows, at `activate`) | PowerShell blocks scripts | run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use a Command Prompt terminal |
+| `python` opens the Microsoft Store (Windows) | Python is not on PATH | reinstall Python with "Add Python to PATH", or type `py` instead of `python` |
+| Ctrl+C does not stop the server (Windows) | it is waiting for a client | close that terminal window, or press Ctrl+Break |
 | `ModuleNotFoundError: No module named 'numpy'` | `.venv` is not active | activate it (step 0) |
 | `NotImplementedError: stage 3` | a function of your starter is still empty | do that stage |

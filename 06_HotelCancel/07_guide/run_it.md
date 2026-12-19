@@ -131,7 +131,8 @@ the server now uses .../bundles/v2
 
 ## 6. Stop
 
-Close the windows; press Ctrl+C in the server's terminal.
+Close the windows; press Ctrl+C in the server's terminal. On Windows, if Ctrl+C does nothing (the server
+is waiting for a client), close that terminal window - or press Ctrl+Break.
 
 ## A 5-minute demo for the examiner
 
@@ -156,5 +157,8 @@ Close the windows; press Ctrl+C in the server's terminal.
 | `bad_request: sha256 does not match, the bundle was changed` | a file of the bundle was changed after saving | train and export again |
 | `unauthorized: ... locked` | 5 wrong passwords | wait 15 minutes |
 | `FileNotFoundError: ... hotel_bookings.csv` | the data was not downloaded | `python download_data.py` |
+| `running scripts is disabled on this system` (Windows, at `activate`) | PowerShell blocks scripts | run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use a Command Prompt terminal |
+| `python` opens the Microsoft Store (Windows) | Python is not on PATH | reinstall Python with "Add Python to PATH", or type `py` instead of `python` |
+| Ctrl+C does not stop the server (Windows) | it is waiting for a client | close that terminal window, or press Ctrl+Break |
 | `ModuleNotFoundError: No module named 'numpy'` | `.venv` is not active | activate it (step 0) |
 | `NotImplementedError: stage 3` | a function of your starter is still empty | do that stage |

@@ -7,18 +7,17 @@ running, and one exercise tested.
 
 | Tool | Where | Notes |
 |---|---|---|
-| Python 3.10 or newer | https://www.python.org/downloads/ | Windows: tick **"Add Python to PATH"** in the installer |
-| Git | https://git-scm.com/download/win | keep the defaults |
+| Python 3.12 (3.10 or newer works) | https://www.python.org/downloads/ | Windows: tick **"Add Python to PATH"** in the installer |
+| Git | https://git-scm.com/download/win | keep the defaults (it also brings `openssl`, which the servers need) |
 | VS Code | https://code.visualstudio.com | then install the extensions **Python** and **Jupyter** (Ctrl+Shift+X) |
 
 ## 2. Get the repo
 
-You were invited to this private repository on GitHub — accept the invitation in the e-mail first. Then, in a
-terminal (in VS Code: Terminal → New Terminal):
+The repository is public - you only need Git. In a terminal (in VS Code: Terminal → New Terminal):
 
 ```bash
 cd C:\Projects                       # or any folder you like
-git clone <the repo URL from GitHub>
+git clone https://github.com/AhmadKais/project-learning-hub.git
 cd project-learning-hub
 ```
 
@@ -40,6 +39,17 @@ pip install -r requirements.txt
 ```
 
 You will see `(.venv)` at the start of the prompt. Every time you open a new terminal, run the `activate` line again.
+
+**On Windows** - the three problems students meet most:
+
+| You see | Do |
+|---|---|
+| `running scripts is disabled on this system` (PowerShell, at `activate`) | run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` and answer `Y` - or use a **Command Prompt** terminal instead of PowerShell |
+| `python` opens the Microsoft Store, or "python is not recognized" | install Python again with **"Add Python to PATH"** ticked - or type `py` instead of `python` |
+| Ctrl+C does not stop a server | it is waiting for a client; close that terminal window (or press Ctrl+Break) |
+
+Every project was tested on Windows 11 and on Linux with Python 3.12: the tests, every step of its
+`07_guide/run_it.md`, the server and every window.
 
 No project needs PyTorch: every model is written with numpy. (Only the teacher needs it, to redraw lessons 22-24.)
 

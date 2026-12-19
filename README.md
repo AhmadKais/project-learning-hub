@@ -21,7 +21,8 @@ project's **starter** code and a full working **solution** to compare with.
 Every project is a complete software-engineering system, not only a model: five layers (views, controllers,
 server, data access, ML), a training program and a server talking JSON over **TLS** (separate programs - one
 computer is enough), an SQLite database with constraints, hashed passwords or keys, a signed model bundle (never pickle), design patterns
-(Strategy, Observer, Repository, MVC ...) and 50-80 automatic tests.
+(Strategy, Observer, Repository, MVC ...) and 50-80 automatic tests. Every project was tested on Windows 11 and Linux
+(Python 3.12): the tests, every step of its guide, the server and every window.
 
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your
 folder's `START_HERE.md`.

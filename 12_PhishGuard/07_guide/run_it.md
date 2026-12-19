@@ -151,7 +151,8 @@ Paste the client key -> **Connect**: "connected (TLS) · model pg-... · thresho
 
 ## 7. Stop
 
-Close the window; Ctrl+C in the server's terminal.
+Close the window; Ctrl+C in the server's terminal. On Windows, if Ctrl+C does nothing (the server
+is waiting for a client), close that terminal window - or press Ctrl+Break.
 
 ## A 5-minute demo for the examiner
 
@@ -175,5 +176,8 @@ Close the window; Ctrl+C in the server's terminal.
 | `bad_key: deploy is accepted only from the training station` | a deploy from an address that is not in `DEPLOY_FROM` (two computers) | add the training computer's IP to `DEPLOY_FROM` in the server's `config.py` |
 | `no_model: no model is loaded` | nothing trained or deployed yet | steps 2 and 5 |
 | `BundleError: model.json is missing` from `evaluate.py` | `evaluate.py` before `train.py` | step 2 |
+| `running scripts is disabled on this system` (Windows, at `activate`) | PowerShell blocks scripts | run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use a Command Prompt terminal |
+| `python` opens the Microsoft Store (Windows) | Python is not on PATH | reinstall Python with "Add Python to PATH", or type `py` instead of `python` |
+| Ctrl+C does not stop the server (Windows) | it is waiting for a client | close that terminal window, or press Ctrl+Break |
 | `ModuleNotFoundError: No module named 'pandas'` | `.venv` is not active | activate it (step 0) |
 | `NotImplementedError: stage 3` | a function of your starter is still empty | do that stage |

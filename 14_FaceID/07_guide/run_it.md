@@ -162,7 +162,8 @@ Your own face, from the command line instead: [`ADD_YOUR_PHOTOS.md`](../ADD_YOUR
 
 ## 9. Stop
 
-Close the windows; Ctrl+C in the server's terminal.
+Close the windows; Ctrl+C in the server's terminal. On Windows, if Ctrl+C does nothing (the server
+is waiting for a client), close that terminal window - or press Ctrl+Break.
 
 ## A 5-minute demo for the examiner
 
@@ -187,5 +188,8 @@ Close the windows; Ctrl+C in the server's terminal.
 | `too many failed tries - wait 15 minutes` | 5 wrong passwords in a row | wait, or use another user |
 | `no_model: no model is deployed yet` | nothing deployed | step 6 |
 | the training station refuses a correct password | the user is not an admin of the training database | `python add_user.py admin admin training` |
+| `running scripts is disabled on this system` (Windows, at `activate`) | PowerShell blocks scripts | run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use a Command Prompt terminal |
+| `python` opens the Microsoft Store (Windows) | Python is not on PATH | reinstall Python with "Add Python to PATH", or type `py` instead of `python` |
+| Ctrl+C does not stop the server (Windows) | it is waiting for a client | close that terminal window, or press Ctrl+Break |
 | `ModuleNotFoundError: No module named 'cv2'` | `.venv` is not active | activate it (step 0) |
 | `NotImplementedError: stage 3` | a function of your starter is still empty | do that stage |

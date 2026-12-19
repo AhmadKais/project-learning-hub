@@ -131,7 +131,8 @@ Log in as `dana` (the server box already says 127.0.0.1). A wrong password shows
 
 ## 8. Stop
 
-Close the windows; Ctrl+C in the server's terminal.
+Close the windows; Ctrl+C in the server's terminal. On Windows, if Ctrl+C does nothing (the server
+is waiting for a client), close that terminal window - or press Ctrl+Break.
 
 ## A 5-minute demo for the examiner
 
@@ -157,5 +158,8 @@ Close the windows; Ctrl+C in the server's terminal.
 | `deploy failed: a manager account is needed to deploy` | an agent tried to deploy | use a manager account |
 | `Please log in: too many failed tries - wait 15 minutes` | 5 wrong passwords | wait 15 minutes |
 | the login form comes back with `Please log in: log in again` | the login is valid for 60 minutes | log in again |
+| `running scripts is disabled on this system` (Windows, at `activate`) | PowerShell blocks scripts | run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use a Command Prompt terminal |
+| `python` opens the Microsoft Store (Windows) | Python is not on PATH | reinstall Python with "Add Python to PATH", or type `py` instead of `python` |
+| Ctrl+C does not stop the server (Windows) | it is waiting for a client | close that terminal window, or press Ctrl+Break |
 | `ModuleNotFoundError: No module named 'numpy'` | `.venv` is not active | activate it (step 0) |
 | `NotImplementedError: stage 3` | a function of your starter is still empty | do that stage |

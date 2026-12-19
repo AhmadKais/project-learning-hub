@@ -58,7 +58,7 @@ Do the rows in order. Each row ends with something to show your teacher.
 
 ## Setup (once)
 
-From the repo root:
+From the repo root (a Windows problem? see the table in [`00_common`](../00_common/README.md#3-create-the-environment-once)):
 
 ```bash
 python -m venv .venv

@@ -56,7 +56,7 @@ separate programs (one computer is enough).
 
 ## Setup (once)
 
-From the repo root:
+From the repo root (a Windows problem? see the table in [`00_common`](../00_common/README.md#3-create-the-environment-once)):
 
 ```bash
 python -m venv .venv

@@ -155,7 +155,8 @@ threshold 0.56".
 
 ## 7. Stop
 
-Close the window; Ctrl+C in the server's terminal.
+Close the window; Ctrl+C in the server's terminal. On Windows, if Ctrl+C does nothing (the server
+is waiting for a client), close that terminal window - or press Ctrl+Break.
 
 ## A 5-minute demo for the examiner
 
@@ -178,5 +179,8 @@ Close the window; Ctrl+C in the server's terminal.
 | `bad_key: admin key needed` | Retrain or deploy with a client key | connect with the admin key |
 | `no_model: no bundle is loaded` | nothing trained or deployed yet | steps 1 and 5 |
 | `no bundle to send: ... - run train.py first` | `deploy.py` before training | step 1 |
+| `running scripts is disabled on this system` (Windows, at `activate`) | PowerShell blocks scripts | run once `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use a Command Prompt terminal |
+| `python` opens the Microsoft Store (Windows) | Python is not on PATH | reinstall Python with "Add Python to PATH", or type `py` instead of `python` |
+| Ctrl+C does not stop the server (Windows) | it is waiting for a client | close that terminal window, or press Ctrl+Break |
 | `ModuleNotFoundError: No module named 'yaml'` | `.venv` is not active | activate it (step 0) |
 | `NotImplementedError: stage 3` | a function of your starter is still empty | do that stage |
