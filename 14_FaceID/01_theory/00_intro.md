@@ -39,7 +39,9 @@ those.
    -> bundle + sha256        ---deploy--->
 ```
 
-Without the bundle from machine A, machine B cannot identify anyone - a serial link.
+Without the bundle from machine A, machine B cannot identify anyone - a serial link. The three
+columns are three programs. One computer is enough: run each in its own terminal (the steps:
+[`07_guide/run_it.md`](../07_guide/run_it.md)); a second computer is optional.
 
 ## One photo, step by step
 

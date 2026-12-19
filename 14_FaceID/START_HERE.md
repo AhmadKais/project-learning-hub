@@ -12,8 +12,8 @@ is 4,096 numbers but each person has only 6 training photos, so PCA first reduce
 numbers (the eigenfaces), and a softmax classifier learns from those. The traps that make it a
 real project: the eigenvectors of a 4,096 x 4,096 matrix (the Gram trick), a classifier that
 always names someone (thresholds chosen with people the model never saw), and privacy - faces
-are biometric data. The system runs on two machines: training, and a TLS server used by an entry
-station.
+are biometric data. The system has three programs: training, a TLS server and an entry station.
+One computer is enough to run them all.
 
 ## What is in this folder
 
@@ -23,9 +23,10 @@ station.
 | [`02_examples/`](02_examples) | 4 notebooks on the real faces | Run All, then change numbers and run again |
 | [`03_exercises/`](03_exercises/exercises.py) | 14 small functions + tests + `solutions.py` | `pytest test_exercises.py -k ex01 -v` |
 | [`04_build/`](04_build/README.md) | the 7 stages of your proposal, one page each | your plan for the year |
-| [`05_defence/`](05_defence/questions.md) | 30 questions and answers | test yourself every few weeks |
+| [`05_defence/`](05_defence/questions.md) | 42 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 53 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
 | [`ADD_YOUR_PHOTOS.md`](ADD_YOUR_PHOTOS.md) | how to add yourself (with consent), train, deploy and test 8 of 10 | after stage 7 |
+| [`07_guide/`](07_guide/README.md) | how to run everything, every feature, every file and the ready-made code explained | when you run, demo or defend the project |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 

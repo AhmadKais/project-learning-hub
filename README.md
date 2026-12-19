@@ -19,14 +19,14 @@ project's **starter** code and a full working **solution** to compare with.
 | 14 | [FaceID](14_FaceID/START_HERE.md) | Ryan Raed | eigenfaces: PCA with the Gram trick and power iteration, softmax from scratch, rejecting strangers and non-faces, consent and privacy |
 
 Every project is a complete software-engineering system, not only a model: five layers (views, controllers,
-server, data access, ML), a training station and a server on two machines talking JSON over **TLS**, an SQLite
-database with constraints, hashed passwords or keys, a signed model bundle (never pickle), design patterns
-(Strategy, Observer, Repository, MVC ...) and 49-79 automatic tests.
+server, data access, ML), a training program and a server talking JSON over **TLS** (separate programs - one
+computer is enough), an SQLite database with constraints, hashed passwords or keys, a signed model bundle (never pickle), design patterns
+(Strategy, Observer, Repository, MVC ...) and 50-80 automatic tests.
 
 **Start with [`00_common/`](00_common/README.md)** (30 minutes: clone, install, run a notebook, run the tests), then open your
 folder's `START_HERE.md`.
 
-**[`lessons/`](lessons/README.md)** — 34 illustrated lessons (a maths toolkit + one per algorithm or idea), written so you
+**[`lessons/`](lessons/README.md)** — 39 illustrated lessons (a maths toolkit + one per algorithm or idea), written so you
 can **learn alone**: a story, real-world examples, animations and charts made from real data, diagrams, runnable worked
 examples, checked videos, exercises with answers and a one-card summary. Open [`lessons/LESSONS.html`](lessons/LESSONS.html)
 to see them all in one page. Your `START_HERE.md` lists your lessons in order, and every lesson ends with
@@ -43,6 +43,7 @@ NN_Project/
 ├── 04_build/         the stages of your proposal, one page each: what to build, which tests must pass
 ├── 05_defence/       exam-style questions with answers
 ├── 06_solve/         every function: the problem, its test, the hidden solution; FINISHED.md with screenshots
+├── 07_guide/         run it step by step (one computer), every feature, every file, the given code explained
 ├── starter/          YOUR project: every file, the important functions empty
 └── solution/         the full working project - compare after you finish a stage
 ```

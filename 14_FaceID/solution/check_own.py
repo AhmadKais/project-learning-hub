@@ -9,8 +9,12 @@ from ml.identifier import Identifier
 
 if len(sys.argv) < 3:
     sys.exit("usage: python check_own.py FOLDER_OF_JPEGS NAME")
+if not (config.BUNDLE_DIR / "meta.json").exists():
+    sys.exit("no model yet - run train.py first")
 identifier = Identifier(Bundle.load(config.BUNDLE_DIR))
 photos = sorted(Path(sys.argv[1]).glob("*.jpg"))
+if not photos:
+    sys.exit(f"no .jpg photos in {sys.argv[1]}")
 right = 0
 for photo in photos:
     answer = identifier.identify_jpeg(photo.read_bytes())

@@ -13,10 +13,14 @@ if len(sys.argv) < 3:
 controller = TrainController(config, Database(config.TRAIN_DB))
 name = sys.argv[1].strip().lower()
 if sys.argv[2] == "--delete":
+    if name not in controller.people.names() or name.startswith("person_"):
+        sys.exit(f"no added person called {name}")
     controller.delete_person(name)
     sys.exit(f"deleted {name} and the photos - run train.py again")
 if "--consent-signed" not in sys.argv:
     sys.exit("no photos without a signed consent form: add --consent-signed")
+if not Path(sys.argv[2]).is_dir():
+    sys.exit(f"no folder {sys.argv[2]}")
 photos = sorted(p for p in Path(sys.argv[2]).iterdir() if p.suffix.lower() in (".jpg", ".jpeg"))
 try:
     controller.add_person(name, True, controller.faces_from_files(photos))

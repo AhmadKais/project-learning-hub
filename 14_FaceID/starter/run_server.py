@@ -9,6 +9,8 @@ from server.id_server import IdServer
 
 if len(sys.argv) > 1:
     config.HOST = sys.argv[1]
+if not config.CERT.exists():
+    sys.exit("no certificate - run: python make_cert.py")
 db = Database(config.SERVER_DB)
 controller = IdController(UserRepository(db), RequestRepository(db), config.SERVER_BUNDLE,
                           max_fails=config.MAX_FAILS, lock_minutes=config.LOCK_MINUTES)

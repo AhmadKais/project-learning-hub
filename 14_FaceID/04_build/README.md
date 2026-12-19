@@ -12,7 +12,7 @@ how to check it, and what goes into the book.
 | [4](stage_4.md) | 2 weeks | tuning, strangers, the reject rule, per-person accuracy | the results table |
 | [5](stage_5.md) | 2 weeks | the face cutter, the camera, adding people with consent | live identification on your computer |
 | [6a](stage_6a.md) | 1 week | the model bundle, the database, passwords | a changed bundle is refused |
-| [6b](stage_6b.md) | 2 weeks | the TLS server and the client | two machines working |
+| [6b](stage_6b.md) | 2 weeks | the TLS server and the client | the whole system working (one computer is enough) |
 | [7](stage_7.md) | 3 weeks | the windows, the final test, the book | submission |
 
 ## Getting started (once)

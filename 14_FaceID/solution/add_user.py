@@ -1,6 +1,7 @@
 """Add a user:   python add_user.py NAME [operator|admin] [server|training]
 It asks for the password - a password on the command line stays in the shell history."""
 import getpass
+import sqlite3
 import sys
 
 import config
@@ -16,5 +17,8 @@ password = getpass.getpass("password: ")
 if len(password) < 8:
     sys.exit("at least 8 characters")
 salt, digest = hash_password(password)
-UserRepository(Database(where)).add(sys.argv[1], salt, digest, role)
+try:
+    UserRepository(Database(where)).add(sys.argv[1], salt, digest, role)
+except sqlite3.IntegrityError:
+    sys.exit(f"{sys.argv[1]} already exists - choose another name")
 print("added", sys.argv[1], "as", role, "in", where.name)

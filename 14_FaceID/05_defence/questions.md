@@ -49,3 +49,23 @@ Answer aloud, then check [`answers.md`](answers.md).
 28. Which attack is NOT solved?
 29. How does the server handle many entry stations at once?
 30. Why is the face dataset not in your repository?
+
+## The windows, the server loop and the database
+
+31. Follow one "Load file..." click all the way to the server and back. Which classes take part?
+32. Training runs in a thread. Why may the thread never touch a widget, and how do the live
+    curves reach the screen?
+33. The entry station sends a photo without a thread, but training needs one. Why the difference?
+34. The server closes a connection after 10 quiet seconds, and the login belongs to the
+    connection. How does the next photo still work? Where is the password kept?
+35. Why does `check_password` hash a password even when the name does not exist? Why are the
+    failed tries counted only after the last success?
+36. Why are there two bundle folders, `bundles/current` and `bundles/server`, and two databases?
+37. A deploy is written to a new folder, checked, and only then renamed under a lock. Why not
+    write over the old files?
+38. How does the server limit the number of clients? What does the 21st client get?
+39. What do `check_same_thread=False` and the lock in `data_access/db.py` do? Why are both needed?
+40. Consent is checked in three places. Which, and why more than one?
+41. Why does `FaceCropper.decode` check the size and the JPEG mark before OpenCV decodes the
+    bytes?
+42. Where is the look of both windows decided? How would you change the colours of the project?

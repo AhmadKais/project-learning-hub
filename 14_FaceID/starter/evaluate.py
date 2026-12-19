@@ -1,4 +1,5 @@
 """The closed test photos - run once at the end:   python evaluate.py"""
+import sys
 import time
 
 import cv2
@@ -20,6 +21,8 @@ def line(text, value, target, ok):
     print(f"{text:42s} {value:>14s}   target {target:12s} {'OK' if ok else 'MISSED'}")
 
 
+if not (config.BUNDLE_DIR / "meta.json").exists():
+    sys.exit("no model yet - run train.py first")
 bundle = Bundle.load(config.BUNDLE_DIR)
 m = bundle.meta
 X, names = load_all(config)
