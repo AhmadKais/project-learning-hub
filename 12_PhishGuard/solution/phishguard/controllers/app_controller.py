@@ -28,13 +28,17 @@ class AppController:
         if not url.strip():
             self.view.show_error("write an address first")
             return
+        self.last = None                      # a failed scan must not leave the old verdict to rate
+        self.view.clear_result()
         reply = self.call(self.client.scan, url.strip())
         if reply:
             self.last = reply
             self.view.show_result(reply)
 
     def feedback(self, value):
-        if self.last and self.call(self.client.feedback, self.last["scan_id"], value) is not None:
+        if self.last is None:
+            self.view.show_error("scan an address first")
+        elif self.call(self.client.feedback, self.last["scan_id"], value) is not None:
             self.view.show_message(f"Saved: the verdict was {value}. Thank you.")
 
     def load_history(self):

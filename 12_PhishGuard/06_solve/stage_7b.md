@@ -148,7 +148,7 @@ def send(self, msg, key=None):
 
 ## 7b.7 `AppController.scan` in `phishguard/controllers/app_controller.py`
 
-An empty address -> show_error. Otherwise scan through the client, remember the reply and show it. A ServerError is shown, never raised.
+An empty address -> show_error. Otherwise forget the last reply and clear the result (clear_result), scan through the client, remember the reply and show it. A ServerError is shown, never raised.
 
 <details><summary>Solution</summary>
 
@@ -157,6 +157,8 @@ def scan(self, url):
     if not url.strip():
         self.view.show_error("write an address first")
         return
+    self.last = None                      # a failed scan must not leave the old verdict to rate
+    self.view.clear_result()
     reply = self.call(self.client.scan, url.strip())
     if reply:
         self.last = reply
@@ -167,13 +169,15 @@ def scan(self, url):
 
 ## 7b.8 `AppController.feedback` in `phishguard/controllers/app_controller.py`
 
-Send the feedback for the last scan and say thank you in the status bar.
+No last scan -> show_error("scan an address first"). Otherwise send the feedback for the last scan and say thank you in the status bar.
 
 <details><summary>Solution</summary>
 
 ```python
 def feedback(self, value):
-    if self.last and self.call(self.client.feedback, self.last["scan_id"], value) is not None:
+    if self.last is None:
+        self.view.show_error("scan an address first")
+    elif self.call(self.client.feedback, self.last["scan_id"], value) is not None:
         self.view.show_message(f"Saved: the verdict was {value}. Thank you.")
 ```
 

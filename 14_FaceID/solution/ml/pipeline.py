@@ -51,7 +51,8 @@ def train_final(X, names, cfg, k, lr, lam, callbacks=()):
     s = strangers(X, names, cfg, k, lr, lam)
     rule = RejectRule(choose_t_face(pca.recon_error(X[val]), cfg.FACE_ERROR_FACTOR), s["t_prob"])
     Z = pca.coefficients(X)
-    meta = {"version": cfg.MODEL_VERSION, "k": k, "lr": lr, "lam": lam, "people": len(people),
+    version = cfg.MODEL_VERSION + time.strftime("-%Y%m%d-%H%M%S")   # new for every training
+    meta = {"version": version, "k": k, "lr": lr, "lam": lam, "people": len(people),
             "val_acc": accuracy(y[val], model.predict(Z[val])), "best_epoch": stopper.best_epoch,
             "seconds": round(time.time() - start, 1), "created_at": time.strftime("%Y-%m-%d %H:%M")}
     bundle = Bundle(pca, model, rule, people, meta)

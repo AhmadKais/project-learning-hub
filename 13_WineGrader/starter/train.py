@@ -37,4 +37,4 @@ for row in log.rows:
 last = config.REPORTS / "last_eval.json"
 results = json.loads(last.read_text()) if last.exists() else {}
 save_bundle(config.BUNDLE_DIR, scaler, Xs, y, ids, best, w, config, results)
-print(f"wrote {config.BUNDLE_DIR} ({len(y)} wines, {time.time() - start:.0f} s) - now: python deploy.py ADMIN_KEY")
+print(f"wrote {config.BUNDLE_DIR} ({len(y)} wines, {time.time() - start:.0f} s) - now: python deploy.py")

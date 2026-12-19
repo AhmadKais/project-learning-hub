@@ -27,7 +27,7 @@
 <- {"ok": true, "role": "operator"}
 -> {"cmd": "identify", "image": "<JPEG in base64>"}
 <- {"ok": true, "result": "person_07", "confidence": 0.94, "recon_error": 0.0094,
-    "t_face": 0.0494, "t_prob": 0.369, "model_version": "fid-1.0", "recon": "<64x64 bytes>"}
+    "t_face": 0.0494, "t_prob": 0.369, "model_version": "fid-1.0-20261219-141654", "recon": "<64x64 bytes>"}
 -> {"cmd": "model"}        <- version, k, people, accuracy, answers per day
 -> {"cmd": "deploy", "files": {...}}    admin only
 ```

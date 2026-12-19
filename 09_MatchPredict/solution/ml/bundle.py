@@ -17,11 +17,12 @@ def sha(path):
 def save_bundle(folder, rater, net, cfg, continents, results=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    model = {"model_version": cfg.MODEL_VERSION, "k": rater.k, "h": rater.h, "start": rater.start,
+    version = cfg.MODEL_VERSION + time.strftime("-%Y%m%d-%H%M%S")   # new for every training
+    model = {"model_version": version, "k": rater.k, "h": rater.h, "start": rater.start,
              "importance": rater.importance, "W": net.W.tolist(), "b": net.b.tolist(),
              "ratings": {t: round(r, 2) for t, r in sorted(rater.ratings.items())}, "continents": continents}
     (folder / "model.json").write_text(json.dumps(model), encoding="utf-8")
-    meta = {"model_version": cfg.MODEL_VERSION, "created": time.strftime("%Y-%m-%d %H:%M"),
+    meta = {"model_version": version, "created": time.strftime("%Y-%m-%d %H:%M"),
             "results": results or {}, "sha256": sha(folder / "model.json")}
     (folder / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return folder

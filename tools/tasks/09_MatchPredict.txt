@@ -44,7 +44,7 @@ ml/simulator.py::TournamentSimulator.play | Keep the cumulative probabilities of
 ml/simulator.py::TournamentSimulator.run | runs times: the group stage, then knockout rounds until one team is left; count the winners. Return every team's share, the biggest first.
 
 ## 6a | The bundle, the predictor, the database and the login | tests/test_bundle_predictor.py tests/test_repositories_auth.py
-ml/bundle.py::save_bundle | model.json = version, K, H, start, importance, W, b, the ratings (2 decimals) and the continents. meta.json = version, time, results and the sha256 of model.json.
+ml/bundle.py::save_bundle | version = cfg.MODEL_VERSION + the time ("-%Y%m%d-%H%M%S"), new for every training. model.json = version, K, H, start, importance, W, b, the ratings (2 decimals) and the continents. meta.json = version, time, results and the sha256 of model.json.
 ml/bundle.py::load_bundle | Both files must exist; the sha256 of model.json must equal meta's; every needed key must be there; W is 2 x 3, b has 3, ratings is a non-empty dict. Any problem -> BundleError.
 ml/predictor.py::Predictor.probabilities | Both teams must be known (check). d = diff(home, away, neutral) -> the network's 3 probabilities as floats.
 ml/predictor.py::Predictor.add_result | Both teams known; update the rater with a new Match. Return the 2 new ratings, rounded.

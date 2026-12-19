@@ -1,8 +1,9 @@
 """Machine A: wines added in the lab enter the training data only after you approve them.
-python approve_wines.py fetch ADMIN_KEY [server-ip]   take the waiting wines from the server
+python approve_wines.py fetch [server-ip]             take the waiting wines (asks for the admin key)
 python approve_wines.py list                          show what waits here
 python approve_wines.py approve ID [ID ...]           approve; train.py uses them next time"""
 import sys
+from getpass import getpass
 
 import config
 from controllers.grade_client import GradeClient
@@ -12,8 +13,9 @@ from ml.errors import WineGraderError
 
 repo = WineRepository(Database.get(config.TRAIN_DB))
 cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-if cmd == "fetch" and len(sys.argv) > 2:
-    client = GradeClient(sys.argv[3] if len(sys.argv) > 3 else config.HOST, config.PORT, config.CERT, sys.argv[2])
+if cmd == "fetch":
+    key = getpass("admin key: ").strip()
+    client = GradeClient(sys.argv[2] if len(sys.argv) > 2 else config.HOST, config.PORT, config.CERT, key)
     try:
         rows = client.pending()
     except WineGraderError as e:

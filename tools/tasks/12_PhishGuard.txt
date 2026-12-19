@@ -67,5 +67,5 @@ phishguard/server/commands.py::Commands.scan | No model -> no_model. A PhishGuar
 phishguard/server/commands.py::Commands.deploy | Build the bundle from the files; a BundleError -> bad_bundle and the old model stays. A good one is saved and swapped in under the lock.
 phishguard/server/socket_server.py::SocketServer.serve_client | Read one line (at most MAX_REQUEST + 1 bytes). Too long -> too_large, not JSON -> bad_json. Send the answer of handle(); after any error send it and stop.
 phishguard/controllers/scan_client.py::ScanClient.send | Connect once (TLS, the server's certificate is checked), add the key, send one JSON line, read one line. An error reply closes the connection and raises ServerError("code: message").
-phishguard/controllers/app_controller.py::AppController.scan | An empty address -> show_error. Otherwise scan through the client, remember the reply and show it. A ServerError is shown, never raised.
-phishguard/controllers/app_controller.py::AppController.feedback | Send the feedback for the last scan and say thank you in the status bar.
+phishguard/controllers/app_controller.py::AppController.scan | An empty address -> show_error. Otherwise forget the last reply and clear the result (clear_result), scan through the client, remember the reply and show it. A ServerError is shown, never raised.
+phishguard/controllers/app_controller.py::AppController.feedback | No last scan -> show_error("scan an address first"). Otherwise send the feedback for the last scan and say thank you in the status bar.

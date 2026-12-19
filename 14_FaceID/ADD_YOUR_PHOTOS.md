@@ -58,7 +58,7 @@ Your photos are NOT uploaded anywhere and NOT committed to git (`.gitignore` kee
 
 ```bash
 python train.py                  # "41 people ..." - or the Train tab in the window
-python deploy.py admin ADMIN-PASSWORD [server-ip]    # the server now knows you too
+python deploy.py admin [server-ip]    # asks for the password; the server now knows you too
 ```
 
 Your 10 photos are split like everyone's: 6 to train, 2 to validation, 2 to test. The People tab

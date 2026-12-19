@@ -8,7 +8,7 @@ from ml.predictor import Predictor, UnknownTeam
 
 def test_bundle_round_trip(bundle_dir):
     model, meta = load_bundle(bundle_dir)
-    assert model["k"] == 40 and len(model["W"]) == 2 and meta["model_version"] == "mp-1.0"
+    assert model["k"] == 40 and len(model["W"]) == 2 and meta["model_version"].startswith("mp-1.0-")
     assert len(model["ratings"]) == 8 and "Pink" in model["ratings"]
 
 

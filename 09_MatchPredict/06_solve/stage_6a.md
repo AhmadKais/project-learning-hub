@@ -12,7 +12,7 @@ Try every function yourself first. Open the solution only after you tried and ra
 
 ## 6a.1 `save_bundle` in `ml/bundle.py`
 
-model.json = version, K, H, start, importance, W, b, the ratings (2 decimals) and the continents. meta.json = version, time, results and the sha256 of model.json.
+version = cfg.MODEL_VERSION + the time ("-%Y%m%d-%H%M%S"), new for every training. model.json = version, K, H, start, importance, W, b, the ratings (2 decimals) and the continents. meta.json = version, time, results and the sha256 of model.json.
 
 <details><summary>Solution</summary>
 
@@ -20,11 +20,12 @@ model.json = version, K, H, start, importance, W, b, the ratings (2 decimals) an
 def save_bundle(folder, rater, net, cfg, continents, results=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    model = {"model_version": cfg.MODEL_VERSION, "k": rater.k, "h": rater.h, "start": rater.start,
+    version = cfg.MODEL_VERSION + time.strftime("-%Y%m%d-%H%M%S")   # new for every training
+    model = {"model_version": version, "k": rater.k, "h": rater.h, "start": rater.start,
              "importance": rater.importance, "W": net.W.tolist(), "b": net.b.tolist(),
              "ratings": {t: round(r, 2) for t, r in sorted(rater.ratings.items())}, "continents": continents}
     (folder / "model.json").write_text(json.dumps(model), encoding="utf-8")
-    meta = {"model_version": cfg.MODEL_VERSION, "created": time.strftime("%Y-%m-%d %H:%M"),
+    meta = {"model_version": version, "created": time.strftime("%Y-%m-%d %H:%M"),
             "results": results or {}, "sha256": sha(folder / "model.json")}
     (folder / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return folder

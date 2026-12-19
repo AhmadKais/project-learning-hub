@@ -46,7 +46,7 @@ def login(server, name="dana", password="goodpass1"):
 def test_end_to_end(server, bundle_dir):
     """Deploy, score two customers, the risk list, mark one as called, export - all through the server."""
     boss = login(server, "boss", "bosspass1")
-    assert boss.deploy(bundle_dir)["model_version"] == "cd-1.0"
+    assert boss.deploy(bundle_dir)["model_version"] .startswith("cd-1.0-")
     c = login(server)
     late = c.score(customer(PAY_0=3, PAY_2=3), "C00007")
     c.score(customer(PAY_0=-1, PAY_2=-1, PAY_3=-1), "C00008")
@@ -62,7 +62,7 @@ def test_manager_may_send_a_big_bundle(server, bundle_dir, tmp_path):
     big = shutil.copytree(bundle_dir, tmp_path / "big")
     meta = big / "meta.json"
     meta.write_text(meta.read_text(encoding="utf-8")[:-1] + ', "notes": "' + "x" * 20000 + '"}', encoding="utf-8")
-    assert login(server, "boss", "bosspass1").deploy(big)["model_version"] == "cd-1.0"
+    assert login(server, "boss", "bosspass1").deploy(big)["model_version"] .startswith("cd-1.0-")
 
 
 def test_server_input(server):
@@ -93,7 +93,7 @@ def test_bad_bundle_refused_old_model_stays(server, bundle_dir, tmp_path):
     (tmp_path / "bad" / "model.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ServerError, match="refused"):
         login(server, "boss", "bosspass1").deploy(tmp_path / "bad")
-    assert login(server).score(customer())["model_version"] == "cd-1.0"
+    assert login(server).score(customer())["model_version"] .startswith("cd-1.0-")
 
 
 def test_no_model_yet(cfg, cert):

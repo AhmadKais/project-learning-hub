@@ -39,7 +39,7 @@ TCP + TLS. Every message is **one line of JSON**, and every answer is one line.
 ← {"ok": true, "token": "Q6bv7...", "role": "journalist"}
 → {"cmd": "predict", "token": "Q6bv7...", "home": "Israel", "away": "Norway", "neutral": false}
 ← {"ok": true, "home_win": 0.246, "draw": 0.274, "away_win": 0.48,
-   "elo": {"Israel": 1699, "Norway": 1905}, "model_version": "mp-1.0"}
+   "elo": {"Israel": 1699, "Norway": 1905}, "model_version": "mp-1.0-20261219-141502"}
 ```
 
 | Command | Who | Fields |

@@ -35,7 +35,7 @@ def make(fail=False):
 def test_scan_shows_the_result():
     c = make()
     c.scan("  http://a.com ")
-    assert c.view.calls[0][0] == "show_result"
+    assert [name for name, _ in c.view.calls] == ["clear_result", "show_result"]
 
 
 def test_empty_address_and_server_error():
@@ -44,7 +44,17 @@ def test_empty_address_and_server_error():
     assert c.view.calls[0][0] == "show_error"
     c = make(fail=True)
     c.scan("http://a.com")
-    assert c.view.calls == [("show_error", ("bad_key: unknown access key",))]
+    assert c.view.calls == [("clear_result", ()), ("show_error", ("bad_key: unknown access key",))]
+
+
+def test_a_failed_scan_forgets_the_old_verdict():
+    c = make()
+    c.scan("http://a.com")
+    c.client.fail = True
+    c.scan("@@@")
+    c.feedback("correct")
+    assert c.client.sent == [] and ("clear_result", ()) in c.view.calls
+    assert c.view.calls[-1] == ("show_error", ("scan an address first",))
 
 
 def test_feedback_uses_the_last_scan(tmp_path):

@@ -37,7 +37,7 @@ TCP + TLS. Every message is **one line of JSON**, and every answer is one line.
 ← {"ok": true, "token": "Q6bv7...", "role": "agent"}
 → {"cmd": "score", "token": "Q6bv7...", "customer_ref": "C00042",
    "customer": {"LIMIT_BAL": 50000, "SEX": 1, ..., "PAY_AMT6": 1000}}
-← {"ok": true, "risk": 0.526, "call": true, "model_version": "cd-1.0",
+← {"ok": true, "risk": 0.526, "call": true, "model_version": "cd-1.0-20261219-141502",
    "reasons": ["late in 2 of the last 6 months", "late payments are growing", "2 months late now"]}
 ```
 

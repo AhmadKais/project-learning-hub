@@ -69,7 +69,7 @@ def test_2_a_changed_bundle_is_refused(server):
 
 
 def test_3_deploy_then_identify(server):
-    assert client(server, "admin", "admin-pass").deploy(server.tmp / "ready")["version"] == "fid-1.0"
+    assert client(server, "admin", "admin-pass").deploy(server.tmp / "ready")["version"].startswith("fid-1.0-")
     c = client(server, "op", "op-pass")
     answer = c.identify(to_jpeg(server.images[3].ravel() / 255))
     assert answer["result"] == server.names[3] and answer["recon"].shape == (64, 64)

@@ -20,14 +20,15 @@ def sha(path):
 def save_bundle(folder, scaler, X, y, ids, params, weights, cfg, results=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    version = cfg.MODEL_VERSION + time.strftime("-%Y%m%d-%H%M%S")   # new for every training
     parts = {"train.json": {"X": np.round(X, 6).tolist(), "y": [int(v) for v in y], "ids": [int(i) for i in ids]},
              "scaler.json": scaler.to_dict(),
              "model.json": {"features": cfg.FEATURES, "weights": [float(w) for w in weights],
                             "k": int(params["k"]), "p": int(params["p"]), "alpha": float(params["alpha"]),
-                            "scaling": scaler.name, "model_version": cfg.MODEL_VERSION}}
+                            "scaling": scaler.name, "model_version": version}}
     for name, data in parts.items():
         (folder / name).write_text(json.dumps(data), encoding="utf-8")
-    meta = {"model_version": cfg.MODEL_VERSION, "created": time.strftime("%Y-%m-%d %H:%M"),
+    meta = {"model_version": version, "created": time.strftime("%Y-%m-%d %H:%M"),
             "wines": len(y), "results": results or {}, "sha256": {f: sha(folder / f) for f in FILES}}
     (folder / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return folder

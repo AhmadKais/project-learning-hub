@@ -37,6 +37,12 @@ class ScanView(ttk.Frame):
         ttk.Button(buttons, text="The verdict is wrong",
                    command=lambda: self.c.feedback("wrong")).pack(side="left", padx=4)
 
+    def clear(self):
+        self.verdict.config(text="")
+        self.bar["value"] = 0
+        for label in [self.numbers, self.host, self.sentence, *self.reasons]:
+            label.config(text="")
+
     def show(self, r):
         bad = r["verdict"] == "suspicious"
         self.verdict.config(text="SUSPICIOUS" if bad else "looks legitimate",

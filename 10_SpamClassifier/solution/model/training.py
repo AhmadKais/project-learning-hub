@@ -63,7 +63,7 @@ def train_bundle(cfg, extra_texts=(), extra_labels=(), callbacks=(), cv=True):
         metrics["cv"] = ModelComparator(cfg).cross_validate([texts[i] for i in keep], y[keep])
     main = params["main"]
     threshold = dict(thresholds[main], per_model={k: v["threshold"] for k, v in thresholds.items()})
-    version = datetime.now().strftime("%Y-%m-%d-%H%M")
+    version = datetime.now().strftime("%Y-%m-%d-%H%M%S")
     info = {"n_samples": len(y_train), "n_feedback": len(extra),
             "sizes": [len(train), len(val), len(test)]}
     bundle = ModelBundle(fe, models["naive_bayes"], models["logreg"], threshold, metrics, version, main)

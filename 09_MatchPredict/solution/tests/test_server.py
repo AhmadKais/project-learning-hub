@@ -47,7 +47,7 @@ def login(server, name="dana", password="goodpass1"):
 def test_predict_ratings_history(server):
     c = login(server)
     p = c.predict("Red", "Pink", True)
-    assert p["home_win"] > 0.5 and p["model_version"] == "mp-1.0"
+    assert p["home_win"] > 0.5 and p["model_version"].startswith("mp-1.0-")
     assert c.ratings()[0][0] == "Red" and c.history()[0]["match"] == "Red - Pink"
 
 
@@ -76,7 +76,7 @@ def test_login_and_roles(server, bundle_dir):
 def test_end_to_end(server, bundle_dir):
     """Deploy, predict, a new result moves the ratings, then simulate - all through the server."""
     admin = login(server, "boss", "bosspass1")
-    assert admin.deploy(bundle_dir)["model_version"] == "mp-1.0"
+    assert admin.deploy(bundle_dir)["model_version"].startswith("mp-1.0-")
     c = login(server)
     before = c.predict("Pink", "Red", False)["elo"]["Pink"]
     assert admin.result("Pink", "Red", 2, 0, False)["ratings"]["Pink"] > before
@@ -90,7 +90,7 @@ def test_bad_bundle_refused_old_model_stays(server, bundle_dir, tmp_path):
     (tmp_path / "bad" / "model.json").write_text("{}", encoding="utf-8")
     with pytest.raises(ServerError, match="refused"):
         login(server, "boss", "bosspass1").deploy(tmp_path / "bad")
-    assert login(server).predict("Red", "Blue", True)["model_version"] == "mp-1.0"
+    assert login(server).predict("Red", "Blue", True)["model_version"].startswith("mp-1.0-")
 
 
 def test_no_model_yet(cfg, cert):

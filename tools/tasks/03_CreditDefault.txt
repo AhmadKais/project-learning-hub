@@ -40,7 +40,7 @@ ml/fairness.py::by_group | For every group: n, the real default rate, AUC, the s
 ml/explainer.py::Explainer.reasons | raw features of the customer; x = (raw - mean) / std; contribution = w * x. The k biggest POSITIVE ones, skipping one-hot columns that are 0. Return them in words (words(name, customer, cfg, x > 0)).
 
 ## 6a | The bundle, the scoring service, the database and the login | tests/test_bundle_scorer.py tests/test_repositories_auth.py
-ml/bundle.py::save_bundle | model.json = version, main, threshold, the preprocessor's dict and both models' parameters as lists. meta.json = version, time, results and the sha256 of model.json.
+ml/bundle.py::save_bundle | version = cfg.MODEL_VERSION + the time ("-%Y%m%d-%H%M%S"), new for every training. model.json = version, main, threshold, the preprocessor's dict and both models' parameters as lists. meta.json = version, time, results and the sha256 of model.json.
 ml/bundle.py::load_bundle | Both files exist; the sha256 matches; every NEEDED key is there; the logistic w and the network W1 fit the number of features; main is logistic or network; 0 < threshold < 1. Otherwise BundleError.
 ml/scorer.py::ScoringService.check | A dict with all 23 fields (else BadCustomer naming the first missing); check_customer (else BadCustomer with the field name); return clean_codes of the values.
 ml/scorer.py::ScoringService.score | check; the main model's risk; call = risk >= threshold; three reasons. Return risk (3 decimals), call, reasons, model_version.

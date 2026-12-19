@@ -68,7 +68,7 @@ def test_bad_bundle_refused_old_model_stays(server, bundle_dir):
 
 
 def test_deploy_works(server, bundle_dir):
-    assert client(server, "admin-key").deploy(bundle_dir)["model_version"] == "wg-1.0"
+    assert client(server, "admin-key").deploy(bundle_dir)["model_version"].startswith("wg-1.0-")
 
 
 def test_not_json_and_no_tls(server):

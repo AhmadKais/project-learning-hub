@@ -41,7 +41,7 @@ def train_all(cfg, on_epoch=None):
         t = choose_threshold(y[val], pv, cfg.PRECISION_FLOOR)
         result["models"][name] = {"threshold": t, "val": metrics(y[val], pv, t),
                                   "val_auc": auc(y[val], pv), "pr_curve": pr_curve(y[val], pv)}
-    version = "pg-" + datetime.now().strftime("%Y%m%d-%H%M")
+    version = "pg-" + datetime.now().strftime("%Y%m%d-%H%M%S")
     meta = {"version": version, "trained_at": date.today().isoformat(),
             "code_version": cfg.CODE_VERSION, "n_train": len(train),
             "val": result["models"]["logistic_regression"]["val"]}

@@ -10,7 +10,7 @@ from tests.conftest import real_wine
 
 def test_round_trip(bundle_dir, cfg):
     b = Bundle.load(bundle_dir, cfg.FEATURES)
-    assert b.X.shape == (200, 12) and b.model["k"] == 5 and b.meta["model_version"] == cfg.MODEL_VERSION
+    assert b.X.shape == (200, 12) and b.model["k"] == 5 and b.meta["model_version"].startswith(cfg.MODEL_VERSION + "-")
 
 
 def test_changed_weights_refused(bundle_dir, cfg):

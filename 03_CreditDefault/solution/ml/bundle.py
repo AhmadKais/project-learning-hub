@@ -19,12 +19,13 @@ def sha(path):
 def save_bundle(folder, pre, logistic, network, main, threshold, cfg, results=None):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    model = {"model_version": cfg.MODEL_VERSION, "main": main, "threshold": threshold,
+    version = cfg.MODEL_VERSION + time.strftime("-%Y%m%d-%H%M%S")   # new for every training
+    model = {"model_version": version, "main": main, "threshold": threshold,
              "preprocessor": pre.to_dict(),
              "logistic": {k: v.tolist() for k, v in logistic.get_params().items()},
              "network": {k: v.tolist() for k, v in network.get_params().items()}}
     (folder / "model.json").write_text(json.dumps(model), encoding="utf-8")
-    meta = {"model_version": cfg.MODEL_VERSION, "created": time.strftime("%Y-%m-%d %H:%M"),
+    meta = {"model_version": version, "created": time.strftime("%Y-%m-%d %H:%M"),
             "results": results or {}, "sha256": sha(folder / "model.json")}
     (folder / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return folder

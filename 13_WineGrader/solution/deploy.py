@@ -1,13 +1,13 @@
-"""Machine A: send bundles/current to the server.  python deploy.py ADMIN_KEY [server-ip]"""
+"""Machine A: send bundles/current to the server.  python deploy.py [server-ip]  (asks for the admin key)"""
 import sys
+from getpass import getpass
 
 import config
 from controllers.grade_client import GradeClient
 from ml.errors import WineGraderError
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-client = GradeClient(sys.argv[2] if len(sys.argv) > 2 else config.HOST, config.PORT, config.CERT, sys.argv[1])
+key = getpass("admin key: ").strip()
+client = GradeClient(sys.argv[1] if len(sys.argv) > 1 else config.HOST, config.PORT, config.CERT, key)
 try:
     reply = client.deploy(config.BUNDLE_DIR)
 except WineGraderError as e:

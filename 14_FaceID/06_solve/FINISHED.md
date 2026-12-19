@@ -18,7 +18,7 @@ python make_cert.py                           # once: cert.pem + key.pem (openss
 python add_user.py ryan operator
 python add_user.py admin admin
 python run_server.py                          # machine B - "model: none - deploy one"
-python deploy.py admin ADMIN-PASS             # from machine A
+python deploy.py admin                        # from machine A (asks for the password)
 python run_camera.py                          # the entry station
 python run_trainer.py                         # the training station window
 ```

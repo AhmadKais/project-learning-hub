@@ -32,7 +32,7 @@ python add_user.py admin admin      # who may deploy
 python run_server.py <B's ip>                   # "model: none - deploy one"
 
 # machine A (training): copy cert.pem from B (never key.pem)
-python deploy.py admin ADMIN-PASSWORD <B's ip>
+python deploy.py admin <B's ip>      # asks for the password
 
 # any computer with cert.pem
 python run_camera.py

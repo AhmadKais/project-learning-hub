@@ -18,7 +18,7 @@ python make_cert.py                       # once (openssl)
 python add_key.py seif lab                # prints a key once
 python add_key.py admin admin
 python run_server.py                      # machine B
-python deploy.py ADMIN_KEY                # from machine A
+python deploy.py                          # from machine A (asks for the admin key)
 python run_client.py                      # the lab
 ```
 

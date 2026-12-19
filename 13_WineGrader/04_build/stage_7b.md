@@ -28,9 +28,9 @@ python make_cert.py [server-ip]          # once
 python add_key.py seif lab               # machine B - write the key down
 python add_key.py admin admin
 python run_server.py                     # machine B
-python deploy.py ADMIN_KEY [server-ip]   # machine A
+python deploy.py [server-ip]   # machine A, asks for the admin key (never type a key on the command line)
 python run_client.py                     # the lab
-python approve_wines.py fetch ADMIN_KEY  # machine A: wines added in the lab
+python approve_wines.py fetch  # machine A: wines added in the lab (asks for the key)
 python approve_wines.py list
 python approve_wines.py approve 6498
 ```

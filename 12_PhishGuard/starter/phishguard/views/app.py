@@ -45,6 +45,9 @@ class App(tk.Tk):
     def show_result(self, reply):
         self.scan_view.show(reply)
 
+    def clear_result(self):
+        self.scan_view.clear()
+
     def show_history(self, rows):
         self.history_view.show(rows)
 
