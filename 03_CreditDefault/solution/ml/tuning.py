@@ -7,13 +7,15 @@ from ml.trainer import train
 
 def fit_logistic(Z, y, Zv, yv, lr, lam, cfg, callbacks=(), pos_weight=1.0):
     stop = EarlyStopping(cfg.LOG_PATIENCE)
-    model = train(LogisticGD(Z.shape[1], lam, pos_weight), Z, y, Zv, yv, lr, cfg.LOG_EPOCHS, callbacks=[stop, *callbacks])
+    model = train(LogisticGD(Z.shape[1], lam, pos_weight), Z, y, Zv, yv, lr, cfg.LOG_EPOCHS,
+                  callbacks=[stop, *callbacks])
     return model, stop.best_epoch
 
 
 def fit_network(Z, y, Zv, yv, hidden, lr, cfg, callbacks=(), pos_weight=1.0):
     stop = EarlyStopping(cfg.PATIENCE)
-    model = train(SmallMLP(Z.shape[1], hidden, seed=cfg.SEED, pos_weight=pos_weight), Z, y, Zv, yv, lr, cfg.NET_EPOCHS, cfg.BATCH,
+    net = SmallMLP(Z.shape[1], hidden, seed=cfg.SEED, pos_weight=pos_weight)
+    model = train(net, Z, y, Zv, yv, lr, cfg.NET_EPOCHS, cfg.BATCH,
                   [stop, *callbacks], seed=cfg.SEED)
     return model, stop.best_epoch
 

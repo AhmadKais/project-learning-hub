@@ -55,3 +55,18 @@ Answer aloud, then check [`answers.md`](answers.md).
 31. How do you protect the passwords?
 32. Two agents press 'I called' on the same customer. What happens?
 33. Which design patterns did you use?
+
+## The windows, the threads and the databases
+
+34. Follow one click on 'Score' in the agent's window all the way to the server and back. Which classes take part?
+35. Why does training run in a thread, and how do the epochs reach the chart without the thread touching the window?
+36. What is a token, why does the client send it with every message, and what happens after 60 minutes?
+37. The server closes a connection after 10 quiet seconds. Why, and what does the client do?
+38. How does the server limit clients and messages?
+39. run_server.py builds Database, UserRepository, Auth, ScoreRepository and CreditController and passes them in. What is this, and why?
+40. Why are there two folders, bundles/current and bundles/server?
+41. Why does score_month.py save 4,500 rows with write_many and not with 4,500 writes?
+42. What do check_same_thread=False, the lock in Database and PRAGMA foreign_keys do?
+43. A customer is scored again next month. What happens to 'called by'?
+44. Where is the look of the windows decided? How would you make the project yours?
+45. What is the difference between analyse.py, evaluate.py and the station window?

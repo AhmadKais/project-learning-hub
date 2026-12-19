@@ -48,7 +48,7 @@ class Classifier(ABC):
 
 
 class EveryonePays(Classifier):
-    """The baseline: the same small risk for everyone - right for 77.4% of the customers."""
+    """The baseline: the same small risk for everyone - right for 77.4% of the test customers."""
     name = "everyone pays"
 
     def __init__(self, rate=0.0):

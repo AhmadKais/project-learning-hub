@@ -37,7 +37,8 @@ def model_table(results):
         acc, accs = mean_std(results[m], "accuracy")
         rh, rhs = mean_std(results[m], "recall_high")
         ms = mean_std(results[m], "ms")[0]
-        lines.append(f"| {m} | {f1:.3f} ± {f1s:.3f} | {acc:.3f} ± {accs:.3f} | {rh:.3f} ± {rhs:.3f} | {ms * 1000:.1f} |")
+        lines.append(f"| {m} | {f1:.3f} ± {f1s:.3f} | {acc:.3f} ± {accs:.3f} | {rh:.3f} ± {rhs:.3f} "
+                     f"| {ms * 1000:.1f} |")
     return lines
 
 

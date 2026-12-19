@@ -57,6 +57,9 @@ class FakeClient:
         self.sent.append((groups, runs))
         return {"chances": []}
 
+    def close(self):
+        pass
+
 
 def test_client_controller_checks_before_sending(cfg):
     c = ClientController(cfg, FakeClient)
@@ -73,6 +76,8 @@ def test_client_controller_checks_before_sending(cfg):
     c.simulate(" Spain , Israel \n\n Norway", "10")
     assert c.client.sent == [("Israel", "Norway", False), ([["Spain", "Israel"], ["Norway"]], 10)]
     assert "Check the fields" in c.message(ServerError("bad_field", "x"))
+    c.message(ServerError("unauthorized", "log in again"))         # the token is too old
+    assert c.client is None                                         # so the window asks to log in again
 
 
 def test_sample_groups_file(cfg):

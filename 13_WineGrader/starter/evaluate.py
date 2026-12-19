@@ -71,6 +71,7 @@ extra = {"optimistic": optimistic(X, y, config), "kd": kd, "curve": rows, "sklea
 write_report(config.REPORTS / "evaluation.md", info, results, folds, extra, config.FEATURES)
 f1, f1s = mean_std(results["knn-weighted"], "macro_f1")
 summary = {"macro_f1": f1, "macro_f1_std": f1s, "recall_high": mean_std(results["knn-weighted"], "recall_high")[0],
-           "accuracy": mean_std(results["knn-weighted"], "accuracy")[0], "mlp_macro_f1": mean_std(results["mlp"], "macro_f1")[0]}
+           "accuracy": mean_std(results["knn-weighted"], "accuracy")[0],
+           "mlp_macro_f1": mean_std(results["mlp"], "macro_f1")[0]}
 (config.REPORTS / "last_eval.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 print(f"k-NN macro-F1 {f1:.3f} ± {f1s:.3f}; wrote reports/evaluation.md ({minutes:.1f} min)")

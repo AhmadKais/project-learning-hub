@@ -16,6 +16,11 @@ class DeskApp(tk.Tk):
         self.geometry("1080x680")
         style.apply(self, "CreditDefault", "agent desk - who should we call this month?")
         self.bar = style.status_bar(self)
+        self.tabs = None
+        self.show_login()
+        self.protocol("WM_DELETE_WINDOW", self.quit_app)
+
+    def show_login(self):
         self.login = ttk.Frame(self, padding=40)
         self.login.pack(expand=True)
         ttk.Label(self.login, text="Log in", font="Title").grid(columnspan=2, pady=10)
@@ -25,14 +30,17 @@ class DeskApp(tk.Tk):
             e = ttk.Entry(self.login, width=28, show=show)
             e.grid(row=i + 1, column=1, pady=3)
             self.entries.append(e)
-        self.entries[0].insert(0, controller.cfg.HOST)
+        self.entries[0].insert(0, self.controller.cfg.HOST)
         ttk.Button(self.login, text="Log in", style="Accent.TButton", command=self.connect).grid(
             row=4, columnspan=2, pady=10)
         self.entries[2].bind("<Return>", lambda e: self.connect())
-        self.protocol("WM_DELETE_WINDOW", self.quit_app)
 
     def status(self, text, error=False):
         self.bar.config(text=text, fg=style.BAD if error else style.TEXT)
+        if error and self.tabs is not None and self.controller.client is None:     # logged out
+            self.tabs.destroy()
+            self.tabs = None
+            self.show_login()
 
     def connect(self):
         try:

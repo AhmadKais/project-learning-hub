@@ -39,6 +39,8 @@ flowchart LR
 
 ## The two machines
 
+(Two parts of the system. On one computer they are simply separate programs.)
+
 - **Machine A - training station.** Loads the data, runs the leak check, trains, draws the
   curves live, chooses the threshold and exports a bundle.
 - **Machine B - server.** Loads the bundle (only if its sha256 is right), answers the reception

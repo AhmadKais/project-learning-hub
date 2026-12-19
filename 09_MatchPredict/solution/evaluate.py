@@ -55,7 +55,8 @@ out += ["## The test years (2020 on) - opened once", "",
 cal = calibration(p[:, 0], y[te] == 0)
 charts.calibration(cal, R / "calibration.png")
 out += ["## Calibration (test years)", "", charts.table(["p(home) bin", "matches", "predicted", "actual"],
-        [[r["bin"], r["n"], f"{r['predicted']:.3f}", f"{r['actual']:.3f}"] for r in cal]), "", "![](calibration.png)", ""]
+        [[r["bin"], r["n"], f"{r['predicted']:.3f}", f"{r['actual']:.3f}"] for r in cal]), "",
+        "![](calibration.png)", ""]
 test_matches = [data.matches[i] for i in te]
 for title, groups in [("continent of the home team", [data.continents.get(m.home, "unknown") for m in test_matches]),
                       ("friendly or not", ["friendly" if kind(m.tournament) == "Friendly" else "tournament"

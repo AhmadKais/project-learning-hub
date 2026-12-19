@@ -33,7 +33,8 @@ python score_month.py                # machine B: score them -> the risk list
 "I called" (a second agent cannot change it), export (logged). `test_server_input` sends age 150,
 a missing field, a name instead of a C-number and a 9 KB line - an error each time, never a crash.
 
-On two computers: copy `cert.pem` (never `key.pem`) to the client, and set `HOST` in `config.py`
+Every step on one computer, with the real output: [`07_guide/run_it.md`](../07_guide/run_it.md). One computer is
+enough. On two computers (optional): copy `cert.pem` (never `key.pem`) to the client, and set `HOST` in `config.py`
 to the server's address.
 
 ## For your book

@@ -41,5 +41,5 @@ and the window reads the queue with `after()`. Tkinter is not thread safe.
 ## Done when
 
 - [ ] 55 tests green
-- [ ] both windows work against the server on another computer
+- [ ] both windows work against the server ([`07_guide/run_it.md`](../07_guide/run_it.md) - one computer is enough)
 - [ ] the book is submitted

@@ -35,7 +35,8 @@ def advance(self, teams, results, rng):
     for h, a, outcome in results:
         points[h] += (3, 1, 0)[outcome]
         points[a] += (0, 1, 3)[outcome]
-    tables = [sorted(g, key=lambda t: (-points[t], rng.random())) for g in self.groups]  # no goals: a tie is a draw of lots
+    # no goals are simulated, so a tie on points is decided by drawing lots
+    tables = [sorted(g, key=lambda t: (-points[t], rng.random())) for g in self.groups]
     order = []
     for i in range(0, len(tables), 2):      # winner of A against second of B, and the other way
         a, b = tables[i], tables[i + 1]

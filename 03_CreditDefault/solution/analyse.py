@@ -13,7 +13,8 @@ ids, X, y, errors = read_customers(config.DATA_CSV, config.FIELDS)
 col = {f: X[:, i] for i, f in enumerate(config.FIELDS)}
 out = ["# CreditDefault - the data", "",
        f"- {len(y):,} customers, {len(errors)} bad rows, {len(config.FIELDS)} fields",
-       f"- {y.sum():,} did not pay next month: **{y.mean():.1%}**. 'Everyone pays' is right {1 - y.mean():.1%} of the time.",
+       f"- {y.sum():,} did not pay next month: **{y.mean():.1%}**. "
+       f"'Everyone pays' is right {1 - y.mean():.1%} of the time.",
        f"- {int(np.sum(col['BILL_AMT1'] < 0))} customers have a negative bill this month (a credit).", ""]
 
 

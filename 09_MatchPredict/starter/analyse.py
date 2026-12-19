@@ -15,7 +15,8 @@ m = data.matches
 used = [x for x in m if x.year >= config.FIRST_YEAR]
 lines = ["# MatchPredict - the data", "",
          f"- {len(m):,} matches {m[0].date} .. {m[-1].date}, {len(data.errors)} bad rows",
-         f"- {len({t for x in m for t in (x.home, x.away)})} teams after merging old names ({len(config.RENAMES)} renames)",
+         f"- {len({t for x in m for t in (x.home, x.away)})} teams after merging old names "
+         f"({len(config.RENAMES)} renames)",
          f"- used by the model (from {config.FIRST_YEAR}): {len(used):,}; train {len(data.train):,}, "
          f"validation {len(data.val):,}, test {len(data.test):,}", ""]
 
@@ -35,7 +36,8 @@ lines += [f"Always guessing 'home win' is right {np.mean(y == 0):.1%} of the tim
 
 diffs = Counter(max(-5, min(5, x.home_goals - x.away_goals)) for x in used)
 lines += ["## Goal difference (home - away, cut at 5)", "",
-          table(["difference"] + [str(d) for d in range(-5, 6)], [["share"] + [f"{diffs[d] / len(used):.1%}" for d in range(-5, 6)]]), ""]
+          table(["difference"] + [str(d) for d in range(-5, 6)],
+                [["share"] + [f"{diffs[d] / len(used):.1%}" for d in range(-5, 6)]]), ""]
 fig = Figure(figsize=(6, 3))
 ax = fig.add_subplot()
 ax.bar(range(-5, 6), [diffs[d] for d in range(-5, 6)], color="#3a6ea5")

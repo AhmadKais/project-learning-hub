@@ -13,7 +13,7 @@ into the book.
 | [4](stage_4.md) | 2 weeks | precision, recall, ROC, the threshold by cost, callbacks, tuning | the results table |
 | [5](stage_5.md) | 2 weeks | the small network, class weights, fairness, the reasons | the comparison |
 | [6a](stage_6a.md) | 1 week | the bundle with sha256, the scoring service, the database, the login | a changed bundle is refused |
-| [6b](stage_6b.md) | 2 weeks | the TLS server and the client | two machines work |
+| [6b](stage_6b.md) | 2 weeks | the TLS server and the client | the server and the client work |
 | [7](stage_7.md) | 2 weeks | the training station, the agent's app, the book | submission |
 
 ## Getting started (once)

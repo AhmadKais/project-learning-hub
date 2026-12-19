@@ -80,4 +80,5 @@ def test_baselines():
     X = np.array([[0.0, 0], [0, 1], [10, 10], [10, 11], [20, 0]])
     y = np.array([0, 0, 1, 1, 1])
     assert MajorityClassifier().fit(X, y).predict(X[:2]).tolist() == [1, 1]
-    assert CentroidClassifier().fit(X, np.array([0, 0, 1, 1, 2])).predict(np.array([[1.0, 1], [19, 1]])).tolist() == [0, 2]
+    model = CentroidClassifier().fit(X, np.array([0, 0, 1, 1, 2]))
+    assert model.predict(np.array([[1.0, 1], [19, 1]])).tolist() == [0, 2]

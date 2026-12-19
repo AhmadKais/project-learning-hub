@@ -14,6 +14,9 @@ class ClientController:
         self.teams = []
 
     def message(self, e):
+        if e.code == "unauthorized" and self.client:     # the login is too old (60 minutes)
+            self.close()
+            self.client = None                              # the window shows the login again
         return f"{WORDS.get(e.code, 'Error')}: {e}"
 
     def login(self, host, username, password):

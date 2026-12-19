@@ -54,7 +54,8 @@ main_model = run[run["main"]]
 table = picker.table(y[va], main_model.predict_proba(Z[va]))
 charts.cost_curve(table, t, R / "cost.png")
 out += [f"## The threshold (a call costs {config.CALL_COST}, a missed default {config.MISS_COST})", "",
-        f"On the validation customers: threshold **{t:.2f}**, cost {picker.cost(y[va], main_model.predict_proba(Z[va]), t):,}"
+        f"On the validation customers: threshold **{t:.2f}**, "
+        f"cost {picker.cost(y[va], main_model.predict_proba(Z[va]), t):,}"
         f" - call everyone {call_everyone_cost(y[va], config.CALL_COST):,}, call nobody "
         f"{call_nobody_cost(y[va], config.MISS_COST):,}.", "", "Other prices give other thresholds:", ""]
 ratio_rows = []
@@ -85,7 +86,8 @@ out += [f"The top 10% lists of the two models share {len(lists[0] & lists[1]) / 
 try:
     from sklearn.linear_model import LogisticRegression
     sk = LogisticRegression(C=1e6, max_iter=5000).fit(Z[tr], y[tr])
-    out += [f"scikit-learn's logistic regression, same features: test AUC {auc(y[te], sk.predict_proba(Z[te])[:, 1]):.4f}", ""]
+    sk_auc = auc(y[te], sk.predict_proba(Z[te])[:, 1])
+    out += [f"scikit-learn's logistic regression, same features: test AUC {sk_auc:.4f}", ""]
 except ImportError:
     out += ["(scikit-learn is not installed - the comparison is skipped)", ""]
 (R / "results.md").write_text("\n".join(out), encoding="utf-8")

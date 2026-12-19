@@ -140,8 +140,56 @@ Only a bcrypt hash is stored, with its salt inside. An unknown name is checked a
 
 **32. Two agents press 'I called' on the same customer. What happens?**
 
-The UPDATE has WHERE contacted_by IS NULL, so only the first one changes the row; the second gets marked = false and the app tells him someone else already called. A new month's score keeps contacted_by too.
+The UPDATE has WHERE contacted_by IS NULL, so only the first one changes the row; the second gets marked = false and the app tells the agent that someone else already called. A new month's score keeps contacted_by too.
 
 **33. Which design patterns did you use?**
 
 Strategy (Classifier: EveryonePays, LogisticGD, SmallMLP), Observer (the callbacks), Repository (RunRepository, ScoreRepository, UserRepository), Facade (ScoringService.score hides check, risk, decision and reasons), and MVC in the windows. A test checks that ml/ never imports tkinter, socket or sqlite3, and that the views never import ml/, SQL or sockets.
+
+**34. Follow one click on 'Score' in the agent's window all the way to the server and back. Which classes take part?**
+
+CustomerTab.score reads the boxes -> DeskController.score turns the texts into whole numbers (to_customer; a bad box raises ServerError with the field) -> CreditClient.send adds the token and writes one JSON line over TLS -> CreditServer.serve_client reads it (8 KB limit, 20 per second) -> CreditController.handle checks the token and the role -> score: ScoringService.score checks the 23 fields, transforms them with the preprocessor, gets the main model's risk, compares it with the threshold and asks the Explainer for 3 reasons; with a customer number ScoreRepository.save_many saves it -> the answer goes back as one line -> CustomerTab shows the risk, the decision and the reasons.
+
+**35. Why does training run in a thread, and how do the epochs reach the chart without the thread touching the window?**
+
+Training takes seconds; in the window's thread the window would freeze. Tkinter is not thread safe, so only its own thread may change widgets. The LiveChart callback puts ('epoch', model, epoch, logs) in a queue.Queue; TrainTab.poll runs every 300 ms with after(), empties the queue and redraws. The Train button is disabled until 'done' or 'error' arrives.
+
+**36. What is a token, why does the client send it with every message, and what happens after 60 minutes?**
+
+After a good login the server makes a random token (secrets) and keeps (name, role, expiry) for it in memory. The client sends the token instead of the password, so a new connection after a quiet minute still works and the password is not kept anywhere. After 60 minutes Auth.who refuses the token: the client gets 'unauthorized', DeskController forgets the client and the window shows the login form again.
+
+**37. The server closes a connection after 10 quiet seconds. Why, and what does the client do?**
+
+A client that connects and says nothing would hold a thread forever (an easy attack). The client's send sees an empty answer or an OSError, closes, and tries once more on a new connection - with the token, so the agent notices nothing.
+
+**38. How does the server limit clients and messages?**
+
+BoundedSemaphore(20): a 21st client gets 'busy'. Each connection may send 20 messages a second ('slow_down'), lines of 8 KB ('too_large'; a logged-in manager may send 2 MB for a bundle), and 10 seconds of silence close it.
+
+**39. run_server.py builds Database, UserRepository, Auth, ScoreRepository and CreditController and passes them in. What is this, and why?**
+
+Dependency injection: an object gets its parts instead of making them. The tests give the controller an in-memory database, a fake clock for the lock, and port 0 for the server - the same classes, no real files and no waiting 15 minutes.
+
+**40. Why are there two folders, bundles/current and bundles/server?**
+
+Machine A writes bundles/current after every training; machine B loads only bundles/server. A deploy sends the files over TLS; unpack writes them to a NEW folder, checks the sha256 and every key, and only then swaps it in under a lock. So the server never reads a half-written or broken bundle, and on one computer the two programs never touch each other's files.
+
+**41. Why does score_month.py save 4,500 rows with write_many and not with 4,500 writes?**
+
+Every write is a transaction and a commit to the disk. write_many does all rows in ONE transaction: much faster, and either all rows are saved or none.
+
+**42. What do check_same_thread=False, the lock in Database and PRAGMA foreign_keys do?**
+
+The server's threads share one SQLite connection; Python's check is turned off, so a Lock makes every read and write take turns. foreign_keys=ON makes SQLite enforce REFERENCES - without it ON DELETE CASCADE does nothing.
+
+**43. A customer is scored again next month. What happens to 'called by'?**
+
+save_many is an upsert: ON CONFLICT(customer_ref) DO UPDATE changes the risk, call, reasons and version, but not contacted_by - the agent's work is kept.
+
+**44. Where is the look of the windows decided? How would you make the project yours?**
+
+views/style.py: the 5 colour lines at the top, the named fonts, the ttk theme (Accent.TButton for the main button of each screen, tables with coloured headings) and the chart colours. Every window calls style.apply once.
+
+**45. What is the difference between analyse.py, evaluate.py and the station window?**
+
+analyse.py looks at the data before any model (the chapter about the data). evaluate.py is the experiment: the grids on validation, trend or not, the threshold, and the test customers opened once - its tables go into the book. The station trains one setting interactively, shows the curves live and deploys. All three use the same ml/ code.

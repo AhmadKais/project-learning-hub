@@ -45,7 +45,8 @@ def test_knockout_draw_is_half_half():
 
 
 def test_bad_groups():
-    for groups in [[["A", "B", "C", "D"]], [["A", "B", "C"], ["D", "E", "F"]], [["A", "B", "C", "D"], ["A", "E", "F", "G"]],
+    for groups in [[["A", "B", "C", "D"]], [["A", "B", "C"], ["D", "E", "F"]],
+                   [["A", "B", "C", "D"], ["A", "E", "F", "G"]],
                    "groups", [["A", "B", "C", "D"], ["E", "F", "G", 5]]]:
         with pytest.raises(ValueError):
             check_groups(groups)

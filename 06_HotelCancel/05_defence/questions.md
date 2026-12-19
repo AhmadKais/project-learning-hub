@@ -43,3 +43,24 @@ Answer aloud, without notes. Then check [`answers.md`](answers.md).
 28. How do you protect against SQL injection?
 29. Why does `ml/` never import tkinter or socket?
 30. What would you add with one more month?
+
+## The windows, the threads and the database
+
+31. Follow one click on "Compute risk" all the way to the database and back. Which classes take
+    part, in which order?
+32. Why does training run in a thread? Why may the thread never touch a widget, and how do the
+    epochs reach the chart?
+33. What does `self.after(200, self.poll)` do? Why not a `while True` loop that waits?
+34. Why is the Train button disabled while training runs?
+35. The server closes a connection after 10 quiet seconds. What does the reception window do on
+    the next click? Where is the password kept, and what would be safer?
+36. Letters in "lead time" never reach the server. Why? And what if someone sends a bad booking
+    without the window?
+37. `run_server.py` builds `Auth`, the repositories and the controller and passes them in. What is
+    this called, and how does it help the tests?
+38. How does the server limit the number of clients? What does the 21st client get?
+39. What do `check_same_thread=False` and `LOCK` do in `data_access/`? Why are both needed?
+40. What does `row_factory = sqlite3.Row` give you? What is the index on `arrival` for?
+41. Where is the look of all windows decided? How would you change the colours of the project?
+42. "Leak check" freezes the window for a moment. Why, and how would you fix it?
+

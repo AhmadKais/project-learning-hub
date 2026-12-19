@@ -32,7 +32,10 @@ python -m pytest -q            # everything green (50)
 comes with Git: if the script says "openssl not found", add `C:\Program Files\Git\usr\bin` to
 PATH, or run the script from "Git Bash".
 
-## Run it on two machines
+## Run it
+
+On one computer - three terminals - step by step: [`07_guide/run_it.md`](../07_guide/run_it.md).
+One computer is enough. If you want to show it on two computers:
 
 | Machine A (training) | Machine B (server) | Reception |
 |---|---|---|
@@ -55,4 +58,4 @@ time it asks. Screenshots: [`06_solve/FINISHED.md`](../06_solve/FINISHED.md).
 ## Done when
 
 - [ ] all tests green
-- [ ] the full flow works with the server on a different computer
+- [ ] the full flow works: train, export, server, reception, deploy ([`07_guide/run_it.md`](../07_guide/run_it.md))

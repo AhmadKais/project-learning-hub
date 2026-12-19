@@ -38,7 +38,7 @@ class ReservationsApp(tk.Tk):
         tabs = ttk.Notebook(self)
         tabs.pack(fill="both", expand=True)
         self.booking_tab = BookingTab(tabs, self.score)
-        self.date_tab = DateTab(tabs, self.load_day, self.controller.export_csv)
+        self.date_tab = DateTab(tabs, self.load_day, self.export)
         tabs.add(self.booking_tab, text="Booking")
         tabs.add(self.date_tab, text="Arrival day")
         self.status.config(text=f"logged in: {name}")
@@ -55,6 +55,14 @@ class ReservationsApp(tk.Tk):
         reply = self.call(self.controller.day, day)
         if reply:
             self.date_tab.show(reply)
+
+    def export(self, rows, path):
+        try:
+            self.controller.export_csv(rows, path)
+        except OSError as e:            # for example: the file is open in Excel
+            messagebox.showerror("Export", str(e))
+            return
+        self.status.config(text=f"saved {len(rows)} bookings to {path}")
 
     def quit_app(self):
         self.controller.close()

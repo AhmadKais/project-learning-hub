@@ -11,7 +11,8 @@ so the hotel can overbook carefully, ask for a deposit or send a reminder. The d
 119,390 bookings of two hotels in Portugal (2015-2017). Three traps make it a real ML project:
 a column that **leaks** the answer, a world that **changes in time** (so we test on the future),
 and two mistakes with **different prices** (an empty room vs. a guest without a room).
-The system runs on two machines: a training station and a TLS server used by the reception.
+The system has two parts - a training station and a TLS server used by the reception - which
+run as separate programs (one computer is enough).
 
 ## What is in this folder
 
@@ -21,8 +22,9 @@ The system runs on two machines: a training station and a TLS server used by the
 | [`02_examples/`](02_examples) | 4 notebooks on the real data | Run All, then change numbers and run again |
 | [`03_exercises/`](03_exercises/exercises.py) | 14 small functions + tests + `solutions.py` | `pytest test_exercises.py -k ex01 -v` |
 | [`04_build/`](04_build/README.md) | the 7 stages of your proposal, one page each | your plan for the year |
-| [`05_defence/`](05_defence/questions.md) | 30 questions and answers | test yourself every few weeks |
+| [`05_defence/`](05_defence/questions.md) | 42 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 66 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
+| [`07_guide/`](07_guide/README.md) | how to run everything, every feature, every file and the ready-made code explained | when you run, demo or defend the project |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 
@@ -38,7 +40,7 @@ Do the rows in order. Each row ends with something to show your teacher.
 | 4 | 05 | 04 (first half) | ex14 | network, callbacks, tuning |
 | 5 | 06 | 04 (second half) | ex12-ex13 | threshold, reasons, the whole run |
 | 6a | 07 | - | - | checked bundle, database, passwords |
-| 6b | 07 | - | - | server, client, two machines |
+| 6b | 07 | - | - | server, client, the whole system |
 | 7 | all | all again | - | the book and the defence |
 
 ## Your lessons (general, with pictures and videos)

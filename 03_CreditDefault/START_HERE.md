@@ -12,7 +12,8 @@ risk list - the riskiest 10%, sorted, each with three reasons in the agent's wor
 now", "late payments are growing"). The hard parts are that only 22% do not pay (so "everyone
 pays" is right 77% of the time and accuracy means almost nothing), choosing the threshold by what
 a call and a lost debt really cost, and checking that the model is fair to men and women, young
-and old. The system runs on two machines: a training station, and a TLS server for the agents.
+and old. The system has two parts - a training station, and a TLS server for the agents - which run as
+separate programs (one computer is enough).
 
 ## What is in this folder
 
@@ -22,8 +23,9 @@ and old. The system runs on two machines: a training station, and a TLS server f
 | [`02_examples/`](02_examples) | 4 notebooks on the real customers | Run All, then change numbers and run again |
 | [`03_exercises/`](03_exercises/exercises.py) | 14 small functions + tests + `solutions.py` | `pytest test_exercises.py -k ex01 -v` |
 | [`04_build/`](04_build/README.md) | the 7 stages of your proposal, one page each | your plan for the year |
-| [`05_defence/`](05_defence/questions.md) | 33 questions and answers | test yourself every few weeks |
+| [`05_defence/`](05_defence/questions.md) | 45 questions and answers | test yourself every few weeks |
 | [`06_solve/`](06_solve/README.md) | all 44 functions: problem, test, hidden solution; [the finished project](06_solve/FINISHED.md) with screenshots | when you are stuck |
+| [`07_guide/`](07_guide/README.md) | how to run everything, every feature, every file and the ready-made code explained | when you run, demo or defend the project |
 | [`starter/`](starter) | **your project**: every file, the important functions empty | copy it and fill it |
 | [`solution/`](solution) | the full working project | compare after you finish a stage |
 

@@ -55,6 +55,9 @@ class FakeClient:
     def export(self):
         return [{"customer_ref": "C00001", "risk": 0.9, "reasons": ["2 months late now"], "contacted_by": None}]
 
+    def close(self):
+        pass
+
 
 def test_desk_controller(cfg, tmp_path):
     desk = DeskController(cfg, FakeClient)
@@ -70,6 +73,8 @@ def test_desk_controller(cfg, tmp_path):
     assert desk.export(tmp_path / "list.csv") == 1
     rows = list(csv.reader(open(tmp_path / "list.csv", encoding="utf-8")))
     assert rows[1][:3] == ["C00001", "0.9", "2 months late now"]
+    desk.message(ServerError("unauthorized", "log in again"))      # the token is too old
+    assert desk.client is None                                      # so the window asks to log in again
 
 
 def test_train_controller_end_to_end(cfg, tmp_path):

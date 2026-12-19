@@ -9,7 +9,8 @@ class RunRepository:
         return self.db.write("INSERT INTO runs (k, h, importance, lr) VALUES (?, ?, ?, ?)", (k, h, importance, lr))
 
     def add_epoch(self, run_id, row):
-        self.db.write("INSERT INTO epochs VALUES (?, ?, ?, ?)", (run_id, row["epoch"], row["train_loss"], row["val_loss"]))
+        self.db.write("INSERT INTO epochs VALUES (?, ?, ?, ?)",
+                      (run_id, row["epoch"], row["train_loss"], row["val_loss"]))
 
     def finish(self, run_id, val_loss, test_loss=None):
         self.db.write("UPDATE runs SET val_logloss = ?, test_logloss = ? WHERE id = ?", (val_loss, test_loss, run_id))

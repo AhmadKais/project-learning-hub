@@ -1,4 +1,4 @@
-"""Machine B: python run_server.py bundles/v1"""
+"""Machine B: python run_server.py bundles/v1 [server-ip]"""
 import sys
 
 import config
@@ -10,6 +10,8 @@ from server.server import BookingServer
 
 
 def main():
+    if not config.CERT.exists():
+        raise SystemExit("no certificate - run: python server/make_cert.py")
     con = connect(config.DB_PATH)
     auth = Auth(UserRepository(con), config.MAX_FAILS, config.LOCK_MINUTES)
     controller = BookingController(auth, BookingRepository(con), bundles_root=config.BUNDLES)
