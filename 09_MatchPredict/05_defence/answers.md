@@ -116,7 +116,7 @@ One tournament cannot say. A 24% team wins about one World Cup in four. Probabil
 
 **26. Why two machines?**
 
-Training needs the whole dataset, the database of runs and time; serving needs only the bundle and must always be up. Separating them means a training mistake cannot break the server, and the server holds no training data.
+Training needs the whole dataset, the database of runs and time; serving needs only the bundle and must always be up. Separating them means a training mistake cannot break the server, and the server holds no training data. They are two programs - one computer is enough to run both; a second computer is optional.
 
 **27. How do you protect the model bundle?**
 

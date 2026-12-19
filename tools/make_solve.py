@@ -52,7 +52,7 @@ def main(project):
             f"☐ `{t['name']}`" for t in s["tasks"]))
         index.append("")
     index += ["## The finished project", "", "See [`FINISHED.md`](FINISHED.md): how to run it "
-              "on two machines, the real results and screenshots."]
+              "step by step, the real results and screenshots."]
     (folder / "README.md").write_text("\n".join(index) + "\n")
     print("wrote", folder, count, "functions")
 

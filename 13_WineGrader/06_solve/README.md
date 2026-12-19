@@ -41,4 +41,4 @@ Every page gives the problem in plain words, the test to run, and the solution (
 
 ## The finished project
 
-See [`FINISHED.md`](FINISHED.md): how to run it on two machines, the real results and screenshots.
+See [`FINISHED.md`](FINISHED.md): how to run it step by step, the real results and screenshots.
