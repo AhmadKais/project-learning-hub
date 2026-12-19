@@ -259,7 +259,10 @@ Arpad Elo chose the scale so that 400 points means 10 to 1, which is easy to say
 
 | Project | Where |
 |---|---|
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/elo.py` → `expected`, `EloRater.update`, `logistic_loss` · theory [`02_elo`](../../09_MatchPredict/01_theory/02_elo.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/elo.py` → `expected` (you, stage 2), `EloRater.update` (you, stage 2), `logistic_loss` (you, stage 2) · theory [`02_elo`](../../09_MatchPredict/01_theory/02_elo.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

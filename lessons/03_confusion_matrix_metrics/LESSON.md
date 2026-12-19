@@ -346,13 +346,16 @@ F1 of "low" and "high" are 0, and each counts as 1/3 of the score. The weakness 
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/metrics.py` → `confusion`, `precision_recall`, `f1` · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/evaluator.py` → `confusion`, `metrics` · theory [`06_threshold_metrics`](../../12_PhishGuard/01_theory/06_threshold_metrics.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/evaluator.py` → `confusion`, `metrics` · theory [`06_metrics_threshold`](../../06_HotelCancel/01_theory/06_metrics_threshold.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/metrics.py` → `confusion`, `precision_recall` · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/scores.py` → `confusion`, `per_class`, `macro_f1` · theory [`05_honest_evaluation`](../../13_WineGrader/01_theory/05_honest_evaluation.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/evaluator.py` → `accuracy`, `per_person` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/evaluator.py` → `accuracy`, `report`, `by_group` · theory [`04_scoring_probabilities`](../../09_MatchPredict/01_theory/04_scoring_probabilities.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/metrics.py` → `confusion` (you, stage 5), `precision_recall` (you, stage 5), `f1` (given) · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) · given code explained: [`given_code`](../../10_SpamClassifier/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/evaluator.py` → `confusion` (you, stage 5), `metrics` (you, stage 5) · theory [`06_threshold_metrics`](../../12_PhishGuard/01_theory/06_threshold_metrics.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/evaluator.py` → `confusion` (you, stage 3), `metrics` (you, stage 3) · theory [`06_metrics_threshold`](../../06_HotelCancel/01_theory/06_metrics_threshold.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/metrics.py` → `confusion` (you, stage 4), `precision_recall` (you, stage 4) · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/scores.py` → `confusion` (you, stage 4), `per_class` (you, stage 4), `macro_f1` (given) · theory [`05_honest_evaluation`](../../13_WineGrader/01_theory/05_honest_evaluation.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/evaluator.py` → `accuracy` (you, stage 4), `per_person` (you, stage 4) · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/evaluator.py` → `accuracy` (given), `report` (given), `by_group` (you, stage 4) · theory [`04_scoring_probabilities`](../../09_MatchPredict/01_theory/04_scoring_probabilities.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

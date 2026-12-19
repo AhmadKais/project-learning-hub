@@ -237,7 +237,10 @@ Loose enough to be stable, tight enough to catch a real bug.
 
 | Project | Where |
 |---|---|
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/simulator.py` → `GroupStage.advance`, `KnockoutStage.advance`, `TournamentSimulator.run` · theory [`06_monte_carlo`](../../09_MatchPredict/01_theory/06_monte_carlo.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/simulator.py` → `GroupStage.advance` (you, stage 5), `KnockoutStage.advance` (you, stage 5), `TournamentSimulator.run` (you, stage 5) · theory [`06_monte_carlo`](../../09_MatchPredict/01_theory/06_monte_carlo.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

@@ -253,13 +253,16 @@ model or the new one — never half of each.
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/protocol.py` → `ModelHolder.get`, `ModelHolder.swap` · `server/socket_server.py` → `SocketServer.client_thread` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/server.py` → `BookingServer.welcome` · `controllers/train_controller.py` → `TrainController.start` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `data_access/db.py` → `Database.write` · `server/credit_server.py` → `CreditServer.client_thread` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/controller.py` → `MatchController.deploy` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/data/database.py` → `Database.get` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/grade_server.py` → `GradeServer.client_thread` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `controllers/train_controller.py` → `TrainController.start_training` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/protocol.py` → `ModelHolder.get` (given), `ModelHolder.swap` (given) · `server/socket_server.py` → `SocketServer.client_thread` (given) · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) · given code explained: [`given_code`](../../10_SpamClassifier/07_guide/given_code.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/server.py` → `BookingServer.welcome` (given) · `controllers/train_controller.py` → `TrainController.start` (given) · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) · given code explained: [`given_code`](../../06_HotelCancel/07_guide/given_code.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `data_access/db.py` → `Database.write` (given) · `server/credit_server.py` → `CreditServer.client_thread` (given) · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) · given code explained: [`given_code`](../../03_CreditDefault/07_guide/given_code.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/controller.py` → `MatchController.deploy` (you, stage 6b) · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/data/database.py` → `Database.get` (given) · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) · given code explained: [`given_code`](../../12_PhishGuard/07_guide/given_code.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/grade_server.py` → `GradeServer.client_thread` (given) · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `controllers/train_controller.py` → `TrainController.start_training` (you, stage 7) · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

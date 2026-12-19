@@ -223,7 +223,10 @@ No — it *is* a frontal face pattern. Mention it as a limitation.
 
 | Project | Where |
 |---|---|
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `FaceCropper.find_face`, `FaceCropper.is_small_face` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `FaceCropper.find_face` (given), `FaceCropper.is_small_face` (you, stage 5) · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) · given code explained: [`given_code`](../../14_FaceID/07_guide/given_code.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

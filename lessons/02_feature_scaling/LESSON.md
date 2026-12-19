@@ -371,12 +371,15 @@ training. The projects scale **inside** each fold: fit on that fold's training p
 
 | Project | Where |
 |---|---|
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/scaler.py` → `StandardScaler`, `MinMaxScaler`, `make_scaler` · `ml/tuning.py` → `scaled_folds` · theory [`02_scaling_and_distance`](../../13_WineGrader/01_theory/02_scaling_and_distance.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/scaler.py` → `Scaler.fit`, `Scaler.transform` · theory [`03_features`](../../12_PhishGuard/01_theory/03_features.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `signed_log`, `Preprocessor.fit`, `Preprocessor.transform` · theory [`02_features`](../../03_CreditDefault/01_theory/02_features.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/encoder.py` → `Encoder.fit`, `Encoder.transform` · theory [`03_features`](../../06_HotelCancel/01_theory/03_features.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `normalise` · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/features.py` → `FeatureEngineer.tfidf_row` · theory [`03_tfidf`](../../10_SpamClassifier/01_theory/03_tfidf.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/scaler.py` → `StandardScaler` (you, stage 3 - in part), `MinMaxScaler` (you, stage 3 - in part), `make_scaler` (given) · `ml/tuning.py` → `scaled_folds` (given) · theory [`02_scaling_and_distance`](../../13_WineGrader/01_theory/02_scaling_and_distance.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/scaler.py` → `Scaler.fit` (you, stage 3), `Scaler.transform` (you, stage 3) · theory [`03_features`](../../12_PhishGuard/01_theory/03_features.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `signed_log` (you, stage 2), `Preprocessor.fit` (you, stage 2), `Preprocessor.transform` (you, stage 2) · theory [`02_features`](../../03_CreditDefault/01_theory/02_features.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/encoder.py` → `Encoder.fit` (you, stage 2), `Encoder.transform` (you, stage 2) · theory [`03_features`](../../06_HotelCancel/01_theory/03_features.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `normalise` (you, stage 1) · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/features.py` → `FeatureEngineer.tfidf_row` (you, stage 3) · theory [`03_tfidf`](../../10_SpamClassifier/01_theory/03_tfidf.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

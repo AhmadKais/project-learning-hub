@@ -2,6 +2,8 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lessons 03, 08, 09 &nbsp;·&nbsp; **After this:** the experiments chapter of the book
+> **This year:** background. It was written for last year's CV search project. No project this year ranks results, but
+> "how good are the first k answers?" is a useful question for any experiments chapter.
 
 **In one sentence:** a ranking is judged at the top — **P@k** asks "how many of the first k are good?" and **MRR** asks
 "how high is the first good one?".

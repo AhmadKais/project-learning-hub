@@ -518,13 +518,16 @@ the exam. Lesson 05 is all about this (leakage).
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/data.py` → `stratified_split`, `overlap` · theory [`01_data_and_split`](../../10_SpamClassifier/01_theory/01_data_and_split.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/time_split.py` → `TimeSplit.split`, `random_indexes` · theory [`02_time_split`](../../06_HotelCancel/01_theory/02_time_split.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/matches.py` → `split_years` · theory [`01_data_and_time`](../../09_MatchPredict/01_theory/01_data_and_time.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/dataset.py` → `domain_split`, `shared_domains` · theory [`02_data_and_domain_split`](../../12_PhishGuard/01_theory/02_data_and_domain_split.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `split` · theory [`01_data`](../../03_CreditDefault/01_theory/01_data.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/folds.py` → `stratified_holdout` · theory [`01_data_and_honesty`](../../13_WineGrader/01_theory/01_data_and_honesty.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/dataset.py` → `split_per_person` · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/data.py` → `stratified_split` (you, stage 1), `overlap` (you, stage 1) · theory [`01_data_and_split`](../../10_SpamClassifier/01_theory/01_data_and_split.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/time_split.py` → `TimeSplit.split` (you, stage 2), `random_indexes` (you, stage 2) · theory [`02_time_split`](../../06_HotelCancel/01_theory/02_time_split.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/matches.py` → `split_years` (you, stage 1) · theory [`01_data_and_time`](../../09_MatchPredict/01_theory/01_data_and_time.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/dataset.py` → `domain_split` (you, stage 2), `shared_domains` (you, stage 2) · theory [`02_data_and_domain_split`](../../12_PhishGuard/01_theory/02_data_and_domain_split.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `split` (you, stage 2) · theory [`01_data`](../../03_CreditDefault/01_theory/01_data.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/folds.py` → `stratified_holdout` (you, stage 4) · theory [`01_data_and_honesty`](../../13_WineGrader/01_theory/01_data_and_honesty.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/dataset.py` → `split_per_person` (you, stage 1) · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

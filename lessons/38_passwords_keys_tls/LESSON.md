@@ -181,7 +181,8 @@ doesn't give:** it doesn't check the requests. A real client with a stolen passw
 check every field (Lesson 31) and every role.
 
 **Self-signed — is that OK?** A browser trusts certificates signed by a few big authorities. Here the client trusts exactly
-one certificate, copied by hand from machine B. For two machines in a classroom that is safer than trusting the whole
+one certificate, copied by hand from machine B. (On one computer, client and server simply read the same `cert.pem`.)
+For two machines in a classroom that is safer than trusting the whole
 world — as long as `cert.pem` is copied over a safe path (a USB stick), not downloaded from the server it is supposed to
 check.
 
@@ -302,13 +303,16 @@ someone in the middle.
 
 | Project | Where |
 |---|---|
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `server/auth.py` → `hash_password`, `Auth.locked`, `Auth.login` · `server/credit_server.py` → `CreditServer.client_thread` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/auth.py` → `hash_password`, `Auth.login` · `server/server.py` → `BookingServer.welcome` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/auth.py` → `hash_password`, `Auth.locked`, `Auth.login` · `server/match_server.py` → `MatchServer.client_thread` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/keys.py` → `new_key`, `key_hash` · `server/socket_server.py` → `SocketServer.client_thread` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/server/keys.py` → `new_key`, `key_hash` · `phishguard/server/socket_server.py` → `SocketServer.client_thread` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/keys.py` → `new_key`, `key_hash` · `server/grade_server.py` → `GradeServer.client_thread` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `server/auth.py` → `hash_password`, `check_password` · `server/id_server.py` → `IdServer.client_thread` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `server/auth.py` → `hash_password` (given), `Auth.locked` (given), `Auth.login` (you, stage 6a) · `server/credit_server.py` → `CreditServer.client_thread` (given) · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) · given code explained: [`given_code`](../../03_CreditDefault/07_guide/given_code.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/auth.py` → `hash_password` (you, stage 6a), `Auth.login` (you, stage 6a) · `server/server.py` → `BookingServer.welcome` (given) · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) · given code explained: [`given_code`](../../06_HotelCancel/07_guide/given_code.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/auth.py` → `hash_password` (you, stage 6a), `Auth.locked` (given), `Auth.login` (you, stage 6a) · `server/match_server.py` → `MatchServer.client_thread` (given) · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/keys.py` → `new_key` (given), `key_hash` (given) · `server/socket_server.py` → `SocketServer.client_thread` (given) · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) · given code explained: [`given_code`](../../10_SpamClassifier/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/server/keys.py` → `new_key` (given), `key_hash` (given) · `phishguard/server/socket_server.py` → `SocketServer.client_thread` (given) · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) · given code explained: [`given_code`](../../12_PhishGuard/07_guide/given_code.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/keys.py` → `new_key` (given), `key_hash` (given) · `server/grade_server.py` → `GradeServer.client_thread` (given) · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `server/auth.py` → `hash_password` (you, stage 6a), `check_password` (you, stage 6a) · `server/id_server.py` → `IdServer.client_thread` (given) · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) · given code explained: [`given_code`](../../14_FaceID/07_guide/given_code.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

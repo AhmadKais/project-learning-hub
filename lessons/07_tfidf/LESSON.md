@@ -2,6 +2,8 @@
 
 > **For:** Laith (SpamClassifier stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §7 (logarithms), §10 (distance); Lesson 06 &nbsp;·&nbsp; **After this:** Lessons 08, 09, 11
+> **This year:** for Laith. The story uses last year's CV search (Hila's 200 CVs) because short CVs make the counting
+> easy to follow; Part 4 runs the same steps on Laith's 5,574 real SMS messages.
 
 **In one sentence:** a word is important for a document if it is **frequent in it** and **rare in the others** — TF-IDF is
 that sentence turned into arithmetic.
@@ -325,7 +327,10 @@ meaning needs much bigger models (word embeddings), which the projects don't use
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/features.py` → `FeatureEngineer.fit`, `FeatureEngineer.tfidf_row`, `FeatureEngineer.transform` · theory [`03_tfidf`](../../10_SpamClassifier/01_theory/03_tfidf.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/features.py` → `FeatureEngineer.fit` (you, stage 3), `FeatureEngineer.tfidf_row` (you, stage 3), `FeatureEngineer.transform` (you, stage 3) · theory [`03_tfidf`](../../10_SpamClassifier/01_theory/03_tfidf.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

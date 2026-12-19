@@ -54,7 +54,7 @@ flowchart LR
 | **label smoothing** | the target is "91 % right answer, a little for each other", not "100 %" |
 | **training curve** | a chart of the loss / accuracy after every epoch |
 | **early stopping** | stop training when the validation score hasn't improved for a while |
-| **patience** | how many epochs to wait for an improvement (Kosai, Seif, Liraz: 10; Ryan: 30; Dani: 50) |
+| **patience** | how many epochs to wait for an improvement (Laith: 5; Eran: 8; Kosai, Seif, Liraz: 10; Ryan: 30; Dani: 50) |
 | **checkpoint** | a saved copy of the weights — the best ones so far |
 
 ---
@@ -255,13 +255,16 @@ Epoch 4 (0.63) is saved; training stops after epoch 12.
 
 | Project | Where |
 |---|---|
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.on_epoch_end`, `EarlyStopping.restore` · `ml/trainer.py` → `Trainer.fit` · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.restore` · `ml/tuning.py` → `grid_network` · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/callbacks.py` → `ReduceLR`, `Checkpoint` · theory [`05_callbacks_tuning_forest`](../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/netfit.py` → `class_weights`, `train_net` · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/trainer.py` → `Trainer.fit` · `ml/tuning.py` → `grid_search` · theory [`05_training_callbacks_tuning`](../../14_FaceID/01_theory/05_training_callbacks_tuning.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.restore` · `ml/tuning.py` → `grid_lr` · theory [`05_tuning`](../../09_MatchPredict/01_theory/05_tuning.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/callbacks.py` → `EarlyStopping`, `Checkpoint` · theory [`05_logistic`](../../10_SpamClassifier/01_theory/05_logistic.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.on_epoch_end` (you, stage 4), `EarlyStopping.restore` (you, stage 4) · `ml/trainer.py` → `Trainer.fit` (you, stage 3) · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.restore` (given) · `ml/tuning.py` → `grid_network` (given) · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) · given code explained: [`given_code`](../../03_CreditDefault/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/callbacks.py` → `ReduceLR` (you, stage 5 - in part), `Checkpoint` (you, stage 5 - in part) · theory [`05_callbacks_tuning_forest`](../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/netfit.py` → `class_weights` (you, stage 6b), `train_net` (given) · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/trainer.py` → `Trainer.fit` (you, stage 3) · `ml/tuning.py` → `grid_search` (you, stage 4) · theory [`05_training_callbacks_tuning`](../../14_FaceID/01_theory/05_training_callbacks_tuning.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/callbacks.py` → `EarlyStopping.restore` (given) · `ml/tuning.py` → `grid_lr` (given) · theory [`05_tuning`](../../09_MatchPredict/01_theory/05_tuning.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/callbacks.py` → `EarlyStopping` (you, stage 5 - in part), `Checkpoint` (you, stage 5 - in part) · theory [`05_logistic`](../../10_SpamClassifier/01_theory/05_logistic.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

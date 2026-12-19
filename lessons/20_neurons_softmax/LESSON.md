@@ -239,11 +239,14 @@ W₂(W₁x) = (W₂W₁)x — multiplying two matrices gives one matrix, so it's
 
 | Project | Where |
 |---|---|
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/softmax.py` → `softmax`, `SoftmaxClassifier.forward` · theory [`04_softmax`](../../14_FaceID/01_theory/04_softmax.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/softmax.py` → `softmax`, `SoftmaxGD.forward` · theory [`03_softmax_gd`](../../09_MatchPredict/01_theory/03_softmax_gd.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/softmax.py` → `SoftmaxClassifier.forward` · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `MLP.forward` · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `SmallMLP.forward` · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/softmax.py` → `softmax` (you, stage 3), `SoftmaxClassifier.forward` (you, stage 3) · theory [`04_softmax`](../../14_FaceID/01_theory/04_softmax.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/softmax.py` → `softmax` (you, stage 3), `SoftmaxGD.forward` (given) · theory [`03_softmax_gd`](../../09_MatchPredict/01_theory/03_softmax_gd.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/softmax.py` → `SoftmaxClassifier.forward` (given) · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `MLP.forward` (you, stage 4) · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `SmallMLP.forward` (you, stage 5) · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

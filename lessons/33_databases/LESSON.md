@@ -297,13 +297,16 @@ SQLite reads every row. Add an index on the `WHERE` columns and check that the p
 
 | Project | Where |
 |---|---|
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `data_access/repositories.py` → `ScoreRepository.save_many`, `UserRepository.fails_since` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `data_access/repositories.py` → `BookingRepository.forecast`, `UserRepository.set_fails` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `data_access/repositories.py` → `RatingRepository.replace_all`, `PredictionRepository.mine` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `data_access/feedback_repo.py` → `FeedbackRepository.error_rate_last_week` · `data_access/key_repo.py` → `KeyRepository.role_of` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/data/repositories.py` → `ScanRepository.daily_stats`, `KeyRepository.role_of` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `data_access/wine_repository.py` → `WineRepository.duplicates`, `WineRepository.approve` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `data_access/repositories.py` → `RequestRepository.results_by_day` · `data_access/people_store.py` → `PeopleStore.delete` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `data_access/repositories.py` → `ScoreRepository.save_many` (given), `UserRepository.fails_since` (given) · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) · given code explained: [`given_code`](../../03_CreditDefault/07_guide/given_code.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `data_access/repositories.py` → `BookingRepository.forecast` (you, stage 6a), `UserRepository.set_fails` (you, stage 6a) · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `data_access/repositories.py` → `RatingRepository.replace_all` (given), `PredictionRepository.mine` (given) · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `data_access/feedback_repo.py` → `FeedbackRepository.error_rate_last_week` (you, stage 7a) · `data_access/key_repo.py` → `KeyRepository.role_of` (given) · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) · given code explained: [`given_code`](../../10_SpamClassifier/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/data/repositories.py` → `ScanRepository.daily_stats` (given), `KeyRepository.role_of` (given) · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) · given code explained: [`given_code`](../../12_PhishGuard/07_guide/given_code.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `data_access/wine_repository.py` → `WineRepository.duplicates` (you, stage 2), `WineRepository.approve` (given) · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `data_access/repositories.py` → `RequestRepository.results_by_day` (you, stage 6a) · `data_access/people_store.py` → `PeopleStore.delete` (you, stage 5) · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

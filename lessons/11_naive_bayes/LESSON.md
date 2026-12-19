@@ -375,7 +375,10 @@ It never measures distances or walks downhill — it only counts words and compa
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/naive_bayes.py` → `NBClassifier.fit`, `NBClassifier.scores`, `NBClassifier.predict_proba`, `NBClassifier.weights` · theory [`04_naive_bayes`](../../10_SpamClassifier/01_theory/04_naive_bayes.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/naive_bayes.py` → `NBClassifier.fit` (you, stage 4), `NBClassifier.scores` (you, stage 4), `NBClassifier.predict_proba` (you, stage 4), `NBClassifier.weights` (you, stage 4) · theory [`04_naive_bayes`](../../10_SpamClassifier/01_theory/04_naive_bayes.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

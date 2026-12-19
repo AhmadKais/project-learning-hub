@@ -255,11 +255,14 @@ only 10 photos).
 
 | Project | Where |
 |---|---|
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `SmallMLP.backward`, `Classifier.step` · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `MLP.backward`, `Model.step` · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/mlp.py` → `NeuralNetClassifier.backward` · `ml/netfit.py` → `sgd_step` · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/softmax.py` → `SoftmaxClassifier.backward`, `SoftmaxClassifier.step` · theory [`04_softmax`](../../14_FaceID/01_theory/04_softmax.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/softmax.py` → `SoftmaxGD.backward`, `SoftmaxGD.step` · theory [`03_softmax_gd`](../../09_MatchPredict/01_theory/03_softmax_gd.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `SmallMLP.backward` (you, stage 5), `Classifier.step` (you, stage 3) · theory [`05_network`](../../03_CreditDefault/01_theory/05_network.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `MLP.backward` (you, stage 4), `Model.step` (you, stage 3) · theory [`05_network`](../../06_HotelCancel/01_theory/05_network.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/mlp.py` → `NeuralNetClassifier.backward` (you, stage 6b) · `ml/netfit.py` → `sgd_step` (you, stage 6b) · theory [`07_softmax_and_network`](../../13_WineGrader/01_theory/07_softmax_and_network.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/softmax.py` → `SoftmaxClassifier.backward` (you, stage 3), `SoftmaxClassifier.step` (you, stage 3) · theory [`04_softmax`](../../14_FaceID/01_theory/04_softmax.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/softmax.py` → `SoftmaxGD.backward` (you, stage 3), `SoftmaxGD.step` (you, stage 3) · theory [`03_softmax_gd`](../../09_MatchPredict/01_theory/03_softmax_gd.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

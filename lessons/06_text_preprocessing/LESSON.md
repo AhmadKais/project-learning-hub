@@ -346,8 +346,11 @@ hundreds of spam SMS. One shared token turns 300 useless rare words into one str
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/email_parser.py` → `parse` · `model/tokenizer.py` → `load_stopwords`, `Tokenizer.words`, `Tokenizer.tokens` · theory [`02_text_to_tokens`](../../10_SpamClassifier/01_theory/02_text_to_tokens.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/parser.py` → `UrlParser.parse` · theory [`01_url_parsing`](../../12_PhishGuard/01_theory/01_url_parsing.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/email_parser.py` → `parse` (you, stage 2) · `model/tokenizer.py` → `load_stopwords` (given), `Tokenizer.words` (you, stage 2), `Tokenizer.tokens` (you, stage 2) · theory [`02_text_to_tokens`](../../10_SpamClassifier/01_theory/02_text_to_tokens.md) · given code explained: [`given_code`](../../10_SpamClassifier/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/parser.py` → `UrlParser.parse` (you, stage 1) · theory [`01_url_parsing`](../../12_PhishGuard/01_theory/01_url_parsing.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

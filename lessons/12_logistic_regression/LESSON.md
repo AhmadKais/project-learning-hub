@@ -302,11 +302,14 @@ big value contributed a lot, so it changes more. That is exactly what the slope 
 
 | Project | Where |
 |---|---|
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/logistic.py` → `LogisticRegression.gradients`, `LogisticRegression.update`, `LogisticRegression.fit` · theory [`04_logistic`](../../12_PhishGuard/01_theory/04_logistic.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/logreg.py` → `LogRegClassifier.forward`, `LogRegClassifier.backward`, `LogRegClassifier.step` · theory [`05_logistic`](../../10_SpamClassifier/01_theory/05_logistic.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `LogisticGD.forward`, `LogisticGD.backward` · theory [`04_logistic`](../../06_HotelCancel/01_theory/04_logistic.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `sigmoid`, `LogisticGD.forward`, `LogisticGD.backward` · theory [`03_logistic_gd`](../../03_CreditDefault/01_theory/03_logistic_gd.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/elo.py` → `expected`, `EloRater.update`, `logistic_loss` · theory [`02_elo`](../../09_MatchPredict/01_theory/02_elo.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/logistic.py` → `LogisticRegression.gradients` (you, stage 4), `LogisticRegression.update` (you, stage 4), `LogisticRegression.fit` (given) · theory [`04_logistic`](../../12_PhishGuard/01_theory/04_logistic.md) · given code explained: [`given_code`](../../12_PhishGuard/07_guide/given_code.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/logreg.py` → `LogRegClassifier.forward` (you, stage 5), `LogRegClassifier.backward` (you, stage 5), `LogRegClassifier.step` (you, stage 5) · theory [`05_logistic`](../../10_SpamClassifier/01_theory/05_logistic.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/models.py` → `LogisticGD.forward` (you, stage 3), `LogisticGD.backward` (you, stage 3) · theory [`04_logistic`](../../06_HotelCancel/01_theory/04_logistic.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/models.py` → `sigmoid` (you, stage 3), `LogisticGD.forward` (you, stage 3), `LogisticGD.backward` (you, stage 3) · theory [`03_logistic_gd`](../../03_CreditDefault/01_theory/03_logistic_gd.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/elo.py` → `expected` (you, stage 2), `EloRater.update` (you, stage 2), `logistic_loss` (you, stage 2) · theory [`02_elo`](../../09_MatchPredict/01_theory/02_elo.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

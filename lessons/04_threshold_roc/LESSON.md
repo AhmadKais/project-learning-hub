@@ -320,11 +320,14 @@ It's actually very good but **upside down** — almost always the good links sco
 
 | Project | Where |
 |---|---|
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/threshold.py` → `ThresholdSelector.choose` · `model/metrics.py` → `roc_curve`, `auc` · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/evaluator.py` → `choose_threshold`, `auc` · theory [`06_threshold_metrics`](../../12_PhishGuard/01_theory/06_threshold_metrics.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/evaluator.py` → `cost`, `best_threshold`, `auc` · theory [`06_metrics_threshold`](../../06_HotelCancel/01_theory/06_metrics_threshold.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/threshold.py` → `ThresholdPicker.pick` · `ml/metrics.py` → `roc_curve`, `auc` · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/reject.py` → `choose_t_prob`, `choose_t_face` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/threshold.py` → `ThresholdSelector.choose` (you, stage 6) · `model/metrics.py` → `roc_curve` (given), `auc` (you, stage 5) · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) · given code explained: [`given_code`](../../10_SpamClassifier/07_guide/given_code.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/evaluator.py` → `choose_threshold` (you, stage 6), `auc` (you, stage 5) · theory [`06_threshold_metrics`](../../12_PhishGuard/01_theory/06_threshold_metrics.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/evaluator.py` → `cost` (you, stage 5), `best_threshold` (you, stage 5), `auc` (you, stage 3) · theory [`06_metrics_threshold`](../../06_HotelCancel/01_theory/06_metrics_threshold.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/threshold.py` → `ThresholdPicker.pick` (you, stage 4) · `ml/metrics.py` → `roc_curve` (you, stage 4), `auc` (you, stage 3) · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/reject.py` → `choose_t_prob` (you, stage 4), `choose_t_face` (you, stage 4) · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

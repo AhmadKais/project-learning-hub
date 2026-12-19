@@ -265,11 +265,14 @@ doesn't help on this data", and why.
 
 | Project | Where |
 |---|---|
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/weights.py` → `learn_weights` · `ml/fold_distances.py` → `FoldDistances.changed`, `FoldDistances.score` · theory [`06_tuning_weights_callbacks`](../../13_WineGrader/01_theory/06_tuning_weights_callbacks.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/explainer.py` → `Explainer.reasons` · theory [`06_fairness_and_reasons`](../../03_CreditDefault/01_theory/06_fairness_and_reasons.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/explainer.py` → `Explainer.contributions`, `Explainer.reasons` · theory [`04_logistic`](../../06_HotelCancel/01_theory/04_logistic.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/explainer.py` → `Explainer.top_reasons` · theory [`04_naive_bayes`](../../10_SpamClassifier/01_theory/04_naive_bayes.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/logistic.py` → `LogisticRegression.contributions` · `phishguard/ml/explainer.py` → `Explainer.explain` · theory [`04_logistic`](../../12_PhishGuard/01_theory/04_logistic.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/weights.py` → `learn_weights` (you, stage 6) · `ml/fold_distances.py` → `FoldDistances.changed` (you, stage 6), `FoldDistances.score` (given) · theory [`06_tuning_weights_callbacks`](../../13_WineGrader/01_theory/06_tuning_weights_callbacks.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/explainer.py` → `Explainer.reasons` (you, stage 5) · theory [`06_fairness_and_reasons`](../../03_CreditDefault/01_theory/06_fairness_and_reasons.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/explainer.py` → `Explainer.contributions` (you, stage 5), `Explainer.reasons` (you, stage 5) · theory [`04_logistic`](../../06_HotelCancel/01_theory/04_logistic.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/explainer.py` → `Explainer.top_reasons` (you, stage 6) · theory [`04_naive_bayes`](../../10_SpamClassifier/01_theory/04_naive_bayes.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/logistic.py` → `LogisticRegression.contributions` (given) · `phishguard/ml/explainer.py` → `Explainer.explain` (you, stage 6) · theory [`04_logistic`](../../12_PhishGuard/01_theory/04_logistic.md) · given code explained: [`given_code`](../../12_PhishGuard/07_guide/given_code.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

@@ -277,7 +277,10 @@ are. A tree asks about digits first and then asks about hyphens **only in one br
 
 | Project | Where |
 |---|---|
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/forest.py` → `RandomForestModel.fit`, `RandomForestModel.importances` · theory [`05_callbacks_tuning_forest`](../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/forest.py` → `RandomForestModel.fit` (given), `RandomForestModel.importances` (given) · theory [`05_callbacks_tuning_forest`](../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md) · given code explained: [`given_code`](../../12_PhishGuard/07_guide/given_code.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

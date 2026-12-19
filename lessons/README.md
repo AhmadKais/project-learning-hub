@@ -32,7 +32,7 @@ play) and press F11. Or open any lesson's `LESSON.md` on GitHub / in VS Code.
 | **Common mistakes** | what students typically believe, and the truth |
 | 📝 **Summary** | the whole lesson on one card — for revision before the defence |
 | **Class activities** | unplugged games (human k-NN, paper convolution, be-the-cascade …), predict-then-run, break-it-on-purpose |
-| **In your project** | the exact files, functions, tests, exercises and notebooks of the student's skeleton |
+| **In your project** | the exact files and functions in each project that use the lesson, marked **you** (you write it, in which stage) or **given** (ready-made in `starter/` - explained in the project's `07_guide/given_code.md`), and the theory chapter |
 | 🎬 **Watch & explore** | real, checked videos (StatQuest, 3Blue1Brown, Computerphile …) with thumbnails, and interactive sites |
 | 🎓 **For the defence** | the advanced material, folded away until you need it |
 | `visualize.py` | the code that draws every picture — runnable, and part of the lesson: change a number, run again |
@@ -47,10 +47,12 @@ play) and press F11. Or open any lesson's `LESSON.md` on GitHub / in VS Code.
 5. Run the 🧪 worked example; then change one number and predict the new output before running it again.
 6. Do *Try it yourself* — all the 🟢, then the 🟡. Leave the 🔴 for a second reading.
 7. Read the 📝 summary. Can you explain each line to a friend without looking? If not, go back to that Part.
-8. Only then open your skeleton's stage (`TASKS.md`) and the matching notebook.
+8. Only then open your project's stage in `04_build/`, the matching notebook in `02_examples/`, and build it in `starter/`.
 
-Most pictures use the **projects' real data** (the SMS corpus, the PhishGuard URLs, the 200 CVs, the wines, the hotel's
-24 rooms). FER-2013 faces may not be redistributed, so the face lessons draw their own faces.
+Most pictures use the **projects' real data**: the SMS messages, the PhishGuard URLs, the wines, the football results
+and the Olivetti faces (lesson 34, once FaceID's `download_data.py` has run). A few background lessons still use last
+year's material (the 200 synthetic CVs, the hotel's 24 rooms, and only the numbers - never the pictures - of the
+FER-2013 faces); each of them says so at the top.
 
 ## The lessons
 
@@ -131,7 +133,7 @@ Start every student with Lesson 00 (or the sections of it their lessons point to
 6. **Misconceptions (5 min)** — read the table; ask who believed which one.
 7. **Exit ticket (5 min)** — one *Check yourself* question on paper; the answers tell you what to repeat.
 
-Homework: the matching notebook in `NN_Project/02_examples/` and exercises in `03_exercises/`, then the skeleton stage.
+Homework: the matching notebook in `NN_Project/02_examples/` and exercises in `03_exercises/`, then the stage in `04_build/`.
 
 ## Running the pictures yourself
 

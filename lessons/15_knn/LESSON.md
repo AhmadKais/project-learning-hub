@@ -263,8 +263,11 @@ The root keeps the order (if a < b then √a < √b), and k-NN only needs the or
 
 | Project | Where |
 |---|---|
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/knn.py` → `vote`, `KNNClassifier.predict`, `KNNClassifier.explain` · `ml/metrics.py` → `powered` · theory [`03_knn_vote_and_imbalance`](../../13_WineGrader/01_theory/03_knn_vote_and_imbalance.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/nearest.py` → `NearestNeighbour.predict_proba` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/knn.py` → `vote` (you, stage 4), `KNNClassifier.predict` (given), `KNNClassifier.explain` (you, stage 4) · `ml/metrics.py` → `powered` (you, stage 3) · theory [`03_knn_vote_and_imbalance`](../../13_WineGrader/01_theory/03_knn_vote_and_imbalance.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/nearest.py` → `NearestNeighbour.predict_proba` (you, stage 3) · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

@@ -323,7 +323,10 @@ second-best direction at a right angle to e₁ is e₂, and so on.
 
 | Project | Where |
 |---|---|
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/pca.py` → `PCA.fit`, `PCA.recon_error`, `PCA.explained` · `ml/power_iteration.py` → `top_eigen` · theory [`02_pca_gram_trick`](../../14_FaceID/01_theory/02_pca_gram_trick.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/pca.py` → `PCA.fit` (you, stage 2), `PCA.recon_error` (you, stage 2), `PCA.explained` (you, stage 2) · `ml/power_iteration.py` → `top_eigen` (you, stage 2) · theory [`02_pca_gram_trick`](../../14_FaceID/01_theory/02_pca_gram_trick.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

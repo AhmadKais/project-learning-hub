@@ -260,7 +260,10 @@ x spread 3, y spread 7 → cut on **y**. Sorted by y: 1, 3, 6, 8 → middle posi
 
 | Project | Where |
 |---|---|
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/kdtree.py` → `KDTreeIndex.make`, `KDTreeIndex.search` · `ml/index.py` → `LinearIndex.query` · `ml/prune.py` → `curve` · theory [`04_kdtree`](../../13_WineGrader/01_theory/04_kdtree.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/kdtree.py` → `KDTreeIndex.make` (given), `KDTreeIndex.search` (you, stage 5) · `ml/index.py` → `LinearIndex.query` (you, stage 3) · `ml/prune.py` → `curve` (you, stage 8) · theory [`04_kdtree`](../../13_WineGrader/01_theory/04_kdtree.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

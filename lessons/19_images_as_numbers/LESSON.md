@@ -2,6 +2,8 @@
 
 > **For:** Ryan (FaceID stage 1) &nbsp;·&nbsp; **Time:** 45 – 60 min
 > **Before:** Lesson 00 §1–3; Lesson 02 &nbsp;·&nbsp; **After this:** Lessons 20–22
+> **This year:** for Ryan. A few example numbers (0.5013 and 0.2916) come from last year's emotion project; the end of
+> §3 says what FaceID does instead.
 
 **In one sentence:** for a computer a picture is a table of brightness numbers — and before the network sees it, we
 stretch the brightness (equalisation) and shrink the numbers around 0 (normalisation), in exactly the same way every time.
@@ -94,7 +96,9 @@ learned on the training faces, saved, and used **everywhere** — with other num
 never saw, and accuracy collapses with no error message (the same bug as Lesson 18 §5).
 
 **Ryan's FaceID** does step 1 (`normalise()`: equalise, then ÷ 255). Step 2 is done by PCA: it subtracts the **average
-face** — one average per pixel, learned on the training faces and saved in the bundle (`PCA.mean`).
+face** — one average per pixel, learned on the training faces and saved in the bundle (`PCA.mean`). The z-score comes
+last: `PCA.coefficients` divides each of the 50 PCA numbers by its spread on the training faces, so the classifier
+sees numbers with std 1 — the same idea, on 50 numbers instead of 4,096 pixels.
 
 ## 4. Histogram equalisation — make a dark face look normal
 
@@ -226,7 +230,10 @@ face is saved in the bundle.
 
 | Project | Where |
 |---|---|
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `FaceCropper.cut`, `normalise` · `ml/dataset.py` → `load_olivetti` · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/cropper.py` → `FaceCropper.cut` (you, stage 5), `normalise` (you, stage 1) · `ml/dataset.py` → `load_olivetti` (you, stage 1) · theory [`01_faces_as_numbers`](../../14_FaceID/01_theory/01_faces_as_numbers.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

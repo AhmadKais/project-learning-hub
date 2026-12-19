@@ -58,7 +58,8 @@ flowchart LR
 
 The **server** runs on one computer (machine B), listens on a port, holds the model, the database and the passwords, and
 **decides**. The **clients** connect, send requests (login, score a booking …) and show the answers. All seven projects
-this year are built like this.
+this year are built like this. "Machine A" and "machine B" are separate **programs**: on one computer they talk
+through `127.0.0.1` exactly as they would over a network - one computer is enough, a second one is optional.
 
 ### A reception shift, as messages (Eran)
 
@@ -257,13 +258,16 @@ A client that never sends a newline would make the buffer grow forever and fill 
 
 | Project | Where |
 |---|---|
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/server.py` → `BookingServer.read_line`, `BookingServer.client` · `controllers/reservations_controller.py` → `ReservationsController.send` · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `server/credit_server.py` → `CreditServer.serve_client` · `controllers/credit_client.py` → `CreditClient.exchange` · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/match_server.py` → `MatchServer.serve_client` · `controllers/match_client.py` → `MatchClient.exchange` · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/socket_server.py` → `SocketServer.serve_client` · `presenter/scan_client.py` → `ScanClient.send` · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/server/socket_server.py` → `SocketServer.serve_client` · `phishguard/controllers/scan_client.py` → `ScanClient.send` · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/grade_server.py` → `GradeServer.serve_client` · `controllers/grade_client.py` → `GradeClient.send` · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `server/id_server.py` → `IdServer.serve_client` · `controllers/id_client.py` → `IdClient.send` · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `server/server.py` → `BookingServer.read_line` (you, stage 6b), `BookingServer.client` (you, stage 6b) · `controllers/reservations_controller.py` → `ReservationsController.send` (you, stage 6b) · theory [`07_server_security`](../../06_HotelCancel/01_theory/07_server_security.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `server/credit_server.py` → `CreditServer.serve_client` (you, stage 6b) · `controllers/credit_client.py` → `CreditClient.exchange` (given) · theory [`07_system_security`](../../03_CreditDefault/01_theory/07_system_security.md) · given code explained: [`given_code`](../../03_CreditDefault/07_guide/given_code.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `server/match_server.py` → `MatchServer.serve_client` (you, stage 6b) · `controllers/match_client.py` → `MatchClient.exchange` (given) · theory [`07_system_security`](../../09_MatchPredict/01_theory/07_system_security.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `server/socket_server.py` → `SocketServer.serve_client` (you, stage 7b) · `presenter/scan_client.py` → `ScanClient.send` (you, stage 7b) · theory [`07_server_security`](../../10_SpamClassifier/01_theory/07_server_security.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/server/socket_server.py` → `SocketServer.serve_client` (you, stage 7b) · `phishguard/controllers/scan_client.py` → `ScanClient.send` (you, stage 7b) · theory [`07_server_security`](../../12_PhishGuard/01_theory/07_server_security.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `server/grade_server.py` → `GradeServer.serve_client` (you, stage 7b) · `controllers/grade_client.py` → `GradeClient.send` (you, stage 7b) · theory [`08_two_machines_security`](../../13_WineGrader/01_theory/08_two_machines_security.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `server/id_server.py` → `IdServer.serve_client` (you, stage 6b) · `controllers/id_client.py` → `IdClient.send` (you, stage 6b) · theory [`07_server_privacy_security`](../../14_FaceID/01_theory/07_server_privacy_security.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

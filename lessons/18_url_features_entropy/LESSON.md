@@ -247,7 +247,10 @@ safe (or the reverse) — confidently and silently. That's train/serve skew.
 
 | Project | Where |
 |---|---|
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/parser.py` → `UrlParser.parse`, `registrable_domain` · `phishguard/ml/features.py` → `entropy` · `phishguard/ml/features_text.py` → `CharEntropy` · `phishguard/ml/extractor.py` → `FeatureExtractor.extract` · theory [`03_features`](../../12_PhishGuard/01_theory/03_features.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/parser.py` → `UrlParser.parse` (you, stage 1), `registrable_domain` (you, stage 1) · `phishguard/ml/features.py` → `entropy` (you, stage 3) · `phishguard/ml/features_text.py` → `CharEntropy` (you, stage 3 - in part) · `phishguard/ml/extractor.py` → `FeatureExtractor.extract` (you, stage 3) · theory [`03_features`](../../12_PhishGuard/01_theory/03_features.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

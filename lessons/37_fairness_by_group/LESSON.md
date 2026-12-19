@@ -224,8 +224,11 @@ matters for the product (for Kosai: payers called for nothing, the customer's ha
 
 | Project | Where |
 |---|---|
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/fairness.py` → `by_group`, `gap` · theory [`06_fairness_and_reasons`](../../03_CreditDefault/01_theory/06_fairness_and_reasons.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/evaluator.py` → `by_group`, `calibration` · theory [`04_scoring_probabilities`](../../09_MatchPredict/01_theory/04_scoring_probabilities.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/fairness.py` → `by_group` (you, stage 5), `gap` (given) · theory [`06_fairness_and_reasons`](../../03_CreditDefault/01_theory/06_fairness_and_reasons.md) · given code explained: [`given_code`](../../03_CreditDefault/07_guide/given_code.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/evaluator.py` → `by_group` (you, stage 4), `calibration` (you, stage 4) · theory [`04_scoring_probabilities`](../../09_MatchPredict/01_theory/04_scoring_probabilities.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

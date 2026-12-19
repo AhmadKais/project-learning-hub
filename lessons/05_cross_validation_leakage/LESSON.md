@@ -376,13 +376,16 @@ Per outer fold: 20 settings × 3 inner folds = 60, plus 1 final = 61. Times 5 ou
 
 | Project | Where |
 |---|---|
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/folds.py` → `stratified_kfold` · `ml/evaluation.py` → `nested_cv`, `optimistic` · `ml/loader.py` → `find_duplicates` · theory [`05_honest_evaluation`](../../13_WineGrader/01_theory/05_honest_evaluation.md) |
-| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/comparator.py` → `stratified_folds`, `ModelComparator.cross_validate` · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
-| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/tuning.py` → `domain_folds`, `cross_validate` · `phishguard/data/repositories.py` → `DatasetRepository.leaking_domains` · theory [`02_data_and_domain_split`](../../12_PhishGuard/01_theory/02_data_and_domain_split.md) |
-| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/leak_check.py` → `LeakCheck.scan`, `drop_leaks` · `ml/compare.py` → `random_vs_time` · theory [`01_leakage`](../../06_HotelCancel/01_theory/01_leakage.md) |
-| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/tuning.py` → `grid_elo`, `grid_lr` · theory [`05_tuning`](../../09_MatchPredict/01_theory/05_tuning.md) |
-| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `Preprocessor.fit` · `ml/tuning.py` → `grid_logistic` · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/dataset.py` → `split_per_person`, `choose_strangers` · theory [`05_training_callbacks_tuning`](../../14_FaceID/01_theory/05_training_callbacks_tuning.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/folds.py` → `stratified_kfold` (you, stage 4) · `ml/evaluation.py` → `nested_cv` (given), `optimistic` (given) · `ml/loader.py` → `find_duplicates` (you, stage 1) · theory [`05_honest_evaluation`](../../13_WineGrader/01_theory/05_honest_evaluation.md) · given code explained: [`given_code`](../../13_WineGrader/07_guide/given_code.md) |
+| [SpamClassifier](../../10_SpamClassifier/START_HERE.md) | `model/comparator.py` → `stratified_folds` (you, stage 6), `ModelComparator.cross_validate` (you, stage 6) · theory [`06_metrics_threshold_cv`](../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md) |
+| [PhishGuard](../../12_PhishGuard/START_HERE.md) | `phishguard/ml/tuning.py` → `domain_folds` (you, stage 5), `cross_validate` (you, stage 5) · `phishguard/data/repositories.py` → `DatasetRepository.leaking_domains` (you, stage 7a) · theory [`02_data_and_domain_split`](../../12_PhishGuard/01_theory/02_data_and_domain_split.md) |
+| [HotelCancel](../../06_HotelCancel/START_HERE.md) | `ml/leak_check.py` → `LeakCheck.scan` (you, stage 1), `drop_leaks` (you, stage 1) · `ml/compare.py` → `random_vs_time` (given) · theory [`01_leakage`](../../06_HotelCancel/01_theory/01_leakage.md) · given code explained: [`given_code`](../../06_HotelCancel/07_guide/given_code.md) |
+| [MatchPredict](../../09_MatchPredict/START_HERE.md) | `ml/tuning.py` → `grid_elo` (you, stage 4), `grid_lr` (given) · theory [`05_tuning`](../../09_MatchPredict/01_theory/05_tuning.md) · given code explained: [`given_code`](../../09_MatchPredict/07_guide/given_code.md) |
+| [CreditDefault](../../03_CreditDefault/START_HERE.md) | `ml/preprocess.py` → `Preprocessor.fit` (you, stage 2) · `ml/tuning.py` → `grid_logistic` (you, stage 4) · theory [`04_threshold_and_tuning`](../../03_CreditDefault/01_theory/04_threshold_and_tuning.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/dataset.py` → `split_per_person` (you, stage 1), `choose_strangers` (you, stage 1) · theory [`05_training_callbacks_tuning`](../../14_FaceID/01_theory/05_training_callbacks_tuning.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

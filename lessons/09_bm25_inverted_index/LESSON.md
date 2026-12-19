@@ -2,6 +2,8 @@
 
 > **For:** background - no project this year &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §7 (logarithms); Lessons 07, 08 &nbsp;·&nbsp; **After this:** Lesson 10
+> **This year:** background. It was written for last year's CV search project. No project this year needs it, but it
+> shows how a real search engine ranks texts - a good next step after Lesson 07.
 
 **In one sentence:** BM25 fixes two weaknesses of TF-IDF — repeating a word counts too much, and long documents match
 everything — and the inverted index lets a search engine skip every document that doesn't contain the query's words.

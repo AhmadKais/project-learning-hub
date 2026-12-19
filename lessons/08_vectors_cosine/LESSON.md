@@ -2,6 +2,9 @@
 
 > **For:** Ryan (FaceID) · Seif (WineGrader stage 3) &nbsp;·&nbsp; **Time:** 2 × 45 min
 > **Before:** Lesson 00 §5 (Σ), §6 (roots), §10 (distance); Lesson 07 &nbsp;·&nbsp; **After this:** Lessons 09, 10
+> **This year:** the story is last year's CV search. The idea - a thing as an arrow of numbers, compared by angle or by
+> distance - is what Ryan's FaceID (the nearest face in PCA numbers) and Seif's WineGrader (the distance between wines)
+> use; Part 5 says when to use which.
 
 **In one sentence:** draw every text as an arrow; two texts are similar when their arrows **point the same way** — and the
 cosine of the angle between them is that similarity, as one number from 0 to 1.
@@ -284,8 +287,11 @@ The projects use the first idea for a few known skills.
 
 | Project | Where |
 |---|---|
-| [FaceID](../../14_FaceID/START_HERE.md) | `ml/nearest.py` → `NearestNeighbour.distances` · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) |
-| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/metrics.py` → `weighted_minkowski` · theory [`02_scaling_and_distance`](../../13_WineGrader/01_theory/02_scaling_and_distance.md) |
+| [FaceID](../../14_FaceID/START_HERE.md) | `ml/nearest.py` → `NearestNeighbour.distances` (given) · theory [`06_unknown_and_not_a_face`](../../14_FaceID/01_theory/06_unknown_and_not_a_face.md) · given code explained: [`given_code`](../../14_FaceID/07_guide/given_code.md) |
+| [WineGrader](../../13_WineGrader/START_HERE.md) | `ml/metrics.py` → `weighted_minkowski` (you, stage 3) · theory [`02_scaling_and_distance`](../../13_WineGrader/01_theory/02_scaling_and_distance.md) |
+
+**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you
+must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.
 
 ## 🎬 Watch & explore
 

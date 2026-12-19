@@ -211,7 +211,7 @@
 </tr>
 <tr class="even">
 <td><strong>In your project</strong></td>
-<td>the exact files, functions, tests, exercises and notebooks of the student's skeleton</td>
+<td>the exact files and functions in each project that use the lesson, marked <strong>you</strong> (you write it, in which stage) or <strong>given</strong> (ready-made in <code>starter/</code> - explained in the project's <code>07_guide/given_code.md</code>), and the theory chapter</td>
 </tr>
 <tr class="odd">
 <td>🎬 <strong>Watch &amp; explore</strong></td>
@@ -236,9 +236,9 @@
 <li>Run the 🧪 worked example; then change one number and predict the new output before running it again.</li>
 <li>Do <em>Try it yourself</em> — all the 🟢, then the 🟡. Leave the 🔴 for a second reading.</li>
 <li>Read the 📝 summary. Can you explain each line to a friend without looking? If not, go back to that Part.</li>
-<li>Only then open your skeleton's stage (<code>TASKS.md</code>) and the matching notebook.</li>
+<li>Only then open your project's stage in <code>04_build/</code>, the matching notebook in <code>02_examples/</code>, and build it in <code>starter/</code>.</li>
 </ol>
-<p>Most pictures use the <strong>projects' real data</strong> (the SMS corpus, the PhishGuard URLs, the 200 CVs, the wines, the hotel's 24 rooms). FER-2013 faces may not be redistributed, so the face lessons draw their own faces.</p>
+<p>Most pictures use the <strong>projects' real data</strong>: the SMS messages, the PhishGuard URLs, the wines, the football results and the Olivetti faces (lesson 34, once FaceID's <code>download_data.py</code> has run). A few background lessons still use last year's material (the 200 synthetic CVs, the hotel's 24 rooms, and only the numbers - never the pictures - of the FER-2013 faces); each of them says so at the top.</p>
 <h2 id="the-lessons">The lessons</h2>
 <p>The lessons were first written for last year's projects. Most are used again this year; the ones marked <em>background</em> are kept because they are good to know and good defence questions ("why didn't you use ...?").</p>
 <table>
@@ -582,7 +582,7 @@
 <li><strong>Misconceptions (5 min)</strong> — read the table; ask who believed which one.</li>
 <li><strong>Exit ticket (5 min)</strong> — one <em>Check yourself</em> question on paper; the answers tell you what to repeat.</li>
 </ol>
-<p>Homework: the matching notebook in <code>NN_Project/02_examples/</code> and exercises in <code>03_exercises/</code>, then the skeleton stage.</p>
+<p>Homework: the matching notebook in <code>NN_Project/02_examples/</code> and exercises in <code>03_exercises/</code>, then the stage in <code>04_build/</code>.</p>
 <h2 id="running-the-pictures-yourself">Running the pictures yourself</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt           <span class="co"># numpy, matplotlib, scikit-learn, nltk ... (+ ffmpeg for the MP4s)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lessons/15_knn</span>
@@ -1761,34 +1761,35 @@ check:       3,901 + 836 + 837 = 5,574  ✔</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/data.py</code> → <code>stratified_split</code>, <code>overlap</code> · theory <a href="../../10_SpamClassifier/01_theory/01_data_and_split.md"><code>01_data_and_split</code></a></td>
+<td><code>model/data.py</code> → <code>stratified_split</code> (you, stage 1), <code>overlap</code> (you, stage 1) · theory <a href="../../10_SpamClassifier/01_theory/01_data_and_split.md"><code>01_data_and_split</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/time_split.py</code> → <code>TimeSplit.split</code>, <code>random_indexes</code> · theory <a href="../../06_HotelCancel/01_theory/02_time_split.md"><code>02_time_split</code></a></td>
+<td><code>ml/time_split.py</code> → <code>TimeSplit.split</code> (you, stage 2), <code>random_indexes</code> (you, stage 2) · theory <a href="../../06_HotelCancel/01_theory/02_time_split.md"><code>02_time_split</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/matches.py</code> → <code>split_years</code> · theory <a href="../../09_MatchPredict/01_theory/01_data_and_time.md"><code>01_data_and_time</code></a></td>
+<td><code>ml/matches.py</code> → <code>split_years</code> (you, stage 1) · theory <a href="../../09_MatchPredict/01_theory/01_data_and_time.md"><code>01_data_and_time</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/dataset.py</code> → <code>domain_split</code>, <code>shared_domains</code> · theory <a href="../../12_PhishGuard/01_theory/02_data_and_domain_split.md"><code>02_data_and_domain_split</code></a></td>
+<td><code>phishguard/ml/dataset.py</code> → <code>domain_split</code> (you, stage 2), <code>shared_domains</code> (you, stage 2) · theory <a href="../../12_PhishGuard/01_theory/02_data_and_domain_split.md"><code>02_data_and_domain_split</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/preprocess.py</code> → <code>split</code> · theory <a href="../../03_CreditDefault/01_theory/01_data.md"><code>01_data</code></a></td>
+<td><code>ml/preprocess.py</code> → <code>split</code> (you, stage 2) · theory <a href="../../03_CreditDefault/01_theory/01_data.md"><code>01_data</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/folds.py</code> → <code>stratified_holdout</code> · theory <a href="../../13_WineGrader/01_theory/01_data_and_honesty.md"><code>01_data_and_honesty</code></a></td>
+<td><code>ml/folds.py</code> → <code>stratified_holdout</code> (you, stage 4) · theory <a href="../../13_WineGrader/01_theory/01_data_and_honesty.md"><code>01_data_and_honesty</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/dataset.py</code> → <code>split_per_person</code> · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
+<td><code>ml/dataset.py</code> → <code>split_per_person</code> (you, stage 1) · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-1">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -2202,30 +2203,31 @@ scaled  alcohol differs by 0.16 %   same grade: 66%</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/scaler.py</code> → <code>StandardScaler</code>, <code>MinMaxScaler</code>, <code>make_scaler</code> · <code>ml/tuning.py</code> → <code>scaled_folds</code> · theory <a href="../../13_WineGrader/01_theory/02_scaling_and_distance.md"><code>02_scaling_and_distance</code></a></td>
+<td><code>ml/scaler.py</code> → <code>StandardScaler</code> (you, stage 3 - in part), <code>MinMaxScaler</code> (you, stage 3 - in part), <code>make_scaler</code> (given) · <code>ml/tuning.py</code> → <code>scaled_folds</code> (given) · theory <a href="../../13_WineGrader/01_theory/02_scaling_and_distance.md"><code>02_scaling_and_distance</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/scaler.py</code> → <code>Scaler.fit</code>, <code>Scaler.transform</code> · theory <a href="../../12_PhishGuard/01_theory/03_features.md"><code>03_features</code></a></td>
+<td><code>phishguard/ml/scaler.py</code> → <code>Scaler.fit</code> (you, stage 3), <code>Scaler.transform</code> (you, stage 3) · theory <a href="../../12_PhishGuard/01_theory/03_features.md"><code>03_features</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/preprocess.py</code> → <code>signed_log</code>, <code>Preprocessor.fit</code>, <code>Preprocessor.transform</code> · theory <a href="../../03_CreditDefault/01_theory/02_features.md"><code>02_features</code></a></td>
+<td><code>ml/preprocess.py</code> → <code>signed_log</code> (you, stage 2), <code>Preprocessor.fit</code> (you, stage 2), <code>Preprocessor.transform</code> (you, stage 2) · theory <a href="../../03_CreditDefault/01_theory/02_features.md"><code>02_features</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/encoder.py</code> → <code>Encoder.fit</code>, <code>Encoder.transform</code> · theory <a href="../../06_HotelCancel/01_theory/03_features.md"><code>03_features</code></a></td>
+<td><code>ml/encoder.py</code> → <code>Encoder.fit</code> (you, stage 2), <code>Encoder.transform</code> (you, stage 2) · theory <a href="../../06_HotelCancel/01_theory/03_features.md"><code>03_features</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/cropper.py</code> → <code>normalise</code> · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
+<td><code>ml/cropper.py</code> → <code>normalise</code> (you, stage 1) · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/features.py</code> → <code>FeatureEngineer.tfidf_row</code> · theory <a href="../../10_SpamClassifier/01_theory/03_tfidf.md"><code>03_tfidf</code></a></td>
+<td><code>model/features.py</code> → <code>FeatureEngineer.tfidf_row</code> (you, stage 3) · theory <a href="../../10_SpamClassifier/01_theory/03_tfidf.md"><code>03_tfidf</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-2">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -2580,34 +2582,35 @@ it catches 0 spam                              → recall 0 ÷ 224 = 0</code></p
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/metrics.py</code> → <code>confusion</code>, <code>precision_recall</code>, <code>f1</code> · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
+<td><code>model/metrics.py</code> → <code>confusion</code> (you, stage 5), <code>precision_recall</code> (you, stage 5), <code>f1</code> (given) · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a> · given code explained: <a href="../../10_SpamClassifier/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/evaluator.py</code> → <code>confusion</code>, <code>metrics</code> · theory <a href="../../12_PhishGuard/01_theory/06_threshold_metrics.md"><code>06_threshold_metrics</code></a></td>
+<td><code>phishguard/ml/evaluator.py</code> → <code>confusion</code> (you, stage 5), <code>metrics</code> (you, stage 5) · theory <a href="../../12_PhishGuard/01_theory/06_threshold_metrics.md"><code>06_threshold_metrics</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/evaluator.py</code> → <code>confusion</code>, <code>metrics</code> · theory <a href="../../06_HotelCancel/01_theory/06_metrics_threshold.md"><code>06_metrics_threshold</code></a></td>
+<td><code>ml/evaluator.py</code> → <code>confusion</code> (you, stage 3), <code>metrics</code> (you, stage 3) · theory <a href="../../06_HotelCancel/01_theory/06_metrics_threshold.md"><code>06_metrics_threshold</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/metrics.py</code> → <code>confusion</code>, <code>precision_recall</code> · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
+<td><code>ml/metrics.py</code> → <code>confusion</code> (you, stage 4), <code>precision_recall</code> (you, stage 4) · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/scores.py</code> → <code>confusion</code>, <code>per_class</code>, <code>macro_f1</code> · theory <a href="../../13_WineGrader/01_theory/05_honest_evaluation.md"><code>05_honest_evaluation</code></a></td>
+<td><code>ml/scores.py</code> → <code>confusion</code> (you, stage 4), <code>per_class</code> (you, stage 4), <code>macro_f1</code> (given) · theory <a href="../../13_WineGrader/01_theory/05_honest_evaluation.md"><code>05_honest_evaluation</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/evaluator.py</code> → <code>accuracy</code>, <code>per_person</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+<td><code>ml/evaluator.py</code> → <code>accuracy</code> (you, stage 4), <code>per_person</code> (you, stage 4) · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/evaluator.py</code> → <code>accuracy</code>, <code>report</code>, <code>by_group</code> · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
+<td><code>ml/evaluator.py</code> → <code>accuracy</code> (given), <code>report</code> (given), <code>by_group</code> (you, stage 4) · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-3">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -3000,26 +3003,27 @@ best: 0.55 — the highest line that still catches 80 %</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/threshold.py</code> → <code>ThresholdSelector.choose</code> · <code>model/metrics.py</code> → <code>roc_curve</code>, <code>auc</code> · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
+<td><code>model/threshold.py</code> → <code>ThresholdSelector.choose</code> (you, stage 6) · <code>model/metrics.py</code> → <code>roc_curve</code> (given), <code>auc</code> (you, stage 5) · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a> · given code explained: <a href="../../10_SpamClassifier/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/evaluator.py</code> → <code>choose_threshold</code>, <code>auc</code> · theory <a href="../../12_PhishGuard/01_theory/06_threshold_metrics.md"><code>06_threshold_metrics</code></a></td>
+<td><code>phishguard/ml/evaluator.py</code> → <code>choose_threshold</code> (you, stage 6), <code>auc</code> (you, stage 5) · theory <a href="../../12_PhishGuard/01_theory/06_threshold_metrics.md"><code>06_threshold_metrics</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/evaluator.py</code> → <code>cost</code>, <code>best_threshold</code>, <code>auc</code> · theory <a href="../../06_HotelCancel/01_theory/06_metrics_threshold.md"><code>06_metrics_threshold</code></a></td>
+<td><code>ml/evaluator.py</code> → <code>cost</code> (you, stage 5), <code>best_threshold</code> (you, stage 5), <code>auc</code> (you, stage 3) · theory <a href="../../06_HotelCancel/01_theory/06_metrics_threshold.md"><code>06_metrics_threshold</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/threshold.py</code> → <code>ThresholdPicker.pick</code> · <code>ml/metrics.py</code> → <code>roc_curve</code>, <code>auc</code> · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
+<td><code>ml/threshold.py</code> → <code>ThresholdPicker.pick</code> (you, stage 4) · <code>ml/metrics.py</code> → <code>roc_curve</code> (you, stage 4), <code>auc</code> (you, stage 3) · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/reject.py</code> → <code>choose_t_prob</code>, <code>choose_t_face</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+<td><code>ml/reject.py</code> → <code>choose_t_prob</code> (you, stage 4), <code>choose_t_face</code> (you, stage 4) · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-4">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -3443,34 +3447,35 @@ report:  0.582 ± 0.015</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/folds.py</code> → <code>stratified_kfold</code> · <code>ml/evaluation.py</code> → <code>nested_cv</code>, <code>optimistic</code> · <code>ml/loader.py</code> → <code>find_duplicates</code> · theory <a href="../../13_WineGrader/01_theory/05_honest_evaluation.md"><code>05_honest_evaluation</code></a></td>
+<td><code>ml/folds.py</code> → <code>stratified_kfold</code> (you, stage 4) · <code>ml/evaluation.py</code> → <code>nested_cv</code> (given), <code>optimistic</code> (given) · <code>ml/loader.py</code> → <code>find_duplicates</code> (you, stage 1) · theory <a href="../../13_WineGrader/01_theory/05_honest_evaluation.md"><code>05_honest_evaluation</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/comparator.py</code> → <code>stratified_folds</code>, <code>ModelComparator.cross_validate</code> · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
+<td><code>model/comparator.py</code> → <code>stratified_folds</code> (you, stage 6), <code>ModelComparator.cross_validate</code> (you, stage 6) · theory <a href="../../10_SpamClassifier/01_theory/06_metrics_threshold_cv.md"><code>06_metrics_threshold_cv</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/tuning.py</code> → <code>domain_folds</code>, <code>cross_validate</code> · <code>phishguard/data/repositories.py</code> → <code>DatasetRepository.leaking_domains</code> · theory <a href="../../12_PhishGuard/01_theory/02_data_and_domain_split.md"><code>02_data_and_domain_split</code></a></td>
+<td><code>phishguard/ml/tuning.py</code> → <code>domain_folds</code> (you, stage 5), <code>cross_validate</code> (you, stage 5) · <code>phishguard/data/repositories.py</code> → <code>DatasetRepository.leaking_domains</code> (you, stage 7a) · theory <a href="../../12_PhishGuard/01_theory/02_data_and_domain_split.md"><code>02_data_and_domain_split</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/leak_check.py</code> → <code>LeakCheck.scan</code>, <code>drop_leaks</code> · <code>ml/compare.py</code> → <code>random_vs_time</code> · theory <a href="../../06_HotelCancel/01_theory/01_leakage.md"><code>01_leakage</code></a></td>
+<td><code>ml/leak_check.py</code> → <code>LeakCheck.scan</code> (you, stage 1), <code>drop_leaks</code> (you, stage 1) · <code>ml/compare.py</code> → <code>random_vs_time</code> (given) · theory <a href="../../06_HotelCancel/01_theory/01_leakage.md"><code>01_leakage</code></a> · given code explained: <a href="../../06_HotelCancel/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/tuning.py</code> → <code>grid_elo</code>, <code>grid_lr</code> · theory <a href="../../09_MatchPredict/01_theory/05_tuning.md"><code>05_tuning</code></a></td>
+<td><code>ml/tuning.py</code> → <code>grid_elo</code> (you, stage 4), <code>grid_lr</code> (given) · theory <a href="../../09_MatchPredict/01_theory/05_tuning.md"><code>05_tuning</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/preprocess.py</code> → <code>Preprocessor.fit</code> · <code>ml/tuning.py</code> → <code>grid_logistic</code> · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
+<td><code>ml/preprocess.py</code> → <code>Preprocessor.fit</code> (you, stage 2) · <code>ml/tuning.py</code> → <code>grid_logistic</code> (you, stage 4) · theory <a href="../../03_CreditDefault/01_theory/04_threshold_and_tuning.md"><code>04_threshold_and_tuning</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/dataset.py</code> → <code>split_per_person</code>, <code>choose_strangers</code> · theory <a href="../../14_FaceID/01_theory/05_training_callbacks_tuning.md"><code>05_training_callbacks_tuning</code></a></td>
+<td><code>ml/dataset.py</code> → <code>split_per_person</code> (you, stage 1), <code>choose_strangers</code> (you, stage 1) · theory <a href="../../14_FaceID/01_theory/05_training_callbacks_tuning.md"><code>05_training_callbacks_tuning</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-5">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -3975,14 +3980,15 @@ report:  0.582 ± 0.015</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/email_parser.py</code> → <code>parse</code> · <code>model/tokenizer.py</code> → <code>load_stopwords</code>, <code>Tokenizer.words</code>, <code>Tokenizer.tokens</code> · theory <a href="../../10_SpamClassifier/01_theory/02_text_to_tokens.md"><code>02_text_to_tokens</code></a></td>
+<td><code>model/email_parser.py</code> → <code>parse</code> (you, stage 2) · <code>model/tokenizer.py</code> → <code>load_stopwords</code> (given), <code>Tokenizer.words</code> (you, stage 2), <code>Tokenizer.tokens</code> (you, stage 2) · theory <a href="../../10_SpamClassifier/01_theory/02_text_to_tokens.md"><code>02_text_to_tokens</code></a> · given code explained: <a href="../../10_SpamClassifier/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/parser.py</code> → <code>UrlParser.parse</code> · theory <a href="../../12_PhishGuard/01_theory/01_url_parsing.md"><code>01_url_parsing</code></a></td>
+<td><code>phishguard/ml/parser.py</code> → <code>UrlParser.parse</code> (you, stage 1) · theory <a href="../../12_PhishGuard/01_theory/01_url_parsing.md"><code>01_url_parsing</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-6">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -4007,7 +4013,7 @@ report:  0.582 ± 0.015</code></pre>
 </ul>
 <a id="07_tfidf"></a><h1 id="lesson-07--tf-idf-turning-text-into-numbers-that-mean-something">Lesson 07 — TF-IDF: turning text into numbers that mean something</h1>
 <blockquote>
-<p><strong>For:</strong> Laith (SpamClassifier stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms), §10 (distance); Lesson 06  ·  <strong>After this:</strong> Lessons 08, 09, 11</p>
+<p><strong>For:</strong> Laith (SpamClassifier stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms), §10 (distance); Lesson 06  ·  <strong>After this:</strong> Lessons 08, 09, 11 <strong>This year:</strong> for Laith. The story uses last year's CV search (Hila's 200 CVs) because short CVs make the counting easy to follow; Part 4 runs the same steps on Laith's 5,574 real SMS messages.</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a word is important for a document if it is <strong>frequent in it</strong> and <strong>rare in the others</strong> — TF-IDF is that sentence turned into arithmetic.</p>
 <h2 id="️-the-map-of-this-lesson-6">🗺️ The map of this lesson</h2>
@@ -4323,10 +4329,11 @@ check: √(0.79² + 0.31² + 0.52²) = √(0.62 + 0.10 + 0.27) = √0.99 ≈ 1 �
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/features.py</code> → <code>FeatureEngineer.fit</code>, <code>FeatureEngineer.tfidf_row</code>, <code>FeatureEngineer.transform</code> · theory <a href="../../10_SpamClassifier/01_theory/03_tfidf.md"><code>03_tfidf</code></a></td>
+<td><code>model/features.py</code> → <code>FeatureEngineer.fit</code> (you, stage 3), <code>FeatureEngineer.tfidf_row</code> (you, stage 3), <code>FeatureEngineer.transform</code> (you, stage 3) · theory <a href="../../10_SpamClassifier/01_theory/03_tfidf.md"><code>03_tfidf</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-7">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -4347,7 +4354,7 @@ check: √(0.79² + 0.31² + 0.52²) = √(0.62 + 0.10 + 0.27) = √0.99 ≈ 1 �
 </ul>
 <a id="08_vectors_cosine"></a><h1 id="lesson-08--how-similar-are-two-texts-arrows-the-dot-product-and-cosine-similarity">Lesson 08 — How similar are two texts? Arrows, the dot product and cosine similarity</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceID) · Seif (WineGrader stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §5 (Σ), §6 (roots), §10 (distance); Lesson 07  ·  <strong>After this:</strong> Lessons 09, 10</p>
+<p><strong>For:</strong> Ryan (FaceID) · Seif (WineGrader stage 3)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §5 (Σ), §6 (roots), §10 (distance); Lesson 07  ·  <strong>After this:</strong> Lessons 09, 10 <strong>This year:</strong> the story is last year's CV search. The idea - a thing as an arrow of numbers, compared by angle or by distance - is what Ryan's FaceID (the nearest face in PCA numbers) and Seif's WineGrader (the distance between wines) use; Part 5 says when to use which.</p>
 </blockquote>
 <p><strong>In one sentence:</strong> draw every text as an arrow; two texts are similar when their arrows <strong>point the same way</strong> — and the cosine of the angle between them is that similarity, as one number from 0 to 1.</p>
 <h2 id="️-the-map-of-this-lesson-7">🗺️ The map of this lesson</h2>
@@ -4630,14 +4637,15 @@ J · C = 1·0 + 1·3 = 3        |C| = √(0 + 9) = 3                cos = 3 ÷ (
 <tbody>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/nearest.py</code> → <code>NearestNeighbour.distances</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+<td><code>ml/nearest.py</code> → <code>NearestNeighbour.distances</code> (given) · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a> · given code explained: <a href="../../14_FaceID/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/metrics.py</code> → <code>weighted_minkowski</code> · theory <a href="../../13_WineGrader/01_theory/02_scaling_and_distance.md"><code>02_scaling_and_distance</code></a></td>
+<td><code>ml/metrics.py</code> → <code>weighted_minkowski</code> (you, stage 3) · theory <a href="../../13_WineGrader/01_theory/02_scaling_and_distance.md"><code>02_scaling_and_distance</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-8">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -4658,7 +4666,7 @@ J · C = 1·0 + 1·3 = 3        |C| = √(0 + 9) = 3                cos = 3 ÷ (
 </ul>
 <a id="09_bm25_inverted_index"></a><h1 id="lesson-09--bm25-and-the-inverted-index-how-real-search-engines-rank">Lesson 09 — BM25 and the inverted index: how real search engines rank</h1>
 <blockquote>
-<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms); Lessons 07, 08  ·  <strong>After this:</strong> Lesson 10</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 §7 (logarithms); Lessons 07, 08  ·  <strong>After this:</strong> Lesson 10 <strong>This year:</strong> background. It was written for last year's CV search project. No project this year needs it, but it shows how a real search engine ranks texts - a good next step after Lesson 07.</p>
 </blockquote>
 <p><strong>In one sentence:</strong> BM25 fixes two weaknesses of TF-IDF — repeating a word counts too much, and long documents match everything — and the inverted index lets a search engine skip every document that doesn't contain the query's words.</p>
 <h2 id="️-the-map-of-this-lesson-8">🗺️ The map of this lesson</h2>
@@ -4957,7 +4965,7 @@ half as long   (= 0.5):            1 − 0.75 + 0.75 × 0.5 = 0.625   → the bo
 </ul>
 <a id="10_ranking_metrics"></a><h1 id="lesson-10--is-the-ranking-good-precisionk-and-mrr">Lesson 10 — Is the ranking good? Precision@k and MRR</h1>
 <blockquote>
-<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 03, 08, 09  ·  <strong>After this:</strong> the experiments chapter of the book</p>
+<p><strong>For:</strong> background - no project this year  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lessons 03, 08, 09  ·  <strong>After this:</strong> the experiments chapter of the book <strong>This year:</strong> background. It was written for last year's CV search project. No project this year ranks results, but "how good are the first k answers?" is a useful question for any experiments chapter.</p>
 </blockquote>
 <p><strong>In one sentence:</strong> a ranking is judged at the top — <strong>P@k</strong> asks "how many of the first k are good?" and <strong>MRR</strong> asks "how high is the first good one?".</p>
 <h2 id="️-the-map-of-this-lesson-9">🗺️ The map of this lesson</h2>
@@ -5569,10 +5577,11 @@ P(spam) = 1 / (1 + 0.166) = 1 / 1.166 = 0.857      → 86 %</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/naive_bayes.py</code> → <code>NBClassifier.fit</code>, <code>NBClassifier.scores</code>, <code>NBClassifier.predict_proba</code>, <code>NBClassifier.weights</code> · theory <a href="../../10_SpamClassifier/01_theory/04_naive_bayes.md"><code>04_naive_bayes</code></a></td>
+<td><code>model/naive_bayes.py</code> → <code>NBClassifier.fit</code> (you, stage 4), <code>NBClassifier.scores</code> (you, stage 4), <code>NBClassifier.predict_proba</code> (you, stage 4), <code>NBClassifier.weights</code> (you, stage 4) · theory <a href="../../10_SpamClassifier/01_theory/04_naive_bayes.md"><code>04_naive_bayes</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-11">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -5891,26 +5900,27 @@ legitimate, model said p = 0.08: −ln(0.92) = 0.08     (right)</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/logistic.py</code> → <code>LogisticRegression.gradients</code>, <code>LogisticRegression.update</code>, <code>LogisticRegression.fit</code> · theory <a href="../../12_PhishGuard/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+<td><code>phishguard/ml/logistic.py</code> → <code>LogisticRegression.gradients</code> (you, stage 4), <code>LogisticRegression.update</code> (you, stage 4), <code>LogisticRegression.fit</code> (given) · theory <a href="../../12_PhishGuard/01_theory/04_logistic.md"><code>04_logistic</code></a> · given code explained: <a href="../../12_PhishGuard/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/logreg.py</code> → <code>LogRegClassifier.forward</code>, <code>LogRegClassifier.backward</code>, <code>LogRegClassifier.step</code> · theory <a href="../../10_SpamClassifier/01_theory/05_logistic.md"><code>05_logistic</code></a></td>
+<td><code>model/logreg.py</code> → <code>LogRegClassifier.forward</code> (you, stage 5), <code>LogRegClassifier.backward</code> (you, stage 5), <code>LogRegClassifier.step</code> (you, stage 5) · theory <a href="../../10_SpamClassifier/01_theory/05_logistic.md"><code>05_logistic</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/models.py</code> → <code>LogisticGD.forward</code>, <code>LogisticGD.backward</code> · theory <a href="../../06_HotelCancel/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+<td><code>ml/models.py</code> → <code>LogisticGD.forward</code> (you, stage 3), <code>LogisticGD.backward</code> (you, stage 3) · theory <a href="../../06_HotelCancel/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/models.py</code> → <code>sigmoid</code>, <code>LogisticGD.forward</code>, <code>LogisticGD.backward</code> · theory <a href="../../03_CreditDefault/01_theory/03_logistic_gd.md"><code>03_logistic_gd</code></a></td>
+<td><code>ml/models.py</code> → <code>sigmoid</code> (you, stage 3), <code>LogisticGD.forward</code> (you, stage 3), <code>LogisticGD.backward</code> (you, stage 3) · theory <a href="../../03_CreditDefault/01_theory/03_logistic_gd.md"><code>03_logistic_gd</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/elo.py</code> → <code>expected</code>, <code>EloRater.update</code>, <code>logistic_loss</code> · theory <a href="../../09_MatchPredict/01_theory/02_elo.md"><code>02_elo</code></a></td>
+<td><code>ml/elo.py</code> → <code>expected</code> (you, stage 2), <code>EloRater.update</code> (you, stage 2), <code>logistic_loss</code> (you, stage 2) · theory <a href="../../09_MatchPredict/01_theory/02_elo.md"><code>02_elo</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-12">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -6193,10 +6203,11 @@ weighted: 0.6 × 0.5 + 0.4 × 0.5 = 0.5        gain = 0.5 − 0.5 = 0</code></pr
 <tbody>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/forest.py</code> → <code>RandomForestModel.fit</code>, <code>RandomForestModel.importances</code> · theory <a href="../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md"><code>05_callbacks_tuning_forest</code></a></td>
+<td><code>phishguard/ml/forest.py</code> → <code>RandomForestModel.fit</code> (given), <code>RandomForestModel.importances</code> (given) · theory <a href="../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md"><code>05_callbacks_tuning_forest</code></a> · given code explained: <a href="../../12_PhishGuard/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-13">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -6473,10 +6484,11 @@ a message at distance +0.5   → σ(4.65) = 0.99</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/evaluator.py</code> → <code>calibration</code>, <code>brier</code> · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
+<td><code>ml/evaluator.py</code> → <code>calibration</code> (you, stage 4), <code>brier</code> (you, stage 4) · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-14">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -6733,14 +6745,15 @@ alpha = 0.5:  √0.44 = 0.66 → medium 2 × 1/0.66 = 3.0;   √0.19 = 0.44 → 
 <tbody>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/knn.py</code> → <code>vote</code>, <code>KNNClassifier.predict</code>, <code>KNNClassifier.explain</code> · <code>ml/metrics.py</code> → <code>powered</code> · theory <a href="../../13_WineGrader/01_theory/03_knn_vote_and_imbalance.md"><code>03_knn_vote_and_imbalance</code></a></td>
+<td><code>ml/knn.py</code> → <code>vote</code> (you, stage 4), <code>KNNClassifier.predict</code> (given), <code>KNNClassifier.explain</code> (you, stage 4) · <code>ml/metrics.py</code> → <code>powered</code> (you, stage 3) · theory <a href="../../13_WineGrader/01_theory/03_knn_vote_and_imbalance.md"><code>03_knn_vote_and_imbalance</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/nearest.py</code> → <code>NearestNeighbour.predict_proba</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+<td><code>ml/nearest.py</code> → <code>NearestNeighbour.predict_proba</code> (you, stage 3) · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-15">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -6989,10 +7002,11 @@ share of wines measured: 2 %    9 %   21 %   36 %   59 %</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/kdtree.py</code> → <code>KDTreeIndex.make</code>, <code>KDTreeIndex.search</code> · <code>ml/index.py</code> → <code>LinearIndex.query</code> · <code>ml/prune.py</code> → <code>curve</code> · theory <a href="../../13_WineGrader/01_theory/04_kdtree.md"><code>04_kdtree</code></a></td>
+<td><code>ml/kdtree.py</code> → <code>KDTreeIndex.make</code> (given), <code>KDTreeIndex.search</code> (you, stage 5) · <code>ml/index.py</code> → <code>LinearIndex.query</code> (you, stage 3) · <code>ml/prune.py</code> → <code>curve</code> (you, stage 8) · theory <a href="../../13_WineGrader/01_theory/04_kdtree.md"><code>04_kdtree</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-16">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -7275,26 +7289,27 @@ pushes:                       +1.398                  −0.155                +0
 <tbody>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/weights.py</code> → <code>learn_weights</code> · <code>ml/fold_distances.py</code> → <code>FoldDistances.changed</code>, <code>FoldDistances.score</code> · theory <a href="../../13_WineGrader/01_theory/06_tuning_weights_callbacks.md"><code>06_tuning_weights_callbacks</code></a></td>
+<td><code>ml/weights.py</code> → <code>learn_weights</code> (you, stage 6) · <code>ml/fold_distances.py</code> → <code>FoldDistances.changed</code> (you, stage 6), <code>FoldDistances.score</code> (given) · theory <a href="../../13_WineGrader/01_theory/06_tuning_weights_callbacks.md"><code>06_tuning_weights_callbacks</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/explainer.py</code> → <code>Explainer.reasons</code> · theory <a href="../../03_CreditDefault/01_theory/06_fairness_and_reasons.md"><code>06_fairness_and_reasons</code></a></td>
+<td><code>ml/explainer.py</code> → <code>Explainer.reasons</code> (you, stage 5) · theory <a href="../../03_CreditDefault/01_theory/06_fairness_and_reasons.md"><code>06_fairness_and_reasons</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/explainer.py</code> → <code>Explainer.contributions</code>, <code>Explainer.reasons</code> · theory <a href="../../06_HotelCancel/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+<td><code>ml/explainer.py</code> → <code>Explainer.contributions</code> (you, stage 5), <code>Explainer.reasons</code> (you, stage 5) · theory <a href="../../06_HotelCancel/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/explainer.py</code> → <code>Explainer.top_reasons</code> · theory <a href="../../10_SpamClassifier/01_theory/04_naive_bayes.md"><code>04_naive_bayes</code></a></td>
+<td><code>model/explainer.py</code> → <code>Explainer.top_reasons</code> (you, stage 6) · theory <a href="../../10_SpamClassifier/01_theory/04_naive_bayes.md"><code>04_naive_bayes</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/logistic.py</code> → <code>LogisticRegression.contributions</code> · <code>phishguard/ml/explainer.py</code> → <code>Explainer.explain</code> · theory <a href="../../12_PhishGuard/01_theory/04_logistic.md"><code>04_logistic</code></a></td>
+<td><code>phishguard/ml/logistic.py</code> → <code>LogisticRegression.contributions</code> (given) · <code>phishguard/ml/explainer.py</code> → <code>Explainer.explain</code> (you, stage 6) · theory <a href="../../12_PhishGuard/01_theory/04_logistic.md"><code>04_logistic</code></a> · given code explained: <a href="../../12_PhishGuard/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-17">🎬 Watch &amp; explore</h2>
 <ul>
 <li>Refactoring Guru — <a href="https://refactoring.guru/design-patterns/observer">The Observer pattern</a> — with pictures and Python code.</li>
@@ -7665,10 +7680,11 @@ pushes:                       +1.398                  −0.155                +0
 <tbody>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/parser.py</code> → <code>UrlParser.parse</code>, <code>registrable_domain</code> · <code>phishguard/ml/features.py</code> → <code>entropy</code> · <code>phishguard/ml/features_text.py</code> → <code>CharEntropy</code> · <code>phishguard/ml/extractor.py</code> → <code>FeatureExtractor.extract</code> · theory <a href="../../12_PhishGuard/01_theory/03_features.md"><code>03_features</code></a></td>
+<td><code>phishguard/ml/parser.py</code> → <code>UrlParser.parse</code> (you, stage 1), <code>registrable_domain</code> (you, stage 1) · <code>phishguard/ml/features.py</code> → <code>entropy</code> (you, stage 3) · <code>phishguard/ml/features_text.py</code> → <code>CharEntropy</code> (you, stage 3 - in part) · <code>phishguard/ml/extractor.py</code> → <code>FeatureExtractor.extract</code> (you, stage 3) · theory <a href="../../12_PhishGuard/01_theory/03_features.md"><code>03_features</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-18">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -7692,7 +7708,7 @@ pushes:                       +1.398                  −0.155                +0
 </ul>
 <a id="19_images_as_numbers"></a><h1 id="lesson-19--how-a-computer-sees-a-picture-pixels-normalisation-equalisation">Lesson 19 — How a computer sees a picture: pixels, normalisation, equalisation</h1>
 <blockquote>
-<p><strong>For:</strong> Ryan (FaceID stage 1)  ·  <strong>Time:</strong> 45 – 60 min <strong>Before:</strong> Lesson 00 §1–3; Lesson 02  ·  <strong>After this:</strong> Lessons 20–22</p>
+<p><strong>For:</strong> Ryan (FaceID stage 1)  ·  <strong>Time:</strong> 45 – 60 min <strong>Before:</strong> Lesson 00 §1–3; Lesson 02  ·  <strong>After this:</strong> Lessons 20–22 <strong>This year:</strong> for Ryan. A few example numbers (0.5013 and 0.2916) come from last year's emotion project; the end of §3 says what FaceID does instead.</p>
 </blockquote>
 <p><strong>In one sentence:</strong> for a computer a picture is a table of brightness numbers — and before the network sees it, we stretch the brightness (equalisation) and shrink the numbers around 0 (normalisation), in exactly the same way every time.</p>
 <h2 id="️-the-map-of-this-lesson-18">🗺️ The map of this lesson</h2>
@@ -7771,7 +7787,7 @@ step 2:  (x − 0.5013) / 0.2916            → a z-score: mean ≈ 0, spread �
 <p><strong>Pixel 30:</strong> 30 / 255 = 0.118 → (0.118 − 0.5013) / 0.2916 = −0.383 / 0.2916 = <strong>−1.31</strong> ("1.3 steps darker").</p>
 <p><img src="19_images_as_numbers/figs/normalise.png" alt="normalisation" /></p>
 <p><strong>Where do 0.5013 and 0.2916 come from?</strong> They are the average and the standard deviation (Lesson 00 §2–3) of <strong>all pixels of all training faces</strong> (after equalisation, §4) of last year's emotion project. Whatever the numbers are, they are learned on the training faces, saved, and used <strong>everywhere</strong> — with other numbers the camera faces become numbers the model never saw, and accuracy collapses with no error message (the same bug as Lesson 18 §5).</p>
-<p><strong>Ryan's FaceID</strong> does step 1 (<code>normalise()</code>: equalise, then ÷ 255). Step 2 is done by PCA: it subtracts the <strong>average face</strong> — one average per pixel, learned on the training faces and saved in the bundle (<code>PCA.mean</code>).</p>
+<p><strong>Ryan's FaceID</strong> does step 1 (<code>normalise()</code>: equalise, then ÷ 255). Step 2 is done by PCA: it subtracts the <strong>average face</strong> — one average per pixel, learned on the training faces and saved in the bundle (<code>PCA.mean</code>). The z-score comes last: <code>PCA.coefficients</code> divides each of the 50 PCA numbers by its spread on the training faces, so the classifier sees numbers with std 1 — the same idea, on 50 numbers instead of 4,096 pixels.</p>
 <h2 id="4-histogram-equalisation--make-a-dark-face-look-normal">4. Histogram equalisation — make a dark face look normal</h2>
 <h3 id="the-problem-moving">The problem, moving</h3>
 <p>Watch the same face as the room gets darker and brighter. On the left the camera picture, in the middle its numbers (grey = before, blue = after equalisation), on the right what the network gets after equalisation:</p>
@@ -7896,10 +7912,11 @@ new pixels: 0 0 0 0 128 128 128 212 212 255     (the same picture, but using the
 <tbody>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/cropper.py</code> → <code>FaceCropper.cut</code>, <code>normalise</code> · <code>ml/dataset.py</code> → <code>load_olivetti</code> · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
+<td><code>ml/cropper.py</code> → <code>FaceCropper.cut</code> (you, stage 5), <code>normalise</code> (you, stage 1) · <code>ml/dataset.py</code> → <code>load_olivetti</code> (you, stage 1) · theory <a href="../../14_FaceID/01_theory/01_faces_as_numbers.md"><code>01_faces_as_numbers</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-19">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -8146,26 +8163,27 @@ p − y = (0.785, −0.825, 0.039)
 <tbody>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/softmax.py</code> → <code>softmax</code>, <code>SoftmaxClassifier.forward</code> · theory <a href="../../14_FaceID/01_theory/04_softmax.md"><code>04_softmax</code></a></td>
+<td><code>ml/softmax.py</code> → <code>softmax</code> (you, stage 3), <code>SoftmaxClassifier.forward</code> (you, stage 3) · theory <a href="../../14_FaceID/01_theory/04_softmax.md"><code>04_softmax</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/softmax.py</code> → <code>softmax</code>, <code>SoftmaxGD.forward</code> · theory <a href="../../09_MatchPredict/01_theory/03_softmax_gd.md"><code>03_softmax_gd</code></a></td>
+<td><code>ml/softmax.py</code> → <code>softmax</code> (you, stage 3), <code>SoftmaxGD.forward</code> (given) · theory <a href="../../09_MatchPredict/01_theory/03_softmax_gd.md"><code>03_softmax_gd</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/softmax.py</code> → <code>SoftmaxClassifier.forward</code> · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
+<td><code>ml/softmax.py</code> → <code>SoftmaxClassifier.forward</code> (given) · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/models.py</code> → <code>MLP.forward</code> · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
+<td><code>ml/models.py</code> → <code>MLP.forward</code> (you, stage 4) · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/models.py</code> → <code>SmallMLP.forward</code> · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
+<td><code>ml/models.py</code> → <code>SmallMLP.forward</code> (you, stage 5) · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-20">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -8460,26 +8478,27 @@ epochs 4–50 (cosine):     lr = 0.5 × lr_max × (1 + cos(π × t / 47))  falls
 <tbody>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/models.py</code> → <code>SmallMLP.backward</code>, <code>Classifier.step</code> · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
+<td><code>ml/models.py</code> → <code>SmallMLP.backward</code> (you, stage 5), <code>Classifier.step</code> (you, stage 3) · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/models.py</code> → <code>MLP.backward</code>, <code>Model.step</code> · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
+<td><code>ml/models.py</code> → <code>MLP.backward</code> (you, stage 4), <code>Model.step</code> (you, stage 3) · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/mlp.py</code> → <code>NeuralNetClassifier.backward</code> · <code>ml/netfit.py</code> → <code>sgd_step</code> · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
+<td><code>ml/mlp.py</code> → <code>NeuralNetClassifier.backward</code> (you, stage 6b) · <code>ml/netfit.py</code> → <code>sgd_step</code> (you, stage 6b) · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/softmax.py</code> → <code>SoftmaxClassifier.backward</code>, <code>SoftmaxClassifier.step</code> · theory <a href="../../14_FaceID/01_theory/04_softmax.md"><code>04_softmax</code></a></td>
+<td><code>ml/softmax.py</code> → <code>SoftmaxClassifier.backward</code> (you, stage 3), <code>SoftmaxClassifier.step</code> (you, stage 3) · theory <a href="../../14_FaceID/01_theory/04_softmax.md"><code>04_softmax</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/softmax.py</code> → <code>SoftmaxGD.backward</code>, <code>SoftmaxGD.step</code> · theory <a href="../../09_MatchPredict/01_theory/03_softmax_gd.md"><code>03_softmax_gd</code></a></td>
+<td><code>ml/softmax.py</code> → <code>SoftmaxGD.backward</code> (you, stage 3), <code>SoftmaxGD.step</code> (you, stage 3) · theory <a href="../../09_MatchPredict/01_theory/03_softmax_gd.md"><code>03_softmax_gd</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-21">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -9087,7 +9106,7 @@ total                                           230,144</code></pre>
 </tr>
 <tr class="odd">
 <td><strong>patience</strong></td>
-<td>how many epochs to wait for an improvement (Kosai, Seif, Liraz: 10; Ryan: 30; Dani: 50)</td>
+<td>how many epochs to wait for an improvement (Laith: 5; Eran: 8; Kosai, Seif, Liraz: 10; Ryan: 30; Dani: 50)</td>
 </tr>
 <tr class="even">
 <td><strong>checkpoint</strong></td>
@@ -9300,34 +9319,35 @@ no?        → if (this epoch − the best epoch) reaches the patience → stop<
 <tbody>
 <tr class="odd">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>ml/callbacks.py</code> → <code>EarlyStopping.on_epoch_end</code>, <code>EarlyStopping.restore</code> · <code>ml/trainer.py</code> → <code>Trainer.fit</code> · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
+<td><code>ml/callbacks.py</code> → <code>EarlyStopping.on_epoch_end</code> (you, stage 4), <code>EarlyStopping.restore</code> (you, stage 4) · <code>ml/trainer.py</code> → <code>Trainer.fit</code> (you, stage 3) · theory <a href="../../06_HotelCancel/01_theory/05_network.md"><code>05_network</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/callbacks.py</code> → <code>EarlyStopping.restore</code> · <code>ml/tuning.py</code> → <code>grid_network</code> · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a></td>
+<td><code>ml/callbacks.py</code> → <code>EarlyStopping.restore</code> (given) · <code>ml/tuning.py</code> → <code>grid_network</code> (given) · theory <a href="../../03_CreditDefault/01_theory/05_network.md"><code>05_network</code></a> · given code explained: <a href="../../03_CreditDefault/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/ml/callbacks.py</code> → <code>ReduceLR</code>, <code>Checkpoint</code> · theory <a href="../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md"><code>05_callbacks_tuning_forest</code></a></td>
+<td><code>phishguard/ml/callbacks.py</code> → <code>ReduceLR</code> (you, stage 5 - in part), <code>Checkpoint</code> (you, stage 5 - in part) · theory <a href="../../12_PhishGuard/01_theory/05_callbacks_tuning_forest.md"><code>05_callbacks_tuning_forest</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>ml/netfit.py</code> → <code>class_weights</code>, <code>train_net</code> · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a></td>
+<td><code>ml/netfit.py</code> → <code>class_weights</code> (you, stage 6b), <code>train_net</code> (given) · theory <a href="../../13_WineGrader/01_theory/07_softmax_and_network.md"><code>07_softmax_and_network</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/trainer.py</code> → <code>Trainer.fit</code> · <code>ml/tuning.py</code> → <code>grid_search</code> · theory <a href="../../14_FaceID/01_theory/05_training_callbacks_tuning.md"><code>05_training_callbacks_tuning</code></a></td>
+<td><code>ml/trainer.py</code> → <code>Trainer.fit</code> (you, stage 3) · <code>ml/tuning.py</code> → <code>grid_search</code> (you, stage 4) · theory <a href="../../14_FaceID/01_theory/05_training_callbacks_tuning.md"><code>05_training_callbacks_tuning</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/callbacks.py</code> → <code>EarlyStopping.restore</code> · <code>ml/tuning.py</code> → <code>grid_lr</code> · theory <a href="../../09_MatchPredict/01_theory/05_tuning.md"><code>05_tuning</code></a></td>
+<td><code>ml/callbacks.py</code> → <code>EarlyStopping.restore</code> (given) · <code>ml/tuning.py</code> → <code>grid_lr</code> (given) · theory <a href="../../09_MatchPredict/01_theory/05_tuning.md"><code>05_tuning</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>model/callbacks.py</code> → <code>EarlyStopping</code>, <code>Checkpoint</code> · theory <a href="../../10_SpamClassifier/01_theory/05_logistic.md"><code>05_logistic</code></a></td>
+<td><code>model/callbacks.py</code> → <code>EarlyStopping</code> (you, stage 5 - in part), <code>Checkpoint</code> (you, stage 5 - in part) · theory <a href="../../10_SpamClassifier/01_theory/05_logistic.md"><code>05_logistic</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-24">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -9571,10 +9591,11 @@ of 100,000 windows:                   100,000 × 0.00000024 ≈ 0.02 false detec
 <tbody>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/cropper.py</code> → <code>FaceCropper.find_face</code>, <code>FaceCropper.is_small_face</code> · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a></td>
+<td><code>ml/cropper.py</code> → <code>FaceCropper.find_face</code> (given), <code>FaceCropper.is_small_face</code> (you, stage 5) · theory <a href="../../14_FaceID/01_theory/06_unknown_and_not_a_face.md"><code>06_unknown_and_not_a_face</code></a> · given code explained: <a href="../../14_FaceID/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-25">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -10851,7 +10872,7 @@ t = 14.9 s:  0.1 / 15      = 0.0067  × 1000 =    7  → raised to the minimum 1
 <hr />
 <h2 id="1-who-talks-to-whom">1. Who talks to whom</h2>
 <p><img src="31_tcp_framing/figs/architecture.png" alt="architecture" /></p>
-<p>The <strong>server</strong> runs on one computer (machine B), listens on a port, holds the model, the database and the passwords, and <strong>decides</strong>. The <strong>clients</strong> connect, send requests (login, score a booking …) and show the answers. All seven projects this year are built like this.</p>
+<p>The <strong>server</strong> runs on one computer (machine B), listens on a port, holds the model, the database and the passwords, and <strong>decides</strong>. The <strong>clients</strong> connect, send requests (login, score a booking …) and show the answers. All seven projects this year are built like this. "Machine A" and "machine B" are separate <strong>programs</strong>: on one computer they talk through <code>127.0.0.1</code> exactly as they would over a network - one computer is enough, a second one is optional.</p>
 <h3 id="a-reception-shift-as-messages-eran">A reception shift, as messages (Eran)</h3>
 <pre class="mermaid">sequenceDiagram
     participant R as reception app (client)
@@ -11016,34 +11037,35 @@ error:    {&quot;ok&quot;: false, &quot;error&quot;: &quot;invalid_field&quot;, 
 <tbody>
 <tr class="odd">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>server/server.py</code> → <code>BookingServer.read_line</code>, <code>BookingServer.client</code> · <code>controllers/reservations_controller.py</code> → <code>ReservationsController.send</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>server/server.py</code> → <code>BookingServer.read_line</code> (you, stage 6b), <code>BookingServer.client</code> (you, stage 6b) · <code>controllers/reservations_controller.py</code> → <code>ReservationsController.send</code> (you, stage 6b) · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>server/credit_server.py</code> → <code>CreditServer.serve_client</code> · <code>controllers/credit_client.py</code> → <code>CreditClient.exchange</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>server/credit_server.py</code> → <code>CreditServer.serve_client</code> (you, stage 6b) · <code>controllers/credit_client.py</code> → <code>CreditClient.exchange</code> (given) · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../03_CreditDefault/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>server/match_server.py</code> → <code>MatchServer.serve_client</code> · <code>controllers/match_client.py</code> → <code>MatchClient.exchange</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>server/match_server.py</code> → <code>MatchServer.serve_client</code> (you, stage 6b) · <code>controllers/match_client.py</code> → <code>MatchClient.exchange</code> (given) · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>server/socket_server.py</code> → <code>SocketServer.serve_client</code> · <code>presenter/scan_client.py</code> → <code>ScanClient.send</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>server/socket_server.py</code> → <code>SocketServer.serve_client</code> (you, stage 7b) · <code>presenter/scan_client.py</code> → <code>ScanClient.send</code> (you, stage 7b) · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/server/socket_server.py</code> → <code>SocketServer.serve_client</code> · <code>phishguard/controllers/scan_client.py</code> → <code>ScanClient.send</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>phishguard/server/socket_server.py</code> → <code>SocketServer.serve_client</code> (you, stage 7b) · <code>phishguard/controllers/scan_client.py</code> → <code>ScanClient.send</code> (you, stage 7b) · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>server/grade_server.py</code> → <code>GradeServer.serve_client</code> · <code>controllers/grade_client.py</code> → <code>GradeClient.send</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+<td><code>server/grade_server.py</code> → <code>GradeServer.serve_client</code> (you, stage 7b) · <code>controllers/grade_client.py</code> → <code>GradeClient.send</code> (you, stage 7b) · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>server/id_server.py</code> → <code>IdServer.serve_client</code> · <code>controllers/id_client.py</code> → <code>IdClient.send</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
+<td><code>server/id_server.py</code> → <code>IdServer.serve_client</code> (you, stage 6b) · <code>controllers/id_client.py</code> → <code>IdClient.send</code> (you, stage 6b) · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-31">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -11288,34 +11310,35 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 <tbody>
 <tr class="odd">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>server/protocol.py</code> → <code>ModelHolder.get</code>, <code>ModelHolder.swap</code> · <code>server/socket_server.py</code> → <code>SocketServer.client_thread</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>server/protocol.py</code> → <code>ModelHolder.get</code> (given), <code>ModelHolder.swap</code> (given) · <code>server/socket_server.py</code> → <code>SocketServer.client_thread</code> (given) · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../10_SpamClassifier/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>server/server.py</code> → <code>BookingServer.welcome</code> · <code>controllers/train_controller.py</code> → <code>TrainController.start</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>server/server.py</code> → <code>BookingServer.welcome</code> (given) · <code>controllers/train_controller.py</code> → <code>TrainController.start</code> (given) · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../06_HotelCancel/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>data_access/db.py</code> → <code>Database.write</code> · <code>server/credit_server.py</code> → <code>CreditServer.client_thread</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>data_access/db.py</code> → <code>Database.write</code> (given) · <code>server/credit_server.py</code> → <code>CreditServer.client_thread</code> (given) · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../03_CreditDefault/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>server/controller.py</code> → <code>MatchController.deploy</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>server/controller.py</code> → <code>MatchController.deploy</code> (you, stage 6b) · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/data/database.py</code> → <code>Database.get</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>phishguard/data/database.py</code> → <code>Database.get</code> (given) · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../12_PhishGuard/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>server/grade_server.py</code> → <code>GradeServer.client_thread</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+<td><code>server/grade_server.py</code> → <code>GradeServer.client_thread</code> (given) · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>controllers/train_controller.py</code> → <code>TrainController.start_training</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
+<td><code>controllers/train_controller.py</code> → <code>TrainController.start_training</code> (you, stage 7) · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-32">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>Race conditions and mutexes</em> — <a href="https://www.youtube.com/results?search_query=race+condition+mutex+lock+explained">search on YouTube</a></li>
@@ -11685,34 +11708,35 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 <tbody>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>data_access/repositories.py</code> → <code>ScoreRepository.save_many</code>, <code>UserRepository.fails_since</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>data_access/repositories.py</code> → <code>ScoreRepository.save_many</code> (given), <code>UserRepository.fails_since</code> (given) · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../03_CreditDefault/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>data_access/repositories.py</code> → <code>BookingRepository.forecast</code>, <code>UserRepository.set_fails</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>data_access/repositories.py</code> → <code>BookingRepository.forecast</code> (you, stage 6a), <code>UserRepository.set_fails</code> (you, stage 6a) · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>data_access/repositories.py</code> → <code>RatingRepository.replace_all</code>, <code>PredictionRepository.mine</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>data_access/repositories.py</code> → <code>RatingRepository.replace_all</code> (given), <code>PredictionRepository.mine</code> (given) · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>data_access/feedback_repo.py</code> → <code>FeedbackRepository.error_rate_last_week</code> · <code>data_access/key_repo.py</code> → <code>KeyRepository.role_of</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>data_access/feedback_repo.py</code> → <code>FeedbackRepository.error_rate_last_week</code> (you, stage 7a) · <code>data_access/key_repo.py</code> → <code>KeyRepository.role_of</code> (given) · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../10_SpamClassifier/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/data/repositories.py</code> → <code>ScanRepository.daily_stats</code>, <code>KeyRepository.role_of</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>phishguard/data/repositories.py</code> → <code>ScanRepository.daily_stats</code> (given), <code>KeyRepository.role_of</code> (given) · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../12_PhishGuard/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>data_access/wine_repository.py</code> → <code>WineRepository.duplicates</code>, <code>WineRepository.approve</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+<td><code>data_access/wine_repository.py</code> → <code>WineRepository.duplicates</code> (you, stage 2), <code>WineRepository.approve</code> (given) · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>data_access/repositories.py</code> → <code>RequestRepository.results_by_day</code> · <code>data_access/people_store.py</code> → <code>PeopleStore.delete</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
+<td><code>data_access/repositories.py</code> → <code>RequestRepository.results_by_day</code> (you, stage 6a) · <code>data_access/people_store.py</code> → <code>PeopleStore.delete</code> (you, stage 5) · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-33">🎬 Watch &amp; explore</h2>
 <table>
 <tbody>
@@ -11999,10 +12023,11 @@ step 3: (0.733, 0.680)    step 4: (0.716, 0.698)    step 5: (0.710, 0.704)    �
 <tbody>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>ml/pca.py</code> → <code>PCA.fit</code>, <code>PCA.recon_error</code>, <code>PCA.explained</code> · <code>ml/power_iteration.py</code> → <code>top_eigen</code> · theory <a href="../../14_FaceID/01_theory/02_pca_gram_trick.md"><code>02_pca_gram_trick</code></a></td>
+<td><code>ml/pca.py</code> → <code>PCA.fit</code> (you, stage 2), <code>PCA.recon_error</code> (you, stage 2), <code>PCA.explained</code> (you, stage 2) · <code>ml/power_iteration.py</code> → <code>top_eigen</code> (you, stage 2) · theory <a href="../../14_FaceID/01_theory/02_pca_gram_trick.md"><code>02_pca_gram_trick</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-34">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>Principal component analysis, step by step</em> — <a href="https://www.youtube.com/results?search_query=StatQuest+PCA+step+by+step">search on YouTube</a></li>
@@ -12317,10 +12342,11 @@ R_away = R_away − change</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/elo.py</code> → <code>expected</code>, <code>EloRater.update</code>, <code>logistic_loss</code> · theory <a href="../../09_MatchPredict/01_theory/02_elo.md"><code>02_elo</code></a></td>
+<td><code>ml/elo.py</code> → <code>expected</code> (you, stage 2), <code>EloRater.update</code> (you, stage 2), <code>logistic_loss</code> (you, stage 2) · theory <a href="../../09_MatchPredict/01_theory/02_elo.md"><code>02_elo</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-35">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>The Elo rating system</em> (Numberphile / chess channels) — <a href="https://www.youtube.com/results?search_query=elo+rating+system+explained">search on YouTube</a></li>
@@ -12538,10 +12564,11 @@ R_away = R_away − change</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/simulator.py</code> → <code>GroupStage.advance</code>, <code>KnockoutStage.advance</code>, <code>TournamentSimulator.run</code> · theory <a href="../../09_MatchPredict/01_theory/06_monte_carlo.md"><code>06_monte_carlo</code></a></td>
+<td><code>ml/simulator.py</code> → <code>GroupStage.advance</code> (you, stage 5), <code>KnockoutStage.advance</code> (you, stage 5), <code>TournamentSimulator.run</code> (you, stage 5) · theory <a href="../../09_MatchPredict/01_theory/06_monte_carlo.md"><code>06_monte_carlo</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-36">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>Monte Carlo simulation explained</em> — <a href="https://www.youtube.com/results?search_query=monte+carlo+simulation+explained+pi">search on YouTube</a></li>
@@ -12800,14 +12827,15 @@ R_away = R_away − change</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>ml/fairness.py</code> → <code>by_group</code>, <code>gap</code> · theory <a href="../../03_CreditDefault/01_theory/06_fairness_and_reasons.md"><code>06_fairness_and_reasons</code></a></td>
+<td><code>ml/fairness.py</code> → <code>by_group</code> (you, stage 5), <code>gap</code> (given) · theory <a href="../../03_CreditDefault/01_theory/06_fairness_and_reasons.md"><code>06_fairness_and_reasons</code></a> · given code explained: <a href="../../03_CreditDefault/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>ml/evaluator.py</code> → <code>by_group</code>, <code>calibration</code> · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
+<td><code>ml/evaluator.py</code> → <code>by_group</code> (you, stage 4), <code>calibration</code> (you, stage 4) · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-37">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>Fairness in machine learning</em> — <a href="https://www.youtube.com/results?search_query=fairness+in+machine+learning+explained">search on YouTube</a></li>
@@ -12990,7 +13018,7 @@ R_away = R_away − change</code></pre>
 <span id="cb271-5"><a href="#cb271-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.ctx <span class="op">=</span> ssl.create_default_context(cafile<span class="op">=</span><span class="bu">str</span>(cafile))  <span class="co"># client: trusts exactly this certificate</span></span>
 <span id="cb271-6"><a href="#cb271-6" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.conn <span class="op">=</span> <span class="va">self</span>.ctx.wrap_socket(raw, server_hostname<span class="op">=</span><span class="va">self</span>.host)   <span class="co"># and checks the IP / name</span></span></code></pre></div>
 <p><strong>What TLS gives:</strong> nobody can <strong>read</strong> the traffic, nobody can <strong>change</strong> it without being noticed, and the client knows it talks to the <strong>real server</strong> — a fake server on the Wi-Fi doesn't have <code>key.pem</code> and can't finish the handshake. <strong>What it doesn't give:</strong> it doesn't check the requests. A real client with a stolen password is still let in; the server must still check every field (Lesson 31) and every role.</p>
-<p><strong>Self-signed — is that OK?</strong> A browser trusts certificates signed by a few big authorities. Here the client trusts exactly one certificate, copied by hand from machine B. For two machines in a classroom that is safer than trusting the whole world — as long as <code>cert.pem</code> is copied over a safe path (a USB stick), not downloaded from the server it is supposed to check.</p>
+<p><strong>Self-signed — is that OK?</strong> A browser trusts certificates signed by a few big authorities. Here the client trusts exactly one certificate, copied by hand from machine B. (On one computer, client and server simply read the same <code>cert.pem</code>.) For two machines in a classroom that is safer than trusting the whole world — as long as <code>cert.pem</code> is copied over a safe path (a USB stick), not downloaded from the server it is supposed to check.</p>
 <p><strong>The handshake happens in the client's thread</strong> (HotelCancel's <code>welcome</code>, everyone else's <code>client_thread</code>), never in the accept loop: a client that connects and says nothing would otherwise block everyone (the bug fixed in HotelCancel this year).</p>
 <h2 id="7-a-checksum-is-not-a-signature">7. A checksum is not a signature</h2>
 <p>Every bundle (the model files) carries a <strong>sha256 of the model file</strong>, and the server checks it before loading. That catches a copy that broke on the way. It does <strong>not</strong> stop an attacker: anyone who can replace the model file can replace the hash file next to it. A real <strong>signature</strong> needs a private key the attacker doesn't have. In the book, call it what it is: an integrity check against accidents, with the folder's permissions as the protection against people.</p>
@@ -13118,34 +13146,35 @@ R_away = R_away − change</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td><code>server/auth.py</code> → <code>hash_password</code>, <code>Auth.locked</code>, <code>Auth.login</code> · <code>server/credit_server.py</code> → <code>CreditServer.client_thread</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code> (given), <code>Auth.locked</code> (given), <code>Auth.login</code> (you, stage 6a) · <code>server/credit_server.py</code> → <code>CreditServer.client_thread</code> (given) · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../03_CreditDefault/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td><code>server/auth.py</code> → <code>hash_password</code>, <code>Auth.login</code> · <code>server/server.py</code> → <code>BookingServer.welcome</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code> (you, stage 6a), <code>Auth.login</code> (you, stage 6a) · <code>server/server.py</code> → <code>BookingServer.welcome</code> (given) · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../06_HotelCancel/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td><code>server/auth.py</code> → <code>hash_password</code>, <code>Auth.locked</code>, <code>Auth.login</code> · <code>server/match_server.py</code> → <code>MatchServer.client_thread</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code> (you, stage 6a), <code>Auth.locked</code> (given), <code>Auth.login</code> (you, stage 6a) · <code>server/match_server.py</code> → <code>MatchServer.client_thread</code> (given) · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a> · given code explained: <a href="../../09_MatchPredict/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td><code>server/keys.py</code> → <code>new_key</code>, <code>key_hash</code> · <code>server/socket_server.py</code> → <code>SocketServer.client_thread</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>server/keys.py</code> → <code>new_key</code> (given), <code>key_hash</code> (given) · <code>server/socket_server.py</code> → <code>SocketServer.client_thread</code> (given) · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../10_SpamClassifier/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td><code>phishguard/server/keys.py</code> → <code>new_key</code>, <code>key_hash</code> · <code>phishguard/server/socket_server.py</code> → <code>SocketServer.client_thread</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+<td><code>phishguard/server/keys.py</code> → <code>new_key</code> (given), <code>key_hash</code> (given) · <code>phishguard/server/socket_server.py</code> → <code>SocketServer.client_thread</code> (given) · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a> · given code explained: <a href="../../12_PhishGuard/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td><code>server/keys.py</code> → <code>new_key</code>, <code>key_hash</code> · <code>server/grade_server.py</code> → <code>GradeServer.client_thread</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+<td><code>server/keys.py</code> → <code>new_key</code> (given), <code>key_hash</code> (given) · <code>server/grade_server.py</code> → <code>GradeServer.client_thread</code> (given) · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a> · given code explained: <a href="../../13_WineGrader/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 <tr class="odd">
 <td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
-<td><code>server/auth.py</code> → <code>hash_password</code>, <code>check_password</code> · <code>server/id_server.py</code> → <code>IdServer.client_thread</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code> (you, stage 6a), <code>check_password</code> (you, stage 6a) · <code>server/id_server.py</code> → <code>IdServer.client_thread</code> (given) · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a> · given code explained: <a href="../../14_FaceID/07_guide/given_code.md"><code>given_code</code></a></td>
 </tr>
 </tbody>
 </table>
+<p><strong>you</strong> = you write it in that stage of <code>04_build/</code> · <strong>given</strong> = it comes ready-made in <code>starter/</code>, and you must still be able to explain it. To see it working, follow your project's <code>07_guide/run_it.md</code>.</p>
 <h2 id="-watch--explore-38">🎬 Watch &amp; explore</h2>
 <ul>
 <li><em>How to store passwords securely</em> (Computerphile) — <a href="https://www.youtube.com/results?search_query=computerphile+how+not+to+store+passwords">search on YouTube</a></li>

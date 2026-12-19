@@ -219,6 +219,8 @@ ROWS = {
 
 STUDENT = {"03": "Kosai", "06": "Eran", "09": "Dani", "10": "Laith", "12": "Liraz", "13": "Seif", "14": "Ryan"}
 
+SEE = ("**you** = you write it in that stage of `04_build/` · **given** = it comes ready-made in `starter/`, and you\n"
+       "must still be able to explain it. To see it working, follow your project's `07_guide/run_it.md`.\n")
 NONE = ("No project of this year uses this. It stays here as background: it is useful to know, and a good "
         "question to be ready for in the defence (\"why didn't you use ...?\").")
 
@@ -231,17 +233,42 @@ def has(text, name):
     return body and re.search(rf"^    def {meth}\b", body.group(0), re.M)
 
 
+def tasks(folder):
+    """{"path::Class.method": stage} - the functions the student writes (tools/tasks/<project>.txt)."""
+    found, stage = {}, None
+    for line in (HUB / "tools" / "tasks" / f"{folder}.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            stage = line[3:].split("|")[0].strip()
+        elif "::" in line and not line.startswith("#"):
+            found[line.split("|")[0].strip()] = stage
+    return found
+
+
+def who(todo, path, name):
+    """'stage 3' when the student writes it, 'given' when it comes ready-made."""
+    if f"{path}::{name}" in todo:
+        return f"you, stage {todo[f'{path}::{name}']}"
+    parts = sorted({s for k, s in todo.items() if k.startswith(f"{path}::{name}.")})
+    return f"you, stage {', '.join(parts)} - in part" if parts else "given"
+
+
 def row(num, theory, files):
     folder = NAMES[num]
-    parts = []
+    todo = tasks(folder)
+    parts, given = [], False
     for path, names in files.items():
         text = (HUB / folder / "solution" / path).read_text(encoding="utf-8")
+        marks = []
         for n in names:
             assert has(text, n), f"{folder}/{path}: no {n}"
-        parts.append(f"`{path}` → " + ", ".join(f"`{n}`" for n in names))
+            marks.append(f"`{n}` ({who(todo, path, n)})")
+            given = given or marks[-1].endswith("(given)")
+        parts.append(f"`{path}` → " + ", ".join(marks))
     chapter = HUB / folder / "01_theory" / f"{theory}.md"
     assert chapter.exists(), chapter
     parts.append(f"theory [`{theory}`](../../{folder}/01_theory/{theory}.md)")
+    if given:
+        parts.append(f"given code explained: [`given_code`](../../{folder}/07_guide/given_code.md)")
     return f"| [{SHORT[num]}](../../{folder}/START_HERE.md) | " + " · ".join(parts) + " |"
 
 
@@ -249,7 +276,7 @@ def table(lesson):
     rows = ROWS.get(lesson)
     if not rows:
         return NONE + "\n"
-    return "| Project | Where |\n|---|---|\n" + "\n".join(row(*r) for r in rows) + "\n"
+    return ("| Project | Where |\n|---|---|\n" + "\n".join(row(*r) for r in rows) + "\n\n" + SEE)
 
 
 def stages():
