@@ -57,10 +57,10 @@ data_access/feedback_repo.py::FeedbackRepository.error_rate_last_week | Feedback
 presenter/presenter.py::Presenter.on_check | An empty message is an error. Otherwise classify through the client, remember the reply, show the verdict, show the alert message if reply["alert"], and refresh the history. A ServerError is shown, never raised.
 presenter/presenter.py::Presenter.on_feedback | The user says the last verdict is wrong: send the OTHER label for its scan_id and thank the user.
 
-## 7b | The server on machine B | tests/test_server.py tests/test_layers.py
+## 7b | The server on machine B | tests/test_server.py tests/test_reconnect.py tests/test_layers.py
 server/protocol.py::Commands.check_key | Look up the role of key_hash(key) in self.keys. None -> ProtocolError("bad_key", "unknown access key"). deploy and feedback_export need the role admin -> else ProtocolError("bad_key").
 server/protocol.py::Commands.handle | The message must be a dict with a string cmd that is in self.table (bad_request / unknown_cmd). Check the key, run the command, and return {"status": "ok", ...its answer}.
 server/protocol.py::Commands.classify | Check the text (missing -> bad_request, over max_text -> too_large), check that a bundle is loaded, run the filter, save the scan, and add scan_id and alert (error rate of the last week > 5%).
 server/protocol.py::Commands.deploy | Build the bundle from the files. A bad bundle gives bad_bundle and the old one stays. A good one is saved, swapped in, and the feedback it used is marked as used.
 server/socket_server.py::SocketServer.serve_client | Read one line at a time (at most max_request + 1 bytes). Too long -> too_large, too many requests in a minute -> rate_limit, not JSON -> bad_json. Send the answer of handle(). After any error send it and close.
-presenter/scan_client.py::ScanClient.send | Connect if needed, add the key, send one JSON line, read one line back. When the server closes or answers with an error, close and raise ServerError("code: message").
+presenter/scan_client.py::ScanClient.send | Add the key, connect if needed, send one JSON line, read one line back. The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time; still nothing -> ServerError("offline: ..."). An error answer -> close and ServerError("code: message").

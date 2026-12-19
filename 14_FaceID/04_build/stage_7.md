@@ -11,7 +11,7 @@ The windows (`views/`) are written - they only show things and call the controll
 the training window (People | Train | Eigenfaces) and the entry station.
 
 ```bash
-python -m pytest -q          # everything: 71 passed (72 with the real-face test)
+python -m pytest -q          # everything: 73 passed (74 with the real-face test)
 python run_trainer.py
 python run_camera.py
 ```

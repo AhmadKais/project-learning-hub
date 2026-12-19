@@ -230,19 +230,25 @@ def client(self, conn):
 
 ## 6b.11 `ReservationsController.send` in `controllers/reservations_controller.py`
 
-Connect if needed, send the message as one JSON line, read one line back. If the server closed the connection raise ServerError; if the answer is not ok raise ServerError with its error code.
+Connect if needed and exchange one JSON line. The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time (connect() logs in again by itself). Still nothing -> ServerError("cannot reach the server"); not ok -> ServerError("code: message").
 
 <details><summary>Solution</summary>
 
 ```python
 def send(self, msg):
-    if self.conn is None:
-        self.connect()
-    self.conn.sendall((json.dumps(msg) + "\n").encode())
-    line = self.file.readline()
+    line = b""
+    for attempt in range(2):        # the server closes a quiet connection after 10 s: one fresh try
+        try:
+            if self.conn is None:
+                self.connect()
+            line = self.exchange(msg)
+        except OSError:
+            line = b""
+        if line:
+            break
+        self.close()
     if not line:
-        self.conn = None
-        raise ServerError("the server closed the connection")
+        raise ServerError("cannot reach the server")
     reply = json.loads(line)
     if not reply.get("ok"):
         raise ServerError(f"{reply['error']}: {reply.get('message', '')}")

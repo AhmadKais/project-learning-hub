@@ -31,4 +31,4 @@ python -m pytest -v tests/test_bundle.py tests/test_repositories.py
 
 ## Done when
 
-- [ ] 54 tests green (stages 1-6a)
+- [ ] 55 tests green (stages 1-6a)

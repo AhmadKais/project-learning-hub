@@ -7,7 +7,7 @@ Everything below was run with the code in [`solution/`](../solution) on the 11,4
 ```bash
 cd solution
 pip install -r requirements.txt
-python -m pytest -q                 # 58 passed
+python -m pytest -q                 # 60 passed
 python tune.py                      # optional: the grid of the proposal, ~40 s
 python train.py                     # both models, thresholds, bundle/ and the training DB (~2 s)
 python evaluate.py                  # the closed test part - once, at the end

@@ -49,5 +49,5 @@ the other computer, and put the training station's IP in `DEPLOY_FROM`.
 
 ## Done when
 
-- [ ] 77 tests green (stages 1-7b)
+- [ ] 78 tests green (stages 1-7b)
 - [ ] the client grades a wine through the server

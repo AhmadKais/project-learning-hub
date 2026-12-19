@@ -13,6 +13,11 @@ class GradeClient:
         self.ctx = ssl.create_default_context(cafile=str(cafile))   # checks the server's certificate
         self.conn = None
 
+    def connect(self):
+        raw = socket.create_connection((self.host, self.port), timeout=15)
+        self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
+        self.reader = self.conn.makefile("rb")
+
     def send(self, cmd, **fields):
         raise NotImplementedError("stage 7b")
 

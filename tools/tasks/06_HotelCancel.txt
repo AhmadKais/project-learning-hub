@@ -80,4 +80,4 @@ server/controller.py::BookingController.date | The forecast and the list of book
 server/server.py::BookingServer.read_line | Read one line, but never more than max_line + 1 bytes. If it is longer than max_line answer too_large.
 server/server.py::BookingServer.answer | Parse the JSON line (bad JSON -> bad_request) and give it to the controller.
 server/server.py::BookingServer.client | One client: set the 10 s timeout, then read a line, answer it, again and again, until the client leaves. A too-large line gets an error and the connection is closed.
-controllers/reservations_controller.py::ReservationsController.send | Connect if needed, send the message as one JSON line, read one line back. If the server closed the connection raise ServerError; if the answer is not ok raise ServerError with its error code.
+controllers/reservations_controller.py::ReservationsController.send | Connect if needed and exchange one JSON line. The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time (connect() logs in again by itself). Still nothing -> ServerError("cannot reach the server"); not ok -> ServerError("code: message").

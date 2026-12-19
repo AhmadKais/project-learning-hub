@@ -59,12 +59,12 @@ data_access/repositories.py::RequestRepository.results_by_day | Per day: how man
 server/auth.py::hash_password | A random salt (16 bytes in hex) unless one is given; PBKDF2-SHA256 with ROUNDS rounds. Return (salt, digest in hex).
 server/auth.py::check_password | No user: do a dummy hash (the same time) and return False. Otherwise hash with the user's salt and compare with hmac.compare_digest.
 
-## 6b | The TLS server and the client | tests/test_server.py
+## 6b | The TLS server and the client | tests/test_server.py tests/test_reconnect.py
 server/controller.py::IdController.handle | No cmd -> bad_request. login is open; everything else needs a logged-in session. identify, model; deploy only for an admin. An unknown cmd -> bad_request.
 server/controller.py::IdController.identify | No model -> no_model. Decode the base64 (validate=True) and identify the JPEG; bad base64 or a bad image -> bad_image. Save the result in requests (not the image). Send the rebuilt face as base64.
 server/controller.py::IdController.deploy | Write the sent files into a NEW folder (only the five bundle names are allowed), load it (sha256 check). Any problem -> bad_bundle and the old model stays. Only then switch, under the lock.
 server/id_server.py::IdServer.serve_client | Read one line at a time, at most MAX_LINE + 1 bytes. Too long -> too_large and close. Not JSON -> bad_request and close. Otherwise send the controller's answer; one session dict per connection.
-controllers/id_client.py::IdClient.send | Connect once (TLS, checking the server's certificate), send one JSON line, read one line. No line -> closed. Not ok -> ServerError with the error code and message.
+controllers/id_client.py::IdClient.send | Exchange one JSON line (connect first if needed; connect() logs in again by itself). The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time. Still nothing -> ServerError("offline: ..."). Not ok -> ServerError("code: message").
 
 ## 7 | The two windows and their controllers | tests/test_controllers.py tests/test_security.py
 controllers/camera_controller.py::CameraController.identify_file | Only .jpg / .jpeg files (ValueError otherwise); send the bytes to the server.

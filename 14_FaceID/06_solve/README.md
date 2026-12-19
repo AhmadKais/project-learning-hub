@@ -12,7 +12,7 @@ Every page gives the problem in plain words, the test to run, and the solution (
 | 4 | [Tuning, strangers and the reject rule](stage_4.md) | 9 | `test_reject.py` `test_tuning.py` |
 | 5 | [The face cutter, the identifier and consent](stage_5.md) | 6 | `test_cropper.py` `test_people.py` `test_identifier.py` |
 | 6a | [The model bundle, the database and passwords](stage_6a.md) | 7 | `test_bundle.py` `test_repositories.py` |
-| 6b | [The TLS server and the client](stage_6b.md) | 5 | `test_server.py` |
+| 6b | [The TLS server and the client](stage_6b.md) | 5 | `test_server.py` `test_reconnect.py` |
 | 7 | [The two windows and their controllers](stage_7.md) | 3 | `test_controllers.py` `test_security.py` |
 
 ## Checklist

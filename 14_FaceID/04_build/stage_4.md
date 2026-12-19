@@ -39,4 +39,4 @@ python train.py       # the model, the thresholds, bundles/current
 
 ## Done when
 
-- [ ] 32 tests green (stages 1-4)
+- [ ] 33 tests green (stages 1-4)

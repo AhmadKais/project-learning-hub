@@ -48,4 +48,4 @@ link of the proposal.
 
 ## Done when
 
-- [ ] 62 tests green (stages 1-6b)
+- [ ] 64 tests green (stages 1-6b)

@@ -9,7 +9,7 @@
 ## Check
 
 ```bash
-python -m pytest -q                      # all 79
+python -m pytest -q                      # all 80
 python evaluate.py
 ```
 
@@ -47,5 +47,5 @@ If the tree is slower than the linear search at 12 features (it is, about 12 tim
 
 ## Done when
 
-- [ ] 79 tests green
+- [ ] 80 tests green
 - [ ] the book and the presentation are ready

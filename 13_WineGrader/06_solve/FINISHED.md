@@ -9,7 +9,7 @@ and [`evaluation.md`](../solution/reports/evaluation.md).
 ```bash
 cd solution
 pip install -r requirements.txt
-python -m pytest -q                       # 79 passed
+python -m pytest -q                       # 80 passed
 python import_data.py                     # 6,497 wines, 1,177 copies marked
 python analyse.py                         # the data chapter
 python evaluate.py                        # nested CV of 7 models, about 3 minutes

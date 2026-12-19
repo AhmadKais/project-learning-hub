@@ -125,19 +125,25 @@ def serve_client(self, conn):
 
 ## 7b.6 `ScanClient.send` in `phishguard/controllers/scan_client.py`
 
-Connect once (TLS, the server's certificate is checked), add the key, send one JSON line, read one line. An error reply closes the connection and raises ServerError("code: message").
+Connect if needed, add the key, send one JSON line, read one line. The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time. An error reply (or still nothing: "offline") closes the connection and raises ServerError("code: message").
 
 <details><summary>Solution</summary>
 
 ```python
 def send(self, msg, key=None):
-    if self.conn is None:
-        raw = socket.create_connection((self.host, self.port), timeout=30)
-        self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
-        self.reader = self.conn.makefile("rb")
-    self.conn.sendall((json.dumps(dict(msg, key=key or self.key)) + "\n").encode("utf-8"))
-    line = self.reader.readline()
-    reply = json.loads(line) if line else {"status": "error", "error": "closed"}
+    line = b""
+    for attempt in range(2):        # the server closes a quiet connection: one fresh try
+        try:
+            if self.conn is None:
+                self.connect()
+            self.conn.sendall((json.dumps(dict(msg, key=key or self.key)) + "\n").encode("utf-8"))
+            line = self.reader.readline()
+        except OSError:
+            line = b""
+        if line:
+            break
+        self.close()
+    reply = json.loads(line) if line else {"status": "error", "error": "offline", "message": "no server"}
     if reply.get("status") != "ok":
         self.close()  # the server closes after an error
         raise ServerError(f"{reply.get('error')}: {reply.get('message', '')}")

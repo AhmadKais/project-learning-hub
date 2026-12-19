@@ -3,6 +3,7 @@ import shutil
 import socket
 import ssl
 import threading
+import time
 import types
 
 import pytest
@@ -94,3 +95,14 @@ def test_keys_are_stored_only_as_sha256():
     row = db.read("SELECT * FROM access_keys")[0]
     assert "liraz-key-123" not in row.values() and KeyRepository(db).role_of(key_hash("liraz-key-123")) == "client"
     assert KeyRepository(db).role_of(key_hash("guess")) is None
+
+
+def test_a_quiet_connection_is_opened_again(server):
+    c = client(server)
+    server[0].TIMEOUT = 1                # the server now closes a connection after 1 quiet second
+    try:
+        c.history()
+        time.sleep(1.5)
+        assert c.history() is not None     # a new connection, by itself
+    finally:
+        server[0].TIMEOUT = config.TIMEOUT

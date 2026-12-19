@@ -7,7 +7,7 @@ Run everything from this folder.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                       # 79 tests
+python -m pytest -q                       # 80 tests
 python import_data.py                     # machine A: 6,497 wines, 1,177 copies marked
 python analyse.py                         # reports/analysis.md + figures
 python evaluate.py                        # nested CV, about 3 minutes -> reports/evaluation.md

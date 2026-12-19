@@ -5,7 +5,7 @@ Build guide for this stage: [`04_build/stage_7b.md`](../04_build/stage_7b.md)
 Run the tests of this stage from your project folder:
 
 ```bash
-python -m pytest -v tests/test_server.py tests/test_layers.py
+python -m pytest -v tests/test_server.py tests/test_reconnect.py tests/test_layers.py
 ```
 
 Try every function yourself first. Open the solution only after you tried and ran the test.
@@ -125,20 +125,27 @@ def serve_client(self, conn):
 
 ## 7b.6 `ScanClient.send` in `presenter/scan_client.py`
 
-Connect if needed, add the key, send one JSON line, read one line back. When the server closes or answers with an error, close and raise ServerError("code: message").
+Add the key, connect if needed, send one JSON line, read one line back. The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time; still nothing -> ServerError("offline: ..."). An error answer -> close and ServerError("code: message").
 
 <details><summary>Solution</summary>
 
 ```python
 def send(self, msg, key=None):
-    if self.conn is None:
-        self.connect()
     msg = dict(msg, key=key or self.key)
-    self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
-    line = self.file.readline()
-    if not line:
+    line = b""
+    for attempt in range(2):        # the server closes a quiet connection: one fresh try
+        try:
+            if self.conn is None:
+                self.connect()
+            self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
+            line = self.file.readline()
+        except OSError:
+            line = b""
+        if line:
+            break
         self.close()
-        raise ServerError("the server closed the connection")
+    if not line:
+        raise ServerError("offline: cannot reach the server")
     reply = json.loads(line)
     if reply.get("status") != "ok":
         self.close()  # after an error the server closes the connection

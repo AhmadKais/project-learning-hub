@@ -23,7 +23,7 @@ Step by step: [`06_solve/stage_6b.md`](../06_solve/stage_6b.md)
 ## Check
 
 ```bash
-python -m pytest -q            # everything green (49)
+python -m pytest -q            # everything green (50)
 ```
 
 ## The certificate

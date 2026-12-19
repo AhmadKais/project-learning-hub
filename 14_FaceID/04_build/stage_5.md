@@ -33,4 +33,4 @@ stage. You will use it from the training window in stage 7 - add yourself then.
 
 ## Done when
 
-- [ ] 46 tests green (stages 1-5)
+- [ ] 47 tests green (stages 1-5)

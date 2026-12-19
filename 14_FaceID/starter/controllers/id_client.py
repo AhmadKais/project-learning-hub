@@ -17,12 +17,27 @@ class IdClient:
         self.host, self.port = host, port
         self.ctx = ssl.create_default_context(cafile=str(cafile))  # checks the server's certificate
         self.conn = None
+        self.login_msg = None
+
+    def connect(self):
+        raw = socket.create_connection((self.host, self.port), timeout=15)
+        self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
+        self.reader = self.conn.makefile("rb")
+        if self.login_msg:              # a new connection is a new session: log in again
+            self.exchange(self.login_msg)
+
+    def exchange(self, msg):
+        self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
+        return self.reader.readline()
 
     def send(self, msg):
         raise NotImplementedError("stage 6b")
 
     def login(self, name, password):
-        return self.send({"cmd": "login", "name": name, "password": password})["role"]
+        msg = {"cmd": "login", "name": name, "password": password}
+        role = self.send(msg)["role"]
+        self.login_msg = msg            # only in memory - to log in again on a new connection
+        return role
 
     def identify(self, jpeg):
         reply = self.send({"cmd": "identify", "image": base64.b64encode(jpeg).decode()})

@@ -15,17 +15,27 @@ class ReservationsController:
         self.port = port
         self.ctx = ssl.create_default_context(cafile=str(cafile))
         self.conn = None
+        self.login_msg = None
 
     def connect(self):
         raw = socket.create_connection((self.host, self.port), timeout=10)
         self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
         self.file = self.conn.makefile("rb")
+        if self.login_msg:              # a new connection is a new session: log in again
+            self.exchange(self.login_msg)
+
+    def exchange(self, msg):
+        self.conn.sendall((json.dumps(msg) + "\n").encode())
+        return self.file.readline()
 
     def send(self, msg):
         raise NotImplementedError("stage 6b")
 
     def login(self, name, password):
-        return self.send({"cmd": "login", "name": name, "password": password})
+        msg = {"cmd": "login", "name": name, "password": password}
+        reply = self.send(msg)
+        self.login_msg = msg            # only in memory - to log in again on a new connection
+        return reply
 
     def score(self, booking):
         return self.send(dict(booking, cmd="booking"))

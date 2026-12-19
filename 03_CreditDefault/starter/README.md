@@ -7,7 +7,7 @@ Run everything from this folder.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                       # 54 tests
+python -m pytest -q                       # 55 tests
 python analyse.py                         # reports/analysis.md + a figure
 python evaluate.py                        # the grid, trend features, the threshold, the test customers (about 3 min)
 python check_fairness.py                  # errors by sex, age, marriage - with and without them (about 40 s)

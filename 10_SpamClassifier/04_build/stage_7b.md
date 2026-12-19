@@ -20,7 +20,7 @@ Step by step: [`06_solve/stage_7b.md`](../06_solve/stage_7b.md)
 
 ```bash
 python -m pytest -v tests/test_server.py tests/test_layers.py
-python -m pytest -q                         # everything: 56 passed
+python -m pytest -q                         # everything: 57 passed
 ```
 
 ## Run it on one machine
@@ -56,5 +56,5 @@ code, so the public repository never holds a working key.
 
 ## Done when
 
-- [ ] 56 tests green
+- [ ] 57 tests green
 - [ ] the app on one computer talks to the server on another

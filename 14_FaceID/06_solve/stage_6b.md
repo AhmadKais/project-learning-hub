@@ -5,7 +5,7 @@ Build guide for this stage: [`04_build/stage_6b.md`](../04_build/stage_6b.md)
 Run the tests of this stage from your project folder:
 
 ```bash
-python -m pytest -v tests/test_server.py
+python -m pytest -v tests/test_server.py tests/test_reconnect.py
 ```
 
 Try every function yourself first. Open the solution only after you tried and ran the test.
@@ -123,19 +123,26 @@ def serve_client(self, conn):
 
 ## 6b.5 `IdClient.send` in `controllers/id_client.py`
 
-Connect once (TLS, checking the server's certificate), send one JSON line, read one line. No line -> closed. Not ok -> ServerError with the error code and message.
+Exchange one JSON line (connect first if needed; connect() logs in again by itself). The server closes a quiet connection: an empty answer or an OSError -> close and try ONE more time. Still nothing -> ServerError("offline: ..."). Not ok -> ServerError("code: message").
 
 <details><summary>Solution</summary>
 
 ```python
 def send(self, msg):
-    if self.conn is None:
-        raw = socket.create_connection((self.host, self.port), timeout=15)
-        self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
-        self.reader = self.conn.makefile("rb")
-    self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
-    line = self.reader.readline()
-    reply = json.loads(line) if line else {"ok": False, "error": "closed", "message": "server closed"}
+    line = b""
+    for attempt in range(2):        # the server closes a quiet connection: one fresh try
+        try:
+            if self.conn is None:
+                self.connect()
+            line = self.exchange(msg)
+        except OSError:
+            line = b""
+        if line:
+            break
+        self.close()
+    if not line:
+        raise ServerError("offline: cannot reach the server")
+    reply = json.loads(line)
     if not reply.get("ok"):
         raise ServerError(f"{reply.get('error')}: {reply.get('message', '')}")
     return reply

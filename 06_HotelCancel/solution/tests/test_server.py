@@ -2,6 +2,7 @@ import json
 import socket
 import ssl
 import threading
+import time
 
 import pytest
 
@@ -48,6 +49,14 @@ def test_login_score_and_date(server, booking):
     assert 0 <= reply["cancel_prob"] <= 1 and len(reply["reasons"]) <= 3
     day = c.day("2017-07-15")
     assert day["count"] >= 1 and day["bookings"][0]["ref"] == "B-1"
+    c.close()
+
+
+def test_a_quiet_connection_is_opened_again(server, booking):
+    c = client(server)
+    c.login("dana", "secret123")
+    time.sleep(2.5)                     # the test server closes a connection after 2 quiet seconds
+    assert 0 <= c.score(booking)["cancel_prob"] <= 1    # a new connection, logged in again
     c.close()
 
 

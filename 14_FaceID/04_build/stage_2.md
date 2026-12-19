@@ -34,4 +34,4 @@ python -m pytest -v tests/test_power_iteration.py tests/test_pca.py
 
 ## Done when
 
-- [ ] 15 tests green (stages 1-2)
+- [ ] 16 tests green (stages 1-2)

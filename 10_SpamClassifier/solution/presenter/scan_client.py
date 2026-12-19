@@ -22,14 +22,21 @@ class ScanClient:
         self.file = self.conn.makefile("rb")
 
     def send(self, msg, key=None):
-        if self.conn is None:
-            self.connect()
         msg = dict(msg, key=key or self.key)
-        self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
-        line = self.file.readline()
-        if not line:
+        line = b""
+        for attempt in range(2):        # the server closes a quiet connection: one fresh try
+            try:
+                if self.conn is None:
+                    self.connect()
+                self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
+                line = self.file.readline()
+            except OSError:
+                line = b""
+            if line:
+                break
             self.close()
-            raise ServerError("the server closed the connection")
+        if not line:
+            raise ServerError("offline: cannot reach the server")
         reply = json.loads(line)
         if reply.get("status") != "ok":
             self.close()  # after an error the server closes the connection

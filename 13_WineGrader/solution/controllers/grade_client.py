@@ -13,20 +13,26 @@ class GradeClient:
         self.ctx = ssl.create_default_context(cafile=str(cafile))   # checks the server's certificate
         self.conn = None
 
+    def connect(self):
+        raw = socket.create_connection((self.host, self.port), timeout=15)
+        self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
+        self.reader = self.conn.makefile("rb")
+
     def send(self, cmd, **fields):
-        try:
-            if self.conn is None:
-                raw = socket.create_connection((self.host, self.port), timeout=15)
-                self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
-                self.reader = self.conn.makefile("rb")
-            self.conn.sendall((json.dumps({"cmd": cmd, "key": self.key, **fields}) + "\n").encode("utf-8"))
-            line = self.reader.readline()
-        except OSError as e:
+        line, problem = b"", "the server closed the connection"
+        for attempt in range(2):        # the server closes a quiet connection: one fresh try
+            try:
+                if self.conn is None:
+                    self.connect()
+                self.conn.sendall((json.dumps({"cmd": cmd, "key": self.key, **fields}) + "\n").encode("utf-8"))
+                line = self.reader.readline()
+            except OSError as e:
+                line, problem = b"", str(e)
+            if line:
+                break
             self.close()
-            raise WineGraderError(f"cannot reach the server: {e}")
         if not line:
-            self.close()
-            raise WineGraderError("the server closed the connection")
+            raise WineGraderError(f"cannot reach the server: {problem}")
         reply = json.loads(line)
         if reply.get("status") != "ok":
             raise WineGraderError(reply.get("message", "error"))

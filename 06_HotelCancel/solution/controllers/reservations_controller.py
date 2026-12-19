@@ -15,27 +15,43 @@ class ReservationsController:
         self.port = port
         self.ctx = ssl.create_default_context(cafile=str(cafile))
         self.conn = None
+        self.login_msg = None
 
     def connect(self):
         raw = socket.create_connection((self.host, self.port), timeout=10)
         self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
         self.file = self.conn.makefile("rb")
+        if self.login_msg:              # a new connection is a new session: log in again
+            self.exchange(self.login_msg)
+
+    def exchange(self, msg):
+        self.conn.sendall((json.dumps(msg) + "\n").encode())
+        return self.file.readline()
 
     def send(self, msg):
-        if self.conn is None:
-            self.connect()
-        self.conn.sendall((json.dumps(msg) + "\n").encode())
-        line = self.file.readline()
+        line = b""
+        for attempt in range(2):        # the server closes a quiet connection after 10 s: one fresh try
+            try:
+                if self.conn is None:
+                    self.connect()
+                line = self.exchange(msg)
+            except OSError:
+                line = b""
+            if line:
+                break
+            self.close()
         if not line:
-            self.conn = None
-            raise ServerError("the server closed the connection")
+            raise ServerError("cannot reach the server")
         reply = json.loads(line)
         if not reply.get("ok"):
             raise ServerError(f"{reply['error']}: {reply.get('message', '')}")
         return reply
 
     def login(self, name, password):
-        return self.send({"cmd": "login", "name": name, "password": password})
+        msg = {"cmd": "login", "name": name, "password": password}
+        reply = self.send(msg)
+        self.login_msg = msg            # only in memory - to log in again on a new connection
+        return reply
 
     def score(self, booking):
         return self.send(dict(booking, cmd="booking"))

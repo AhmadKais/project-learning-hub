@@ -35,4 +35,4 @@ python -m pytest -v tests/test_softmax.py tests/test_callbacks.py
 
 ## Done when
 
-- [ ] 23 tests green (stages 1-3)
+- [ ] 24 tests green (stages 1-3)

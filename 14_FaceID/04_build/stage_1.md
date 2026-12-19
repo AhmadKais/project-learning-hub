@@ -32,4 +32,4 @@ python -m pytest -v tests/test_dataset.py
 
 ## Done when
 
-- [ ] 6 tests green
+- [ ] 7 tests green

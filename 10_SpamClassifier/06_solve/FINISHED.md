@@ -7,7 +7,7 @@ Everything below was run with the code in [`solution/`](../solution) on the 5,17
 ```bash
 cd solution
 pip install -r requirements.txt
-python -m pytest -q                 # 56 passed
+python -m pytest -q                 # 57 passed
 python tune.py                      # optional: the grid search, ~1.5 min
 python train.py                     # both models + 5-fold CV + threshold -> bundle/  (~8 s)
 python evaluate.py                  # the locked test part - once, at the end

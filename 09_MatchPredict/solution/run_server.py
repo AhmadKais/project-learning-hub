@@ -1,4 +1,6 @@
-"""Machine B: the prediction server.  python run_server.py"""
+"""Machine B: the prediction server.  python run_server.py [server-ip]"""
+import sys
+
 import config
 from data_access.db import Database
 from data_access.repositories import PredictionRepository, UserRepository
@@ -6,6 +8,8 @@ from server.auth import Auth
 from server.controller import MatchController
 from server.match_server import MatchServer
 
+if len(sys.argv) > 1:
+    config.HOST = sys.argv[1]      # two computers: the IP of this machine
 if not config.CERT.exists():
     raise SystemExit("no certificate - run make_cert.py first")
 db = Database(config.SERVER_DB)

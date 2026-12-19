@@ -3,6 +3,7 @@ import shutil
 import socket
 import ssl
 import threading
+import time
 
 import pytest
 
@@ -101,3 +102,14 @@ def test_deploy_only_from_the_training_station(cfg, bundle_dir):
     reply = ctl.handle({"cmd": "deploy", "key": "k", "files": {}}, peer="10.0.0.9")
     assert reply["error"] == "forbidden"
     assert ctl.handle({"cmd": "grade", "key": "k", "wine": real_wine()})["error"] == "no_model"
+
+
+def test_a_quiet_connection_is_opened_again(server):
+    c = client(server, "lab-key")
+    old, server.cfg.TIMEOUT = server.cfg.TIMEOUT, 1     # now it closes a connection after 1 quiet second
+    try:
+        c.model_info()
+        time.sleep(1.5)
+        assert c.model_info() is not None     # a new connection, by itself
+    finally:
+        server.cfg.TIMEOUT = old

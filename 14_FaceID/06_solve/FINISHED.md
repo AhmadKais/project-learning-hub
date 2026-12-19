@@ -9,7 +9,7 @@ Everything below was run with the code in [`solution/`](../solution) on the Oliv
 cd solution
 pip install -r requirements.txt
 python download_data.py                       # 400 photos + sample JPEGs in data/samples/
-python -m pytest -q                           # 71 passed (+1 with the real faces)
+python -m pytest -q                           # 73 passed (+1 with the real faces)
 python tune.py                                # optional: the grid of the proposal, ~35 s
 python add_user.py admin admin training     # asks for the password
 python train.py                               # ~2 s: the model, thresholds, bundles/current

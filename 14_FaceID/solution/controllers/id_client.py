@@ -17,21 +17,43 @@ class IdClient:
         self.host, self.port = host, port
         self.ctx = ssl.create_default_context(cafile=str(cafile))  # checks the server's certificate
         self.conn = None
+        self.login_msg = None
+
+    def connect(self):
+        raw = socket.create_connection((self.host, self.port), timeout=15)
+        self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
+        self.reader = self.conn.makefile("rb")
+        if self.login_msg:              # a new connection is a new session: log in again
+            self.exchange(self.login_msg)
+
+    def exchange(self, msg):
+        self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
+        return self.reader.readline()
 
     def send(self, msg):
-        if self.conn is None:
-            raw = socket.create_connection((self.host, self.port), timeout=15)
-            self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
-            self.reader = self.conn.makefile("rb")
-        self.conn.sendall((json.dumps(msg) + "\n").encode("utf-8"))
-        line = self.reader.readline()
-        reply = json.loads(line) if line else {"ok": False, "error": "closed", "message": "server closed"}
+        line = b""
+        for attempt in range(2):        # the server closes a quiet connection: one fresh try
+            try:
+                if self.conn is None:
+                    self.connect()
+                line = self.exchange(msg)
+            except OSError:
+                line = b""
+            if line:
+                break
+            self.close()
+        if not line:
+            raise ServerError("offline: cannot reach the server")
+        reply = json.loads(line)
         if not reply.get("ok"):
             raise ServerError(f"{reply.get('error')}: {reply.get('message', '')}")
         return reply
 
     def login(self, name, password):
-        return self.send({"cmd": "login", "name": name, "password": password})["role"]
+        msg = {"cmd": "login", "name": name, "password": password}
+        role = self.send(msg)["role"]
+        self.login_msg = msg            # only in memory - to log in again on a new connection
+        return role
 
     def identify(self, jpeg):
         reply = self.send({"cmd": "identify", "image": base64.b64encode(jpeg).decode()})

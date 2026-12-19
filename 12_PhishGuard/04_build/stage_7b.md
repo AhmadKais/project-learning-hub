@@ -24,7 +24,7 @@ Step by step: [`06_solve/stage_7b.md`](../06_solve/stage_7b.md)
 
 ```bash
 python -m pytest -v tests/test_server.py tests/test_controller.py tests/test_security.py
-python -m pytest -q                       # everything: 58 passed
+python -m pytest -q                       # everything: 60 passed
 ```
 
 ## Run it
@@ -52,5 +52,5 @@ with `add_key.py` - no key is in the code, so the public repository never holds 
 
 ## Done when
 
-- [ ] 58 tests green
+- [ ] 60 tests green
 - [ ] the app on one computer talks to the server on another

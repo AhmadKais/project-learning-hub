@@ -13,7 +13,7 @@ Every page gives the problem in plain words, the test to run, and the solution (
 | 5 | [Logistic regression from scratch, callbacks and metrics](stage_5.md) | 10 | `test_metrics.py` `test_logreg.py` |
 | 6 | [The threshold, the 5-fold comparison and the bundle](stage_6.md) | 7 | `test_threshold.py` `test_comparator.py` `test_bundle.py` |
 | 7a | [The database and the app logic](stage_7a.md) | 6 | `test_repositories.py` `test_presenter.py` |
-| 7b | [The server on machine B](stage_7b.md) | 6 | `test_server.py` `test_layers.py` |
+| 7b | [The server on machine B](stage_7b.md) | 6 | `test_server.py` `test_reconnect.py` `test_layers.py` |
 
 ## Checklist
 

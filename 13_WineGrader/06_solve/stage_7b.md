@@ -99,25 +99,26 @@ def serve_client(self, conn, peer):
 
 ## 7b.4 `GradeClient.send` in `controllers/grade_client.py`
 
-Connect with TLS once (check the certificate), send {"cmd", "key", ...} as one line, read one line. No line or OSError -> close and WineGraderError; status not ok -> WineGraderError(message).
+Connect if needed (TLS, check the certificate), send {"cmd", "key", ...} as one line, read one line. The server closes a quiet connection: no line or an OSError -> close and try ONE more time; still nothing -> WineGraderError("cannot reach the server: ..."). status not ok -> WineGraderError(message).
 
 <details><summary>Solution</summary>
 
 ```python
 def send(self, cmd, **fields):
-    try:
-        if self.conn is None:
-            raw = socket.create_connection((self.host, self.port), timeout=15)
-            self.conn = self.ctx.wrap_socket(raw, server_hostname=self.host)
-            self.reader = self.conn.makefile("rb")
-        self.conn.sendall((json.dumps({"cmd": cmd, "key": self.key, **fields}) + "\n").encode("utf-8"))
-        line = self.reader.readline()
-    except OSError as e:
+    line, problem = b"", "the server closed the connection"
+    for attempt in range(2):        # the server closes a quiet connection: one fresh try
+        try:
+            if self.conn is None:
+                self.connect()
+            self.conn.sendall((json.dumps({"cmd": cmd, "key": self.key, **fields}) + "\n").encode("utf-8"))
+            line = self.reader.readline()
+        except OSError as e:
+            line, problem = b"", str(e)
+        if line:
+            break
         self.close()
-        raise WineGraderError(f"cannot reach the server: {e}")
     if not line:
-        self.close()
-        raise WineGraderError("the server closed the connection")
+        raise WineGraderError(f"cannot reach the server: {problem}")
     reply = json.loads(line)
     if reply.get("status") != "ok":
         raise WineGraderError(reply.get("message", "error"))

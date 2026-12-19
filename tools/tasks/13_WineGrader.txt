@@ -75,7 +75,7 @@ data_access/server_repository.py::ServerRepository.take_pending | Read all the w
 server/controller.py::ServerController.handle | A known cmd; a known key (by its hash); admin commands need the admin role; deploy only from cfg.DEPLOY_FROM; no model -> no_model. Call the command; WineGraderError -> bad_input.
 server/controller.py::ServerController.deploy | Exactly the 4 files. Write them to a NEW folder, load and check them (GradingService). A problem -> delete the folder, the old model stays. Good -> swap the folder and the service under the lock.
 server/grade_server.py::GradeServer.serve_client | Read lines with a limit; too long -> too_large and stop. More than MAX_PER_SECOND in one second -> slow_down. Not JSON -> bad_request and stop. Otherwise send controller.handle(msg, peer).
-controllers/grade_client.py::GradeClient.send | Connect with TLS once (check the certificate), send {"cmd", "key", ...} as one line, read one line. No line or OSError -> close and WineGraderError; status not ok -> WineGraderError(message).
+controllers/grade_client.py::GradeClient.send | Connect if needed (TLS, check the certificate), send {"cmd", "key", ...} as one line, read one line. The server closes a quiet connection: no line or an OSError -> close and try ONE more time; still nothing -> WineGraderError("cannot reach the server: ..."). status not ok -> WineGraderError(message).
 controllers/app_controller.py::AppController.parse | 12 text boxes -> 12 floats ("0,7" is fine). A bad box -> WineGraderError naming the feature.
 views/classify_view.py::ClassifyView.show | The grade in its colour with the confidence, "N of the 5 most similar wines are ...", and the table: wine #, grade, distance, then every feature for this wine and the 5 neighbours.
 
