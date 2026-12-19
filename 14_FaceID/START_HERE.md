@@ -47,11 +47,11 @@ station.
 | Lesson | Before stage |
 |---|---|
 | [19 Images as numbers](../lessons/19_images_as_numbers/LESSON.md) · [05 Cross-validation and leakage](../lessons/05_cross_validation_leakage/LESSON.md) | 1 |
-| [00 The maths toolkit](../lessons/00_math_toolkit/LESSON.md) | 2 |
+| [00 The maths toolkit](../lessons/00_math_toolkit/LESSON.md) · [34 PCA and eigenfaces](../lessons/34_pca_eigenfaces/LESSON.md) | 2 |
 | [20 Neurons and softmax](../lessons/20_neurons_softmax/LESSON.md) · [21 Backprop](../lessons/21_backprop_optimizers/LESSON.md) · [24 Training in practice](../lessons/24_training_in_practice/LESSON.md) | 3 |
 | [04 Threshold and ROC](../lessons/04_threshold_roc/LESSON.md) · [03 Metrics](../lessons/03_confusion_matrix_metrics/LESSON.md) · [15 k-NN](../lessons/15_knn/LESSON.md) | 4 |
 | [25 Face detection with Haar](../lessons/25_face_detection_haar/LESSON.md) | 5 |
-| [33 Databases](../lessons/33_databases/LESSON.md) · [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) | 6a, 6b |
+| [33 Databases](../lessons/33_databases/LESSON.md) · [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) · [38 Passwords, keys and TLS](../lessons/38_passwords_keys_tls/LESSON.md) | 6a, 6b |
 
 ## Setup (once)
 

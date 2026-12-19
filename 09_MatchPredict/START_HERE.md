@@ -46,10 +46,11 @@ The system runs on two machines: a training station, and a TLS server for the jo
 | Lesson | Before stage |
 |---|---|
 | [01 What is learning](../lessons/01_what_is_learning/LESSON.md) · [05 Cross-validation and leakage](../lessons/05_cross_validation_leakage/LESSON.md) | 1 |
-| [12 Logistic regression](../lessons/12_logistic_regression/LESSON.md) | 2 |
+| [12 Logistic regression](../lessons/12_logistic_regression/LESSON.md) · [35 Elo ratings](../lessons/35_elo_ratings/LESSON.md) | 2 |
 | [20 Neurons and softmax](../lessons/20_neurons_softmax/LESSON.md) · [21 Backprop](../lessons/21_backprop_optimizers/LESSON.md) · [24 Training in practice](../lessons/24_training_in_practice/LESSON.md) | 3 |
-| [03 Metrics](../lessons/03_confusion_matrix_metrics/LESSON.md) · [14 Calibration](../lessons/14_svm_calibration/LESSON.md) | 4 |
-| [33 Databases](../lessons/33_databases/LESSON.md) | 6a |
+| [03 Metrics](../lessons/03_confusion_matrix_metrics/LESSON.md) · [14 Calibration](../lessons/14_svm_calibration/LESSON.md) · [37 Fairness by group](../lessons/37_fairness_by_group/LESSON.md) | 4 |
+| [36 Monte Carlo](../lessons/36_monte_carlo/LESSON.md) | 5 |
+| [33 Databases](../lessons/33_databases/LESSON.md) · [38 Passwords, keys and TLS](../lessons/38_passwords_keys_tls/LESSON.md) | 6a |
 | [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) | 6b |
 
 ## Setup (once)

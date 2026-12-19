@@ -53,7 +53,7 @@ compare against. The system runs on two machines: training, and a TLS server for
 | [16 The k-d tree](../lessons/16_kdtree/LESSON.md) | 5 |
 | [17 Feature weights](../lessons/17_feature_weights/LESSON.md) | 6 |
 | [20 Neurons and softmax](../lessons/20_neurons_softmax/LESSON.md) · [21 Backprop](../lessons/21_backprop_optimizers/LESSON.md) · [24 Training in practice](../lessons/24_training_in_practice/LESSON.md) | 6b |
-| [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) | 7b |
+| [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) · [38 Passwords, keys and TLS](../lessons/38_passwords_keys_tls/LESSON.md) | 7b |
 
 ## Setup (once)
 

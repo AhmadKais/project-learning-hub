@@ -128,13 +128,18 @@
 <li><a href="#lesson-31--tcp-is-a-stream-sockets-the-protocol-and-message-framing" id="toc-lesson-31--tcp-is-a-stream-sockets-the-protocol-and-message-framing">Lesson 31 — TCP is a stream: sockets, the protocol and message framing</a></li>
 <li><a href="#lesson-32--threads-race-conditions-and-locks" id="toc-lesson-32--threads-race-conditions-and-locks">Lesson 32 — Threads, race conditions and locks</a></li>
 <li><a href="#lesson-33--the-database-constraints-transactions-indexes-parameters" id="toc-lesson-33--the-database-constraints-transactions-indexes-parameters">Lesson 33 — The database: constraints, transactions, indexes, parameters</a></li>
+<li><a href="#lesson-34--pca-and-eigenfaces-4096-pixels--50-numbers" id="toc-lesson-34--pca-and-eigenfaces-4096-pixels--50-numbers">Lesson 34 — PCA and eigenfaces: 4,096 pixels → 50 numbers</a></li>
+<li><a href="#lesson-35--elo-ratings-one-number-per-team-learned-one-match-at-a-time" id="toc-lesson-35--elo-ratings-one-number-per-team-learned-one-match-at-a-time">Lesson 35 — Elo ratings: one number per team, learned one match at a time</a></li>
+<li><a href="#lesson-36--monte-carlo-play-the-tournament-10000-times-and-count" id="toc-lesson-36--monte-carlo-play-the-tournament-10000-times-and-count">Lesson 36 — Monte Carlo: play the tournament 10,000 times and count</a></li>
+<li><a href="#lesson-37--fairness-by-group-does-the-model-make-more-mistakes-for-some-people" id="toc-lesson-37--fairness-by-group-does-the-model-make-more-mistakes-for-some-people">Lesson 37 — Fairness by group: does the model make more mistakes for some people?</a></li>
+<li><a href="#lesson-38--passwords-keys-and-tls-keeping-the-servers-secrets" id="toc-lesson-38--passwords-keys-and-tls-keeping-the-servers-secrets">Lesson 38 — Passwords, keys and TLS: keeping the server's secrets</a></li>
 <li><a href="#glossary--every-word-in-the-lessons-in-plain-language" id="toc-glossary--every-word-in-the-lessons-in-plain-language">Glossary — every word in the lessons, in plain language</a></li>
 </ul>
 </nav>
 <h1 id="lessons--the-algorithms-of-the-seven-projects-taught-with-pictures">Lessons — the algorithms of the seven projects, taught with pictures</h1>
-<p>Thirty-four lessons: a maths toolkit (Lesson 00) and one lesson per algorithm or idea the projects need. They assume the students <strong>know no machine learning and are weak in maths</strong>: every lesson starts from a <strong>story</strong> (a person with a real problem), defines every word before using it, and does every calculation step by step, saying <em>why</em> each step is done. Each lesson is built <strong>around pictures and animations</strong>: the text only explains what you are looking at. Every lesson is also written so a student can <strong>learn it alone</strong>: real-world examples, a runnable worked example, checked videos and graded exercises with answers. Use them to teach in class (projector), and give the students the same pages to revise from.</p>
+<p>Thirty-nine lessons: a maths toolkit (Lesson 00) and one lesson per algorithm or idea the projects need. They assume the students <strong>know no machine learning and are weak in maths</strong>: every lesson starts from a <strong>story</strong> (a person with a real problem), defines every word before using it, and does every calculation step by step, saying <em>why</em> each step is done. Each lesson is built <strong>around pictures and animations</strong>: the text only explains what you are looking at. Every lesson is also written so a student can <strong>learn it alone</strong>: real-world examples, a runnable worked example, checked videos and graded exercises with answers. Use them to teach in class (projector), and give the students the same pages to revise from.</p>
 <p><strong>Two helpers for every lesson:</strong> <a href="#00_math_toolkit">Lesson 00 — the maths toolkit</a> (percentages, averages, probability, Σ, powers, logarithms, eˣ, slope, distance — with pictures) and the <a href="GLOSSARY.md">glossary</a> (every term in plain words).</p>
-<p><strong>The quickest way in:</strong> open <a href="LESSONS.html"><code>LESSONS.html</code></a> in a browser (all 34 lessons in one page, the animations play) and press F11. Or open any lesson's <code>LESSON.md</code> on GitHub / in VS Code.</p>
+<p><strong>The quickest way in:</strong> open <a href="LESSONS.html"><code>LESSONS.html</code></a> in a browser (all 39 lessons in one page, the animations play) and press F11. Or open any lesson's <code>LESSON.md</code> on GitHub / in VS Code.</p>
 <h2 id="what-every-lesson-contains">What every lesson contains</h2>
 <table>
 <thead>
@@ -480,6 +485,42 @@
 <td>everyone</td>
 <td>real IntegrityErrors, rollback, the index measured</td>
 </tr>
+<tr class="even">
+<td></td>
+<td><strong>Unit 6 — new this year</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>34</td>
+<td><a href="#34_pca_eigenfaces">PCA and eigenfaces</a></td>
+<td>Ryan</td>
+<td>the turning line, power iteration converging, the Gram trick measured, faces rebuilt</td>
+</tr>
+<tr class="even">
+<td>35</td>
+<td><a href="#35_elo_ratings">Elo ratings</a></td>
+<td>Dani</td>
+<td>the expected-score curve, one update, 150 years of ratings, the choice of K</td>
+</tr>
+<tr class="odd">
+<td>36</td>
+<td><a href="#36_monte_carlo">Monte Carlo simulation</a></td>
+<td>Dani</td>
+<td>darts for π, drawing an outcome, the √n funnel, the 2022 World Cup</td>
+</tr>
+<tr class="even">
+<td>37</td>
+<td><a href="#37_fairness_by_group">Fairness by group</a></td>
+<td>Kosai · Dani</td>
+<td>one line for two groups, the gap at the same share called, small-group error bars</td>
+</tr>
+<tr class="odd">
+<td>38</td>
+<td><a href="#38_passwords_keys_tls">Passwords, keys and TLS</a></td>
+<td>everyone</td>
+<td>hash speeds measured, the salt, the lock, random keys, the TLS handshake</td>
+</tr>
 </tbody>
 </table>
 <h2 id="the-order-for-each-student">The order for each student</h2>
@@ -496,41 +537,41 @@
 <tr class="odd">
 <td>Kosai</td>
 <td><a href="../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
-<td>01, 05 (st. 1) → 02 (st. 2) → 12, 21 (st. 3) → 03, 04, 24 (st. 4) → 20, 17 (st. 5) → 33 (st. 6a) → 31, 32 (st. 6b)</td>
+<td>01, 05 (st. 1) → 02 (st. 2) → 12, 21 (st. 3) → 03, 04, 24 (st. 4) → 20, 17, 37 (st. 5) → 33, 38 (st. 6a) → 31, 32 (st. 6b)</td>
 </tr>
 <tr class="even">
 <td>Eran</td>
 <td><a href="../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
-<td>00 (st. 1) → 05 (st. 1-2) → 02 (st. 2) → 12 (st. 3) → 03 (st. 3) → 20, 21, 24 (st. 4) → 04, 17 (st. 5) → 31, 32, 33 (st. 6a, 6b)</td>
+<td>00 (st. 1) → 05 (st. 1-2) → 02 (st. 2) → 12 (st. 3) → 03 (st. 3) → 20, 21, 24 (st. 4) → 04, 17 (st. 5) → 31, 32, 33, 38 (st. 6a, 6b)</td>
 </tr>
 <tr class="odd">
 <td>Dani</td>
 <td><a href="../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
-<td>01, 05 (st. 1) → 12 (st. 2) → 20, 21, 24 (st. 3) → 03, 14 (st. 4) → 33 (st. 6a) → 31, 32 (st. 6b)</td>
+<td>01, 05 (st. 1) → 12, 35 (st. 2) → 20, 21, 24 (st. 3) → 03, 14, 37 (st. 4) → 36 (st. 5) → 33, 38 (st. 6a) → 31, 32 (st. 6b)</td>
 </tr>
 <tr class="even">
 <td>Laith</td>
 <td><a href="../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
-<td>00 (st. 1) → 05 (st. 1) → 06 (st. 2) → 07, 02 (st. 3) → 11, 17 (st. 4) → 12, 03, 24 (st. 5) → 04 (st. 6) → 33, 31, 32 (st. 7a, 7b)</td>
+<td>00 (st. 1) → 05 (st. 1) → 06 (st. 2) → 07, 02 (st. 3) → 11, 17 (st. 4) → 12, 03, 24 (st. 5) → 04 (st. 6) → 33, 31, 32, 38 (st. 7a, 7b)</td>
 </tr>
 <tr class="odd">
 <td>Liraz</td>
 <td><a href="../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
-<td>18 (st. 1) → 05 (st. 2) → 02 (st. 3) → 00, 12 (st. 4) → 24, 13, 03 (st. 5) → 04, 17 (st. 6) → 33, 31, 32 (st. 7a, 7b)</td>
+<td>18 (st. 1) → 05 (st. 2) → 02 (st. 3) → 00, 12 (st. 4) → 24, 13, 03 (st. 5) → 04, 17 (st. 6) → 33, 31, 32, 38 (st. 7a, 7b)</td>
 </tr>
 <tr class="even">
 <td>Seif</td>
 <td><a href="../13_WineGrader/START_HERE.md">WineGrader</a></td>
-<td>33, 01 (st. 1, 2) → 02, 08 (st. 3) → 15, 03, 05 (st. 4) → 16 (st. 5) → 17 (st. 6) → 20, 21, 24 (st. 6b) → 31, 32 (st. 7b)</td>
+<td>33, 01 (st. 1, 2) → 02, 08 (st. 3) → 15, 03, 05 (st. 4) → 16 (st. 5) → 17 (st. 6) → 20, 21, 24 (st. 6b) → 31, 32, 38 (st. 7b)</td>
 </tr>
 <tr class="odd">
 <td>Ryan</td>
 <td><a href="../14_FaceID/START_HERE.md">FaceID</a></td>
-<td>19, 05 (st. 1) → 00 (st. 2) → 20, 21, 24 (st. 3) → 04, 03, 15 (st. 4) → 25 (st. 5) → 33, 31, 32 (st. 6a, 6b)</td>
+<td>19, 05 (st. 1) → 00, 34 (st. 2) → 20, 21, 24 (st. 3) → 04, 03, 15 (st. 4) → 25 (st. 5) → 33, 31, 32, 38 (st. 6a, 6b)</td>
 </tr>
 </tbody>
 </table>
-<p>Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 04, 05, 12, 17, 20, 21, 24, 31, 32 and 33 are shared by four or more students — teach them to the whole group together.</p>
+<p>Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 04, 05, 12, 17, 20, 21, 24, 31, 32, 33 and 38 are shared by four or more students — teach them to the whole group together.</p>
 <h2 id="how-to-teach-a-lesson-a-45-minute-plan-that-works-for-all-of-them">How to teach a lesson (a 45-minute plan that works for all of them)</h2>
 <ol type="1">
 <li><strong>Story (3 min)</strong> — tell the lesson's story; ask the class how <em>they</em> would solve it before any algorithm.</li>
@@ -11686,6 +11727,1433 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 <li>SQLite docs — <a href="https://sqlite.org/eqp.html">EXPLAIN QUERY PLAN</a> · <a href="https://sqlite.org/foreignkeys.html">Foreign key support</a></li>
 <li>xkcd 327 — <a href="https://xkcd.com/327/">Exploits of a Mom ("Bobby Tables")</a></li>
 </ul>
+<a id="34_pca_eigenfaces"></a><h1 id="lesson-34--pca-and-eigenfaces-4096-pixels--50-numbers">Lesson 34 — PCA and eigenfaces: 4,096 pixels → 50 numbers</h1>
+<blockquote>
+<p><strong>For:</strong> Ryan (FaceID stage 2)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 19 (images as numbers), Lesson 00 (vectors, the dot product)  ·  <strong>After this:</strong> the PCA and power-iteration chapters of the book</p>
+</blockquote>
+<p><strong>In one sentence:</strong> PCA finds the few directions in which the photos differ most, so every face can be described by 50 numbers instead of 4,096; power iteration finds those directions by multiplying again and again, and the Gram trick makes it fast by working on a 240 × 240 matrix instead of a 4,096 × 4,096 one.</p>
+<h2 id="️-the-map-of-this-lesson-32">🗺️ The map of this lesson</h2>
+<pre class="mermaid">flowchart LR
+    A[&quot;1 · Neighbouring pixels&lt;br/&gt;say the same thing&quot;] --&gt; B[&quot;2 · The direction of&lt;br/&gt;the biggest spread&quot;]
+    B --&gt; C[&quot;3 · Power iteration:&lt;br/&gt;multiply and repeat&quot;]
+    C --&gt; D[&quot;4 · The Gram trick&quot;]
+    D --&gt; E[&quot;5 · Eigenfaces and&lt;br/&gt;rebuilding a face&quot;]
+    E --&gt; F[&quot;6 · How many to keep,&lt;br/&gt;and &#39;is it a face?&#39;&quot;]</pre>
+<h2 id="the-story-34">The story</h2>
+<blockquote>
+<p>Ryan's FaceID has 240 training photos: 40 people, 6 photos each, 64 × 64 grey pixels — <strong>4,096 numbers per photo</strong>. The softmax classifier (Lesson 20) would need 4,096 × 40 = 163,840 weights, learned from only 240 photos. That is a recipe for overfitting (Lesson 01). But look at a face: a pixel on the cheek and the pixel next to it are almost always equally bright. Most of those 4,096 numbers repeat each other. If we could find the few <strong>directions</strong> in which faces really differ — light from the left, a wide face, glasses, a smile — each photo could be described by a short list of "how much of each". That is PCA, and the directions, drawn as pictures, are called <strong>eigenfaces</strong>.</p>
+</blockquote>
+<h3 id="-real-world-31">🌍 Real world</h3>
+<ul>
+<li><strong>Eigenfaces</strong> (1991) was one of the first face-recognition methods that worked; it is still taught because every idea in it — compressing, comparing, "is this even a face?" — appears in modern systems.</li>
+<li><strong>Image and video compression</strong> use the same idea: keep the few components that carry the picture, drop the rest.</li>
+<li><strong>Google's PageRank</strong> finds the most important web pages with <strong>power iteration</strong> — the same loop as in this lesson, on a matrix with billions of rows.</li>
+<li>Scientists use PCA to draw a 20,000-gene experiment as a 2-D picture.</li>
+</ul>
+<h2 id="words-you-need-34">Words you need</h2>
+<table>
+<thead>
+<tr class="header">
+<th>word</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>dimension</strong></td>
+<td>how many numbers describe one example: 4,096 for a photo</td>
+</tr>
+<tr class="even">
+<td><strong>centring</strong></td>
+<td>subtracting the average photo, so every pixel has average 0</td>
+</tr>
+<tr class="odd">
+<td><strong>variance (spread)</strong></td>
+<td>how far the values are from their average, on average (squared) — Lesson 00</td>
+</tr>
+<tr class="even">
+<td><strong>direction</strong></td>
+<td>a vector of length 1: which mix of pixels we look along</td>
+</tr>
+<tr class="odd">
+<td><strong>projection</strong></td>
+<td>one photo's position along a direction = the dot product photo · direction</td>
+</tr>
+<tr class="even">
+<td><strong>principal component</strong></td>
+<td>the direction of the biggest spread; the 2nd is the biggest spread at a right angle to the 1st, and so on</td>
+</tr>
+<tr class="odd">
+<td><strong>eigenvector / eigenvalue</strong></td>
+<td>a vector v that a matrix only stretches: G·v = λ·v. λ (lambda) is how much</td>
+</tr>
+<tr class="even">
+<td><strong>eigenface</strong></td>
+<td>a principal component of face photos, shown as a picture</td>
+</tr>
+<tr class="odd">
+<td><strong>reconstruction</strong></td>
+<td>rebuilding a photo from its k numbers: average + Σ number × eigenface</td>
+</tr>
+<tr class="even">
+<td><strong>Gram matrix</strong></td>
+<td>A·Aᵀ: every photo's dot product with every photo (240 × 240)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-neighbouring-pixels-say-the-same-thing">1. Neighbouring pixels say the same thing</h2>
+<p><img src="34_pca_eigenfaces/figs/pca_2d.png" alt="two pixels, one direction" /></p>
+<p>Take just two pixels next to each other on the cheek, in 300 photos. Each photo is a dot. The dots lie along a line: when one pixel is bright, so is the other. Measuring the position <strong>along the orange line</strong> keeps 97 % of the differences between the photos — two numbers have become one, and hardly anything was lost. The green direction (across the line) is mostly noise.</p>
+<p>PCA does exactly this with all 4,096 pixels: it finds the line of the biggest spread, then the next one at a right angle, and so on. Each photo is then described by its position along the first k lines.</p>
+<h2 id="2-the-direction-of-the-biggest-spread">2. The direction of the biggest spread</h2>
+<p><img src="34_pca_eigenfaces/figs/turn_line.gif" alt="turning the line" /></p>
+<p>Turn a line around the centre of the cloud and drop every photo onto it (its <strong>shadow</strong>, or <strong>projection</strong>). At some angles the shadows are bunched together, at others they spread out. The first principal component is the angle with the <strong>largest spread of the shadows</strong> — the right panel's top.</p>
+<p>How do we find it without trying every angle? Centre the data (subtract the average photo → matrix A, one photo per row). Then the spread along a direction u is <code>‖A·u‖² / N</code>, and the u that makes it biggest is the <strong>top eigenvector</strong> of the matrix <code>C = Aᵀ·A</code>. (Why is in the 🎓 box at the end.) So the job becomes: find the eigenvectors of C with the biggest eigenvalues.</p>
+<h3 id="-quick-check">✅ Quick check</h3>
+<details><summary>Why subtract the average photo first?</summary>
+
+<p>Without it, the first "direction" would just point from zero to the average face — it would describe how bright faces are in general, not how they <strong>differ</strong>. And <code>‖A·u‖²</code> is only the spread when every column has average 0.</p>
+</details>
+
+<h2 id="3-power-iteration-multiply-normalise-repeat">3. Power iteration: multiply, normalise, repeat</h2>
+<p><img src="34_pca_eigenfaces/figs/power_iteration.gif" alt="power iteration" /></p>
+<p>Ryan doesn't use <code>np.linalg.eig</code> — the proposal says the algorithm is written by hand. <strong>Power iteration</strong> is a loop of four lines:</p>
+<pre><code>start with any vector v of length 1
+repeat:
+    v = G · v          # multiply: the biggest-eigenvalue direction grows the most
+    v = v / ‖v‖        # back to length 1
+until v stops changing
+λ = v · G · v          # the eigenvalue</code></pre>
+<p>Why does it work? Any starting vector is a mix of all the eigenvectors. Each multiplication stretches each part by its own eigenvalue: the part along the biggest one grows fastest, so after a few steps it is all that is left.</p>
+<h3 id="️-by-hand">✍️ By hand</h3>
+<p>G = [[2, 1], [1, 2]], start v = (1, 0):</p>
+<pre><code>step 1: G·v = (2, 1)          → ÷ 2.236 → (0.894, 0.447)
+step 2: G·v = (2.236, 1.789)  → ÷ 2.863 → (0.781, 0.625)
+step 3: (0.733, 0.680)    step 4: (0.716, 0.698)    step 5: (0.710, 0.704)    → (0.707, 0.707)
+λ = v · G · v = 3</code></pre>
+<p>The answer is the diagonal (1, 1)/√2 with λ = 3. The other eigenvalue is 1, and each step shrinks the wrong part by 1/3 — <strong>the ratio of the two eigenvalues decides the speed</strong>. On Ryan's faces the second eigenvalue is about half the first (0.509), and the first eigenface takes <strong>33 steps</strong> to settle (tolerance 10⁻¹⁰).</p>
+<p><strong>The 2nd, 3rd … eigenvector (deflation).</strong> After finding v₁ and λ₁, remove it from the matrix: <code>G = G − λ₁ · v₁ · v₁ᵀ</code>. Now v₁ is stretched by 0, and the same loop finds v₂. Repeat k times. That is Ryan's <code>top_eigen</code> in <code>ml/power_iteration.py</code>:</p>
+<div class="sourceCode" id="cb245"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb245-1"><a href="#cb245-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(k):</span>
+<span id="cb245-2"><a href="#cb245-2" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> rng.normal(size<span class="op">=</span><span class="bu">len</span>(G))<span class="op">;</span> v <span class="op">/=</span> np.linalg.norm(v)</span>
+<span id="cb245-3"><a href="#cb245-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(max_iter):</span>
+<span id="cb245-4"><a href="#cb245-4" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> G <span class="op">@</span> v</span>
+<span id="cb245-5"><a href="#cb245-5" aria-hidden="true" tabindex="-1"></a>        w <span class="op">/=</span> np.linalg.norm(w)</span>
+<span id="cb245-6"><a href="#cb245-6" aria-hidden="true" tabindex="-1"></a>        done <span class="op">=</span> np.<span class="bu">abs</span>(w <span class="op">-</span> v).<span class="bu">max</span>() <span class="op">&lt;</span> tol</span>
+<span id="cb245-7"><a href="#cb245-7" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> w</span>
+<span id="cb245-8"><a href="#cb245-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> done:</span>
+<span id="cb245-9"><a href="#cb245-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb245-10"><a href="#cb245-10" aria-hidden="true" tabindex="-1"></a>    lam <span class="op">=</span> v <span class="op">@</span> G <span class="op">@</span> v</span>
+<span id="cb245-11"><a href="#cb245-11" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> G <span class="op">-</span> lam <span class="op">*</span> np.outer(v, v)        <span class="co"># deflation: the next loop finds the next one</span></span></code></pre></div>
+<p>Ryan's tests compare it with numpy: <code>test_values_like_numpy_eigh</code>, <code>test_vectors_like_numpy_eigh_up_to_sign</code> (an eigenvector and its opposite are the same line, so the sign may differ), and <code>test_zero_matrix_does_not_crash</code>.</p>
+<h2 id="4-the-gram-trick-the-same-answer-from-a-small-matrix">4. The Gram trick: the same answer from a small matrix</h2>
+<p><img src="34_pca_eigenfaces/figs/gram_trick.png" alt="the Gram trick" /></p>
+<p>C = Aᵀ·A is 4,096 × 4,096 — 16.8 million numbers, and each power-iteration step multiplies by all of them. But there are only 240 photos. The trick: work with the <strong>small</strong> matrix <code>G = A·Aᵀ</code> (240 × 240) instead.</p>
+<p>If G·v = λ·v, multiply both sides by Aᵀ:</p>
+<pre><code>Aᵀ·(A·Aᵀ)·v = λ·Aᵀ·v     →     (Aᵀ·A)·(Aᵀ·v) = λ·(Aᵀ·v)</code></pre>
+<p>So <code>Aᵀ·v</code> is an eigenvector of the big matrix, <strong>with the same eigenvalue</strong>. Find v in the small matrix, multiply by Aᵀ, make it length 1 — that is the eigenface. Measured on the 240 Olivetti training photos: numpy needs <strong>6.8 s</strong> for the big matrix and <strong>0.008 s</strong> for the small one, and the top eigenvalues agree to the last digit (8943.15, 4556.06, 3015.03). Ryan's whole <code>PCA.fit</code> with k = 50 takes about 0.6 s.</p>
+<div class="sourceCode" id="cb247"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb247-1"><a href="#cb247-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fit(<span class="va">self</span>, X):</span>
+<span id="cb247-2"><a href="#cb247-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">self</span>.mean <span class="op">=</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb247-3"><a href="#cb247-3" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> X <span class="op">-</span> <span class="va">self</span>.mean</span>
+<span id="cb247-4"><a href="#cb247-4" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> A <span class="op">@</span> A.T                                   <span class="co"># 240 x 240, not 4096 x 4096</span></span>
+<span id="cb247-5"><a href="#cb247-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">self</span>.values, vecs <span class="op">=</span> top_eigen(G, <span class="va">self</span>.k, <span class="va">self</span>.tol, <span class="va">self</span>.max_iter)</span>
+<span id="cb247-6"><a href="#cb247-6" aria-hidden="true" tabindex="-1"></a>    faces <span class="op">=</span> A.T <span class="op">@</span> vecs                            <span class="co"># back to 4096 pixels</span></span>
+<span id="cb247-7"><a href="#cb247-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">self</span>.faces <span class="op">=</span> faces <span class="op">/</span> np.linalg.norm(faces, axis<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div>
+<p>The test <code>test_gram_trick_gives_the_big_matrix_components</code> checks this on small random data.</p>
+<h2 id="5-eigenfaces-and-rebuilding-a-face">5. Eigenfaces and rebuilding a face</h2>
+<p><img src="34_pca_eigenfaces/figs/eigenfaces.png" alt="eigenfaces" /></p>
+<p>Each eigenface is 4,096 numbers, so it can be drawn as a picture. <em>(The lessons draw their own faces; the real Olivetti eigenfaces are in FaceID's notebook <code>02_examples/02_pca_and_eigenfaces.ipynb</code>.)</em> Red means "add brightness here", blue "take it away". The first ones capture the biggest differences between the photos — here, the light and the shape of the oval; later ones capture smaller details like the mouth.</p>
+<p>A photo's <strong>k numbers</strong> are its projections on the first k eigenfaces: <code>z = (x − mean) · faces</code>. To rebuild it, go back: <code>x ≈ mean + z · facesᵀ</code> — the average face plus "this much of eigenface 1, this much of eigenface 2 …".</p>
+<p><img src="34_pca_eigenfaces/figs/rebuild.png" alt="rebuilding" /></p>
+<p>With more numbers the rebuilt face gets closer (error 0.0059 → 0.0003). Random noise is different: the eigenfaces only know how faces vary, so whatever k we use, the rebuilt image is a face-like blur and the error stays high (≈ 0.14). That difference is useful (§6).</p>
+<p><strong>The numbers the classifier sees.</strong> Ryan divides each of the k numbers by its spread on the training photos (<code>PCA.coefficients</code>), so all of them have spread 1 — the same reason as scaling in Lesson 02. The mean and the spreads come <strong>from the training photos only</strong> (<code>test_mean_and_scale_come_from_train_only</code>).</p>
+<h2 id="6-how-many-to-keep-and-is-it-a-face-at-all">6. How many to keep, and "is it a face at all?"</h2>
+<p><img src="34_pca_eigenfaces/figs/explained.png" alt="how much is kept" /></p>
+<p>Each eigenvalue is the spread along its direction, so <code>λ₁ + … + λk</code> ÷ the total is the <strong>share of the spread kept</strong> (<code>PCA.explained</code>). On Ryan's 240 training photos: 1 eigenface keeps 18.6 %, 10 keep 56.9 %, <strong>50 keep 85.2 %</strong>, 100 keep 93.9 %. The proposal's grid tries k ∈ {20, 50, 100}, and the tuning on validation chose <strong>k = 50</strong>. More is not always better: the last components are mostly noise and lighting accidents that the classifier would learn by heart.</p>
+<p><strong>The reconstruction error as a guard.</strong> FaceID refuses images that are not faces before the classifier even looks:</p>
+<pre><code>t_face = 2 × the largest reconstruction error of the validation faces
+       = 2 × 0.0247 = 0.049            (FACE_ERROR_FACTOR = 2.0, choose_t_face in ml/reject.py)</code></pre>
+<p>Measured: validation faces have an average error of 0.012; random noise has <strong>0.088</strong> → refused as <code>not_a_face</code>. But be honest in the book: a smooth colour ramp has an error of only 0.011 — it passes this test. It is the Haar detector (Lesson 25) that refuses it. Two guards, each catching what the other misses.</p>
+<h2 id="-worked-example-power-iteration-and-the-gram-trick-checked-against-numpy">🧪 Worked example: power iteration and the Gram trick, checked against numpy</h2>
+<div class="sourceCode" id="cb249"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb249-1"><a href="#cb249-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb249-2"><a href="#cb249-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb249-3"><a href="#cb249-3" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> np.array([[<span class="fl">2.0</span>, <span class="fl">1.0</span>], [<span class="fl">1.0</span>, <span class="fl">2.0</span>]])</span>
+<span id="cb249-4"><a href="#cb249-4" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb249-5"><a href="#cb249-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb249-6"><a href="#cb249-6" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> G <span class="op">@</span> v</span>
+<span id="cb249-7"><a href="#cb249-7" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> v <span class="op">/</span> np.linalg.norm(v)</span>
+<span id="cb249-8"><a href="#cb249-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(step, np.<span class="bu">round</span>(v, <span class="dv">3</span>))</span>
+<span id="cb249-9"><a href="#cb249-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;lambda =&quot;</span>, <span class="bu">round</span>(v <span class="op">@</span> G <span class="op">@</span> v, <span class="dv">3</span>))</span>
+<span id="cb249-10"><a href="#cb249-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb249-11"><a href="#cb249-11" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb249-12"><a href="#cb249-12" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> rng.random((<span class="dv">6</span>, <span class="dv">1000</span>))                 <span class="co"># 6 &quot;photos&quot; of 1,000 pixels</span></span>
+<span id="cb249-13"><a href="#cb249-13" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> X <span class="op">-</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb249-14"><a href="#cb249-14" aria-hidden="true" tabindex="-1"></a>small <span class="op">=</span> np.linalg.eigvalsh(A <span class="op">@</span> A.T)[::<span class="op">-</span><span class="dv">1</span>][:<span class="dv">3</span>]     <span class="co"># 6 x 6</span></span>
+<span id="cb249-15"><a href="#cb249-15" aria-hidden="true" tabindex="-1"></a>big <span class="op">=</span> np.linalg.eigvalsh(A.T <span class="op">@</span> A)[::<span class="op">-</span><span class="dv">1</span>][:<span class="dv">3</span>]       <span class="co"># 1000 x 1000</span></span>
+<span id="cb249-16"><a href="#cb249-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;small:&quot;</span>, np.<span class="bu">round</span>(small, <span class="dv">3</span>))</span>
+<span id="cb249-17"><a href="#cb249-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;big:  &quot;</span>, np.<span class="bu">round</span>(big, <span class="dv">3</span>))</span>
+<span id="cb249-18"><a href="#cb249-18" aria-hidden="true" tabindex="-1"></a>w, V <span class="op">=</span> np.linalg.eigh(A <span class="op">@</span> A.T)</span>
+<span id="cb249-19"><a href="#cb249-19" aria-hidden="true" tabindex="-1"></a>face <span class="op">=</span> A.T <span class="op">@</span> V[:, <span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb249-20"><a href="#cb249-20" aria-hidden="true" tabindex="-1"></a>face <span class="op">/=</span> np.linalg.norm(face)</span>
+<span id="cb249-21"><a href="#cb249-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;check:&quot;</span>, np.allclose(A.T <span class="op">@</span> A <span class="op">@</span> face, w[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> face))</span>
+<span id="cb249-22"><a href="#cb249-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 [0.894 0.447]</span></span>
+<span id="cb249-23"><a href="#cb249-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 2 [0.781 0.625]</span></span>
+<span id="cb249-24"><a href="#cb249-24" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 [0.733 0.68 ]</span></span>
+<span id="cb249-25"><a href="#cb249-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 4 [0.716 0.698]</span></span>
+<span id="cb249-26"><a href="#cb249-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 5 [0.71  0.704]</span></span>
+<span id="cb249-27"><a href="#cb249-27" aria-hidden="true" tabindex="-1"></a><span class="co"># lambda = 3.0</span></span>
+<span id="cb249-28"><a href="#cb249-28" aria-hidden="true" tabindex="-1"></a><span class="co"># small: [92.667 86.572 84.844]</span></span>
+<span id="cb249-29"><a href="#cb249-29" aria-hidden="true" tabindex="-1"></a><span class="co"># big:   [92.667 86.572 84.844]</span></span>
+<span id="cb249-30"><a href="#cb249-30" aria-hidden="true" tabindex="-1"></a><span class="co"># check: True</span></span></code></pre></div>
+<h2 id="7-common-mistakes-6">7. Common mistakes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>student says</th>
+<th>the truth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"PCA removes pixels"</td>
+<td>It keeps <strong>mixes</strong> of all the pixels. Every eigenface uses all 4,096.</td>
+</tr>
+<tr class="even">
+<td>"I'll fit PCA on all 400 photos, it's only unsupervised"</td>
+<td>The test photos would shape the eigenfaces — a leak (Lesson 05). Fit on train only.</td>
+</tr>
+<tr class="odd">
+<td>"My eigenvector has the opposite sign from numpy's, it's wrong"</td>
+<td>v and −v are the same direction. Compare up to sign.</td>
+</tr>
+<tr class="even">
+<td>"More components is always better"</td>
+<td>The last ones are noise. Choose k on validation.</td>
+</tr>
+<tr class="odd">
+<td>"Power iteration found the 2nd one too"</td>
+<td>Only after deflation; without it, every loop finds the 1st again.</td>
+</tr>
+<tr class="even">
+<td>"The Gram trick is an approximation"</td>
+<td>It is exact: the same eigenvalues, and Aᵀ·v is exactly the big eigenvector.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-summary-32">📝 Summary</h2>
+<blockquote>
+<ul>
+<li>Neighbouring pixels repeat each other, so faces live near a <strong>small number of directions</strong>.</li>
+<li><strong>PCA</strong>: centre the photos; the directions of the biggest spread are the top eigenvectors of Aᵀ·A.</li>
+<li><strong>Power iteration</strong>: v = G·v, normalise, repeat; λ = v·G·v. <strong>Deflation</strong> (G − λ·v·vᵀ) gives the next one. The eigenvalue ratio decides the speed.</li>
+<li><strong>Gram trick</strong>: eigenvectors of the small A·Aᵀ (240 × 240), times Aᵀ → the eigenfaces. Exact, and 6.8 s → 0.008 s.</li>
+<li>A photo → k numbers (projections); back → average + Σ numbers × eigenfaces. k = 50 keeps 85 % of the spread.</li>
+<li>A high <strong>reconstruction error</strong> means "not a face" — one guard of two (the Haar detector is the other).</li>
+</ul>
+</blockquote>
+<h2 id="8-activities-6">8. Activities</h2>
+<ol type="1">
+<li><strong>Human power iteration (10 min).</strong> Pairs: one student holds G = [[2, 1], [1, 2]] on paper, the other a vector. Multiply, normalise (a calculator is fine), pass it back. Who reaches (0.707, 0.707) first from (0, 1)? From (1, −1)? (Trick: (1, −1) is the other eigenvector — it never moves.)</li>
+<li><strong>Predict, then run (10 min).</strong> <code>python visualize.py --only rebuild</code>. Before running, guess the error at k = 1 and k = 50. Then change the noise to a black image (<code>np.zeros</code>). Is it refused?</li>
+<li><strong>Your own eigenfaces (15 min, Ryan).</strong> In the stage-2 notebook, draw the first 8 Olivetti eigenfaces and give each a name ("light from the left", "glasses" …). Put them in the book with the AT&amp;T credit.</li>
+</ol>
+<h2 id="9-do-it-yourself-6">9. Do it yourself</h2>
+<details><summary>1. 🟢 A photo has 64 × 64 pixels. With k = 50, how many numbers describe it, and by what factor is that smaller?</summary>
+
+<p>50 instead of 4,096 → about 82 times fewer.</p>
+</details>
+
+<details><summary>2. 🟡 G = [[3, 0], [0, 1]], start v = (1, 1)/√2. Do two steps of power iteration. Where is it going?</summary>
+
+<p>G·v ∝ (3, 1) → (0.949, 0.316); G·v ∝ (2.846, 0.316) → (0.994, 0.110). It goes to (1, 0), λ = 3. Each step shrinks the y part by 1/3.</p>
+</details>
+
+<details><summary>3. 🟡 With 240 photos, how many eigenfaces can have a non-zero eigenvalue? Why?</summary>
+
+<p>At most 239: the small matrix is 240 × 240, and centring removes one more (the 240 centred photos add up to zero). This is also why the Gram trick loses nothing — the big matrix has no more non-zero eigenvalues than the small one.</p>
+</details>
+
+<details><summary>4. 🔴 Ryan adds 10 new people (60 photos), forgets to re-fit PCA and only retrains softmax. What goes wrong?</summary>
+
+<p>The eigenfaces describe how the old 40 people differ. New faces are still described (any face can be projected), but less well, and the mean and spreads are from the old photos. The reconstruction errors of the new people may also be higher, so the <code>not_a_face</code> threshold could refuse them. Re-fit PCA, then retrain softmax, then choose the thresholds again — in that order, which is what <code>train.py</code> does.</p>
+</details>
+
+<details><summary>5. 🔴 Why is v·G·v the eigenvalue?</summary>
+
+<p>If G·v = λ·v and ‖v‖ = 1, then v·G·v = v·(λ·v) = λ·(v·v) = λ·1 = λ.</p>
+</details>
+
+<details><summary>🎓 For the defence: why is the best direction an eigenvector?</summary>
+
+<p>We want the u with ‖u‖ = 1 that makes the spread <code>uᵀ·C·u</code> biggest (C = Aᵀ·A / N). Write u as a mix of C's eigenvectors (they are at right angles to each other because C is symmetric): u = Σ cᵢ·eᵢ with Σ cᵢ² = 1. Then uᵀ·C·u = Σ λᵢ·cᵢ². That is an average of the eigenvalues with weights cᵢ², so it is largest when all the weight is on the biggest λ: u = e₁. The second-best direction at a right angle to e₁ is e₂, and so on.</p>
+</details>
+
+<h2 id="10-in-your-project-6">10. In your project</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>ml/pca.py</code> → <code>PCA.fit</code>, <code>PCA.recon_error</code>, <code>PCA.explained</code> · <code>ml/power_iteration.py</code> → <code>top_eigen</code> · theory <a href="../../14_FaceID/01_theory/02_pca_gram_trick.md"><code>02_pca_gram_trick</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="-watch--explore-34">🎬 Watch &amp; explore</h2>
+<ul>
+<li><em>Principal component analysis, step by step</em> — <a href="https://www.youtube.com/results?search_query=StatQuest+PCA+step+by+step">search on YouTube</a></li>
+<li><em>Eigenvectors and eigenvalues</em> (3Blue1Brown, Essence of linear algebra) — <a href="https://www.youtube.com/results?search_query=3blue1brown+eigenvectors+and+eigenvalues">search on YouTube</a></li>
+<li><em>Eigenfaces</em> — <a href="https://www.youtube.com/results?search_query=eigenfaces+face+recognition+explained">search on YouTube</a></li>
+<li>Turk and Pentland, <em>Eigenfaces for Recognition</em> (1991) — the original paper, readable after this lesson</li>
+<li>The Olivetti faces: AT&amp;T Laboratories Cambridge — credit them wherever their photos appear</li>
+</ul>
+<a id="35_elo_ratings"></a><h1 id="lesson-35--elo-ratings-one-number-per-team-learned-one-match-at-a-time">Lesson 35 — Elo ratings: one number per team, learned one match at a time</h1>
+<blockquote>
+<p><strong>For:</strong> Dani (MatchPredict stage 2)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 00 (powers, logs), Lesson 12 (the sigmoid and log-loss)  ·  <strong>After this:</strong> the Elo chapter of the book</p>
+</blockquote>
+<p><strong>In one sentence:</strong> every team has a rating; the gap between two ratings gives the expected result; after the match each rating moves by K × (what happened − what was expected) — and that small rule is exactly one step of gradient descent on the log-loss of Lesson 12.</p>
+<h2 id="️-the-map-of-this-lesson-33">🗺️ The map of this lesson</h2>
+<pre class="mermaid">flowchart LR
+    A[&quot;1 · The gap → the&lt;br/&gt;expected score&quot;] --&gt; B[&quot;2 · The update:&lt;br/&gt;K × (S − E)&quot;]
+    B --&gt; C[&quot;3 · Home advantage&lt;br/&gt;and time order&quot;]
+    C --&gt; D[&quot;4 · Choosing K&quot;]
+    D --&gt; E[&quot;5 · Elo is gradient&lt;br/&gt;descent&quot;]
+    E --&gt; F[&quot;6 · From one number&lt;br/&gt;to three probabilities&quot;]</pre>
+<h2 id="the-story-35">The story</h2>
+<blockquote>
+<p>Israel plays Norway at home. Who will win? A fan says "Norway, they have Haaland". A table of last year's results says almost nothing — the two teams never met. Dani needs <strong>one number per team</strong> that says how strong it is <strong>today</strong>, made from every international match since 1872: 50,093 of them. The number must go up after a surprise win, down after a shameful loss, and hardly move when the favourite beats a weak team as expected. That is the <strong>Elo rating</strong>, invented in the 1960s for chess, and today used for football, video games and dating apps.</p>
+</blockquote>
+<h3 id="-real-world-32">🌍 Real world</h3>
+<ul>
+<li><strong>Chess</strong>: the FIDE rating of every player is an Elo rating. A grandmaster is about 2500; Magnus Carlsen reached 2882.</li>
+<li><strong>Online games</strong> (chess.com, League of Legends, Counter-Strike) match you with players of a similar rating so games are close — "matchmaking rating" is Elo or a close relative.</li>
+<li><strong>eloratings.net</strong> keeps World Football Elo Ratings for national teams — the same idea as Dani's project.</li>
+<li>Some dating apps were reported to rank profiles with an Elo-like score.</li>
+</ul>
+<h2 id="words-you-need-35">Words you need</h2>
+<table>
+<thead>
+<tr class="header">
+<th>word</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>rating R</strong></td>
+<td>one number per team; everyone starts at 1500</td>
+</tr>
+<tr class="even">
+<td><strong>gap d</strong></td>
+<td>home rating − away rating (+ the home bonus H, unless the ground is neutral)</td>
+</tr>
+<tr class="odd">
+<td><strong>expected score E</strong></td>
+<td>what the home team "should" get: 1 for a win, ½ for a draw, 0 for a loss, on average</td>
+</tr>
+<tr class="even">
+<td><strong>actual score S</strong></td>
+<td>what it got: 1, 0.5 or 0</td>
+</tr>
+<tr class="odd">
+<td><strong>K</strong></td>
+<td>how big one update is (Dani: 40)</td>
+</tr>
+<tr class="even">
+<td><strong>H</strong></td>
+<td>the home advantage, in rating points (Dani: 100)</td>
+</tr>
+<tr class="odd">
+<td><strong>zero-sum</strong></td>
+<td>what one team gains, the other loses — the total never changes</td>
+</tr>
+<tr class="even">
+<td><strong>log-loss</strong></td>
+<td>the penalty for a probability that turned out wrong (Lesson 12)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-the-gap-gives-the-expected-score">1. The gap gives the expected score</h2>
+<p><img src="35_elo_ratings/figs/expected_curve.png" alt="the expected score" /></p>
+<pre><code>E = 1 / (1 + 10^(−d / 400))</code></pre>
+<p>It is the sigmoid of Lesson 12 in a different unit: instead of e^(−z) it uses 10^(−d/400). The numbers to remember:</p>
+<table>
+<thead>
+<tr class="header">
+<th>d</th>
+<th>E</th>
+<th>in words</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0.50</td>
+<td>equal teams</td>
+</tr>
+<tr class="even">
+<td>+100</td>
+<td>0.64</td>
+<td>the home bonus alone</td>
+</tr>
+<tr class="odd">
+<td>+200</td>
+<td>0.76</td>
+<td>about 3 to 1</td>
+</tr>
+<tr class="even">
+<td>+400</td>
+<td>0.91</td>
+<td>10 to 1 — the meaning of "400"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="️-by-hand-1">✍️ By hand</h3>
+<p>Israel 1699, Norway 1905, in Israel: d = 1699 − 1905 + 100 = <strong>−106</strong>. 10^(106/400) = 10^0.265 = 1.841 → E = 1 / (1 + 1.841) = <strong>0.352</strong>. Israel "should" get about a third of a point.</p>
+<h2 id="2-the-update-k--what-happened--what-was-expected">2. The update: K × (what happened − what was expected)</h2>
+<p><img src="35_elo_ratings/figs/one_update.png" alt="one match, three updates" /></p>
+<pre><code>change = K × (S − E)
+R_home = R_home + change
+R_away = R_away − change</code></pre>
+<p>With K = 40 and E = 0.352:</p>
+<table>
+<thead>
+<tr class="header">
+<th>result</th>
+<th>S</th>
+<th>change for Israel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Israel wins</td>
+<td>1</td>
+<td>40 × (1 − 0.352) = <strong>+25.9</strong></td>
+</tr>
+<tr class="even">
+<td>draw</td>
+<td>0.5</td>
+<td>40 × (0.5 − 0.352) = <strong>+5.9</strong></td>
+</tr>
+<tr class="odd">
+<td>Norway wins</td>
+<td>0</td>
+<td>40 × (0 − 0.352) = <strong>−14.1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A surprise moves the ratings a lot; the expected result moves them a little. Even a draw is good news for the underdog. And whatever Israel gains, Norway loses — the total stays the same (<code>test_elo_zero_sum</code>).</p>
+<div class="sourceCode" id="cb253"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb253-1"><a href="#cb253-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> update(<span class="va">self</span>, match):</span>
+<span id="cb253-2"><a href="#cb253-2" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> <span class="va">self</span>.diff(match.home, match.away, match.neutral)</span>
+<span id="cb253-3"><a href="#cb253-3" aria-hidden="true" tabindex="-1"></a>    change <span class="op">=</span> <span class="va">self</span>.k_of(match) <span class="op">*</span> (score(match) <span class="op">-</span> expected(d))</span>
+<span id="cb253-4"><a href="#cb253-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">self</span>.ratings[match.home] <span class="op">=</span> <span class="va">self</span>.rating(match.home) <span class="op">+</span> change</span>
+<span id="cb253-5"><a href="#cb253-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">self</span>.ratings[match.away] <span class="op">=</span> <span class="va">self</span>.rating(match.away) <span class="op">-</span> change</span>
+<span id="cb253-6"><a href="#cb253-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> d                                  <span class="co"># the gap from BEFORE the result</span></span></code></pre></div>
+<h2 id="3-home-advantage-and-the-order-of-time">3. Home advantage, and the order of time</h2>
+<p><strong>H = 100</strong>: before the match the home team is treated as 100 points stronger. On a neutral ground (<code>neutral = True</code>, most World Cup matches) the bonus is 0. Dani's grid tried H ∈ {0, 50, 100, 150}; the worst of all 40 settings (0.9087) had no home bonus at all (H = 0).</p>
+<p><strong>Time order is the whole point.</strong> <code>EloRater.run</code> goes through the matches in date order, and <code>update</code> returns the gap <strong>from before the match</strong>. So the gap used to predict match i was made only from matches before i — the model never sees the future (<code>test_no_future</code>). Shuffling the matches would be a leak (Lesson 05): the rating would already "know" the result.</p>
+<p><img src="35_elo_ratings/figs/ratings_time.png" alt="ratings over time" /></p>
+<h2 id="4-choosing-k">4. Choosing K</h2>
+<p><img src="35_elo_ratings/figs/k_effect.png" alt="the choice of K" /></p>
+<p>K is a trade-off:</p>
+<ul>
+<li><strong>small K</strong> (10): smooth, but slow — a team that really got better needs years to be noticed;</li>
+<li><strong>big K</strong> (120): fast, but nervous — one lucky win sends the rating up 40 points.</li>
+</ul>
+<p>Dani tried K ∈ {20, 30, 40, 60, 80} with every H, and also "K by importance" (World Cup × 1.5, friendlies × 0.5). The rule: the lowest <strong>log-loss on the validation years</strong> (2016–2019). The winner: <strong>K = 40, H = 100, the same K for every match</strong> (0.8905). K by importance was close (0.8925) but not better — a fair result to report in the book, not hide.</p>
+<h2 id="5-elo-is-gradient-descent">5. Elo is gradient descent</h2>
+<p>Lesson 12's log-loss for one match, with E as the predicted probability:</p>
+<pre><code>loss = −[ S · ln E + (1 − S) · ln(1 − E) ]</code></pre>
+<p>Its slope with respect to the home team's rating (the chain rule, as in Lesson 12) is:</p>
+<pre><code>∂loss / ∂R_home = −(S − E) · ln(10) / 400</code></pre>
+<p>One gradient-descent step <code>R = R − lr × slope</code> is therefore <code>R = R + lr · ln(10)/400 · (S − E)</code>. With <strong>lr = 400 · K / ln(10)</strong> that is exactly <code>R + K · (S − E)</code>. <strong>The Elo update is one step of gradient descent on the log-loss, one match at a time</strong> — online learning, decades before the words "machine learning" were popular. Dani's <code>test_elo_update_is_a_gradient_step</code> checks it numerically.</p>
+<h2 id="6-from-one-number-to-three-probabilities">6. From one number to three probabilities</h2>
+<p><img src="35_elo_ratings/figs/three_outcomes.png" alt="three outcomes" /></p>
+<p>E is one number: "Israel's expected score is 0.352". But a draw is a real result in football, and the app must show three probabilities. Dani tried three models on the same gap d:</p>
+<table>
+<thead>
+<tr class="header">
+<th>model</th>
+<th>test log-loss</th>
+<th>test accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>frequencies (always the same 3 numbers)</td>
+<td>1.0507</td>
+<td>47.7 %</td>
+</tr>
+<tr class="even">
+<td>Elo + a fixed draw share</td>
+<td>0.8939</td>
+<td>60.4 %</td>
+</tr>
+<tr class="odd">
+<td><strong>Elo + softmax</strong> (Lesson 20) on d/400 and abs(d)/400</td>
+<td><strong>0.8726</strong></td>
+<td>60.4 %</td>
+</tr>
+</tbody>
+</table>
+<p>The softmax gets two inputs: the gap, and its <strong>size</strong> — close games end in a draw more often, whichever side is stronger. That is why the draw curve peaks at d ≈ 0. For Israel–Norway in Israel the app says <strong>home 0.246, draw 0.274, away 0.480</strong>.</p>
+<h2 id="-worked-example-two-matches-and-the-same-step-as-gradient-descent">🧪 Worked example: two matches, and the same step as gradient descent</h2>
+<div class="sourceCode" id="cb256"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb256-1"><a href="#cb256-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb256-2"><a href="#cb256-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb256-3"><a href="#cb256-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> expected(d):</span>
+<span id="cb256-4"><a href="#cb256-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">10</span> <span class="op">**</span> (<span class="op">-</span>d <span class="op">/</span> <span class="dv">400</span>))</span>
+<span id="cb256-5"><a href="#cb256-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb256-6"><a href="#cb256-6" aria-hidden="true" tabindex="-1"></a>ratings <span class="op">=</span> {<span class="st">&quot;Israel&quot;</span>: <span class="dv">1699</span>, <span class="st">&quot;Norway&quot;</span>: <span class="dv">1905</span>}</span>
+<span id="cb256-7"><a href="#cb256-7" aria-hidden="true" tabindex="-1"></a>K, H <span class="op">=</span> <span class="dv">40</span>, <span class="dv">100</span></span>
+<span id="cb256-8"><a href="#cb256-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb256-9"><a href="#cb256-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> play(home, away, s, neutral<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb256-10"><a href="#cb256-10" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> ratings[home] <span class="op">-</span> ratings[away] <span class="op">+</span> (<span class="dv">0</span> <span class="cf">if</span> neutral <span class="cf">else</span> H)</span>
+<span id="cb256-11"><a href="#cb256-11" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> expected(d)</span>
+<span id="cb256-12"><a href="#cb256-12" aria-hidden="true" tabindex="-1"></a>    change <span class="op">=</span> K <span class="op">*</span> (s <span class="op">-</span> e)</span>
+<span id="cb256-13"><a href="#cb256-13" aria-hidden="true" tabindex="-1"></a>    ratings[home] <span class="op">+=</span> change</span>
+<span id="cb256-14"><a href="#cb256-14" aria-hidden="true" tabindex="-1"></a>    ratings[away] <span class="op">-=</span> change</span>
+<span id="cb256-15"><a href="#cb256-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>home<span class="sc">}</span><span class="ss"> v </span><span class="sc">{</span>away<span class="sc">}</span><span class="ss">: d = </span><span class="sc">{</span>d<span class="sc">:.0f}</span><span class="ss">, E = </span><span class="sc">{</span>e<span class="sc">:.3f}</span><span class="ss">, S = </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss"> -&gt; change </span><span class="sc">{</span>change<span class="sc">:+.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb256-16"><a href="#cb256-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb256-17"><a href="#cb256-17" aria-hidden="true" tabindex="-1"></a>play(<span class="st">&quot;Israel&quot;</span>, <span class="st">&quot;Norway&quot;</span>, <span class="dv">1</span>)        <span class="co"># a surprise home win</span></span>
+<span id="cb256-18"><a href="#cb256-18" aria-hidden="true" tabindex="-1"></a>play(<span class="st">&quot;Norway&quot;</span>, <span class="st">&quot;Israel&quot;</span>, <span class="dv">1</span>)        <span class="co"># the return match in Norway</span></span>
+<span id="cb256-19"><a href="#cb256-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({t: <span class="bu">round</span>(r, <span class="dv">1</span>) <span class="cf">for</span> t, r <span class="kw">in</span> ratings.items()}, <span class="st">&quot;sum:&quot;</span>, <span class="bu">round</span>(<span class="bu">sum</span>(ratings.values()), <span class="dv">1</span>))</span>
+<span id="cb256-20"><a href="#cb256-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb256-21"><a href="#cb256-21" aria-hidden="true" tabindex="-1"></a>d, s <span class="op">=</span> <span class="op">-</span><span class="dv">106</span>, <span class="dv">1</span>                      <span class="co"># the same first match, as gradient descent</span></span>
+<span id="cb256-22"><a href="#cb256-22" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> expected(d)</span>
+<span id="cb256-23"><a href="#cb256-23" aria-hidden="true" tabindex="-1"></a>grad <span class="op">=</span> <span class="op">-</span>(s <span class="op">-</span> e) <span class="op">*</span> math.log(<span class="dv">10</span>) <span class="op">/</span> <span class="dv">400</span>            <span class="co"># d(loss)/d(rating of Israel)</span></span>
+<span id="cb256-24"><a href="#cb256-24" aria-hidden="true" tabindex="-1"></a>lr <span class="op">=</span> K <span class="op">*</span> <span class="dv">400</span> <span class="op">/</span> math.log(<span class="dv">10</span>)</span>
+<span id="cb256-25"><a href="#cb256-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;gradient step: </span><span class="sc">{</span><span class="op">-</span>lr <span class="op">*</span> grad<span class="sc">:+.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb256-26"><a href="#cb256-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Israel v Norway: d = -106, E = 0.352, S = 1 -&gt; change +25.9</span></span>
+<span id="cb256-27"><a href="#cb256-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Norway v Israel: d = 254, E = 0.812, S = 1 -&gt; change +7.5</span></span>
+<span id="cb256-28"><a href="#cb256-28" aria-hidden="true" tabindex="-1"></a><span class="co"># {&#39;Israel&#39;: 1717.4, &#39;Norway&#39;: 1886.6} sum: 3604.0</span></span>
+<span id="cb256-29"><a href="#cb256-29" aria-hidden="true" tabindex="-1"></a><span class="co"># gradient step: +25.9</span></span></code></pre></div>
+<h2 id="7-common-mistakes-7">7. Common mistakes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>student says</th>
+<th>the truth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"I'll compute the ratings once from all the matches, then split train/test"</td>
+<td>The ratings would contain the test results. Run in time order; use the gap from before each match.</td>
+</tr>
+<tr class="even">
+<td>"E = 0.35 means a 35 % chance that Israel wins"</td>
+<td>E is the expected <strong>score</strong>; draws count ½. The chance of a win is lower (0.246).</td>
+</tr>
+<tr class="odd">
+<td>"A bigger K learns faster, so it's better"</td>
+<td>Faster and noisier. Choose K on validation.</td>
+</tr>
+<tr class="even">
+<td>"A new team starts at 1500, so it's average"</td>
+<td>It's unknown, not average. Its first matches move it a lot — say so in the book.</td>
+</tr>
+<tr class="odd">
+<td>"K by importance must be better, it's smarter"</td>
+<td>Dani measured it: 0.8925 vs 0.8905. Report what was measured.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-summary-33">📝 Summary</h2>
+<blockquote>
+<ul>
+<li><strong>E = 1 / (1 + 10^(−d/400))</strong>, d = R_home − R_away + H. 400 points = 10 to 1.</li>
+<li><strong>Update</strong>: change = K × (S − E); the home team gets +change, the away team −change (zero-sum).</li>
+<li>Run the matches <strong>in time order</strong>; the gap used for a prediction comes from before the match.</li>
+<li><strong>K</strong> trades speed for noise; Dani's validation chose K = 40, H = 100.</li>
+<li>Elo's update is <strong>one gradient-descent step on the log-loss</strong> with lr = 400·K / ln 10.</li>
+<li>A softmax on [d/400, |d|/400] turns the gap into home / draw / away (test log-loss 0.8726).</li>
+</ul>
+</blockquote>
+<h2 id="8-activities-7">8. Activities</h2>
+<ol type="1">
+<li><strong>The class league (15 min).</strong> Every student starts at 1500. Play rock-paper-scissors (best of 3) in random pairs; update with K = 40 on the board after each game. After 4 rounds, does the board order match who is good at the game?</li>
+<li><strong>Predict, then run (10 min).</strong> Before running <code>python visualize.py --only k_effect</code>, sketch what Israel's line looks like with K = 10 and K = 120. Then try K = 400.</li>
+<li><strong>Break it on purpose (10 min, Dani).</strong> In a copy of the notebook, shuffle the matches before <code>run</code> and measure the test log-loss. Why does it look <em>better</em>? (Lesson 05.)</li>
+</ol>
+<h2 id="9-do-it-yourself-7">9. Do it yourself</h2>
+<details><summary>1. 🟢 Two teams of 1500 meet on a neutral ground. What is E? What does the winner gain with K = 40?</summary>
+
+<p>d = 0 → E = 0.5. The winner gains 40 × (1 − 0.5) = <strong>20</strong>, the loser loses 20.</p>
+</details>
+
+<details><summary>2. 🟡 Spain (2166) plays Israel (1699) in Spain. What is E, and what does Spain gain if it wins?</summary>
+
+<p>d = 2166 − 1699 + 100 = 567 → 10^(−567/400) = 10^(−1.42) = 0.038 → E = 1/1.038 = <strong>0.963</strong>. A win gives 40 × 0.037 = <strong>+1.5</strong>. An expected win is worth almost nothing.</p>
+</details>
+
+<details><summary>3. 🟡 Why does the sum of all the ratings never change?</summary>
+
+<p>Every update adds <code>change</code> to one team and subtracts the same <code>change</code> from the other. Only a new team joining (at 1500) changes the total.</p>
+</details>
+
+<details><summary>4. 🔴 Dani's validation years are 2016–2019, the test years 2020 on. The Elo ratings are computed over all the matches, including the test years. Is that a leak?</summary>
+
+<p>No, because of the time order: the gap for a 2021 match is computed <strong>before</strong> that match, from earlier matches only. Each match's result enters the ratings only after its own prediction was recorded. What <em>would</em> leak is choosing K or H by the test log-loss — Dani chose them on validation, and opened the test years once.</p>
+</details>
+
+<details><summary>🎓 For the defence: why 10 and 400, and not e and 1?</summary>
+
+<p>Only the unit changes. 1 / (1 + 10^(−d/400)) = 1 / (1 + e^(−d · ln10 / 400)) — the sigmoid of z = d · ln(10)/400 ≈ d / 174. Arpad Elo chose the scale so that 400 points means 10 to 1, which is easy to say. Any scale works if K is scaled with it.</p>
+</details>
+
+<h2 id="10-in-your-project-7">10. In your project</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/elo.py</code> → <code>expected</code>, <code>EloRater.update</code>, <code>logistic_loss</code> · theory <a href="../../09_MatchPredict/01_theory/02_elo.md"><code>02_elo</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="-watch--explore-35">🎬 Watch &amp; explore</h2>
+<ul>
+<li><em>The Elo rating system</em> (Numberphile / chess channels) — <a href="https://www.youtube.com/results?search_query=elo+rating+system+explained">search on YouTube</a></li>
+<li>World Football Elo Ratings — <a href="https://www.eloratings.net/">eloratings.net</a></li>
+</ul>
+<a id="36_monte_carlo"></a><h1 id="lesson-36--monte-carlo-play-the-tournament-10000-times-and-count">Lesson 36 — Monte Carlo: play the tournament 10,000 times and count</h1>
+<blockquote>
+<p><strong>For:</strong> Dani (MatchPredict stage 5)  ·  <strong>Time:</strong> 1 × 45 min + 1 × 45 min lab <strong>Before:</strong> Lesson 35 (Elo and the three probabilities), Lesson 00 (probability, spread)  ·  <strong>After this:</strong> the Monte Carlo chapter of the book</p>
+</blockquote>
+<p><strong>In one sentence:</strong> when a question has too many possible paths to compute exactly — "who wins the World Cup?" — draw one random path using the model's probabilities, repeat it thousands of times, and count; the error shrinks like 1 / √(number of runs), so you can say how many runs are enough.</p>
+<h2 id="️-the-map-of-this-lesson-34">🗺️ The map of this lesson</h2>
+<pre class="mermaid">flowchart LR
+    A[&quot;1 · Darts and π:&lt;br/&gt;the idea&quot;] --&gt; B[&quot;2 · Draw one result&lt;br/&gt;from 3 probabilities&quot;]
+    B --&gt; C[&quot;3 · One whole&lt;br/&gt;tournament&quot;]
+    C --&gt; D[&quot;4 · Repeat and count&quot;]
+    D --&gt; E[&quot;5 · How many runs?&lt;br/&gt;√n&quot;]
+    E --&gt; F[&quot;6 · What the answer&lt;br/&gt;means&quot;]</pre>
+<h2 id="the-story-36">The story</h2>
+<blockquote>
+<p>The day before the World Cup 2022, a friend asks Dani: "What's Brazil's chance to win it?" The model knows any <strong>one</strong> match: Brazil v Serbia → home 0.707, draw 0.193, away 0.100. But the title needs 3 group matches, then 4 knockout matches against opponents that depend on <strong>who won the other matches</strong>. Only the 48 group matches already have 3⁴⁸ ≈ 8 × 10²² possible combinations of results — more than the grains of sand on Earth. Nobody can add them up. But a computer can <strong>play</strong> the whole tournament with dice in a fraction of a millisecond, then play it again, 10,000 times, and count how often Brazil lifts the cup.</p>
+</blockquote>
+<h3 id="-real-world-33">🌍 Real world</h3>
+<ul>
+<li><strong>The name</strong>: Monte Carlo is the casino city of Monaco. Scientists building the first computers in the 1940s used random sampling for problems too big to solve exactly, and named the method after the casino.</li>
+<li><strong>Weather forecasts</strong> run the same model 50 times with slightly different starting data; "70 % chance of rain" means 35 of the 50 runs had rain.</li>
+<li><strong>Banks and insurers</strong> simulate thousands of possible years to see how often they would lose money.</li>
+<li><strong>Sports sites</strong> publish "chance to win the league" tables made exactly like Dani's.</li>
+</ul>
+<h2 id="words-you-need-36">Words you need</h2>
+<table>
+<thead>
+<tr class="header">
+<th>word</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>simulation</strong></td>
+<td>playing out a process with random numbers instead of the real world</td>
+</tr>
+<tr class="even">
+<td><strong>run</strong></td>
+<td>one complete simulated tournament</td>
+</tr>
+<tr class="odd">
+<td><strong>random number generator (RNG)</strong></td>
+<td>a function that gives numbers between 0 and 1 that look random</td>
+</tr>
+<tr class="even">
+<td><strong>seed</strong></td>
+<td>the starting point of the RNG: the same seed gives the same "random" numbers, so results can be repeated</td>
+</tr>
+<tr class="odd">
+<td><strong>cumulative probabilities</strong></td>
+<td>running totals: (0.707, 0.193, 0.100) → (0.707, 0.900, 1.000)</td>
+</tr>
+<tr class="even">
+<td><strong>estimate</strong></td>
+<td>the count ÷ the number of runs — close to the true chance, not equal to it</td>
+</tr>
+<tr class="odd">
+<td><strong>standard error</strong></td>
+<td>how far the estimate typically is from the true chance: √(p(1 − p) / n)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-the-idea-darts-and-π">1. The idea: darts and π</h2>
+<p><img src="36_monte_carlo/figs/pi_darts.gif" alt="darts for pi" /></p>
+<p>Throw darts at random into a 2 × 2 square with a circle of radius 1 inside. The circle's area is π, the square's 4, so the share of darts inside is about π / 4. Count, multiply by 4: an estimate of π — from nothing but random numbers. With 10 darts it is poor; with 2,000 it is close. Every Monte Carlo method is this: <strong>a hard number = the share of random tries that land somewhere</strong>, plus an honest statement of how close it is.</p>
+<h2 id="2-drawing-one-result-from-three-probabilities">2. Drawing one result from three probabilities</h2>
+<p><img src="36_monte_carlo/figs/draw_outcome.png" alt="drawing an outcome" /></p>
+<p>Lay the three probabilities side by side on a line from 0 to 1. Pick a random number u between 0 and 1: where it falls is the result. Over many draws, Brazil wins 70.7 % of them — exactly what the model said.</p>
+<div class="sourceCode" id="cb258"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb258-1"><a href="#cb258-1" aria-hidden="true" tabindex="-1"></a>edges <span class="op">=</span> np.cumsum(sim.predict(home, away))          <span class="co"># (0.707, 0.900, 1.000)</span></span>
+<span id="cb258-2"><a href="#cb258-2" aria-hidden="true" tabindex="-1"></a>outcome <span class="op">=</span> <span class="bu">int</span>(np.searchsorted(edges, rng.random() <span class="op">*</span> edges[<span class="op">-</span><span class="dv">1</span>]))    <span class="co"># 0 home, 1 draw, 2 away</span></span>
+<span id="cb258-3"><a href="#cb258-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> knockout <span class="kw">and</span> outcome <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb258-4"><a href="#cb258-4" aria-hidden="true" tabindex="-1"></a>    outcome <span class="op">=</span> <span class="dv">0</span> <span class="cf">if</span> rng.random() <span class="op">&lt;</span> <span class="fl">0.5</span> <span class="cf">else</span> <span class="dv">2</span>        <span class="co"># a knockout draw goes to penalties: 50 / 50</span></span></code></pre></div>
+<p>That is Dani's <code>TournamentSimulator.play</code>. Two simplifications, to write in the book: penalties are a coin toss, and a tie in the group table is decided by a <strong>draw of lots</strong>, because the model predicts results, not goals.</p>
+<h2 id="3-one-whole-tournament">3. One whole tournament</h2>
+<pre class="mermaid">flowchart LR
+    G[&quot;GroupStage&lt;br/&gt;8 groups × 6 matches&lt;br/&gt;3 points a win, 1 a draw&quot;] --&gt;|top 2 of each,&lt;br/&gt;A1 v B2, B1 v A2 …| R16[&quot;KnockoutStage&lt;br/&gt;16 → 8&quot;]
+    R16 --&gt; QF[&quot;KnockoutStage&lt;br/&gt;8 → 4&quot;]
+    QF --&gt; SF[&quot;KnockoutStage&lt;br/&gt;4 → 2&quot;]
+    SF --&gt; F[&quot;KnockoutStage&lt;br/&gt;2 → 1: the champion&quot;]</pre>
+<p>Every stage does the same three things: make the fixtures, play them, say who goes on. Only the first and the last differ between a group stage and a knockout stage. That is the <strong>Template Method</strong> pattern: <code>Stage.play</code> is written once, and each subclass fills in <code>fixtures</code> and <code>advance</code>.</p>
+<div class="sourceCode" id="cb260"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb260-1"><a href="#cb260-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Stage(ABC):</span>
+<span id="cb260-2"><a href="#cb260-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> play(<span class="va">self</span>, teams, sim, rng):</span>
+<span id="cb260-3"><a href="#cb260-3" aria-hidden="true" tabindex="-1"></a>        results <span class="op">=</span> [(h, a, sim.play(h, a, rng, <span class="va">self</span>.knockout)) <span class="cf">for</span> h, a <span class="kw">in</span> <span class="va">self</span>.fixtures(teams)]</span>
+<span id="cb260-4"><a href="#cb260-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.advance(teams, results, rng)</span></code></pre></div>
+<p>A new kind of stage would be a new <code>Stage</code> subclass, not a change to the loop. <code>check_groups</code> refuses anything that isn't 2, 4, 8 or 16 groups of 4 different teams.</p>
+<h2 id="4-repeat-and-count">4. Repeat and count</h2>
+<div class="sourceCode" id="cb261"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb261-1"><a href="#cb261-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run(<span class="va">self</span>, runs, seed<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb261-2"><a href="#cb261-2" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb261-3"><a href="#cb261-3" aria-hidden="true" tabindex="-1"></a>    wins <span class="op">=</span> {t: <span class="dv">0</span> <span class="cf">for</span> g <span class="kw">in</span> <span class="va">self</span>.groups <span class="cf">for</span> t <span class="kw">in</span> g}</span>
+<span id="cb261-4"><a href="#cb261-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(runs):</span>
+<span id="cb261-5"><a href="#cb261-5" aria-hidden="true" tabindex="-1"></a>        teams <span class="op">=</span> GroupStage(<span class="va">self</span>.groups).play(<span class="va">None</span>, <span class="va">self</span>, rng)</span>
+<span id="cb261-6"><a href="#cb261-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="bu">len</span>(teams) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb261-7"><a href="#cb261-7" aria-hidden="true" tabindex="-1"></a>            teams <span class="op">=</span> KnockoutStage().play(teams, <span class="va">self</span>, rng)</span>
+<span id="cb261-8"><a href="#cb261-8" aria-hidden="true" tabindex="-1"></a>        wins[teams[<span class="dv">0</span>]] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb261-9"><a href="#cb261-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {t: w <span class="op">/</span> runs <span class="cf">for</span> t, w <span class="kw">in</span> <span class="bu">sorted</span>(wins.items(), key<span class="op">=</span><span class="kw">lambda</span> kv: <span class="op">-</span>kv[<span class="dv">1</span>])}</span></code></pre></div>
+<p>The model is asked about each pair <strong>once</strong>: the answer is kept in <code>self.cache</code>, because the same pair meets in thousands of runs. 10,000 World Cups take Dani's code about 2.3 seconds.</p>
+<p><img src="36_monte_carlo/figs/chances.png" alt="chances to win" /></p>
+<p>With the ratings from the day before the World Cup 2022: <strong>Brazil 25.9 %, Argentina 24.0 %</strong>, the Netherlands 9.8 %, Spain 8.4 % … <em>(The picture uses the report's rounded softmax weights, so its numbers can differ by a few tenths of a percent.)</em></p>
+<h2 id="5-how-many-runs-are-enough-the-n-rule">5. How many runs are enough? The √n rule</h2>
+<p><img src="36_monte_carlo/figs/convergence.png" alt="the estimate settling" /></p>
+<p>Each run is a coin toss with chance p ("Brazil wins it"). After n runs the share has a typical error of:</p>
+<pre><code>standard error = √( p · (1 − p) / n )</code></pre>
+<p>For p = 0.259: n = 100 → ±0.044; n = 1,000 → ±0.014; n = 10,000 → <strong>±0.0044</strong>. Measured with Dani's code, ten different seeds each: the spread of Brazil's estimate was 0.039, 0.014 and 0.0053 — the formula works. "± 2 standard errors" covers the true value about 95 % of the time, so Brazil's 25.9 % really means <strong>25.0 % to 26.8 %</strong>.</p>
+<p><strong>The price of precision</strong>: 10 times more accurate needs <strong>100 times</strong> more runs (the square root). 10,000 runs (±0.9 points) is plenty to compare teams; 50,000 (the server's limit, <code>MAX_SIM_RUNS</code>) gives ±0.4 points and takes about 11 seconds.</p>
+<p><strong>The seed.</strong> <code>run(runs, seed)</code> with the same seed gives exactly the same answer — so the book's numbers can be checked and the tests don't flicker. Different seeds give different answers within the error above; that is not a bug.</p>
+<h2 id="6-what-the-answer-means--and-doesnt">6. What the answer means — and doesn't</h2>
+<p>Argentina won the 2022 World Cup; the model gave it 24.0 %. Was the model wrong? <strong>One event cannot tell.</strong> Something with a 24 % chance happens about once in four tries. A good model is one whose 24 %s come true about 24 % of the time over <strong>many</strong> predictions — that is calibration (Lesson 14, Dani's stage 4), measured on thousands of matches, not on one final. Also be honest about what the simulation inherits: if the match probabilities are wrong, 10,000 runs of a wrong model give a very precise wrong answer. Monte Carlo removes the counting problem, not the modelling problem.</p>
+<h2 id="-worked-example-a-small-knockout-you-can-also-solve-exactly">🧪 Worked example: a small knockout you can also solve exactly</h2>
+<div class="sourceCode" id="cb263"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb263-1"><a href="#cb263-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb263-2"><a href="#cb263-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb263-3"><a href="#cb263-3" aria-hidden="true" tabindex="-1"></a>rating <span class="op">=</span> {<span class="st">&quot;A&quot;</span>: <span class="dv">2100</span>, <span class="st">&quot;B&quot;</span>: <span class="dv">1900</span>, <span class="st">&quot;C&quot;</span>: <span class="dv">2000</span>, <span class="st">&quot;D&quot;</span>: <span class="dv">1800</span>}</span>
+<span id="cb263-4"><a href="#cb263-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb263-5"><a href="#cb263-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> p_win(x, y):                       <span class="co"># neutral ground, no draws (a knockout)</span></span>
+<span id="cb263-6"><a href="#cb263-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="dv">10</span> <span class="op">**</span> ((rating[y] <span class="op">-</span> rating[x]) <span class="op">/</span> <span class="dv">400</span>))</span>
+<span id="cb263-7"><a href="#cb263-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb263-8"><a href="#cb263-8" aria-hidden="true" tabindex="-1"></a>exact <span class="op">=</span> p_win(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>) <span class="op">*</span> (p_win(<span class="st">&quot;C&quot;</span>, <span class="st">&quot;D&quot;</span>) <span class="op">*</span> p_win(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;C&quot;</span>) <span class="op">+</span> p_win(<span class="st">&quot;D&quot;</span>, <span class="st">&quot;C&quot;</span>) <span class="op">*</span> p_win(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;D&quot;</span>))</span>
+<span id="cb263-9"><a href="#cb263-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;exact: </span><span class="sc">{</span>exact<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb263-10"><a href="#cb263-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb263-11"><a href="#cb263-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> play(x, y):</span>
+<span id="cb263-12"><a href="#cb263-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="cf">if</span> random.random() <span class="op">&lt;</span> p_win(x, y) <span class="cf">else</span> y</span>
+<span id="cb263-13"><a href="#cb263-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb263-14"><a href="#cb263-14" aria-hidden="true" tabindex="-1"></a>random.seed(<span class="dv">42</span>)</span>
+<span id="cb263-15"><a href="#cb263-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> runs <span class="kw">in</span> (<span class="dv">100</span>, <span class="dv">1_000</span>, <span class="dv">10_000</span>, <span class="dv">100_000</span>):</span>
+<span id="cb263-16"><a href="#cb263-16" aria-hidden="true" tabindex="-1"></a>    titles <span class="op">=</span> <span class="bu">sum</span>(play(play(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>), play(<span class="st">&quot;C&quot;</span>, <span class="st">&quot;D&quot;</span>)) <span class="op">==</span> <span class="st">&quot;A&quot;</span> <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(runs))</span>
+<span id="cb263-17"><a href="#cb263-17" aria-hidden="true" tabindex="-1"></a>    se <span class="op">=</span> (exact <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> exact) <span class="op">/</span> runs) <span class="op">**</span> <span class="fl">0.5</span></span>
+<span id="cb263-18"><a href="#cb263-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>runs<span class="sc">:&gt;7}</span><span class="ss"> runs: </span><span class="sc">{</span>titles <span class="op">/</span> runs<span class="sc">:.4f}</span><span class="ss">   (expected error about ±</span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> se<span class="sc">:.4f}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb263-19"><a href="#cb263-19" aria-hidden="true" tabindex="-1"></a><span class="co"># exact: 0.5244</span></span>
+<span id="cb263-20"><a href="#cb263-20" aria-hidden="true" tabindex="-1"></a><span class="co">#     100 runs: 0.4400   (expected error about ±0.0999)</span></span>
+<span id="cb263-21"><a href="#cb263-21" aria-hidden="true" tabindex="-1"></a><span class="co">#    1000 runs: 0.5200   (expected error about ±0.0316)</span></span>
+<span id="cb263-22"><a href="#cb263-22" aria-hidden="true" tabindex="-1"></a><span class="co">#   10000 runs: 0.5156   (expected error about ±0.0100)</span></span>
+<span id="cb263-23"><a href="#cb263-23" aria-hidden="true" tabindex="-1"></a><span class="co">#  100000 runs: 0.5242   (expected error about ±0.0032)</span></span></code></pre></div>
+<p>With 4 teams the exact answer is one line. With 32 it is impossible — but the simulation code would hardly change. That is also how to <strong>test</strong> a simulator: on a small case with a known answer (Dani's <code>test_equal_teams_have_equal_chances</code>: 8 equal teams must each win about 1/8).</p>
+<h2 id="7-common-mistakes-8">7. Common mistakes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>student says</th>
+<th>the truth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"The simulation says 25.9 %, so that's the chance"</td>
+<td>It's an estimate: 25.9 % ± 0.9. Give the error bar.</td>
+</tr>
+<tr class="even">
+<td>"Different seeds gave different numbers, there's a bug"</td>
+<td>Expected, within √(p(1−p)/n). Fix the seed to repeat a result.</td>
+</tr>
+<tr class="odd">
+<td>"A million runs makes the prediction accurate"</td>
+<td>It makes the <strong>counting</strong> accurate. The model's errors stay.</td>
+</tr>
+<tr class="even">
+<td>"Argentina won, so the model was wrong"</td>
+<td>One event can't judge a probability. Check calibration over many matches.</td>
+</tr>
+<tr class="odd">
+<td>"I'll call the model inside the loop for every match"</td>
+<td>Same pair, same answer: cache it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-summary-34">📝 Summary</h2>
+<blockquote>
+<ul>
+<li><strong>Monte Carlo</strong>: play the random process many times; the share of runs where something happens estimates its chance.</li>
+<li>One match: lay the probabilities on [0, 1], draw u, see where it falls (<code>cumsum</code> + <code>searchsorted</code>).</li>
+<li>One tournament: group stage, then knockouts until one team is left (Template Method: <code>fixtures</code> + <code>advance</code>).</li>
+<li><strong>Error = √(p(1 − p) / n)</strong>: 10,000 runs → ±0.4 points (one standard error); 10× more precise costs 100× more runs.</li>
+<li>A fixed <strong>seed</strong> makes results repeatable. The simulation is only as good as the match model.</li>
+</ul>
+</blockquote>
+<h2 id="8-activities-8">8. Activities</h2>
+<ol type="1">
+<li><strong>Dice tournament (15 min).</strong> Four "teams" in the class, each with a card of ratings. Use a phone's random number (or two dice) to play semi-finals and a final. Each pair of students plays 10 tournaments; put all the counts on the board. Does the class total get close to the exact answer from the worked example?</li>
+<li><strong>Darts (5 min).</strong> <code>python visualize.py --only pi_darts</code> — then change the number of darts to 100,000. How many correct digits of π? (√n says: about 2–3.)</li>
+<li><strong>Your own error bars (15 min, Dani).</strong> Add "± 2 standard errors" to the simulation window and to the book's table.</li>
+</ol>
+<h2 id="9-do-it-yourself-8">9. Do it yourself</h2>
+<details><summary>1. 🟢 In 1,000 runs Spain won 84 times. What is the estimate, and roughly how precise?</summary>
+
+<p>84 / 1,000 = 8.4 %. Standard error = √(0.084 × 0.916 / 1,000) = 0.0088 → 8.4 % ± 1.8 points (2 standard errors).</p>
+</details>
+
+<details><summary>2. 🟡 How many runs to know a 25 % chance to ±0.5 points (2 standard errors)?</summary>
+
+<p>2 × √(0.25 × 0.75 / n) = 0.005 → √(0.1875 / n) = 0.0025 → n = 0.1875 / 0.00000625 = <strong>30,000</strong>.</p>
+</details>
+
+<details><summary>3. 🟡 Why is a knockout draw decided by a coin toss instead of by the model's probabilities?</summary>
+
+<p>The model predicts the result after 90 minutes; it knows nothing about penalties. A coin toss is the honest, simple choice — and the book should say so. (A better model of penalties would be a project of its own.)</p>
+</details>
+
+<details><summary>4. 🔴 Dani's test allows each of 8 equal teams to be within 0.03 of 1/8 after 8,000 runs. Is 0.03 too strict, too loose, or right?</summary>
+
+<p>Standard error = √(0.125 × 0.875 / 8,000) = 0.0037. 0.03 is about 8 standard errors, so an honest simulator practically never fails it (no flickering test), but a simulator that always favours the first team in a group would fail clearly. Loose enough to be stable, tight enough to catch a real bug.</p>
+</details>
+
+<h2 id="10-in-your-project-8">10. In your project</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/simulator.py</code> → <code>GroupStage.advance</code>, <code>KnockoutStage.advance</code>, <code>TournamentSimulator.run</code> · theory <a href="../../09_MatchPredict/01_theory/06_monte_carlo.md"><code>06_monte_carlo</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="-watch--explore-36">🎬 Watch &amp; explore</h2>
+<ul>
+<li><em>Monte Carlo simulation explained</em> — <a href="https://www.youtube.com/results?search_query=monte+carlo+simulation+explained+pi">search on YouTube</a></li>
+<li><em>Estimating π with random numbers</em> — <a href="https://www.youtube.com/results?search_query=estimate+pi+monte+carlo">search on YouTube</a></li>
+</ul>
+<a id="37_fairness_by_group"></a><h1 id="lesson-37--fairness-by-group-does-the-model-make-more-mistakes-for-some-people">Lesson 37 — Fairness by group: does the model make more mistakes for some people?</h1>
+<blockquote>
+<p><strong>For:</strong> Kosai (CreditDefault stage 5) · Dani (MatchPredict stage 4)  ·  <strong>Time:</strong> 1 × 45 min <strong>Before:</strong> Lesson 03 (the confusion matrix), Lesson 04 (the threshold)  ·  <strong>After this:</strong> the fairness chapter of the book</p>
+</blockquote>
+<p><strong>In one sentence:</strong> a model with a good total score can still make many more mistakes for one group of people, so measure the mistakes <strong>group by group</strong> — at the same share of decisions, with an error bar for small groups — and write down honestly what is still not equal.</p>
+<h2 id="️-the-map-of-this-lesson-35">🗺️ The map of this lesson</h2>
+<pre class="mermaid">flowchart LR
+    A[&quot;1 · The average&lt;br/&gt;hides groups&quot;] --&gt; B[&quot;2 · Two kinds of&lt;br/&gt;mistake per group&quot;]
+    B --&gt; C[&quot;3 · Leaving the column&lt;br/&gt;out: not enough&quot;]
+    C --&gt; D[&quot;4 · Compare at the&lt;br/&gt;same share called&quot;]
+    D --&gt; E[&quot;5 · Small groups:&lt;br/&gt;the error bar&quot;]
+    E --&gt; F[&quot;6 · The same check&lt;br/&gt;for probabilities&quot;]</pre>
+<h2 id="the-story-37">The story</h2>
+<blockquote>
+<p>Kosai's model tells a bank's agents which customers to phone this month, before they miss a payment. Its test AUC is 0.77 — fine. Then Kosai splits the test customers by sex and counts the <strong>payers the model sent an agent to call for nothing</strong>: 28.5 % of the men, 19.5 % of the women. The total score never showed this. A man who always pays gets an annoying phone call almost one and a half times as often as a woman who always pays. Is that fair? Is it because the model sees the column SEX — and if Kosai removes it, is the problem gone?</p>
+</blockquote>
+<h3 id="-real-world-34">🌍 Real world</h3>
+<ul>
+<li>In 2019 a well-known credit card was investigated after couples reported that the husband got a much higher limit than the wife with the same finances. The regulator later found no illegal discrimination, but the case showed how hard such decisions are to <strong>explain</strong> — which is why explaining (Lesson 17) and measuring by group go together.</li>
+<li>Face-recognition tests by NIST (2019) found error rates up to 10 to 100 times higher for some groups of people in some systems — measured group by group, never visible in one total.</li>
+<li>Banks in many countries are not allowed to use sex or religion in credit decisions at all.</li>
+</ul>
+<h2 id="words-you-need-37">Words you need</h2>
+<table>
+<thead>
+<tr class="header">
+<th>word</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>sensitive attribute</strong></td>
+<td>a fact about a person that must not decide how they are treated: sex, age, marriage, origin</td>
+</tr>
+<tr class="even">
+<td><strong>group</strong></td>
+<td>all the test customers with the same value: women, men; 21–29, 30–39 …</td>
+</tr>
+<tr class="odd">
+<td><strong>false positive rate (FPR)</strong></td>
+<td>of the people who would pay, the share the model calls anyway — Lesson 03</td>
+</tr>
+<tr class="even">
+<td><strong>false negative rate (FNR)</strong></td>
+<td>of the people who will default, the share the model misses</td>
+</tr>
+<tr class="odd">
+<td><strong>gap</strong></td>
+<td>the biggest group's value minus the smallest</td>
+</tr>
+<tr class="even">
+<td><strong>share called</strong></td>
+<td>the share of all customers the model sends to an agent</td>
+</tr>
+<tr class="odd">
+<td><strong>proxy</strong></td>
+<td>a column that is linked to a sensitive one and can stand in for it (credit limit ↔︎ age)</td>
+</tr>
+<tr class="even">
+<td><strong>base rate</strong></td>
+<td>how common the outcome really is in a group (men default 25.2 %, women 20.9 %)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-the-average-hides-groups">1. The average hides groups</h2>
+<p><img src="37_fairness_by_group/figs/two_groups.png" alt="one line, two groups" /></p>
+<p>One threshold is the same rule for everyone — but if one group's scores sit higher, <strong>the same line makes different mistakes for each group</strong>. More of group B's payers are over the line (called for nothing); fewer of B's defaulters are missed. The total confusion matrix mixes the two groups and shows neither.</p>
+<h2 id="2-two-kinds-of-mistake-for-every-group">2. Two kinds of mistake, for every group</h2>
+<p>For a credit model the two mistakes hurt different people:</p>
+<table>
+<thead>
+<tr class="header">
+<th>mistake</th>
+<th>who it hurts</th>
+<th>Kosai's word</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>false positive</strong> — a payer is called</td>
+<td>the customer (an annoying, suspicious call)</td>
+<td>"payers called (FPR)"</td>
+</tr>
+<tr class="even">
+<td><strong>false negative</strong> — a defaulter is missed</td>
+<td>the bank (the money is lost)</td>
+<td>"defaulters missed (FNR)"</td>
+</tr>
+</tbody>
+</table>
+<p>So Kosai's <code>by_group</code> gives, for every group: how many customers, the real default rate, the AUC, the share called, the FPR and the FNR — and <code>gap</code> gives the biggest minus the smallest:</p>
+<div class="sourceCode" id="cb265"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb265-1"><a href="#cb265-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g <span class="kw">in</span> <span class="bu">sorted</span>(<span class="bu">set</span>(groups)):</span>
+<span id="cb265-2"><a href="#cb265-2" aria-hidden="true" tabindex="-1"></a>    inside <span class="op">=</span> groups <span class="op">==</span> g</span>
+<span id="cb265-3"><a href="#cb265-3" aria-hidden="true" tabindex="-1"></a>    tp, fp, fn, tn <span class="op">=</span> confusion(y[inside], p[inside], t)</span>
+<span id="cb265-4"><a href="#cb265-4" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">&quot;group&quot;</span>: g, <span class="st">&quot;n&quot;</span>: <span class="bu">int</span>(inside.<span class="bu">sum</span>()), <span class="st">&quot;rate&quot;</span>: <span class="bu">float</span>(y[inside].mean()),</span>
+<span id="cb265-5"><a href="#cb265-5" aria-hidden="true" tabindex="-1"></a>                 <span class="st">&quot;auc&quot;</span>: auc(y[inside], p[inside]), <span class="st">&quot;called&quot;</span>: (tp <span class="op">+</span> fp) <span class="op">/</span> inside.<span class="bu">sum</span>(),</span>
+<span id="cb265-6"><a href="#cb265-6" aria-hidden="true" tabindex="-1"></a>                 <span class="st">&quot;fpr&quot;</span>: fp <span class="op">/</span> (fp <span class="op">+</span> tn) <span class="cf">if</span> fp <span class="op">+</span> tn <span class="cf">else</span> <span class="fl">0.0</span>, <span class="st">&quot;fnr&quot;</span>: fn <span class="op">/</span> (fn <span class="op">+</span> tp) <span class="cf">if</span> fn <span class="op">+</span> tp <span class="cf">else</span> <span class="fl">0.0</span>})</span></code></pre></div>
+<p>Note the <code>if … else 0.0</code>: a small group may have no defaulters at all, and the code must not divide by zero.</p>
+<h2 id="3-leaving-the-column-out--necessary-not-enough">3. Leaving the column out — necessary, not enough</h2>
+<p>The proposal says: train the model also <strong>without</strong> sex, age and marriage; if the AUC hardly drops, leave them out. <code>check_fairness.py</code> does both:</p>
+<table>
+<thead>
+<tr class="header">
+<th>model</th>
+<th>test AUC</th>
+<th>line</th>
+<th>calls</th>
+<th>FPR gap by sex</th>
+<th>by age</th>
+<th>by marriage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>with sex, age, marriage</td>
+<td>0.7743</td>
+<td>0.24</td>
+<td>33 %</td>
+<td>9.0 points</td>
+<td>6.6</td>
+<td>18.2</td>
+</tr>
+<tr class="even">
+<td><strong>without them</strong></td>
+<td><strong>0.7758</strong></td>
+<td>0.33</td>
+<td>24 %</td>
+<td><strong>2.4 points</strong></td>
+<td>2.8</td>
+<td>3.7</td>
+</tr>
+</tbody>
+</table>
+<p>The AUC didn't drop (the small rise is noise), and the gaps shrank. So <code>USE_SENSITIVE = False</code>: the final model doesn't see sex, age or marriage. But a column that is gone can <strong>come back through proxies</strong>: older customers tend to have higher credit limits, so the limit carries some of the age. That is why the gaps don't go to zero — the FNR gap by age is still 9.9 points (38.9 % of defaulters missed at 50+, 48.8 % at 30–39). Removing the column is the first step; measuring is the proof.</p>
+<h2 id="4-compare-at-the-same-share-called">4. Compare at the same share called</h2>
+<p><img src="37_fairness_by_group/figs/kosai_gaps.png" alt="Kosai&#39;s gap, three ways" /></p>
+<p>Look at the table again: the two models have <strong>different lines</strong>. The model with sex calls 33 % of the customers, the one without calls 24 %. Calling fewer people makes every false-positive rate smaller — and every gap smaller with it. So part of "9.0 → 2.4" is just the line.</p>
+<p>The fair comparison: move the first model's line until it also calls 24 % (0.33). Measured on the same test customers:</p>
+<ul>
+<li>with sex, at the same 24 %: men's payers called 17.3 %, women's 12.5 % → gap <strong>4.8 points</strong>;</li>
+<li>without sex: 15.6 % and 13.3 % → gap <strong>2.4 points</strong>.</li>
+</ul>
+<p>Leaving SEX out really does halve the gap — but the honest claim is "4.8 → 2.4", not "9.0 → 2.4". Write it this way in the book; an examiner who knows Lesson 04 will ask.</p>
+<h2 id="5-small-groups-the-error-bar-is-the-message">5. Small groups: the error bar is the message</h2>
+<p><img src="37_fairness_by_group/figs/small_group.png" alt="small groups" /></p>
+<p>"Other" marital status has only 55 test customers, of whom 10 defaulted. Its "defaulters missed: 30 %" is <strong>3 people out of 10</strong>. One more missed defaulter would make it 40 %. The 95 % interval runs from 11 % to 60 % — the number says almost nothing. Married (521 defaulters) and single (488) are measured to about ±4 points.</p>
+<p>The rule for the book: <strong>give the group size next to every rate</strong>, and don't build conclusions on a group of a few dozen. Kosai's theory chapter says exactly this: "Other marriage has 55 test customers — too few to be sure of any number."</p>
+<h2 id="6-the-same-check-for-probabilities-dani">6. The same check for probabilities (Dani)</h2>
+<p><img src="37_fairness_by_group/figs/dani_continents.png" alt="Dani&#39;s continents" /></p>
+<p>Dani's MatchPredict gives probabilities, not yes/no decisions, so there is no FPR — but the same question applies: is the model worse for some teams? <code>by_group</code> in <code>ml/evaluator.py</code> gives the log-loss and accuracy by the continent of the home team. South America 0.790, Europe 0.867 … <strong>Africa 0.926</strong> (1,553 matches) — clearly worse than the 0.873 of all matches. That is a big group, so it is not noise. One possible reason (a guess to test, not a fact): African teams play fewer matches against other continents, so their ratings are compared with the rest of the world less often. The honest fix is to report it; an extra input per continent would be the next experiment. Oceania (0.902) has only 137 matches — treat it like Kosai's "other".</p>
+<h2 id="-worked-example-twelve-customers-two-groups-one-line">🧪 Worked example: twelve customers, two groups, one line</h2>
+<div class="sourceCode" id="cb266"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb266-1"><a href="#cb266-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb266-2"><a href="#cb266-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb266-3"><a href="#cb266-3" aria-hidden="true" tabindex="-1"></a>y     <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])       <span class="co"># 1 = defaulted</span></span>
+<span id="cb266-4"><a href="#cb266-4" aria-hidden="true" tabindex="-1"></a>risk  <span class="op">=</span> np.array([<span class="fl">.1</span>, <span class="fl">.3</span>, <span class="fl">.45</span>, <span class="fl">.2</span>, <span class="fl">.7</span>, <span class="fl">.35</span>, <span class="fl">.5</span>, <span class="fl">.6</span>, <span class="fl">.2</span>, <span class="fl">.55</span>, <span class="fl">.8</span>, <span class="fl">.65</span>])</span>
+<span id="cb266-5"><a href="#cb266-5" aria-hidden="true" tabindex="-1"></a>group <span class="op">=</span> np.array([<span class="st">&quot;A&quot;</span>] <span class="op">*</span> <span class="dv">6</span> <span class="op">+</span> [<span class="st">&quot;B&quot;</span>] <span class="op">*</span> <span class="dv">6</span>)</span>
+<span id="cb266-6"><a href="#cb266-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb266-7"><a href="#cb266-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> by_group(y, p, groups, t):</span>
+<span id="cb266-8"><a href="#cb266-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> g <span class="kw">in</span> <span class="bu">sorted</span>(<span class="bu">set</span>(groups)):</span>
+<span id="cb266-9"><a href="#cb266-9" aria-hidden="true" tabindex="-1"></a>        yy, called <span class="op">=</span> y[groups <span class="op">==</span> g], p[groups <span class="op">==</span> g] <span class="op">&gt;=</span> t</span>
+<span id="cb266-10"><a href="#cb266-10" aria-hidden="true" tabindex="-1"></a>        fpr <span class="op">=</span> (called <span class="op">&amp;</span> (yy <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>() <span class="op">/</span> (yy <span class="op">==</span> <span class="dv">0</span>).<span class="bu">sum</span>()</span>
+<span id="cb266-11"><a href="#cb266-11" aria-hidden="true" tabindex="-1"></a>        fnr <span class="op">=</span> (<span class="op">~</span>called <span class="op">&amp;</span> (yy <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>() <span class="op">/</span> (yy <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>()</span>
+<span id="cb266-12"><a href="#cb266-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>g<span class="sc">}</span><span class="ss">: called </span><span class="sc">{</span>called<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">, payers called </span><span class="sc">{</span>fpr<span class="sc">:.0%}</span><span class="ss">, defaulters missed </span><span class="sc">{</span>fnr<span class="sc">:.0%}</span><span class="ss">&quot;</span>)</span>
+<span id="cb266-13"><a href="#cb266-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb266-14"><a href="#cb266-14" aria-hidden="true" tabindex="-1"></a>by_group(y, risk, group, <span class="fl">0.4</span>)</span>
+<span id="cb266-15"><a href="#cb266-15" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> (risk <span class="op">&gt;=</span> <span class="fl">0.4</span>).mean()</span>
+<span id="cb266-16"><a href="#cb266-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;everyone: called </span><span class="sc">{</span>share<span class="sc">:.0%}</span><span class="ss">&quot;</span>)</span>
+<span id="cb266-17"><a href="#cb266-17" aria-hidden="true" tabindex="-1"></a><span class="co"># A: called 33%, payers called 25%, defaulters missed 50%</span></span>
+<span id="cb266-18"><a href="#cb266-18" aria-hidden="true" tabindex="-1"></a><span class="co"># B: called 83%, payers called 75%, defaulters missed 0%</span></span>
+<span id="cb266-19"><a href="#cb266-19" aria-hidden="true" tabindex="-1"></a><span class="co"># everyone: called 58%</span></span></code></pre></div>
+<p>By hand for group A: payers have risks .1, .3, .45, .2 → one (.45) is over 0.4 → 1 of 4 = 25 %. Defaulters .7 and .35 → .35 is missed → 1 of 2 = 50 %. Both groups have the same base rate (2 defaulters in 6), yet B's payers are called three times as often.</p>
+<h2 id="7-common-mistakes-9">7. Common mistakes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>student says</th>
+<th>the truth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"I removed SEX, so the model is fair"</td>
+<td>Proxies carry it back. Measure the gaps after removing it.</td>
+</tr>
+<tr class="even">
+<td>"The gap went from 9 to 2.4"</td>
+<td>At different lines. Compare at the same share called: 4.8 → 2.4.</td>
+</tr>
+<tr class="odd">
+<td>"'Other' has the smallest FNR, the model is best for them"</td>
+<td>3 people of 10. The interval is 11 %–60 %.</td>
+</tr>
+<tr class="even">
+<td>"Fair means calling the same share of every group"</td>
+<td>The real default rates differ (25.2 % vs 20.9 %). Equal error rates is the usual aim, and even that can't be perfect for every measure at once.</td>
+</tr>
+<tr class="odd">
+<td>"The total AUC is good, so every group is fine"</td>
+<td>A total can hide a group. That is the whole lesson.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-summary-35">📝 Summary</h2>
+<blockquote>
+<ul>
+<li>A good total can hide a group: measure <strong>per group</strong> — size, base rate, AUC, share called, <strong>FPR</strong> (payers called) and <strong>FNR</strong> (defaulters missed).</li>
+<li>Removing sensitive columns is necessary but not enough: <strong>proxies</strong> carry some of them back.</li>
+<li>Compare models <strong>at the same share called</strong>; otherwise the line does part of the work (Kosai: 4.8 → 2.4 points, not 9.0 → 2.4).</li>
+<li>Small groups get <strong>wide error bars</strong>: always print the group size.</li>
+<li>Probability models get the same check with log-loss (Dani: Africa 0.926 against 0.873).</li>
+<li>Write what is still unequal in the book. Fairness is measured, not promised.</li>
+</ul>
+</blockquote>
+<h2 id="8-activities-9">8. Activities</h2>
+<ol type="1">
+<li><strong>The same line (10 min).</strong> Draw two piles of cards with risk numbers for "group A" and "group B" (B's numbers a bit higher). Put one ruler (the line) across both. Count the payers called in each group. Then ask: should the line move? For whom?</li>
+<li><strong>Predict, then run (10 min).</strong> Before <code>python visualize.py --only kosai_gaps</code>, guess: if the model with SEX called the same 24 %, would its gap be 9.0, 2.4 or in between?</li>
+<li><strong>Your own table (15 min, Kosai or Dani).</strong> Add the group size column next to every rate in your fairness table, and mark every group under 100 as "too small to judge".</li>
+</ol>
+<h2 id="9-do-it-yourself-9">9. Do it yourself</h2>
+<details><summary>1. 🟢 In a group, 200 customers would pay and 30 of them are called. What is the FPR?</summary>
+
+<p>30 / 200 = <strong>15 %</strong>.</p>
+</details>
+
+<details><summary>2. 🟡 Model X calls 40 % of all customers, model Y 20 %. X's FPR gap is 8 points, Y's 3 points. Is Y fairer?</summary>
+
+<p>Not proven: Y calls half as many people, so all its false-positive rates are lower and the gap shrinks with them. Move X's line until it also calls 20 % and compare again.</p>
+</details>
+
+<details><summary>3. 🟡 Why is the FNR gap by age still 9.9 points after removing AGE?</summary>
+
+<p>Other columns are linked to age — the credit limit, the bill sizes, the payment history — so the model can still behave differently by age through them (proxies). Also the age groups really differ in how predictable they are (the AUC by age goes from 0.765 to 0.800).</p>
+</details>
+
+<details><summary>4. 🔴 Can a model have equal FPR, equal FNR and equal share called for two groups with different default rates?</summary>
+
+<p>Not in general. If group B really defaults more, calling the same share of both groups means B's defaulters are missed more or A's payers are called more. With different base rates the measures pull against each other, so you choose which one matters for the product (for Kosai: payers called for nothing, the customer's harm) and report the others.</p>
+</details>
+
+<h2 id="10-in-your-project-9">10. In your project</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>ml/fairness.py</code> → <code>by_group</code>, <code>gap</code> · theory <a href="../../03_CreditDefault/01_theory/06_fairness_and_reasons.md"><code>06_fairness_and_reasons</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>ml/evaluator.py</code> → <code>by_group</code>, <code>calibration</code> · theory <a href="../../09_MatchPredict/01_theory/04_scoring_probabilities.md"><code>04_scoring_probabilities</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="-watch--explore-37">🎬 Watch &amp; explore</h2>
+<ul>
+<li><em>Fairness in machine learning</em> — <a href="https://www.youtube.com/results?search_query=fairness+in+machine+learning+explained">search on YouTube</a></li>
+<li>Google's interactive <em>Attacking discrimination with smarter machine learning</em> — <a href="https://research.google.com/bigpicture/attacking-discrimination-in-ml/">research.google.com/bigpicture/attacking-discrimination-in-ml</a> (a loan threshold per group, the same picture as §1)</li>
+<li>NIST, <em>Face Recognition Vendor Test, Part 3: Demographic Effects</em> (2019)</li>
+</ul>
+<a id="38_passwords_keys_tls"></a><h1 id="lesson-38--passwords-keys-and-tls-keeping-the-servers-secrets">Lesson 38 — Passwords, keys and TLS: keeping the server's secrets</h1>
+<blockquote>
+<p><strong>For:</strong> Kosai (CreditDefault stage 6a) · Eran (HotelCancel stage 6a, 6b) · Dani (MatchPredict stage 6a) · Laith (SpamClassifier stage 7a, 7b) · Liraz (PhishGuard stage 7a, 7b) · Seif (WineGrader stage 7b) · Ryan (FaceID stage 6a, 6b)  ·  <strong>Time:</strong> 2 × 45 min <strong>Before:</strong> Lesson 31 (the client–server protocol), Lesson 33 (the database)  ·  <strong>After this:</strong> the security chapter of the book</p>
+</blockquote>
+<p><strong>In one sentence:</strong> store passwords only as a <strong>slow, salted hash</strong> and lock a name after a few wrong tries; give machines <strong>long random keys</strong> and store only their sha256; and wrap every connection in <strong>TLS</strong>, with a certificate the client checks, so nobody on the Wi-Fi can read or change what is sent.</p>
+<h2 id="️-the-map-of-this-lesson-36">🗺️ The map of this lesson</h2>
+<pre class="mermaid">flowchart LR
+    A[&quot;1 · Never store&lt;br/&gt;the password&quot;] --&gt; B[&quot;2 · Salt&quot;]
+    B --&gt; C[&quot;3 · Slow on purpose&quot;]
+    C --&gt; D[&quot;4 · Guessing through&lt;br/&gt;the server: the lock&quot;]
+    D --&gt; E[&quot;5 · Keys for machines&quot;]
+    E --&gt; F[&quot;6 · TLS: the&lt;br/&gt;certificate and the tunnel&quot;]
+    F --&gt; G[&quot;7 · Checksum is&lt;br/&gt;not a signature&quot;]</pre>
+<h2 id="the-story-38">The story</h2>
+<blockquote>
+<p>The school's Wi-Fi, a Monday morning. Eran's reception app logs in to the HotelCancel server: <code>{"cmd": "login", "name": "dana", "password": "hunter22"}</code>. Three things can go wrong, and each has happened to real companies:</p>
+<ol type="1">
+<li>A student with Wireshark on the same Wi-Fi <strong>reads the password</strong> as it flies by.</li>
+<li>Someone copies the server's database file — and finds every user's password in it.</li>
+<li>A script tries 10,000 passwords for "admin", one after another, until one works.</li>
+</ol>
+<p>Every project this year has a login or an access key, so every project needs the three answers of this lesson: <strong>TLS</strong> for the first, <strong>salted slow hashes</strong> for the second, <strong>the lock</strong> for the third.</p>
+</blockquote>
+<h3 id="-real-world-35">🌍 Real world</h3>
+<ul>
+<li>In 2012 a large social network lost 6.5 million password hashes — stored <strong>without a salt</strong>, with a fast hash. Most were cracked within days.</li>
+<li>"Have I Been Pwned" lists billions of leaked accounts; the most common password in leaks is still <code>123456</code>.</li>
+<li>The padlock in your browser is TLS: the same <code>ssl</code> module, the same certificates, the same handshake as the projects.</li>
+<li>Phones lock for a minute after a few wrong PINs — exactly <code>MAX_FAILS</code> and <code>LOCK_MINUTES</code>.</li>
+</ul>
+<h2 id="words-you-need-38">Words you need</h2>
+<table>
+<thead>
+<tr class="header">
+<th>word</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>hash</strong></td>
+<td>a one-way function: easy from password → text, impossible back. sha256 gives 64 hex characters</td>
+</tr>
+<tr class="even">
+<td><strong>salt</strong></td>
+<td>a random value stored next to each hash, mixed into it, different for every user</td>
+</tr>
+<tr class="odd">
+<td><strong>slow hash</strong></td>
+<td>a hash made expensive on purpose: bcrypt, scrypt, PBKDF2 with many rounds</td>
+</tr>
+<tr class="even">
+<td><strong>brute force / word list</strong></td>
+<td>trying every password, or a list of the millions most common ones</td>
+</tr>
+<tr class="odd">
+<td><strong>lock</strong></td>
+<td>refusing a user name for a while after too many wrong passwords</td>
+</tr>
+<tr class="even">
+<td><strong>access key</strong></td>
+<td>a long random string a program (not a person) sends to prove who it is</td>
+</tr>
+<tr class="odd">
+<td><strong>token</strong></td>
+<td>a random string the server gives after login, so the password isn't sent again</td>
+</tr>
+<tr class="even">
+<td><strong>TLS</strong></td>
+<td>the layer that encrypts a TCP connection and proves the server is the real one</td>
+</tr>
+<tr class="odd">
+<td><strong>certificate</strong></td>
+<td>the server's public key + its name/IP, so the client can check it talks to the right server</td>
+</tr>
+<tr class="even">
+<td><strong>private key</strong></td>
+<td>the secret half; only the server has it (<code>key.pem</code>, never in git)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-never-store-the-password">1. Never store the password</h2>
+<p>If the users table holds <code>password = 'hunter22'</code>, anyone who gets the file — a backup, a stolen laptop, a bug — has every password, and people use the same password everywhere. So the server stores only a <strong>hash</strong>: at login, the server hashes what was typed and compares it with the stored hash. The password itself is never written anywhere.</p>
+<h2 id="2-salt-the-same-password-must-not-look-the-same">2. Salt: the same password must not look the same</h2>
+<p><img src="38_passwords_keys_tls/figs/salt.png" alt="salt" /></p>
+<p>Without a salt, two users with the same password have the same hash — crack one, you have both, and ready-made tables of "hash → common password" work instantly. A <strong>random salt per user</strong> (Ryan: <code>secrets.token_hex(16)</code>, 16 random bytes) is mixed into the hash and stored next to it. It isn't secret; its job is to make every user's hash different, so every user must be attacked separately, from zero. bcrypt and scrypt include the salt automatically (Kosai, Eran, Dani).</p>
+<h2 id="3-slow-on-purpose">3. Slow on purpose</h2>
+<p><img src="38_passwords_keys_tls/figs/hash_speed.png" alt="hash speed" /></p>
+<p>sha256 was designed to be <strong>fast</strong> — great for checking files, terrible for passwords. Measured on one ordinary laptop core: a stolen sha256 table can be tested against a 10-million-word list in <strong>7 seconds</strong>. A slow hash makes every guess cost the same work:</p>
+<table>
+<thead>
+<tr class="header">
+<th>project</th>
+<th>hash</th>
+<th>one check (measured)</th>
+<th>10 million guesses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kosai, Eran</td>
+<td>bcrypt, cost 12</td>
+<td>293 ms</td>
+<td>813 hours</td>
+</tr>
+<tr class="even">
+<td>Ryan</td>
+<td>PBKDF2-SHA256, 200,000 rounds</td>
+<td>99 ms</td>
+<td>276 hours</td>
+</tr>
+<tr class="odd">
+<td>Dani</td>
+<td>scrypt, n = 2¹⁴</td>
+<td>44 ms</td>
+<td>122 hours</td>
+</tr>
+<tr class="even">
+<td>(don't)</td>
+<td>sha256</td>
+<td>0.0007 ms</td>
+<td>7 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>A real attacker has graphics cards and is much faster than one laptop core — but the slow hashes keep their lead (scrypt also needs a lot of memory per guess, which graphics cards don't have much of). For the user, 0.1–0.3 s once at login is nothing.</p>
+<div class="sourceCode" id="cb268"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb268-1"><a href="#cb268-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hash_password(password, salt<span class="op">=</span><span class="va">None</span>):              <span class="co"># Ryan, server/auth.py</span></span>
+<span id="cb268-2"><a href="#cb268-2" aria-hidden="true" tabindex="-1"></a>    salt <span class="op">=</span> salt <span class="kw">or</span> secrets.token_hex(<span class="dv">16</span>)</span>
+<span id="cb268-3"><a href="#cb268-3" aria-hidden="true" tabindex="-1"></a>    digest <span class="op">=</span> hashlib.pbkdf2_hmac(<span class="st">&quot;sha256&quot;</span>, password.encode(), <span class="bu">bytes</span>.fromhex(salt), ROUNDS)</span>
+<span id="cb268-4"><a href="#cb268-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> salt, digest.<span class="bu">hex</span>()</span></code></pre></div>
+<p><strong>Two small details that examiners ask about:</strong></p>
+<ul>
+<li><strong>compare in constant time.</strong> <code>hmac.compare_digest(a, b)</code> takes the same time whether the first character or the last one differs, so the time of the answer leaks nothing (Ryan, Dani).</li>
+<li><strong>unknown names take as long as known ones.</strong> If "no such user" answered instantly and "wrong password" took 0.3 s, an attacker could find out which names exist. So Eran checks a dummy hash (<code>bcrypt.checkpw(b"x", DUMMY)</code>) and Ryan hashes with a dummy salt when the user is <code>None</code>. And the message is the same for both: "wrong name or password".</li>
+</ul>
+<h2 id="4-guessing-through-the-server-the-lock">4. Guessing through the server: the lock</h2>
+<p><img src="38_passwords_keys_tls/figs/lockout.png" alt="the lock" /></p>
+<p>Slow hashes protect a <strong>stolen</strong> table. An attacker can also guess <strong>through the server</strong>, one login at a time. So the servers refuse a name after <strong>5 wrong tries for 15 minutes</strong> (<code>MAX_FAILS = 5</code>, <code>LOCK_MINUTES = 15</code>). That leaves about 480 guesses a day instead of hundreds of thousands. Two ways to store it:</p>
+<ul>
+<li>Kosai, Dani and Ryan write <strong>every try</strong> into a <code>login_attempts</code> table (with the index of Lesson 33) and count the wrong ones of the last 15 minutes — the admin can also see an attack happening;</li>
+<li>Eran keeps a counter and a "locked until" time in the user's own row (<code>fails</code>, <code>locked_until</code>; <code>UserRepository.set_fails</code>).</li>
+</ul>
+<p>The lock can be abused too: anyone can lock Dana out by typing her name five times. That is the accepted price; write it in the book's "limits" section.</p>
+<h2 id="5-keys-for-machines">5. Keys for machines</h2>
+<p><img src="38_passwords_keys_tls/figs/key_bits.png" alt="random keys vs passwords" /></p>
+<p>Laith's, Liraz's and Seif's clients prove who they are with an <strong>access key</strong> instead of a password:</p>
+<div class="sourceCode" id="cb269"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb269-1"><a href="#cb269-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> new_key():</span>
+<span id="cb269-2"><a href="#cb269-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> secrets.token_urlsafe(<span class="dv">24</span>)          <span class="co"># 24 random bytes = 192 bits, shown to the admin ONCE</span></span>
+<span id="cb269-3"><a href="#cb269-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb269-4"><a href="#cb269-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> key_hash(key):</span>
+<span id="cb269-5"><a href="#cb269-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hashlib.sha256(<span class="bu">str</span>(key).encode(<span class="st">&quot;utf-8&quot;</span>)).hexdigest()    <span class="co"># only this goes in access_keys</span></span></code></pre></div>
+<p>Why is a <strong>fast</strong> sha256 fine here, when it is wrong for passwords? Because nobody chose the key. A human password comes from a list of maybe 10 million likely ones (23 bits); a key has 2¹⁹² possibilities. Even a billion guesses a second would need far longer than the age of the universe. The slow hash is only needed to protect <strong>guessable</strong> secrets.</p>
+<p>After login, Kosai and Dani give the client a <strong>token</strong> — also <code>secrets.token_urlsafe(24)</code>, valid for 60 minutes — so the password is sent once, not with every request.</p>
+<p><code>secrets</code>, not <code>random</code>: <code>random</code> is predictable if you see enough of its output; <code>secrets</code> uses the operating system's cryptographic generator.</p>
+<h2 id="6-tls-the-certificate-and-the-tunnel">6. TLS: the certificate and the tunnel</h2>
+<p>Hashing protects the database; it does nothing for the password <strong>on the Wi-Fi</strong>. Without TLS, Wireshark shows the login line in plain text (try Lesson 31's <code>demo_socket.py</code>). Every project wraps its socket in TLS:</p>
+<pre class="mermaid">sequenceDiagram
+    participant C as client (machine A)
+    participant S as server (machine B)
+    C-&gt;&gt;S: TCP connect :5050
+    C-&gt;&gt;S: TLS hello + a public key-exchange number
+    S--&gt;&gt;C: hello + its own public number
+    Note over C,S: both compute the same fresh secret key (🎓 box)
+    S--&gt;&gt;C: certificate + a signature made with key.pem - already encrypted
+    Note over C: is it the certificate I trust (cert.pem)?&lt;br/&gt;does the IP match? does the signature check?&lt;br/&gt;if not → stop
+    C-&gt;&gt;S: {&quot;cmd&quot;: &quot;login&quot;, ...} - encrypted
+    S--&gt;&gt;C: {&quot;ok&quot;: true, ...} - encrypted</pre>
+<p><strong>The certificate.</strong> <code>make_cert.py</code> runs <code>openssl</code> once: a 2048-bit RSA key (<code>key.pem</code>, stays on machine B, git-ignored) and a self-signed certificate (<code>cert.pem</code>) with the server's IP inside. The certificate is copied to machine A.</p>
+<div class="sourceCode" id="cb271"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb271-1"><a href="#cb271-1" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.ctx <span class="op">=</span> ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)        <span class="co"># server: Ryan&#39;s IdServer</span></span>
+<span id="cb271-2"><a href="#cb271-2" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.ctx.load_cert_chain(cfg.CERT, cfg.KEY)</span>
+<span id="cb271-3"><a href="#cb271-3" aria-hidden="true" tabindex="-1"></a>conn <span class="op">=</span> <span class="va">self</span>.ctx.wrap_socket(conn, server_side<span class="op">=</span><span class="va">True</span>)       <span class="co"># inside the client&#39;s own thread</span></span>
+<span id="cb271-4"><a href="#cb271-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb271-5"><a href="#cb271-5" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.ctx <span class="op">=</span> ssl.create_default_context(cafile<span class="op">=</span><span class="bu">str</span>(cafile))  <span class="co"># client: trusts exactly this certificate</span></span>
+<span id="cb271-6"><a href="#cb271-6" aria-hidden="true" tabindex="-1"></a><span class="va">self</span>.conn <span class="op">=</span> <span class="va">self</span>.ctx.wrap_socket(raw, server_hostname<span class="op">=</span><span class="va">self</span>.host)   <span class="co"># and checks the IP / name</span></span></code></pre></div>
+<p><strong>What TLS gives:</strong> nobody can <strong>read</strong> the traffic, nobody can <strong>change</strong> it without being noticed, and the client knows it talks to the <strong>real server</strong> — a fake server on the Wi-Fi doesn't have <code>key.pem</code> and can't finish the handshake. <strong>What it doesn't give:</strong> it doesn't check the requests. A real client with a stolen password is still let in; the server must still check every field (Lesson 31) and every role.</p>
+<p><strong>Self-signed — is that OK?</strong> A browser trusts certificates signed by a few big authorities. Here the client trusts exactly one certificate, copied by hand from machine B. For two machines in a classroom that is safer than trusting the whole world — as long as <code>cert.pem</code> is copied over a safe path (a USB stick), not downloaded from the server it is supposed to check.</p>
+<p><strong>The handshake happens in the client's thread</strong> (HotelCancel's <code>welcome</code>, everyone else's <code>client_thread</code>), never in the accept loop: a client that connects and says nothing would otherwise block everyone (the bug fixed in HotelCancel this year).</p>
+<h2 id="7-a-checksum-is-not-a-signature">7. A checksum is not a signature</h2>
+<p>Every bundle (the model files) carries a <strong>sha256 of the model file</strong>, and the server checks it before loading. That catches a copy that broke on the way. It does <strong>not</strong> stop an attacker: anyone who can replace the model file can replace the hash file next to it. A real <strong>signature</strong> needs a private key the attacker doesn't have. In the book, call it what it is: an integrity check against accidents, with the folder's permissions as the protection against people.</p>
+<h2 id="-worked-example-a-password-table-and-an-access-key">🧪 Worked example: a password table and an access key</h2>
+<div class="sourceCode" id="cb272"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb272-1"><a href="#cb272-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
+<span id="cb272-2"><a href="#cb272-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hmac</span>
+<span id="cb272-3"><a href="#cb272-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> secrets</span>
+<span id="cb272-4"><a href="#cb272-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb272-5"><a href="#cb272-5" aria-hidden="true" tabindex="-1"></a>ROUNDS <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb272-6"><a href="#cb272-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb272-7"><a href="#cb272-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hash_password(password, salt<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb272-8"><a href="#cb272-8" aria-hidden="true" tabindex="-1"></a>    salt <span class="op">=</span> salt <span class="kw">or</span> secrets.token_hex(<span class="dv">16</span>)</span>
+<span id="cb272-9"><a href="#cb272-9" aria-hidden="true" tabindex="-1"></a>    digest <span class="op">=</span> hashlib.pbkdf2_hmac(<span class="st">&quot;sha256&quot;</span>, password.encode(), <span class="bu">bytes</span>.fromhex(salt), ROUNDS)</span>
+<span id="cb272-10"><a href="#cb272-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> salt, digest.<span class="bu">hex</span>()</span>
+<span id="cb272-11"><a href="#cb272-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb272-12"><a href="#cb272-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> check_password(row, password):</span>
+<span id="cb272-13"><a href="#cb272-13" aria-hidden="true" tabindex="-1"></a>    _, digest <span class="op">=</span> hash_password(password, row[<span class="st">&quot;salt&quot;</span>])</span>
+<span id="cb272-14"><a href="#cb272-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hmac.compare_digest(digest, row[<span class="st">&quot;password_hash&quot;</span>])</span>
+<span id="cb272-15"><a href="#cb272-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb272-16"><a href="#cb272-16" aria-hidden="true" tabindex="-1"></a>salt, digest <span class="op">=</span> hash_password(<span class="st">&quot;hunter22&quot;</span>)</span>
+<span id="cb272-17"><a href="#cb272-17" aria-hidden="true" tabindex="-1"></a>row <span class="op">=</span> {<span class="st">&quot;salt&quot;</span>: salt, <span class="st">&quot;password_hash&quot;</span>: digest}                 <span class="co"># what the users table keeps</span></span>
+<span id="cb272-18"><a href="#cb272-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;stored:&quot;</span>, <span class="bu">len</span>(salt), <span class="st">&quot;hex salt +&quot;</span>, <span class="bu">len</span>(digest), <span class="st">&quot;hex hash; the password itself is not stored&quot;</span>)</span>
+<span id="cb272-19"><a href="#cb272-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;right password:&quot;</span>, check_password(row, <span class="st">&quot;hunter22&quot;</span>))</span>
+<span id="cb272-20"><a href="#cb272-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;wrong password:&quot;</span>, check_password(row, <span class="st">&quot;hunter23&quot;</span>))</span>
+<span id="cb272-21"><a href="#cb272-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;same password, new salt, same hash?&quot;</span>, hash_password(<span class="st">&quot;hunter22&quot;</span>)[<span class="dv">1</span>] <span class="op">==</span> digest)</span>
+<span id="cb272-22"><a href="#cb272-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb272-23"><a href="#cb272-23" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> secrets.token_urlsafe(<span class="dv">24</span>)                               <span class="co"># given to the client ONCE</span></span>
+<span id="cb272-24"><a href="#cb272-24" aria-hidden="true" tabindex="-1"></a>stored <span class="op">=</span> hashlib.sha256(key.encode()).hexdigest()             <span class="co"># what the access_keys table keeps</span></span>
+<span id="cb272-25"><a href="#cb272-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;key length:&quot;</span>, <span class="bu">len</span>(key), <span class="st">&quot;| key accepted:&quot;</span>, hashlib.sha256(key.encode()).hexdigest() <span class="op">==</span> stored)</span>
+<span id="cb272-26"><a href="#cb272-26" aria-hidden="true" tabindex="-1"></a><span class="co"># stored: 32 hex salt + 64 hex hash; the password itself is not stored</span></span>
+<span id="cb272-27"><a href="#cb272-27" aria-hidden="true" tabindex="-1"></a><span class="co"># right password: True</span></span>
+<span id="cb272-28"><a href="#cb272-28" aria-hidden="true" tabindex="-1"></a><span class="co"># wrong password: False</span></span>
+<span id="cb272-29"><a href="#cb272-29" aria-hidden="true" tabindex="-1"></a><span class="co"># same password, new salt, same hash? False</span></span>
+<span id="cb272-30"><a href="#cb272-30" aria-hidden="true" tabindex="-1"></a><span class="co"># key length: 32 | key accepted: True</span></span></code></pre></div>
+<h2 id="8-common-mistakes-3">8. Common mistakes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>student says</th>
+<th>the truth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"I hash the password with sha256, so it's safe"</td>
+<td>Fast: a word list takes seconds. Use bcrypt, scrypt or PBKDF2 with a salt.</td>
+</tr>
+<tr class="even">
+<td>"I'll hash it on the client, then the server never sees it"</td>
+<td>Then the hash <strong>is</strong> the password: whoever steals the table logs in with it. Hash on the server, send through TLS.</td>
+</tr>
+<tr class="odd">
+<td>"The salt must be secret"</td>
+<td>It's stored next to the hash. Its job is to be different per user.</td>
+</tr>
+<tr class="even">
+<td>"TLS means the server is safe"</td>
+<td>TLS protects the wire. The server still checks every field, role and size.</td>
+</tr>
+<tr class="odd">
+<td>"Commit key.pem so the other machine has it"</td>
+<td>Never: <code>cert.pem</code> goes to the client; <code>key.pem</code> never leaves machine B (<code>*.pem</code> is in <code>.gitignore</code>).</td>
+</tr>
+<tr class="even">
+<td>"<code>random.choice</code> makes a good key"</td>
+<td>Predictable. Use <code>secrets</code>.</td>
+</tr>
+<tr class="odd">
+<td>"The bundle is signed with sha256"</td>
+<td>It's a checksum: it catches accidents, not attackers.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="-summary-36">📝 Summary</h2>
+<blockquote>
+<ul>
+<li>Store <strong>only a salted, slow hash</strong> (bcrypt / scrypt / PBKDF2 × 200,000): a 10-million-word list takes 7 s against sha256 and hundreds of hours against these.</li>
+<li>Compare with <code>hmac.compare_digest</code>; give unknown names the same time and the same message.</li>
+<li><strong>Lock</strong> a name after 5 wrong tries for 15 minutes; write every try down.</li>
+<li>Machines get <strong>random keys</strong> (<code>secrets.token_urlsafe(24)</code>, 192 bits); a fast sha256 is fine for them because nobody can guess them.</li>
+<li><strong>TLS</strong>: the client trusts exactly <code>cert.pem</code> and checks the server's IP; <code>key.pem</code> never leaves the server. TLS protects the wire, not the server's logic.</li>
+<li>A sha256 next to the bundle is an <strong>integrity check</strong>, not a signature.</li>
+</ul>
+</blockquote>
+<h2 id="9-activities-3">9. Activities</h2>
+<ol type="1">
+<li><strong>Be the attacker (15 min).</strong> Give pairs a printed table of 10 sha256 hashes of common passwords (no salt) and a list of 100 common passwords with their hashes. How many do they crack in 5 minutes? Then give the same passwords with salts.</li>
+<li><strong>Wireshark, before and after (15 min).</strong> Capture <code>demo_socket.py</code> from Lesson 31: the JSON is readable. Capture your own project's client: after the two hello messages, only noise (with TLS 1.3 even the certificate travels encrypted).</li>
+<li><strong>Break it on purpose (10 min).</strong> Start your client with the wrong <code>cert.pem</code> (make a second one with <code>make_cert.py</code> in another folder). What error do you get, and why is that the right behaviour?</li>
+</ol>
+<h2 id="10-do-it-yourself-3">10. Do it yourself</h2>
+<details><summary>1. 🟢 Why can't the server tell you your old password when you forget it?</summary>
+
+<p>It never stored it — only a one-way hash. It can only let you set a new one.</p>
+</details>
+
+<details><summary>2. 🟡 With the lock (5 tries per 15 minutes), how many passwords can an attacker try on one name in a week?</summary>
+
+<p>4 windows an hour × 24 × 7 = 672 windows × 5 = <strong>3,360</strong> — tiny against a 10-million-word list, as long as the password isn't in the top few thousand.</p>
+</details>
+
+<details><summary>3. 🟡 Why does Laith store sha256(key) and not the key itself, if the key is random anyway?</summary>
+
+<p>So that a stolen database doesn't contain working keys. sha256 can't be reversed, and the key can't be guessed, so the table is useless to a thief. The admin sees the key once, when it is made.</p>
+</details>
+
+<details><summary>4. 🔴 A student says: "my client checks the certificate, so I don't need passwords any more". What is wrong?</summary>
+
+<p>The certificate proves the <strong>server</strong> to the client. It says nothing about who the <strong>client</strong> is: anyone with the client program and <code>cert.pem</code> (which isn't secret) can connect. The login (or the access key) proves the client to the server. Both directions are needed.</p>
+</details>
+
+<details><summary>🎓 For the defence: how can the client and the server agree on a secret key over a Wi-Fi that everyone can hear?</summary>
+
+<p>With a key exchange (TLS 1.3 uses elliptic-curve Diffie–Hellman): each side picks a secret number, sends a public number made from it, and each side combines its own secret with the other's public number. Both get the same result; someone who heard only the public numbers can't compute it. Then the server signs the conversation so far with <code>key.pem</code>; the client checks that signature with the public key in <code>cert.pem</code>. That proves the public number really came from the server, not from someone in the middle.</p>
+</details>
+
+<h2 id="11-in-your-project-3">11. In your project</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../03_CreditDefault/START_HERE.md">CreditDefault</a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code>, <code>Auth.locked</code>, <code>Auth.login</code> · <code>server/credit_server.py</code> → <code>CreditServer.client_thread</code> · theory <a href="../../03_CreditDefault/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../06_HotelCancel/START_HERE.md">HotelCancel</a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code>, <code>Auth.login</code> · <code>server/server.py</code> → <code>BookingServer.welcome</code> · theory <a href="../../06_HotelCancel/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../09_MatchPredict/START_HERE.md">MatchPredict</a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code>, <code>Auth.locked</code>, <code>Auth.login</code> · <code>server/match_server.py</code> → <code>MatchServer.client_thread</code> · theory <a href="../../09_MatchPredict/01_theory/07_system_security.md"><code>07_system_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../10_SpamClassifier/START_HERE.md">SpamClassifier</a></td>
+<td><code>server/keys.py</code> → <code>new_key</code>, <code>key_hash</code> · <code>server/socket_server.py</code> → <code>SocketServer.client_thread</code> · theory <a href="../../10_SpamClassifier/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../12_PhishGuard/START_HERE.md">PhishGuard</a></td>
+<td><code>phishguard/server/keys.py</code> → <code>new_key</code>, <code>key_hash</code> · <code>phishguard/server/socket_server.py</code> → <code>SocketServer.client_thread</code> · theory <a href="../../12_PhishGuard/01_theory/07_server_security.md"><code>07_server_security</code></a></td>
+</tr>
+<tr class="even">
+<td><a href="../../13_WineGrader/START_HERE.md">WineGrader</a></td>
+<td><code>server/keys.py</code> → <code>new_key</code>, <code>key_hash</code> · <code>server/grade_server.py</code> → <code>GradeServer.client_thread</code> · theory <a href="../../13_WineGrader/01_theory/08_two_machines_security.md"><code>08_two_machines_security</code></a></td>
+</tr>
+<tr class="odd">
+<td><a href="../../14_FaceID/START_HERE.md">FaceID</a></td>
+<td><code>server/auth.py</code> → <code>hash_password</code>, <code>check_password</code> · <code>server/id_server.py</code> → <code>IdServer.client_thread</code> · theory <a href="../../14_FaceID/01_theory/07_server_privacy_security.md"><code>07_server_privacy_security</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="-watch--explore-38">🎬 Watch &amp; explore</h2>
+<ul>
+<li><em>How to store passwords securely</em> (Computerphile) — <a href="https://www.youtube.com/results?search_query=computerphile+how+not+to+store+passwords">search on YouTube</a></li>
+<li><em>Secret key exchange (Diffie–Hellman)</em> (Computerphile) — <a href="https://www.youtube.com/results?search_query=computerphile+diffie+hellman+key+exchange">search on YouTube</a></li>
+<li><em>TLS handshake explained</em> — <a href="https://www.youtube.com/results?search_query=tls+handshake+explained">search on YouTube</a></li>
+<li>OWASP, <em>Password Storage Cheat Sheet</em> — <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">cheatsheetseries.owasp.org</a></li>
+<li>Python docs — <a href="https://docs.python.org/3/library/ssl.html"><code>ssl</code></a> · <a href="https://docs.python.org/3/library/secrets.html"><code>secrets</code></a> · <a href="https://docs.python.org/3/library/hashlib.html#hashlib.pbkdf2_hmac"><code>hashlib.pbkdf2_hmac</code></a></li>
+</ul>
 <h1 id="glossary--every-word-in-the-lessons-in-plain-language">Glossary — every word in the lessons, in plain language</h1>
 <p>Each word: what it means in everyday words, an example, and the lesson where it is explained in depth. If a lesson uses a word you don't know, look here first.</p>
 <h2 id="machine-learning--the-basic-words">Machine learning — the basic words</h2>
@@ -12621,6 +14089,145 @@ t5  B takes the lock            t6  B: read 800, add 500, write 1300  ✓</code>
 <td><strong>ER diagram</strong></td>
 <td>a drawing of the tables and how they point at each other — e.g. rooms → bookings → invoices</td>
 <td>33</td>
+</tr>
+</tbody>
+</table>
+<h2 id="new-this-year-lessons-3438">New this year (Lessons 34–38)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Word</th>
+<th>Plain meaning</th>
+<th>Everyday example</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PCA (principal component analysis)</strong></td>
+<td>finding the few directions in which the examples differ most, and describing each example by its position along them</td>
+<td>describing a face by "how much light from the left, how wide, how much smile" instead of 4,096 pixels</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td><strong>eigenvector / eigenvalue</strong></td>
+<td>a direction a matrix only stretches (G·v = λ·v); λ is how much</td>
+<td>a door's hinge axis: pushing the door turns everything except the axis</td>
+<td>34</td>
+</tr>
+<tr class="odd">
+<td><strong>eigenface</strong></td>
+<td>a principal component of face photos, drawn as a picture</td>
+<td>a "ghost face" that shows where faces differ</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td><strong>power iteration</strong></td>
+<td>finding the biggest eigenvector by multiplying by the matrix again and again</td>
+<td>repeating a rumour: after a few rounds only the loudest version is left</td>
+<td>34</td>
+</tr>
+<tr class="odd">
+<td><strong>Gram matrix</strong></td>
+<td>every example's dot product with every example (N × N)</td>
+<td>a table of how alike each pair of photos is</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td><strong>reconstruction error</strong></td>
+<td>how far a photo is from its copy rebuilt from k numbers</td>
+<td>a sketch from memory: a face comes out close, random noise does not</td>
+<td>34</td>
+</tr>
+<tr class="odd">
+<td><strong>Elo rating</strong></td>
+<td>one number per team or player that goes up after a better-than-expected result and down after a worse one</td>
+<td>chess ratings; online game matchmaking</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td><strong>expected score</strong></td>
+<td>what a team "should" get against this opponent, from the rating gap: 1 win, ½ draw, 0 loss on average</td>
+<td>the favourite is expected to get 0.9 of a point</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td><strong>K (Elo)</strong></td>
+<td>how far one result moves a rating</td>
+<td>a big K believes the last match a lot</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td><strong>Monte Carlo simulation</strong></td>
+<td>playing a random process many times and counting how often something happens</td>
+<td>estimating π by throwing darts at a square</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td><strong>seed</strong></td>
+<td>the starting point of a random number generator; the same seed repeats the same "random" numbers</td>
+<td>replaying the same shuffled deck</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td><strong>standard error</strong></td>
+<td>how far an estimate typically is from the truth: √(p(1 − p) / n) for a share</td>
+<td>a poll of 1,000 people: about ±1.5 points</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td><strong>sensitive attribute</strong></td>
+<td>a fact about a person that must not decide how they are treated</td>
+<td>sex, age, marital status</td>
+<td>37</td>
+</tr>
+<tr class="even">
+<td><strong>proxy</strong></td>
+<td>a column linked to a sensitive one that can carry it back into the model</td>
+<td>the credit limit carries some of the age</td>
+<td>37</td>
+</tr>
+<tr class="odd">
+<td><strong>base rate</strong></td>
+<td>how common the outcome really is in a group</td>
+<td>men default 25.2 %, women 20.9 %</td>
+<td>37</td>
+</tr>
+<tr class="even">
+<td><strong>hash (for passwords)</strong></td>
+<td>a one-way function; the server stores the hash, never the password</td>
+<td>a fingerprint: easy to take, impossible to turn back into a person</td>
+<td>38</td>
+</tr>
+<tr class="odd">
+<td><strong>salt</strong></td>
+<td>a random value mixed into each user's hash so equal passwords look different</td>
+<td>two people named "David" given different ID numbers</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<td><strong>slow hash</strong></td>
+<td>a hash made expensive on purpose (bcrypt, scrypt, PBKDF2) so guessing takes ages</td>
+<td>a safe that takes a full minute to try each code</td>
+<td>38</td>
+</tr>
+<tr class="odd">
+<td><strong>access key</strong></td>
+<td>a long random string a program sends to prove who it is</td>
+<td>a hotel key card instead of a remembered PIN</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<td><strong>TLS</strong></td>
+<td>the layer that encrypts a connection and proves the server is the real one</td>
+<td>the padlock in the browser</td>
+<td>38</td>
+</tr>
+<tr class="odd">
+<td><strong>certificate</strong></td>
+<td>the server's public key with its name or IP; the client checks it</td>
+<td>an ID card the client compares with the copy it already has</td>
+<td>38</td>
 </tr>
 </tbody>
 </table>

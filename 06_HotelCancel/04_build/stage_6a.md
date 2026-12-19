@@ -1,4 +1,4 @@
-# Stage 6a - The signed bundle, the database and the passwords (1 week)
+# Stage 6a - The checked bundle, the database and the passwords (1 week)
 
 First half of the proposal's stage 6 ("server, manager panel, hash", 3 weeks).
 

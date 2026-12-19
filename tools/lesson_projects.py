@@ -185,6 +185,36 @@ ROWS = {
         ("14", "07_server_privacy_security", {"data_access/repositories.py": ["RequestRepository.results_by_day"],
                                               "data_access/people_store.py": ["PeopleStore.delete"]}),
     ],
+    "34_pca_eigenfaces": [
+        ("14", "02_pca_gram_trick", {"ml/pca.py": ["PCA.fit", "PCA.recon_error", "PCA.explained"],
+                                     "ml/power_iteration.py": ["top_eigen"]}),
+    ],
+    "35_elo_ratings": [
+        ("09", "02_elo", {"ml/elo.py": ["expected", "EloRater.update", "logistic_loss"]}),
+    ],
+    "36_monte_carlo": [
+        ("09", "06_monte_carlo", {"ml/simulator.py": ["GroupStage.advance", "KnockoutStage.advance", "TournamentSimulator.run"]}),
+    ],
+    "37_fairness_by_group": [
+        ("03", "06_fairness_and_reasons", {"ml/fairness.py": ["by_group", "gap"]}),
+        ("09", "04_scoring_probabilities", {"ml/evaluator.py": ["by_group", "calibration"]}),
+    ],
+    "38_passwords_keys_tls": [
+        ("03", "07_system_security", {"server/auth.py": ["hash_password", "Auth.locked", "Auth.login"],
+                                      "server/credit_server.py": ["CreditServer.client_thread"]}),
+        ("06", "07_server_security", {"server/auth.py": ["hash_password", "Auth.login"],
+                                      "server/server.py": ["BookingServer.welcome"]}),
+        ("09", "07_system_security", {"server/auth.py": ["hash_password", "Auth.locked", "Auth.login"],
+                                      "server/match_server.py": ["MatchServer.client_thread"]}),
+        ("10", "07_server_security", {"server/keys.py": ["new_key", "key_hash"],
+                                      "server/socket_server.py": ["SocketServer.client_thread"]}),
+        ("12", "07_server_security", {P12 + "server/keys.py": ["new_key", "key_hash"],
+                                      P12 + "server/socket_server.py": ["SocketServer.client_thread"]}),
+        ("13", "08_two_machines_security", {"server/keys.py": ["new_key", "key_hash"],
+                                            "server/grade_server.py": ["GradeServer.client_thread"]}),
+        ("14", "07_server_privacy_security", {"server/auth.py": ["hash_password", "check_password"],
+                                              "server/id_server.py": ["IdServer.client_thread"]}),
+    ],
 }
 
 STUDENT = {"03": "Kosai", "06": "Eran", "09": "Dani", "10": "Laith", "12": "Liraz", "13": "Seif", "14": "Ryan"}

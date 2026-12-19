@@ -1,6 +1,6 @@
 # Lessons — the algorithms of the seven projects, taught with pictures
 
-Thirty-four lessons: a maths toolkit (Lesson 00) and one lesson per algorithm or idea the projects need. They assume the
+Thirty-nine lessons: a maths toolkit (Lesson 00) and one lesson per algorithm or idea the projects need. They assume the
 students **know no machine learning and are weak in maths**: every lesson starts from a **story** (a person with a real
 problem), defines every word before using it, and does every calculation step by step, saying *why* each step is done. Each lesson is built **around pictures and
 animations**: the text only explains what you are looking at. Every lesson is also written so a student can **learn it alone**: real-world examples, a runnable worked example, checked videos and graded exercises with answers. Use them to teach in class (projector), and give the
@@ -10,7 +10,7 @@ students the same pages to revise from.
 probability, Σ, powers, logarithms, eˣ, slope, distance — with pictures) and the [glossary](GLOSSARY.md) (every term in plain
 words).
 
-**The quickest way in:** open [`LESSONS.html`](LESSONS.html) in a browser (all 34 lessons in one page, the animations
+**The quickest way in:** open [`LESSONS.html`](LESSONS.html) in a browser (all 39 lessons in one page, the animations
 play) and press F11. Or open any lesson's `LESSON.md` on GitHub / in VS Code.
 
 ## What every lesson contains
@@ -98,6 +98,12 @@ The lessons were first written for last year's projects. Most are used again thi
 | 31 | [TCP streams and framing](31_tcp_framing/LESSON.md) | everyone | glued and cut messages, a live socket demo |
 | 32 | [Threads, races, locks](32_threads_locks/LESSON.md) | everyone | the race step by step, a measured race, deadlock |
 | 33 | [Databases: constraints, transactions, indexes](33_databases/LESSON.md) | everyone | real IntegrityErrors, rollback, the index measured |
+| | **Unit 6 — new this year** | | |
+| 34 | [PCA and eigenfaces](34_pca_eigenfaces/LESSON.md) | Ryan | the turning line, power iteration converging, the Gram trick measured, faces rebuilt |
+| 35 | [Elo ratings](35_elo_ratings/LESSON.md) | Dani | the expected-score curve, one update, 150 years of ratings, the choice of K |
+| 36 | [Monte Carlo simulation](36_monte_carlo/LESSON.md) | Dani | darts for π, drawing an outcome, the √n funnel, the 2022 World Cup |
+| 37 | [Fairness by group](37_fairness_by_group/LESSON.md) | Kosai · Dani | one line for two groups, the gap at the same share called, small-group error bars |
+| 38 | [Passwords, keys and TLS](38_passwords_keys_tls/LESSON.md) | everyone | hash speeds measured, the salt, the lock, random keys, the TLS handshake |
 
 ## The order for each student
 
@@ -105,15 +111,15 @@ Teach the lesson **before** the student starts that stage (`NN_Project/04_build/
 
 | Student | Project | Lessons, in order (→ stage of the build guide) |
 |---|---|---|
-| Kosai | [CreditDefault](../03_CreditDefault/START_HERE.md) | 01, 05 (st. 1) → 02 (st. 2) → 12, 21 (st. 3) → 03, 04, 24 (st. 4) → 20, 17 (st. 5) → 33 (st. 6a) → 31, 32 (st. 6b) |
-| Eran | [HotelCancel](../06_HotelCancel/START_HERE.md) | 00 (st. 1) → 05 (st. 1-2) → 02 (st. 2) → 12 (st. 3) → 03 (st. 3) → 20, 21, 24 (st. 4) → 04, 17 (st. 5) → 31, 32, 33 (st. 6a, 6b) |
-| Dani | [MatchPredict](../09_MatchPredict/START_HERE.md) | 01, 05 (st. 1) → 12 (st. 2) → 20, 21, 24 (st. 3) → 03, 14 (st. 4) → 33 (st. 6a) → 31, 32 (st. 6b) |
-| Laith | [SpamClassifier](../10_SpamClassifier/START_HERE.md) | 00 (st. 1) → 05 (st. 1) → 06 (st. 2) → 07, 02 (st. 3) → 11, 17 (st. 4) → 12, 03, 24 (st. 5) → 04 (st. 6) → 33, 31, 32 (st. 7a, 7b) |
-| Liraz | [PhishGuard](../12_PhishGuard/START_HERE.md) | 18 (st. 1) → 05 (st. 2) → 02 (st. 3) → 00, 12 (st. 4) → 24, 13, 03 (st. 5) → 04, 17 (st. 6) → 33, 31, 32 (st. 7a, 7b) |
-| Seif | [WineGrader](../13_WineGrader/START_HERE.md) | 33, 01 (st. 1, 2) → 02, 08 (st. 3) → 15, 03, 05 (st. 4) → 16 (st. 5) → 17 (st. 6) → 20, 21, 24 (st. 6b) → 31, 32 (st. 7b) |
-| Ryan | [FaceID](../14_FaceID/START_HERE.md) | 19, 05 (st. 1) → 00 (st. 2) → 20, 21, 24 (st. 3) → 04, 03, 15 (st. 4) → 25 (st. 5) → 33, 31, 32 (st. 6a, 6b) |
+| Kosai | [CreditDefault](../03_CreditDefault/START_HERE.md) | 01, 05 (st. 1) → 02 (st. 2) → 12, 21 (st. 3) → 03, 04, 24 (st. 4) → 20, 17, 37 (st. 5) → 33, 38 (st. 6a) → 31, 32 (st. 6b) |
+| Eran | [HotelCancel](../06_HotelCancel/START_HERE.md) | 00 (st. 1) → 05 (st. 1-2) → 02 (st. 2) → 12 (st. 3) → 03 (st. 3) → 20, 21, 24 (st. 4) → 04, 17 (st. 5) → 31, 32, 33, 38 (st. 6a, 6b) |
+| Dani | [MatchPredict](../09_MatchPredict/START_HERE.md) | 01, 05 (st. 1) → 12, 35 (st. 2) → 20, 21, 24 (st. 3) → 03, 14, 37 (st. 4) → 36 (st. 5) → 33, 38 (st. 6a) → 31, 32 (st. 6b) |
+| Laith | [SpamClassifier](../10_SpamClassifier/START_HERE.md) | 00 (st. 1) → 05 (st. 1) → 06 (st. 2) → 07, 02 (st. 3) → 11, 17 (st. 4) → 12, 03, 24 (st. 5) → 04 (st. 6) → 33, 31, 32, 38 (st. 7a, 7b) |
+| Liraz | [PhishGuard](../12_PhishGuard/START_HERE.md) | 18 (st. 1) → 05 (st. 2) → 02 (st. 3) → 00, 12 (st. 4) → 24, 13, 03 (st. 5) → 04, 17 (st. 6) → 33, 31, 32, 38 (st. 7a, 7b) |
+| Seif | [WineGrader](../13_WineGrader/START_HERE.md) | 33, 01 (st. 1, 2) → 02, 08 (st. 3) → 15, 03, 05 (st. 4) → 16 (st. 5) → 17 (st. 6) → 20, 21, 24 (st. 6b) → 31, 32, 38 (st. 7b) |
+| Ryan | [FaceID](../14_FaceID/START_HERE.md) | 19, 05 (st. 1) → 00, 34 (st. 2) → 20, 21, 24 (st. 3) → 04, 03, 15 (st. 4) → 25 (st. 5) → 33, 31, 32, 38 (st. 6a, 6b) |
 
-Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 04, 05, 12, 17, 20, 21, 24, 31, 32 and 33 are shared by four or more students — teach them to the whole group together.
+Start every student with Lesson 00 (or the sections of it their lessons point to). Lessons 01, 02, 03, 04, 05, 12, 17, 20, 21, 24, 31, 32, 33 and 38 are shared by four or more students — teach them to the whole group together.
 
 ## How to teach a lesson (a 45-minute plan that works for all of them)
 

@@ -10,7 +10,7 @@ first, which functions to write, how to check them, and what goes into your proj
 | [3](stage_3.md) | 3 weeks | logistic regression from scratch, tests | gradient check passes |
 | [4](stage_4.md) | 2 weeks | the network, callbacks, tuning | results table |
 | [5](stage_5.md) | 2 weeks | threshold by cost, the reasons, the whole run | analysis |
-| [6a](stage_6a.md) | 1 week | signed bundle, database, passwords | bundle and login tests green |
+| [6a](stage_6a.md) | 1 week | checked bundle, database, passwords | bundle and login tests green |
 | [6b](stage_6b.md) | 2 weeks | server, client, the screens on two machines | two machines working |
 | [7](stage_7.md) | 2 weeks | the project book and the defence | submission |
 

@@ -197,3 +197,29 @@ If a lesson uses a word you don't know, look here first.
 | **critical section** | code that only one thread may run at a time — e.g. read–add–write a shared score | 32 |
 | **UDP** | single packets that may be lost or arrive out of order — no connection — e.g. video calls | 31 |
 | **ER diagram** | a drawing of the tables and how they point at each other — e.g. rooms → bookings → invoices | 33 |
+
+## New this year (Lessons 34–38)
+
+| Word | Plain meaning | Everyday example | Lesson |
+|---|---|---|---|
+| **PCA (principal component analysis)** | finding the few directions in which the examples differ most, and describing each example by its position along them | describing a face by "how much light from the left, how wide, how much smile" instead of 4,096 pixels | 34 |
+| **eigenvector / eigenvalue** | a direction a matrix only stretches (G·v = λ·v); λ is how much | a door's hinge axis: pushing the door turns everything except the axis | 34 |
+| **eigenface** | a principal component of face photos, drawn as a picture | a "ghost face" that shows where faces differ | 34 |
+| **power iteration** | finding the biggest eigenvector by multiplying by the matrix again and again | repeating a rumour: after a few rounds only the loudest version is left | 34 |
+| **Gram matrix** | every example's dot product with every example (N × N) | a table of how alike each pair of photos is | 34 |
+| **reconstruction error** | how far a photo is from its copy rebuilt from k numbers | a sketch from memory: a face comes out close, random noise does not | 34 |
+| **Elo rating** | one number per team or player that goes up after a better-than-expected result and down after a worse one | chess ratings; online game matchmaking | 35 |
+| **expected score** | what a team "should" get against this opponent, from the rating gap: 1 win, ½ draw, 0 loss on average | the favourite is expected to get 0.9 of a point | 35 |
+| **K (Elo)** | how far one result moves a rating | a big K believes the last match a lot | 35 |
+| **Monte Carlo simulation** | playing a random process many times and counting how often something happens | estimating π by throwing darts at a square | 36 |
+| **seed** | the starting point of a random number generator; the same seed repeats the same "random" numbers | replaying the same shuffled deck | 36 |
+| **standard error** | how far an estimate typically is from the truth: √(p(1 − p) / n) for a share | a poll of 1,000 people: about ±1.5 points | 36 |
+| **sensitive attribute** | a fact about a person that must not decide how they are treated | sex, age, marital status | 37 |
+| **proxy** | a column linked to a sensitive one that can carry it back into the model | the credit limit carries some of the age | 37 |
+| **base rate** | how common the outcome really is in a group | men default 25.2 %, women 20.9 % | 37 |
+| **hash (for passwords)** | a one-way function; the server stores the hash, never the password | a fingerprint: easy to take, impossible to turn back into a person | 38 |
+| **salt** | a random value mixed into each user's hash so equal passwords look different | two people named "David" given different ID numbers | 38 |
+| **slow hash** | a hash made expensive on purpose (bcrypt, scrypt, PBKDF2) so guessing takes ages | a safe that takes a full minute to try each code | 38 |
+| **access key** | a long random string a program sends to prove who it is | a hotel key card instead of a remembered PIN | 38 |
+| **TLS** | the layer that encrypts a connection and proves the server is the real one | the padlock in the browser | 38 |
+| **certificate** | the server's public key with its name or IP; the client checks it | an ID card the client compares with the copy it already has | 38 |

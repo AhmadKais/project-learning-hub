@@ -27,7 +27,13 @@ recommendation is to leave them out." `check_fairness.py` does both (each at its
 
 The AUC did not drop - it even went up a little (the difference is noise). And the gaps in false
 calls shrank a lot. With SEX in, men's payers were called for nothing 28.5% of the time against
-19.5% for women - only because the model knew they were men. Without it, 15.6% against 13.3%.
+19.5% for women. Without it, 15.6% against 13.3%.
+
+Careful: part of that is only the line. The model with them calls 33% of the customers (line 0.24),
+the one without calls 24% (line 0.33), and calling fewer people makes every gap smaller. Moved to
+the same 24%, the model with SEX still calls 17.3% of the men's payers against 12.5% of the women's
+(a gap of 4.8 points) - twice the gap of the model without it. So leaving them out really helps, but
+compare at the same share called (lesson 37).
 
 So `USE_SENSITIVE = False`: **sex, age and marriage are not in the final model.**
 

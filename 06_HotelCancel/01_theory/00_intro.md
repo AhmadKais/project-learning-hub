@@ -32,7 +32,7 @@ flowchart LR
     C --> D[Encoder: log, one-hot, scaling]
     D --> E[Logistic regression and a small network, from scratch]
     E --> F[Threshold chosen by money cost]
-    F --> G[Signed bundle: model + encoder + sha256]
+    F --> G[Checked bundle: model + encoder + sha256]
     G --> H[TLS server on machine B]
     H --> I[Reception app: risk, reasons, forecast per day]
 ```

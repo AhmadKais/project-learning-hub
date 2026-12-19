@@ -50,7 +50,7 @@ things. The system runs on two machines: training, and a TLS scan server used by
 | [00 The maths toolkit](../lessons/00_math_toolkit/LESSON.md) · [12 Logistic regression](../lessons/12_logistic_regression/LESSON.md) | 4 |
 | [24 Training in practice](../lessons/24_training_in_practice/LESSON.md) · [13 Trees and forests](../lessons/13_trees_forests/LESSON.md) · [03 Metrics](../lessons/03_confusion_matrix_metrics/LESSON.md) | 5 |
 | [04 Threshold and ROC](../lessons/04_threshold_roc/LESSON.md) · [17 Feature weights](../lessons/17_feature_weights/LESSON.md) | 6 |
-| [33 Databases](../lessons/33_databases/LESSON.md) · [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) | 7a, 7b |
+| [33 Databases](../lessons/33_databases/LESSON.md) · [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) · [38 Passwords, keys and TLS](../lessons/38_passwords_keys_tls/LESSON.md) | 7a, 7b |
 
 ## Setup (once)
 

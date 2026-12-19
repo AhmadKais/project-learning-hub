@@ -1,4 +1,4 @@
-"""Save the model, the encoder and the threshold together, signed with sha256."""
+"""Save the model, the encoder and the threshold together, with a sha256 checksum."""
 import hashlib
 import json
 from pathlib import Path

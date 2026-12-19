@@ -54,7 +54,7 @@ Do the rows in order. Each row ends with something to show your teacher.
 | [11 Naive Bayes](../lessons/11_naive_bayes/LESSON.md) · [17 Feature weights](../lessons/17_feature_weights/LESSON.md) | 4 |
 | [12 Logistic regression](../lessons/12_logistic_regression/LESSON.md) · [03 Metrics](../lessons/03_confusion_matrix_metrics/LESSON.md) · [24 Training in practice](../lessons/24_training_in_practice/LESSON.md) | 5 |
 | [04 Threshold and ROC](../lessons/04_threshold_roc/LESSON.md) | 6 |
-| [33 Databases](../lessons/33_databases/LESSON.md) · [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) | 7a, 7b |
+| [33 Databases](../lessons/33_databases/LESSON.md) · [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) · [38 Passwords, keys and TLS](../lessons/38_passwords_keys_tls/LESSON.md) | 7a, 7b |
 
 ## Setup (once)
 

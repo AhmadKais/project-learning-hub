@@ -37,7 +37,7 @@ Do the rows in order. Each row ends with something to show your teacher.
 | 3 | 04 | 03 | ex08-ex11 | logistic regression, metrics, trainer |
 | 4 | 05 | 04 (first half) | ex14 | network, callbacks, tuning |
 | 5 | 06 | 04 (second half) | ex12-ex13 | threshold, reasons, the whole run |
-| 6a | 07 | - | - | signed bundle, database, passwords |
+| 6a | 07 | - | - | checked bundle, database, passwords |
 | 6b | 07 | - | - | server, client, two machines |
 | 7 | all | all again | - | the book and the defence |
 
@@ -52,7 +52,7 @@ Do the rows in order. Each row ends with something to show your teacher.
 | [03 Confusion matrix and metrics](../lessons/03_confusion_matrix_metrics/LESSON.md) | 3 |
 | [20 Neurons](../lessons/20_neurons_softmax/LESSON.md) · [21 Backprop](../lessons/21_backprop_optimizers/LESSON.md) · [24 Training in practice](../lessons/24_training_in_practice/LESSON.md) | 4 |
 | [04 Threshold and ROC](../lessons/04_threshold_roc/LESSON.md) · [17 Feature weights](../lessons/17_feature_weights/LESSON.md) | 5 |
-| [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) · [33 Databases](../lessons/33_databases/LESSON.md) | 6a, 6b |
+| [31 TCP framing](../lessons/31_tcp_framing/LESSON.md) · [32 Threads and locks](../lessons/32_threads_locks/LESSON.md) · [33 Databases](../lessons/33_databases/LESSON.md) · [38 Passwords, keys and TLS](../lessons/38_passwords_keys_tls/LESSON.md) | 6a, 6b |
 
 ## Setup (once)
 
