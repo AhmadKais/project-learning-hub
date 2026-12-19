@@ -111,7 +111,7 @@ def check_in(self, booking_id, today):
     booking.status = BookingStatus.CHECKED_IN                         # 3. the transition
 ```
 
-(A sketch — your skeleton's docstrings give the exact names and messages.) Every command has the same three steps.
+(A sketch — the names and messages are an example, not from a project.) Every command has the same three steps.
 
 ### Booleans or an Enum?
 
