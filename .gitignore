@@ -28,3 +28,6 @@ __pycache__/
 **/data/samples/
 **/data/consented/
 **/data/own_test/
+
+# CreditDefault: the month file is made by make_month_file.py
+**/data/this_month.csv

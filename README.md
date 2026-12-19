@@ -24,6 +24,7 @@ repo is where you **learn** what goes into it.
 
 | # | Project | Student | Core algorithms |
 |---|---|---|---|
+| 03 | [CreditDefault](03_CreditDefault/START_HERE.md) | Kosai Badreih | signed log and trend features, logistic regression and a small network from scratch, threshold by cost, class weights tested, fairness with and without sex / age / marriage, three reasons per customer |
 | 06 | [HotelCancel](06_HotelCancel/START_HERE.md) | Eran Nijm | leak check, split by time, logistic regression and a small network from scratch, threshold by cost |
 | 09 | [MatchPredict](09_MatchPredict/START_HERE.md) | Dani Fares | Elo ratings as online gradient descent, softmax regression from scratch, log loss and calibration, split by years, Monte Carlo tournaments |
 | 10 | [SpamClassifier](10_SpamClassifier/START_HERE.md) | Laith Halabi | TF-IDF with word pairs, Naive Bayes and logistic regression from scratch, precision-floor threshold, 5-fold CV |

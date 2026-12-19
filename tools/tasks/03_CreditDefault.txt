@@ -1,0 +1,63 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | The data: read and check every customer | tests/test_loader.py
+ml/loader.py::check_customer | Go over the values with their field names. A value that is not an int/float (a bool does not count), or outside range_of(name) -> "NAME = value is outside low..high". All good -> None.
+ml/loader.py::clean_codes | EDUCATION that is not 1, 2 or 3 becomes 0; MARRIAGE that is not 1 or 2 becomes 0 ("other"). Return a new list.
+ml/loader.py::read_customers | The header must be ID + fields (+ DEFAULT when with_label) - else DataError. Every line: whole numbers, check_customer passes, DEFAULT is 0 or 1. A bad line -> "line N: why". A good one -> the id "C" + 5 digits, the cleaned row, y. Return (ids, X float array, y array, errors).
+
+## 2 | The features: signed log, one-hot, trend, scaling | tests/test_preprocessor.py
+ml/preprocess.py::signed_log | sign(x) * log(1 + |x|) - with np.log1p.
+ml/preprocess.py::Preprocessor.raw_features | In this order: signed log of every AMOUNT_COLS column; the 6 PAY columns as they are; one-hot of EDUCATION (1, 2, 3, then 0 = other). If sensitive: SEX=female, AGE, one-hot of MARRIAGE (1, 2, 0). If trend: PAY_0 minus the mean of the 5 older months, how many of the 6 months are late (> 0), BILL_AMT1 / LIMIT_BAL. Return (names, columns).
+ml/preprocess.py::Preprocessor.fit | names and features of the TRAINING rows; keep their mean and std (a std of 0 becomes 1).
+ml/preprocess.py::Preprocessor.transform | (raw features - mean) / std.
+ml/preprocess.py::split | Shuffle 0..n-1 once with the seed; the first 70% train, the next 15% validation, the rest test. Each part sorted.
+
+## 3 | Logistic regression from scratch | tests/test_logistic.py
+ml/models.py::sigmoid | 1 / (1 + e^-z), with z clipped to -30..30 so exp never overflows.
+ml/models.py::Classifier.loss | The mean cross-entropy (the defaulters' part times pos_weight) (p clipped to 1e-12..1-1e-12) plus lam / 2 times the sum of the squared weights.
+ml/models.py::Classifier.step | For every parameter: value -= lr * its gradient.
+ml/models.py::LogisticGD.forward | sigmoid(X @ w + b).
+ml/models.py::Classifier.error | (p - y) / n for every row, and for the defaulters times pos_weight: (p - y) * (1 + (pos_weight - 1) * y) / n.
+ml/models.py::LogisticGD.backward | e = self.error(p, y). grads: w = X.T @ e + lam * w, b = the sum of e.
+ml/metrics.py::auc | Ranks: sort by p; equal p values share their average rank. AUC = (sum of the defaulters' ranks - n1 (n1 + 1) / 2) / (n1 * n0). Only one class -> 0.5.
+ml/trainer.py::train | Every epoch: one step on everything (batch None) or on shuffled mini-batches. Then logs = train/val loss and AUC; give them to every callback; stop when one says stop. At the end let callbacks that can restore do it.
+
+## 4 | Scores, the threshold by cost, callbacks and tuning | tests/test_threshold_callbacks.py
+ml/metrics.py::confusion | Called = p >= t. Return (tp, fp, fn, tn).
+ml/metrics.py::precision_recall | tp / (tp + fp) and tp / (tp + fn); 0 when the bottom is 0.
+ml/metrics.py::roc_curve | Sort by p from high to low; the running counts of defaulters and payers divided by their totals, with (0, 0) first.
+ml/threshold.py::ThresholdPicker.cost | Everyone with p >= t is called: (tp + fp) * call_cost + fn * miss_cost.
+ml/threshold.py::ThresholdPicker.pick | The cheapest threshold in the grid; on a tie the higher one (fewer calls).
+ml/callbacks.py::EarlyStopping.on_epoch_end | A val_loss lower than best - min_delta: remember it, the epoch and a copy of the weights; wait = 0. Else wait + 1; stop when wait reaches patience.
+ml/tuning.py::grid_logistic | For every lr and lambda: fit_logistic, then the validation AUC. Return (the best row, all rows).
+
+## 5 | The small network, fairness and the reasons | tests/test_network_fairness.py
+ml/models.py::SmallMLP.forward | h = ReLU(X @ W1 + b1) (keep h for backward); p = sigmoid(h @ w2 + b2).
+ml/models.py::SmallMLP.backward | e = self.error(p, y); dh = outer(e, w2) * (h > 0). grads: W1 = X.T @ dh + lam W1, b1 = column sums of dh, w2 = h.T @ e + lam w2, b2 = sum of e.
+ml/fairness.py::by_group | For every group: n, the real default rate, AUC, the share called, FPR = fp / (fp + tn), FNR = fn / (fn + tp) (0 when the bottom is 0).
+ml/explainer.py::Explainer.reasons | raw features of the customer; x = (raw - mean) / std; contribution = w * x. The k biggest POSITIVE ones, skipping one-hot columns that are 0. Return them in words (words(name, customer, cfg, x > 0)).
+
+## 6a | The bundle, the scoring service, the database and the login | tests/test_bundle_scorer.py tests/test_repositories_auth.py
+ml/bundle.py::save_bundle | model.json = version, main, threshold, the preprocessor's dict and both models' parameters as lists. meta.json = version, time, results and the sha256 of model.json.
+ml/bundle.py::load_bundle | Both files exist; the sha256 matches; every NEEDED key is there; the logistic w and the network W1 fit the number of features; main is logistic or network; 0 < threshold < 1. Otherwise BundleError.
+ml/scorer.py::ScoringService.check | A dict with all 23 fields (else BadCustomer naming the first missing); check_customer (else BadCustomer with the field name); return clean_codes of the values.
+ml/scorer.py::ScoringService.score | check; the main model's risk; call = risk >= threshold; three reasons. Return risk (3 decimals), call, reasons, model_version.
+data_access/repositories.py::ScoreRepository.risk_list | One query: the top part of the customers by risk (LIMIT = count * part, at least 1). reasons come back from JSON.
+data_access/repositories.py::ScoreRepository.mark_contacted | UPDATE only if nobody marked it yet (contacted_by IS NULL). Return True if this agent marked it.
+server/auth.py::Auth.login | Locked -> (None, "locked"). bcrypt.checkpw against the stored hash (an unknown name checks against DUMMY, so the time is the same); log the try. Wrong -> (None, "wrong"). Right -> a token for TOKEN_MINUTES -> (token, role).
+server/auth.py::Auth.who | (name, role) of a token that has not expired; an old one is deleted. Anything else -> None.
+
+## 6b | The TLS server and the client | tests/test_server.py
+server/controller.py::CreditController.handle | Unknown command -> bad_request; "login" goes to login. Otherwise who = auth.who(token) (none -> unauthorized); a manager command from an agent -> unauthorized; score / model with no model -> no_model. Run the command; BadField / BadCustomer / BundleError -> invalid_field with the field name.
+server/controller.py::CreditController.score | An optional customer_ref (C and digits only - never a name); score the customer; with a ref, save the score. Return the answer.
+server/controller.py::CreditController.contacted | A required customer_ref that exists in scores; mark it. Return {"marked": True / False}.
+server/controller.py::CreditController.deploy | unpack the two texts into a NEW folder (it checks the hash). Good -> swap the folder and the service under the lock. Bad -> the old model stays.
+server/credit_server.py::CreditServer.serve_client | Read line by line (8 KB, or 2 MB for a logged-in manager). Too long -> too_large and close. More than MAX_PER_SECOND in one second -> slow_down. Not JSON -> bad_request and close. Otherwise send controller.handle(msg, session).
+controllers/credit_client.py::CreditClient.send | Add the token. Send the line and read the answer; if the connection was closed (an empty answer or an OSError) close and try ONE more time. Still nothing -> ServerError("offline"). ok false -> ServerError(code, message, field).
+
+## 7 | The two windows and their controllers | tests/test_controllers_layers.py
+controllers/desk_controller.py::DeskController.to_customer | For every field: the text without commas and spaces as an int. A bad one -> ServerError("invalid_field", ..., field) so the window can paint it red.
+controllers/desk_controller.py::DeskController.export | Get the risk list from the server (it logs the export) and write it to a CSV: customer_ref, risk, 3 reasons, contacted_by. Return how many rows.
+controllers/train_controller.py::TrainController.train | Load the data once; a run row for each model; HistoryLogger (saves epochs) and LiveChart for each; train_both; finish both runs; the validation report; save the bundle; ("done", val, main, threshold, report) on the queue. Any error -> ("error", text).

@@ -1,0 +1,5 @@
+numpy
+matplotlib
+bcrypt
+pytest
+scikit-learn    # only to check our logistic regression in evaluate.py and the tests
