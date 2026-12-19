@@ -1,0 +1,68 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | The data: read, check, merge old names, split by years | tests/test_matches.py
+ml/matches.py::Match.outcome | 0 if the home team scored more, 1 if the goals are equal, 2 if the away team scored more.
+ml/matches.py::load_matches | Refuse a header that is not the 9 columns (DataError). For every line: the goals must be whole numbers, not negative; old names go through renames; a team cannot play itself; the date has 10 characters. A bad line -> "line N: why". Sort the good matches by date (Elo must see them in time order). Return (matches, errors).
+ml/matches.py::kind | "FIFA World Cup" and "Friendly" stay as they are; a name with "qualification" -> "qualification"; a name with a word of CONTINENTS (or Copa América) -> "continental"; the rest -> "other".
+ml/matches.py::continents | For every match whose tournament has a word of a continent in CONTINENTS: one vote for that continent to both teams (a Counter per team). Every team's continent = its most common vote.
+ml/matches.py::split_years | Row numbers by year, never at random: train = first..train_end, validation = (train_end, val_end], test = after val_end. Matches before `first` are in none (they only warm the ratings up).
+
+## 2 | Elo ratings | tests/test_elo.py
+ml/elo.py::expected | 1 / (1 + 10 ** (-d / 400)).
+ml/elo.py::EloRater.diff | rating(home) - rating(away) + H, and + 0 on a neutral ground.
+ml/elo.py::EloRater.k_of | No importance table -> K. With one -> K * importance[kind(tournament)].
+ml/elo.py::EloRater.update | d = diff BEFORE the result. change = k_of(match) * (score - expected(d)). The home team gets + change, the away team - change. Return d.
+ml/elo.py::EloRater.run | update every match in order and collect the d's. With a history list: after each match append (team, date, new rating) for the home team and the away team.
+ml/elo.py::logistic_loss | -(s ln E + (1 - s) ln(1 - E)) with E = expected(d).
+
+## 3 | Softmax regression with gradient descent | tests/test_softmax.py
+ml/softmax.py::features | Two columns: d / 400 and |d| / 400.
+ml/softmax.py::softmax | Subtract the row maximum first (so exp never overflows), exp, divide by the row sum.
+ml/softmax.py::SoftmaxGD.loss | The mean of -ln p[true class] (+1e-12 inside the log).
+ml/softmax.py::SoftmaxGD.backward | g = p - onehot(y), divided by n. dW = Z.T @ g, db = the column sums of g.
+ml/softmax.py::SoftmaxGD.step | W -= lr * dW, b -= lr * db.
+ml/softmax.py::SoftmaxGD.fit | Every epoch: one step on the whole training set, then logs = train_loss and val_loss; give them to every callback; stop when one says stop. At the end let the callbacks that can `restore` do it.
+ml/callbacks.py::EarlyStopping.on_epoch_end | A val_loss lower than best - min_delta: remember it, its epoch and a copy of the weights; wait = 0. Otherwise wait + 1, and stop when wait reaches patience.
+
+## 4 | Baselines, scores, calibration and tuning | tests/test_models_evaluator.py
+ml/models.py::FrequencyModel.fit | shares = how often each outcome happened in y (np.bincount / n).
+ml/models.py::EloDrawModel.predict_proba | draw = the training share of draws. Every row: [E (1 - draw), draw, (1 - E)(1 - draw)] with E = expected(d).
+ml/evaluator.py::log_loss | The mean of -ln p[row, true class] (+1e-12).
+ml/evaluator.py::brier | The mean over rows of the sum of (p - onehot) squared.
+ml/evaluator.py::calibration | Cut p(home) into `bins` equal bins (the last one includes 1.0). For every bin that has matches: its name, how many, the mean predicted and the real share of home wins.
+ml/evaluator.py::by_group | For every group name: report() on only its rows.
+ml/tuning.py::grid_elo | For "same K" (no table) and "K by importance" (cfg.IMPORTANCE), every K and every H: the gaps, then the validation log loss of a softmax trained on them. Return (the best row, all rows).
+
+## 5 | The tournament simulation | tests/test_simulator.py
+ml/simulator.py::GroupStage.fixtures | Every pair in every group plays once.
+ml/simulator.py::GroupStage.advance | 3 points a win, 1 a draw. Sort every group by points (a tie is decided by rng.random()). Then, for every 2 groups A and B: winner A, second B, winner B, second A.
+ml/simulator.py::KnockoutStage.advance | The home team goes on if it won, otherwise the away team (draws were already decided in play).
+ml/simulator.py::check_groups | A list of 2, 4, 8 or 16 groups; every group is 4 names (strings); no team twice. Otherwise ValueError.
+ml/simulator.py::TournamentSimulator.play | Keep the cumulative probabilities of every pair in a cache. Pick the outcome with one random number. In a knockout a draw is 50 / 50.
+ml/simulator.py::TournamentSimulator.run | runs times: the group stage, then knockout rounds until one team is left; count the winners. Return every team's share, the biggest first.
+
+## 6a | The bundle, the predictor, the database and the login | tests/test_bundle_predictor.py tests/test_repositories_auth.py
+ml/bundle.py::save_bundle | model.json = version, K, H, start, importance, W, b, the ratings (2 decimals) and the continents. meta.json = version, time, results and the sha256 of model.json.
+ml/bundle.py::load_bundle | Both files must exist; the sha256 of model.json must equal meta's; every needed key must be there; W is 2 x 3, b has 3, ratings is a non-empty dict. Any problem -> BundleError.
+ml/predictor.py::Predictor.probabilities | Both teams must be known (check). d = diff(home, away, neutral) -> the network's 3 probabilities as floats.
+ml/predictor.py::Predictor.add_result | Both teams known; update the rater with a new Match. Return the 2 new ratings, rounded.
+data_access/repositories.py::RatingRepository.top | One query: every team's rating on its LAST date (a subquery with MAX(date)), the best first, LIMIT n.
+data_access/repositories.py::UserRepository.fails_since | Count the failed tries of the user newer than `since` AND after (by id) the last successful one.
+server/auth.py::hash_password | A new random salt (16 bytes as hex) unless one is given; hashlib.scrypt(n=2**14, r=8, p=1). Return (salt, hex digest).
+server/auth.py::Auth.login | Locked -> (None, "locked"). Hash with the user's salt (an unknown user uses a dummy hash so the time is the same); compare with hmac.compare_digest; log the try. Wrong -> (None, "wrong"). Right -> a new token that lives TOKEN_MINUTES -> (token, role).
+server/auth.py::Auth.who | (name, role) of a token that has not expired; an old token is deleted. Anything else -> None.
+
+## 6b | The server and the client | tests/test_server.py
+server/controller.py::MatchController.handle | Unknown command -> bad_request. "login" goes to login. Otherwise: who = auth.who(token), none -> unauthorized; an admin command from a journalist -> unauthorized; no model and not deploy -> no_model. Run the command; BadField / UnknownTeam / ValueError / BundleError -> bad_field.
+server/controller.py::MatchController.predict | home and away are strings, not the same team, neutral is a bool. Predict, save it in the predictions table, return the answer.
+server/controller.py::MatchController.simulate | groups is a list, runs a whole number 1..MAX_SIM_RUNS; check_groups; every team known. Run the simulator with neutral probabilities. Return the chances and the seconds.
+server/controller.py::MatchController.deploy | Unpack the two texts into a NEW folder (unpack checks the hash). Good -> swap the folder and the predictor under the lock. Bad -> the old model stays.
+server/match_server.py::MatchServer.serve_client | Read line by line (8 KB, or 2 MB for a logged-in admin). Too long -> too_large and close. More than MAX_PER_SECOND messages in one second -> slow_down. Not JSON -> bad_request and close. Otherwise send controller.handle(msg, session).
+controllers/match_client.py::MatchClient.send | Add the token. Send the line and read the answer; if the connection was closed (an empty answer or an OSError), close and try ONE more time. Still nothing -> ServerError("offline"). ok false -> ServerError(code, message).
+
+## 7 | The two windows and their controllers | tests/test_controllers_layers.py
+controllers/client_controller.py::ClientController.login | Both name and password typed (else bad_field). Make the client, log in, remember it and the sorted team names from ratings(). Return the role.
+controllers/client_controller.py::ClientController.parse_groups | One group per non-empty line, names split by commas and stripped. Any name not in teams -> ServerError("bad_field", the first 5 unknown).
+controllers/train_controller.py::TrainController.train | Load the data once. Start a run in the database; a HistoryLogger that saves every epoch and a LiveChart. train_model with a history list; finish the run with the validation log loss; store the ratings from 1990; save the bundle; put ("done", ...) on the queue. Any error -> ("error", text) on the queue.
