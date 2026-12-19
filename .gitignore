@@ -22,3 +22,9 @@ __pycache__/
 */solution/bundle/
 */starter/bundle/*
 */solution/last_run.json
+
+# FaceID: faces of real people are downloaded or taken with consent - never in the repository
+**/data/olivetti/
+**/data/samples/
+**/data/consented/
+**/data/own_test/

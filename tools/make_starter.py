@@ -10,7 +10,7 @@ from pathlib import Path
 from tasklist import ROOT, empty_functions, read_tasks
 
 SKIP = ["__pycache__", ".pytest_cache", "*.db", "*.db-*", "*.pem", "bundles", "bundle", "hotel_bookings.csv",
-        "*.csv.full", "last_run.json"]
+        "*.csv.full", "last_run.json", "olivetti", "samples", "consented", "own_test", "_download"]
 
 
 def make(project, out, upto=0):

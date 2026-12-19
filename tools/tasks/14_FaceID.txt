@@ -1,0 +1,72 @@
+# Format:  ## stage number | title | test files
+#          path::function | the problem in plain words
+# tools/make_starter.py empties these functions; tools/make_solve.py writes 06_solve/ from them.
+
+## 1 | The faces: load, prepare and split per person | tests/test_dataset.py
+ml/cropper.py::normalise | Histogram equalisation of a 64 x 64 grey picture (cv2.equalizeHist), then values 0..1 in ONE row of 4096 numbers. The same step for every photo - training and server.
+ml/dataset.py::load_olivetti | Load the npz WITHOUT pickle. images -> one normalised row per photo (normalise). target 0..39 -> the names person_01 .. person_40. Return (X, names).
+ml/dataset.py::split_per_person | For every person (sorted names) shuffle their photo numbers with the seed: the first 6 to train, the next 2 to validation, the rest to test. Return three numpy arrays of row numbers.
+ml/dataset.py::choose_strangers | Shuffle the sorted list of people with the seed. The first n_val are the validation strangers, the next n_test the test strangers.
+ml/dataset.py::labels | 0..K-1 for the people in the list (in its order), -1 for every name that is not in it.
+
+## 2 | PCA: the Gram trick and power iteration | tests/test_power_iteration.py tests/test_pca.py
+ml/power_iteration.py::top_eigen | For each of the k values: start from a random unit vector; repeat v = G @ v, divide by its length, until it stops changing (tol) or max_iter. lam = v @ G @ v. Save (lam, v), then remove it from G: G = G - lam * outer(v, v). Return (values, vectors as columns). A zero vector must not crash.
+ml/pca.py::PCA.fit | mean of the train photos; A = X - mean; G = A @ A.T (N x N, small); the top k eigenvectors of G with top_eigen; faces = A.T @ vecs, each column divided by its length. Keep total = trace(G), and scale = the std of the train coefficients.
+ml/pca.py::PCA.project | (X - mean) @ faces: 4096 numbers -> k numbers.
+ml/pca.py::PCA.reconstruct | mean + Z @ faces.T: k numbers -> back to 4096.
+ml/pca.py::PCA.recon_error | For each photo: the mean of (photo - its rebuilt copy) squared.
+ml/pca.py::PCA.coefficients | project, then divide by scale, so every coefficient has std 1 on train.
+ml/pca.py::PCA.explained | The cumulative sum of the eigenvalues divided by total: the share of the variance kept by 1, 2 ... k components.
+
+## 3 | Softmax, the gradient and the callbacks | tests/test_softmax.py tests/test_callbacks.py
+ml/softmax.py::softmax | Subtract the biggest score of each row first (so exp never overflows), then exp and divide by the row sum.
+ml/softmax.py::SoftmaxClassifier.forward | softmax(Z @ W + b).
+ml/softmax.py::SoftmaxClassifier.cross_entropy | -mean of log(the probability given to the right person). Add 1e-12 inside the log.
+ml/softmax.py::SoftmaxClassifier.loss | cross_entropy + lam / 2 * sum(W squared).
+ml/softmax.py::SoftmaxClassifier.backward | g = forward(Z); subtract 1 at the right person of every row; divide by N. dW = Z.T @ g + lam * W, db = the column sums of g.
+ml/softmax.py::SoftmaxClassifier.step | W -= lr * dW, b -= lr * db.
+ml/softmax.py::SoftmaxClassifier.train_epoch | Shuffle the rows; for every batch of `batch` rows: backward, then step.
+ml/nearest.py::NearestNeighbour.predict_proba | For every row: the training photo with the smallest distance; probability 1 for its person, 0 for the rest.
+ml/callbacks.py::EarlyStopping.on_epoch_end | A smaller val_loss than ever: remember it, the epoch and a copy of the weights. Otherwise, after `patience` epochs without a better one: stop = True.
+ml/callbacks.py::EarlyStopping.on_train_end | Put the best weights back into the model.
+ml/trainer.py::Trainer.fit | Start the model if it has no W. Every epoch: train_epoch, then logs = epoch, train_loss, val_loss, val_acc; add to the history; tell every callback; stop when one of them says stop. At the end on_train_end for all. Return the history.
+
+## 4 | Tuning, strangers and the reject rule | tests/test_reject.py tests/test_tuning.py
+ml/evaluator.py::accuracy | The share of equal answers.
+ml/evaluator.py::per_person | {name: accuracy on that person's photos} for every person that appears in y.
+ml/evaluator.py::rejection_rates | (share of known photos with p >= t, share of stranger photos with p < t).
+ml/reject.py::choose_t_face | factor times the biggest reconstruction error of a real validation face.
+ml/reject.py::choose_t_prob | Try every probability that appears as t. Keep only the t's that accept at least min_accepted of the known; of those, the one that rejects the most strangers (the first one on a tie).
+ml/reject.py::RejectRule.decide | Two questions in this order: error > t_face -> "not_a_face"; the biggest probability < t_prob -> "unknown"; otherwise the person's name. Return (result, the biggest probability).
+ml/tuning.py::train_one | PCA(k) on the train rows, coefficients for all rows, a SoftmaxClassifier, a Trainer with EarlyStopping (and the extra callbacks). Return (pca, model, history, the EarlyStopping).
+ml/tuning.py::grid_search | For every k, lr, lam of the grid: train_one, then the validation accuracy and cross-entropy. Sort: best accuracy first, a tie broken by the smaller cross-entropy.
+ml/pipeline.py::strangers | Choose the strangers; the known people are everyone else. Split per person and keep only rows of known people. train_one. pmax = the biggest probability of every photo. Choose t_prob on known validation vs validation strangers; measure on known test vs test strangers. Return the dict (see the test and train.py).
+
+## 5 | The face cutter, the identifier and consent | tests/test_cropper.py tests/test_people.py tests/test_identifier.py
+ml/cropper.py::FaceCropper.decode | Check BEFORE decoding: more than max_bytes -> ImageError; not starting with the JPEG mark FF D8 FF -> ImageError. Then cv2.imdecode in grey; None -> ImageError.
+ml/cropper.py::FaceCropper.is_small_face | The detector cannot see a tightly cut small face: add a 16 pixel border (BORDER_REPLICATE), make it 3 times bigger, and ask find_face.
+ml/cropper.py::FaceCropper.cut | A small picture (at most 2 x size): resize to size x size and it must pass is_small_face. A big one: find_face, and cut the box with 15% more on every side. No face -> NoFace. Return size x size grey.
+ml/identifier.py::Identifier.identify | The reconstruction error, the softmax probabilities of the coefficients, the rule's decision, and the rebuilt face as 64 x 64 uint8. Return the dict the server sends.
+data_access/people_store.py::PeopleStore.add | Refuse without consent (ConsentError), a bad name, not exactly 10 photos, or a name that exists. Save 01.png .. 10.png in a folder with the name, then the row (source consented, today's date).
+data_access/people_store.py::PeopleStore.delete | Delete the row and the folder of photos together.
+
+## 6a | The model bundle, the database and passwords | tests/test_bundle.py tests/test_repositories.py
+ml/bundle.py::Bundle.save | mean.npy, faces.npy, W.npz (W, b, scale, values, total), thresholds.json (t_face, t_prob, names), then meta.json with the sha256 of each of the four files.
+ml/bundle.py::Bundle.load | Every file must exist; every sha256 must match (else BundleError). Load without pickle, build the PCA, the model and the rule, and check that the sizes fit together.
+data_access/repositories.py::RunRepository.compare_k | The query of the proposal: k, the best val_acc and the number of runs for every k, by k.
+data_access/repositories.py::RequestRepository.add | One row per identification: who asked, the result, confidence, error, model version, time. Never the image.
+data_access/repositories.py::RequestRepository.results_by_day | Per day: how many known, unknown, not_a_face and in total, the newest day first.
+server/auth.py::hash_password | A random salt (16 bytes in hex) unless one is given; PBKDF2-SHA256 with ROUNDS rounds. Return (salt, digest in hex).
+server/auth.py::check_password | No user: do a dummy hash (the same time) and return False. Otherwise hash with the user's salt and compare with hmac.compare_digest.
+
+## 6b | The TLS server and the client | tests/test_server.py
+server/controller.py::IdController.handle | No cmd -> bad_request. login is open; everything else needs a logged-in session. identify, model; deploy only for an admin. An unknown cmd -> bad_request.
+server/controller.py::IdController.identify | No model -> no_model. Decode the base64 (validate=True) and identify the JPEG; bad base64 or a bad image -> bad_image. Save the result in requests (not the image). Send the rebuilt face as base64.
+server/controller.py::IdController.deploy | Write the sent files into a NEW folder (only the five bundle names are allowed), load it (sha256 check). Any problem -> bad_bundle and the old model stays. Only then switch, under the lock.
+server/id_server.py::IdServer.serve_client | Read one line at a time, at most MAX_LINE + 1 bytes. Too long -> too_large and close. Not JSON -> bad_request and close. Otherwise send the controller's answer; one session dict per connection.
+controllers/id_client.py::IdClient.send | Connect once (TLS, checking the server's certificate), send one JSON line, read one line. No line -> closed. Not ok -> ServerError with the error code and message.
+
+## 7 | The two windows and their controllers | tests/test_controllers.py tests/test_security.py
+controllers/camera_controller.py::CameraController.identify_file | Only .jpg / .jpeg files (ValueError otherwise); send the bytes to the server.
+controllers/train_controller.py::TrainController.faces_from_files | Read every file, decode and cut it with the cropper. A file without a face -> ValueError that names the file.
+controllers/train_controller.py::TrainController.start_training | In a thread: run_training with a LiveChart callback, keep the bundle and the per-person accuracy, then put ("done", meta, strangers) in the queue - or ("error", text).
